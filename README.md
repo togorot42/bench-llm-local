@@ -101,11 +101,11 @@ mesure » de la page.
 
 Toutes les cartes passeront dans la même machine, avec [`protocole/bench-carte.py`](protocole/bench-carte.py) :
 
-- **Même version de llama.cpp pour toutes les cartes**, fixée dans [`protocole/version.json`](protocole/version.json) ; le
-  script refuse les autres. Quatre modèles témoins sont aussi mesurés avec une seconde version : le gain dû à
+- **Même version de llama.cpp pour toutes les cartes**, fixée dans [`protocole/version.json`](protocole/version.json) : b13704,
+  du 24 décembre 2026, compilée avec [`protocole/compiler.sh`](protocole/compiler.sh). Le script refuse les autres. Quatre modèles témoins sont aussi mesurés avec une seconde version : le gain dû à
   llama.cpp ne se confond pas avec celui de la carte. Version, options de compilation et modifications des sources sont
   enregistrées avec les résultats.
-- **Dix mesures par test**, en deux passes d'ordre inverse, avec leur dispersion et la consommation de la carte.
+- **Six mesures par test**, en deux passes d'ordre inverse, avec leur dispersion et la consommation de la carte.
 - **Le test `llama-2-7b.Q4_0` des tableaux publics** de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 - **Les cinq modèles de [gguf-bench.com](https://gguf-bench.com)**, qui mesure leur qualité selon la quantification : la

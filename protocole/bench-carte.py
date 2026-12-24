@@ -9,7 +9,7 @@ Version de llama.cpp : toutes les cartes sont mesurées avec celle de version.js
 ainsi mesuré sur chaque carte, au lieu d'être attribué à la carte. Le numéro de version figure dans le nom du fichier
 et dans chaque résultat, les options de compilation dans env-*.json.
 Modèles : ceux de ../modeles.json marqués pour le protocole (../telecharger.py les récupère).
-Chaque test est lancé seul, en deux passes, la seconde dans l'ordre inverse : cinq répétitions par passe, dix en tout.
+Chaque test est lancé seul, en deux passes, la seconde dans l'ordre inverse : trois répétitions par passe, six en tout.
 Le script refuse de mesurer si la machine n'est pas au repos, passe le processeur en mode performance puis rétablit
 son réglage, vérifie l'empreinte des modèles et relève la puissance de la carte dix fois par seconde.
 Résultats : une ligne JSON par test et par passe, plus un fichier env-*.json qui décrit la machine.
@@ -175,7 +175,7 @@ def main():
         p.add_argument("--" + o, required=True)
     p.add_argument("--device")
     p.add_argument("--temoin", action="store_true", help="autre version de llama.cpp, modèles témoins seulement")
-    p.add_argument("--repetitions", type=int, default=5)
+    p.add_argument("--repetitions", type=int, default=3)
     p.add_argument("--passes", type=int, default=2)
     p.add_argument("--seulement", help="expression régulière sur le nom du modèle")
     a = p.parse_args()
