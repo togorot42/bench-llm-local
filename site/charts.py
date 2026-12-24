@@ -49,7 +49,7 @@ def main():
 
     q = c["b70"]["others"]
     d = read_server([q["file"]])
-    lines = [(name.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", with", " +").replace("Small 2 ", ""), key) for key, name in q["models"].items()]
+    lines = [(name.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", with", " +").replace("Small 2 ", "").replace("27B Turbo", "Turbo").replace("27B Heretic", "Heretic"), key) for key, name in q["models"].items()]
     duo = [("b", "B70, SYCL"), ("c", "B70, Vulkan")]
     chart("b70-generation", "Arc Pro B70: tokens generated per second", duo, [(name, [d[key.replace("*", k)]["tg_mean"] for k in ("sycl", "vulkan")]) for name, key in lines])
     chart("b70-prompt", "Arc Pro B70: prompt tokens per second", duo, [(name, [d[key.replace("*", k)]["long"]["pp"] for k in ("sycl", "vulkan")]) for name, key in lines])
