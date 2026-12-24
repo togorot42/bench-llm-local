@@ -2,13 +2,13 @@
 <title id="t">Mistral 5 Nano : questions réussies</title><desc id="d">Code : Q4 63 %, IQ3 63 % ; Raisonnement : Q4 63 %, IQ3 70 % ; Appels d&#x27;outils : Q4 67 %, IQ3 69 %</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
-.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230}
-@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624}}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888}}
 </style>
 <rect class="f" x=".5" y=".5" width="419" height="185" rx="8"/>
 <text class="t" x="16" y="26">Mistral 5 Nano : questions réussies</text>
 <rect class="a" x="16" y="38" width="10" height="10" rx="2"/><text class="l" x="31" y="47">Q4</text>
-<rect class="b" x="59" y="38" width="10" height="10" rx="2"/><text class="l" x="74" y="47">IQ3</text>
+<rect class="b" x="60" y="38" width="10" height="10" rx="2"/><text class="l" x="75" y="47">IQ3</text>
 <text class="n" x="140" y="83" text-anchor="end">Code</text>
 <path class="a" d="M150 66h125.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-125.6z"/><text class="v" x="284.6" y="76">63 %</text>
 <path class="b" d="M150 80h126.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-126.2z"/><text class="v" x="285.1" y="90">63 %</text>

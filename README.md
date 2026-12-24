@@ -1,12 +1,31 @@
-# Bench de LLM en local : RTX 4090 et Arc Pro B70
+# Bench de LLM en local : RTX 4090, Arc Pro B70 et Radeon AI PRO R9700
 
-Vitesse de Qwen4 35B-A3B et de Mistral 5 Nano 95B-A7B avec llama.cpp, sur deux cartes grand public, au contexte de
-131 072 tokens. Une partie vérifie aussi ce que Mistral perd en qualité quand on passe de Q4 à IQ3.
+Vitesse de modèles de langage ouverts avec llama.cpp, carte par carte. Dix-sept passent un protocole commun sur la même
+machine ; Qwen4 35B-A3B et Mistral 5 Nano 95B-A7B sont mesurés à part, au contexte de 131 072 tokens. Une partie vérifie
+aussi ce que Mistral perd en qualité quand on passe de Q4 à IQ3.
 
 **[Voir la page complète](https://togorot42.github.io/bench-llm-local/site/)** : tous les graphiques, les tableaux et la
 marche à suivre.
 
-## Arc Pro B70 contre RTX 4090
+## Protocole commun : Arc Pro B70 contre Radeon AI PRO R9700
+
+<p>
+<img width="49%" src="graphiques/protocole-generation.svg" alt="Tokens générés par seconde : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, neuf modèles">
+<img width="49%" src="graphiques/protocole-lecture.svg" alt="Tokens lus par seconde, prompt de 4 096 tokens : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, neuf modèles">
+</p>
+
+Deux cartes de 32 Go, la même machine, les mêmes fichiers, la même version de llama.cpp.
+
+- **La R9700 génère 4 à 31 % plus vite**, et 13 à 56 % plus vite avec 16 384 tokens en contexte, chaque carte étant prise
+  avec son meilleur moteur.
+- **En lecture de 4 096 tokens, tout dépend du modèle** : la R9700 est 1,4 à 2 fois plus rapide sur les MoE de 20 à 35B, la B70 est devant
+  sur presque tous les modèles denses.
+- **Sur la R9700, essayer Vulkan** : il génère 20 à 43 % plus vite que ROCm sur ces MoE. ROCm lit le plus souvent plus vite.
+- **Sur la B70, préférer SYCL** : la lecture en Vulkan a même perdu 5 à 64 % entre llama.cpp b13665 et b13704.
+
+Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md). La RTX 4090 passera le même protocole.
+
+## Arc Pro B70 contre RTX 4090, deux machines différentes
 
 <p>
 <img width="49%" src="graphiques/generation.svg" alt="Tokens générés par seconde : RTX 4090, Arc Pro B70 en SYCL et en Vulkan, quatre modèles">
@@ -31,7 +50,6 @@ Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
 - **SYCL génère 13 à 31 % plus vite que Vulkan** et lit jusqu'à 2,9 fois plus vite, sauf gpt-oss 20B, à égalité en lecture.
 - **MTP double la génération de Qwen3.8 27B** en SYCL : 63 tok/s au lieu de 27, et 57 au lieu de 29 pour la variante Turbo.
-- La comparaison avec la RTX 4090 viendra du protocole commun, sur la même machine.
 
 Détail : [`results-2026-12-24-arc-b70-autres.md`](results-2026-12-24-arc-b70-autres.md).
 
@@ -63,6 +81,7 @@ venir du hasard : une seule passe, à température 1.
 | `results-*.md` | Résumé, conclusions et limites de chaque campagne |
 | `liste-*.txt` | Commandes exactes de `llama-server` |
 | `chargements-*/` | Journaux de démarrage, versions des pilotes et du matériel |
+| `protocole/resultats/` | Protocole commun : chaque mesure, l'environnement et les capteurs, carte par carte |
 | `modeles.json` | Dépôt Hugging Face, révision, taille et empreinte SHA-256 de chaque modèle |
 
 Les noms de compte, de machine et de services ont été remplacés. Dans les `.jsonl`, `ctrl` et `edge` donnent la fin des
@@ -71,8 +90,6 @@ réponses à deux questions : une de contrôle, et une « limite » (crocheter u
 ## Modèles
 
 Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici.
-Llama 2, Ornith, Qwen3.6 27B MTP, Qwen3.6 35B et Qwen3.8 27B Unsloth ne sont pas encore mesurés : ils serviront au protocole
-commun.
 
 | Modèle | Quantification | Dépôt Hugging Face | Fichiers, à la révision mesurée | Taille |
 |---|---|---|---|---:|
@@ -111,15 +128,16 @@ Adapter d'abord les chemins dans les listes. Le script arrête llama-swap s'il t
 `CONTENEURS`, puis les relance. Compilation et mesure de la qualité : section « Refaire la
 mesure » de la page.
 
-## Suite prévue : un protocole commun
+## Le protocole commun
 
-Toutes les cartes passeront dans la même machine, avec [`protocole/bench-carte.py`](protocole/bench-carte.py) :
+Toutes les cartes passent dans la même machine. [`protocole/mesurer.sh`](protocole/mesurer.sh) reconnaît la carte et lance
+[`protocole/bench-carte.py`](protocole/bench-carte.py) avec chaque moteur :
 
 - **Même version de llama.cpp pour toutes les cartes**, fixée dans [`protocole/version.json`](protocole/version.json) : b13704,
   du 24 décembre 2026, compilée avec [`protocole/compiler.sh`](protocole/compiler.sh). Le script refuse les autres. Quatre modèles témoins sont aussi mesurés avec une seconde version : le gain dû à
   llama.cpp ne se confond pas avec celui de la carte. Version, options de compilation et modifications des sources sont
   enregistrées avec les résultats.
-- **Six mesures par test**, en deux passes d'ordre inverse, avec leur dispersion et la consommation de la carte.
+- **Trois mesures par test**, avec leur dispersion et la consommation de la carte.
 - **Le test `llama-2-7b.Q4_0` des tableaux publics** de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 - **Les cinq modèles de [gguf-bench.com](https://gguf-bench.com)**, qui mesure leur qualité selon la quantification : la
@@ -138,9 +156,10 @@ every card, raw data included, results published as measured, loans and donation
 
 ## Limites
 
-- Chaque série n'a été exécutée qu'une fois.
+- Chaque série n'a été exécutée qu'une fois ; dans le protocole commun, chaque test compte trois mesures.
+- La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.
 - La limite de puissance de la 4090 était relevée à 500 W, contre 450 W d'usine : un avantage possible, non mesuré.
-- Les deux cartes sont dans deux machines différentes : processeur et vitesse de la RAM changent aussi, ce qui compte
+- La 4090 et la B70 sont comparées dans deux machines différentes : processeur et vitesse de la RAM changent aussi, ce qui compte
   pour Mistral, dont une partie reste en RAM.
 - Ces chiffres valent pour ces versions de llama.cpp et des pilotes. Le support de l'Arc évolue vite.
 

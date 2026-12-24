@@ -9,7 +9,7 @@ Version de llama.cpp : toutes les cartes sont mesurées avec celle de version.js
 ainsi mesuré sur chaque carte, au lieu d'être attribué à la carte. Le numéro de version figure dans le nom du fichier
 et dans chaque résultat, les options de compilation dans env-*.json.
 Modèles : ceux de ../modeles.json marqués pour le protocole (../telecharger.py les récupère).
-Chaque test est lancé seul, en deux passes, la seconde dans l'ordre inverse : trois répétitions par passe, six en tout.
+Chaque test est lancé seul et répété trois fois. --passes 2 refait toute la série dans l'ordre inverse, pour repérer une dérive.
 Le script refuse de mesurer si la machine n'est pas au repos, passe le processeur en mode performance puis rétablit
 son réglage, vérifie l'empreinte des modèles et relève la puissance de la carte dix fois par seconde.
 Résultats : une ligne JSON par test et par passe, plus un fichier env-*.json qui décrit la machine.
@@ -72,7 +72,7 @@ class Puissance(threading.Thread):
             return
         avant = None
         while self.hwmon:
-            t, uj, uw = time.time(), lire(self.hwmon / "energy1_input"), lire(self.hwmon / "power1_average")
+            t, uj, uw = time.time(), lire(self.hwmon / "energy1_input"), lire(self.hwmon / "power1_average") or lire(self.hwmon / "power1_input")
             temp = max((int(v) for v in (lire(f) for f in self.hwmon.glob("temp*_input")) if v.isdigit()), default=0) / 1000
             if uj.isdigit():
                 if avant and int(uj) >= avant[1]:
@@ -109,12 +109,13 @@ def environnement(a):
              if lire(p / "current_link_width")]
     return {
         "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "carte": a.carte, "moteur": a.moteur, "device": a.device,
-        "pci": cmd("lspci", "-nn", "-s", a.pci), "liens_pcie": liens, "noyau": os.uname().release,
+        "pci": cmd("lspci", "-nn", "-s", a.pci), "fabricant": next(iter(re.findall(r"Subsystem: (.+)", cmd("lspci", "-nnv", "-s", a.pci))), ""),
+        "vbios": lire(d / "vbios_version"), "marque_memoire": lire(d / "mem_info_vram_vendor"), "liens_pcie": liens, "noyau": os.uname().release,
         "processeur": next((li.split(":")[1].strip() for li in lire("/proc/cpuinfo").split("\n") if li.startswith("model name")), ""),
         "memoire": re.findall(r"^\s(?:Size|Part Number|Configured Memory Speed): (?!No Module|Unknown)(.+)$", cmd("dmidecode", "-t", "memory"), re.MULTILINE),
         "rebar": re.findall(r"BAR \d: current size: \S+", cmd("lspci", "-vv", "-s", a.pci)),
         "pilotes": cmd("dpkg-query", "-W", "-f", "${Package} ${Version}\n", "mesa-vulkan-drivers", "intel-opencl-icd", "libze-intel-gpu1", "libze1",
-                       "rocm-core", "nvidia-driver").split("\n"),
+                       "firmware-amd-graphics", "amdrocm-core10.2-gfx1201", "nvidia-driver").split("\n"),
         "nvidia": cmd("nvidia-smi", "-i", a.pci, "--query-gpu=name,driver_version,vbios_version,ecc.mode.current,power.limit", "--format=csv,noheader")
         if lire(d / "vendor") == "0x10de" else "",
         "limite_w": [int(lire(f)) / 1e6 for f in d.glob("hwmon/hwmon*/power1_cap") if lire(f).isdigit()],
@@ -146,12 +147,15 @@ def empreinte(f):
     return h.hexdigest()
 
 
-def mesurer(a, puissance, modele, fichier, nom, options, passe):
+def mesurer(a, puissance, modele, fichier, nom, options, passe, delai=1800):
     c = [*shlex.split(a.bin), "-m", str(fichier), "-ngl", "99", "-r", str(a.repetitions), "-o", "json", *shlex.split(options)]
     if a.device:
         c += ["-dev", a.device]
     debut = time.time()
-    r = subprocess.run(c, capture_output=True, text=True, check=False)
+    try:
+        r = subprocess.run(c, capture_output=True, text=True, check=False, timeout=delai)
+    except subprocess.TimeoutExpired:
+        r = subprocess.CompletedProcess(c, 1, "", f"error: délai de {delai} s dépassé")
     fin = time.time()
     base = {"carte": a.carte, "moteur": a.moteur, "llama_cpp": f"b{a.llama['build']}", "temoin": a.temoin, "modele": modele["nom"], "fichier": modele["fichier"], "depot": modele["depot"], "revision": modele["revision"],
             "test": nom, "passe": passe,
@@ -163,7 +167,11 @@ def mesurer(a, puissance, modele, fichier, nom, options, passe):
         return {**base, "ok": False, "erreur": " / ".join(erreurs[-2:])[:300] or f"code {r.returncode}"}
     utile = sum(d["samples_ns"]) / 1e9  # les répétitions occupent la fin du processus, juste avant sa fermeture
     lot = puissance.entre(max(debut, fin - 0.5 - utile), fin - 0.5)
-    w = statistics.median(x[1] for x in lot) if len(lot) >= 5 else None
+    if nom.startswith("pp"):  # lecture : trop brève pour être située par la fin ; fenêtre de même durée, la plus chargée du processus
+        tous = puissance.entre(debut, fin)
+        lot = max(([y for y in tous if x[0] <= y[0] <= x[0] + max(utile, 0.3)] for x in tous if x[0] <= fin - max(utile, 0.3)),
+                  key=lambda f: statistics.mean(y[1] for y in f), default=[])
+    w = statistics.median(x[1] for x in lot) if len(lot) >= 3 else None
     return {**base, "ok": True, "ts": d["samples_ts"], "moyenne": d["avg_ts"], "ecart_type": d["stddev_ts"], "watts": w,
             "temp_max": max((x[2] for x in lot), default=None), "duree_s": utile, "build": d["build_number"], "commit": d["build_commit"],
             "gpu_info": d["gpu_info"], "backends": d["backends"], "n_ubatch": d["n_ubatch"], "type": d["model_type"], "taille": d["model_size"]}
@@ -176,7 +184,7 @@ def main():
     p.add_argument("--device")
     p.add_argument("--temoin", action="store_true", help="autre version de llama.cpp, modèles témoins seulement")
     p.add_argument("--repetitions", type=int, default=3)
-    p.add_argument("--passes", type=int, default=2)
+    p.add_argument("--passes", type=int, default=1)
     p.add_argument("--seulement", help="expression régulière sur le nom du modèle")
     a = p.parse_args()
     if os.geteuid() != 0:

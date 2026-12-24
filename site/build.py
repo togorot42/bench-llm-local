@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
+MOTEURS = {"cuda": "CUDA", "rocm": "ROCm", "sycl": "SYCL", "vulkan": "Vulkan"}
 sys.path.insert(0, str(ICI.parent / "qualite"))
 from comparer import comparer
 
@@ -37,6 +38,7 @@ def nombre(x, dec=0):
 
 
 def pourcent(x, dec=0):
+    x = round(x, dec) or 0  # ni « +0 % » ni « -0 % »
     return ("+" if x > 0 else "") + nombre(x, dec) + "\u00a0%"
 
 
@@ -197,6 +199,53 @@ def deux_moteurs(q):
                       nombre(p["sycl"]), nombre(p["vulkan"]), nombre(int(m["sycl"]["vram_mib_at_max"])), nombre(m["sycl"]["run_ctx"])] for nom, m, p in lignes]))
 
 
+def lire_protocole(carte):
+    """Première passe du protocole commun : {(moteur, témoin): {modèle: {test: mesure}}}."""
+    res = {}
+    for f in sorted((ICI.parent / "protocole" / "resultats" / carte).glob("carte-*.jsonl")):
+        for d in map(json.loads, filter(None, f.read_text(encoding="utf-8").splitlines())):
+            if d["ok"] and d["passe"] == 1:
+                res.setdefault((d["moteur"], d["temoin"]), {}).setdefault(d["modele"], {})[d["test"]] = d
+    return res
+
+
+def protocole(q):
+    """Toutes les cartes dans la même machine : graphiques avec les moteurs retenus, puis un tableau par carte."""
+    mesures = {c["id"]: lire_protocole(c["id"]) for c in q["cartes"]}
+    noms = {c["id"]: c["nom"] for c in q["cartes"]}
+    series = [((x["carte"], x["moteur"]), f"{noms[x['carte']]}, {MOTEURS[x['moteur']]}", x["classe"]) for x in q["series"]]
+    out = []
+    for i, (test, titre) in enumerate((("tg128", "Tokens générés par seconde, contexte vide"), ("tg128@16k", "Tokens générés par seconde, 16 384 tokens déjà en contexte"),
+                                       ("pp4096", "Tokens lus par seconde, prompt de 4 096 tokens"))):
+        groupes = []
+        for modele, nom in q["graphes"].items():
+            vals = {}
+            for cle, _, _ in series:
+                d = mesures[cle[0]].get((cle[1], False), {}).get(modele, {}).get(test)
+                if d:
+                    vals[cle] = (d["moyenne"], [[f"± {nombre(d['ecart_type'], 1)}", "écart-type, trois mesures"], [f"{nombre(d['watts'])} W", "puissance de la carte"],
+                                                    [f"{nombre(d['moyenne'] / d['watts'], 2 if d['moyenne'] < 1000 else 0)} tok/J", "rendement"]])
+            if vals:
+                groupes.append((nom, vals))
+        out.append(f'<p class="titre-g{" suite" if i else ""}">{titre}</p>' + barres(groupes, series, "tok/s"))
+    tests = ("pp512", "tg128", "pp4096", "tg128@16k")
+    for c in q["cartes"]:
+        m = mesures[c["id"]]
+        lignes = [[modele, MOTEURS[moteur], *(nombre(t[x]["moyenne"], 1 if x.startswith("tg") else 0) if x in t else "—" for x in tests), nombre(t["tg128"]["watts"]) if "tg128" in t else "—"]
+                  for modele in m.get((c["moteur"], False), {}) for moteur in (c["moteur"], "vulkan") if (t := m.get((moteur, False), {}).get(modele))]
+        out.append(f"<details><summary>{e(c['nom'])} : toutes les mesures, llama.cpp b13704</summary>" + tableau(["Modèle", "Moteur", "Lecture 512", "Génération", "Lecture 4\u202f096", "Génération à 16\u202f384", "Carte (W)"], lignes, 2) + "</details>")
+    lignes = []
+    for c in q["cartes"]:
+        m = mesures[c["id"]]
+        for moteur in (c["moteur"], "vulkan"):
+            for modele, t in m.get((moteur, True), {}).items():
+                r = m[(moteur, False)][modele]
+                lignes.append([f"{c['nom']}, {MOTEURS[moteur]}", modele, *(pourcent((r[x]["moyenne"] / t[x]["moyenne"] - 1) * 100) if x in t and x in r else "—" for x in tests)])
+    out.append("<details><summary>Ce que change la version de llama.cpp : b13704 par rapport à b13665</summary>"
+               + tableau(["Carte", "Modèle", "Lecture 512", "Génération", "Lecture 4\u202f096", "Génération à 16\u202f384"], lignes, 2) + "</details>")
+    return "".join(out)
+
+
 def section(ancre, titre, intro, corps):
     return (f'<section id="{ancre}"><h2>{e(titre)}</h2><p class="intro">{e(intro)}</p>'
             f'<div class="carte">{corps}</div></section>')
@@ -299,6 +348,9 @@ def main():
         corps.append(section("ram", "Le prix du cache : la RAM", textes["ram"],
                              '<p class="titre-g">RAM encore disponible sur la machine, en Gio (62 au total)</p>'
                              + barres(groupes(lambda d: d["ram_dispo_mib"] / 1024, ["standard", "cache"], False), deux, "Gio")))
+
+    if c.get("protocole"):
+        corps.insert(0, section("protocole", c["protocole"]["titre"], textes["protocole"], protocole(c["protocole"])))
 
     if c.get("cartes"):
         graphes, table = cartes(c["cartes"], ref)

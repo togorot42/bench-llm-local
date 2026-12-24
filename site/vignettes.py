@@ -5,13 +5,15 @@ import html
 import json
 from pathlib import Path
 
+from build import lire_protocole
+
 ICI = Path(__file__).resolve().parent
 NOMS = {"Qwen4 35B-A3B non censuré, Q4_K_M": "Qwen4 non censuré", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
         "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS": "Mistral 5 Nano IQ3", "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL": "Mistral 5 Nano Q4"}
 STYLE = """
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
-.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230}
-@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624}}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888}}
 """
 
 
@@ -30,7 +32,7 @@ def vignette(nom, titre, series, lignes, unite="", maxi=None):
     corps, x = [], 16
     for classe, legende in series:
         corps.append(f'<rect class="{classe}" x="{x}" y="38" width="10" height="10" rx="2"/><text class="l" x="{x + 15}" y="47">{html.escape(legende)}</text>')
-        x += 30 + round(len(legende) * 6.4)
+        x += 30 + round(len(legende) * 7.2)
     y = 66
     for etiquette, vals in lignes:
         corps.append(f'<text class="n" x="{x0 - 10}" y="{y + len(vals) * pas / 2 + 3:.0f}" text-anchor="end">{html.escape(etiquette)}</text>')
@@ -74,6 +76,12 @@ def main():
     lignes = [(nom.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", avec", " +").replace("Small 2 ", "").replace("27B Turbo", "Turbo").replace("27B Heretic", "Heretic"), cle) for cle, nom in c["autres"]["modeles"].items()]
     vignette("autres", "Arc Pro B70 : tokens générés par seconde", trio[1:], [(nom, [generation(autres[cle.replace("*", k)]) for k in ("sycl", "vulkan")]) for nom, cle in lignes])
     vignette("autres-lecture", "Arc Pro B70 : tokens lus par seconde", trio[1:], [(nom, [lecture(autres[cle.replace("*", k)]) for k in ("sycl", "vulkan")]) for nom, cle in lignes])
+    q = c["protocole"]
+    mesures = [lire_protocole(x["carte"])[x["moteur"], False] for x in q["series"]]
+    legendes = [("b", "B70, SYCL"), ("d", "R9700, ROCm"), ("c", "R9700, Vulkan")]
+    courts = {cle: nom.split(",")[0].replace("Small 2 ", "") for cle, nom in q["graphes"].items()}
+    for nom, test, titre in (("protocole-generation", "tg128", "Tokens générés par seconde"), ("protocole-lecture", "pp4096", "Tokens lus par seconde, prompt de 4 096")):
+        vignette(nom, titre, legendes, [(court, [m[cle][test]["moyenne"] for m in mesures]) for cle, court in courts.items()])
     vignette("cache", "Cache d'experts sur la RTX 4090, tok/s", [("a", "Répartition standard"), ("b", "Cache d'experts")],
              [(NOMS[m["nom"]], [ref[m["configs"][k]]["tg_mean"] for k in ("standard", "cache")]) for m in c["modeles"]])
     notes = json.loads((ICI / c["qualite"]["fichier"]).read_text(encoding="utf-8"))["modeles"]
