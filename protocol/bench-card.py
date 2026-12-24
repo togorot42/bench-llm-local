@@ -2,8 +2,9 @@
 """Common protocol for every card: llama-bench, repeated, with the power draw.
 
 sudo ./bench-card.py --card arc-b70 --backend sycl --pci 0000:03:00.0 --bin /path/llama-bench \\
-     --models models.json --models-dir /path/models --output results [--device Vulkan1]
+     --models-dir /path/models --output results [--device Vulkan1]
 
+Models: those marked for the protocol in ../models.json (../download.py fetches them).
 Each test runs alone, in two passes, the second one in reverse order: five repetitions per pass, ten in all.
 The script refuses to measure if the machine is not idle, switches the processor to performance mode and restores its
 setting afterwards, checks the checksum of the models and reads the power of the card ten times per second.
@@ -131,7 +132,8 @@ def measure(a, power, model, file, name, options, run):
     start = time.time()
     r = subprocess.run(c, capture_output=True, text=True, check=False)
     end = time.time()
-    base = {"card": a.card, "backend": a.backend, "model": model["name"], "file": model["file"], "test": name, "pass": run,
+    base = {"card": a.card, "backend": a.backend, "model": model["name"], "file": model["file"], "repo": model["repo"], "revision": model["revision"],
+            "test": name, "pass": run,
             "command": " ".join(["llama-bench", "-m", model["file"], *c[c.index(str(file)) + 1:]])}
     try:
         d = json.loads(r.stdout[r.stdout.index("["):])[0]
@@ -148,7 +150,7 @@ def measure(a, power, model, file, name, options, run):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for o in ("card", "backend", "pci", "bin", "models", "models-dir", "output"):
+    for o in ("card", "backend", "pci", "bin", "models-dir", "output"):
         p.add_argument("--" + o, required=True)
     p.add_argument("--device")
     p.add_argument("--repetitions", type=int, default=5)
@@ -160,7 +162,9 @@ def main():
     output = Path(a.output)
     output.mkdir(parents=True, exist_ok=True)
     tag = f"{a.card}-{a.backend}-{time.strftime('%Y%m%d-%H%M')}"
-    models = [m for m in json.loads(Path(a.models).read_text(encoding="utf-8")) if not a.only or re.search(a.only, m["name"])]
+    models = [{"name": f"{m['name']} {m['quantization']}", "reference": m["protocol"] == "reference", **m["files"][0]}
+              for m in json.loads(Path(__file__).resolve().parent.with_name("models.json").read_text(encoding="utf-8")) if m["protocol"] != "no"]
+    models = [m for m in models if not a.only or re.search(a.only, m["name"])]
 
     check_idle()
     for m in models:
@@ -183,7 +187,7 @@ def main():
         env = environment(a)
         env["idle_w"] = round(statistics.median([x[1] for x in power.between(time.time() - 8, time.time())] or [0]), 1)
         (output / f"env-{tag}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        plan = [(m, n, o) for m in models for n, o in (REFERENCE_TESTS if m.get("reference") else TESTS)]
+        plan = [(m, n, o) for m in models for n, o in (REFERENCE_TESTS if m["reference"] else TESTS)]
         with open(output / f"card-{tag}.jsonl", "w", encoding="utf-8") as res:
             for run in range(1, a.passes + 1):
                 for m, n, o in plan if run % 2 else reversed(plan):

@@ -127,11 +127,26 @@ def server(q):
         "Every measurement", table(["Model", *(f"{t}, {n}" for t in ("Generation", "Prompt") for _, n, _ in series)], lines))
 
 
+def models_table():
+    """Each measured file, linked to its revision on Hugging Face and to its name in the lists."""
+    lines = []
+    for m in json.loads((HERE.parent / "models.json").read_text(encoding="utf-8")):
+        for i, f in enumerate(m["files"]):
+            base = f"https://huggingface.co/{f['repo']}"
+            lines.append(f"<tr><td>{e(m['name']) if i == 0 else ''}</td><td>{e(m['quantization']) if i == 0 else ''}</td>"
+                         f'<td><a href="{e(base)}">{e(f["repo"])}</a><br><a href="{e(base)}/blob/{f["revision"]}/{e(f["hf_file"])}">'
+                         f'{e(f["hf_file"].split("/")[-1])}</a></td><td>{e(f["file"])}</td>'
+                         f'<td class="n">{num(f["size"] / 1e9, 1)}</td></tr>')
+    return ('<div class="scroll"><table><thead><tr><th>Model</th><th>Quantization</th><th>Repository and file on Hugging Face</th>'
+            f'<th>Name in the lists</th><th class="n">Size (GB)</th></tr></thead><tbody>{"".join(lines)}</tbody></table></div>')
+
+
 def bodies(c):
     """Content of every section, by identifier."""
     return {
         "server": server(c["server"]),
         "quality": quality(c["quality"]),
+        "models": models_table(),
         "reproduce": table(["Item", "Value"], c["setup"], 2)
         + "".join(f"<h3>{e(b['title'])}</h3><pre><code>{html.escape(chr(10).join(b['lines']))}</code></pre>" for b in c["reproduce"]),
     }

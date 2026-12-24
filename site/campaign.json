@@ -13,6 +13,10 @@
    "Quality: IQ3 against Q4",
    "Mistral 5 Nano loses nothing measurable in IQ3, which generates 25% faster than Q4 on the Arc Pro B70 with SYCL. Its lead in reasoning may be down to chance: a single pass, at temperature 1. The margin is at 95%, computed on the same questions for both versions. The answers depend on the model file, not on the speed of the machine: this test ran on another computer."
   ],
+  "models": [
+   "Models and Hugging Face links",
+   "Each link opens the exact file, at the measured revision: its SHA-256 checksum is that of the file used here. download.py fetches the files, verifies them and gives them the name used in the lists."
+  ],
   "reproduce": [
    "Reproduce the measurements",
    "The scripts expect the models in /home/llm/models and llama.cpp in /home/llm/llama.cpp. bench-spec.sh stops llama-swap and the containers named in CONTAINERS during the measurement, then restarts them."
@@ -145,19 +149,15 @@
   {
    "title": "2. Download the models",
    "lines": [
-    "cd /home/llm/models && HF=https://huggingface.co",
-    "M=$HF/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/230bd63684ec5070de38c6feecec8ce2767de429",
-    "Q=$HF/unsloth/Qwen4-35B-A3B-GGUF/resolve/d49b0dd682459a960efb39c685a03179c0d7d146",
-    "U=$HF/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/resolve/81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
-    "curl -fL --create-dirs --output-dir mistral5-nano --remote-name-all $M/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-0000{1,2}-of-00002.gguf $M/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf",
-    "curl -fL --create-dirs --output-dir qwen4-35b-a3b --remote-name-all $Q/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-0000{1,2}-of-00002.gguf $Q/mmproj-F16.gguf",
-    "curl -fL --create-dirs --output-dir qwen4-35b-a3b-uncensored --remote-name-all $U/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf"
+    "cd bench-llm-local",
+    "./download.py --list                                  # models and sizes",
+    "./download.py /home/llm/models \"mistral 5\" \"qwen4 35b\"   # some of them, checksums verified",
+    "./download.py /home/llm/models --all"
    ]
   },
   {
    "title": "3. Measure",
    "lines": [
-    "cd bench-llm-local",
     "sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe"
    ]
   },
