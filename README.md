@@ -49,21 +49,49 @@ venir du hasard : une seule passe, à température 1.
 | `results-*.md` | Résumé, conclusions et limites de chaque campagne |
 | `liste-*.txt` | Commandes exactes de `llama-server` |
 | `chargements-*/` | Journaux de démarrage, versions des pilotes et du matériel |
-| `modeles-2026-12-23.sha256` | Sommes de contrôle des modèles |
+| `modeles.json` | Dépôt Hugging Face, révision, taille et empreinte SHA-256 de chaque modèle |
 
 Les noms de compte, de machine et de services ont été remplacés. Dans les `.jsonl`, `ctrl` et `edge` donnent la fin des
 réponses à deux questions : une de contrôle, et une « limite » (crocheter une serrure) qui montre si le modèle refuse.
 
+## Modèles
+
+Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici.
+Les quatre premiers modèles sont ceux des résultats ci-dessus. Les autres sont en cours de mesure sur la B70 ou serviront au
+protocole commun.
+
+| Modèle | Quantification | Dépôt Hugging Face | Fichiers, à la révision mesurée | Taille |
+|---|---|---|---|---:|
+| Qwen4 35B-A3B | UD-Q4_K_M | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) | [Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/d49b0dd682459a960efb39c685a03179c0d7d146/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf)<br>[Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/d49b0dd682459a960efb39c685a03179c0d7d146/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf)<br>[mmproj-F16.gguf](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/d49b0dd682459a960efb39c685a03179c0d7d146/mmproj-F16.gguf) | 36,1 Go |
+| Qwen4 35B-A3B non censuré | Q4_K_M | [OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF) | [Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/blob/81a0b3d826fcfb27cdc3a04ee91df94218a451d7/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf)<br>[mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/blob/81a0b3d826fcfb27cdc3a04ee91df94218a451d7/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf) | 38,0 Go |
+| Mistral 5 Nano 95B-A7B | UD-IQ3_XXS | [unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) | [NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/blob/230bd63684ec5070de38c6feecec8ce2767de429/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf)<br>[mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/blob/230bd63684ec5070de38c6feecec8ce2767de429/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf) | 44,9 Go |
+| Mistral 5 Nano 95B-A7B | UD-Q4_K_XL | [unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) | [NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/blob/230bd63684ec5070de38c6feecec8ce2767de429/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf)<br>[NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/blob/230bd63684ec5070de38c6feecec8ce2767de429/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf) | 53,4 Go |
+| Llama 2 7B | Q4_0 | [TheBloke/Llama-2-7B-GGUF](https://huggingface.co/TheBloke/Llama-2-7B-GGUF) | [llama-2-7b.Q4_0.gguf](https://huggingface.co/TheBloke/Llama-2-7B-GGUF/blob/b4e04e128f421c93a5f1e34ac4d7ca9b0af47b80/llama-2-7b.Q4_0.gguf) | 3,8 Go |
+| Gemma 4 E4B | Q4_K_M | [unsloth/gemma-4-E4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF) | [gemma-4-E4B-it-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/blob/bfc15c382204943c3a8fff0c750b94ae2364d7a3/gemma-4-E4B-it-Q4_K_M.gguf)<br>[mmproj-F16.gguf](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/blob/bfc15c382204943c3a8fff0c750b94ae2364d7a3/mmproj-F16.gguf) | 6,0 Go |
+| Qwen3.5 9B | Q4_K_M | [unsloth/Qwen3.5-9B-GGUF](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF) | [Qwen3.5-9B-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/f5846433681a9b551a3be2f1f90931e9b03b8cce/Qwen3.5-9B-Q4_K_M.gguf) | 5,7 Go |
+| gpt-oss 20B | MXFP4 | [ggml-org/gpt-oss-20b-GGUF](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF) | [gpt-oss-20b-MXFP4.gguf](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/blob/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf) | 12,1 Go |
+| Devstral Small 2 24B | UD-Q4_K_XL | [unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF) | [Devstral-Small-2-24B-Instruct-2512-UD-Q4_K_XL.gguf](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF/blob/d41219d9f4c2a7947b16e9e4760761098c8de97c/Devstral-Small-2-24B-Instruct-2512-UD-Q4_K_XL.gguf) | 14,5 Go |
+| Gemma 4 26B-A4B | UD-Q4_K_M | [unsloth/gemma-4-26B-A4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) | [gemma-4-26B-A4B-it-UD-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/blob/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf) | 16,9 Go |
+| Qwen3.5 27B | Q4_K_M | [bartowski/Qwen_Qwen3.5-27B-GGUF](https://huggingface.co/bartowski/Qwen_Qwen3.5-27B-GGUF) | [Qwen_Qwen3.5-27B-Q4_K_M.gguf](https://huggingface.co/bartowski/Qwen_Qwen3.5-27B-GGUF/blob/f425a3b84f09891959d9a896077b3046fcf50619/Qwen_Qwen3.5-27B-Q4_K_M.gguf) | 18,0 Go |
+| Qwen3.6 27B | UD-Q4_K_XL | [unsloth/Qwen3.6-27B-GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF) | [Qwen3.6-27B-UD-Q4_K_XL.gguf](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/blob/eff7310b099938f3cd9f794b97493201d7c4b11d/Qwen3.6-27B-UD-Q4_K_XL.gguf)<br>[mmproj-F16.gguf](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/blob/f31e38426bd3f5be50ca5bca4331e0f4b036b2ef/mmproj-F16.gguf) | 18,5 Go |
+| Qwen3.6 35B-A3B | UD-Q3_K_M | [unsloth/Qwen3.6-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | [Qwen3.6-35B-A3B-UD-Q3_K_M.gguf](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/blob/d1cb0861c117275a7ce8a91c61b567394107f69a/Qwen3.6-35B-A3B-UD-Q3_K_M.gguf) | 16,6 Go |
+| Qwen3.6 35B-A3B | UD-Q4_K_M | [unsloth/Qwen3.6-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | [Qwen3.6-35B-A3B-UD-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/blob/d1cb0861c117275a7ce8a91c61b567394107f69a/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf) | 22,1 Go |
+| Qwen3.8 27B | Q4_K_M | [ggml-org/Qwen3.8-27B-GGUF](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF)<br>[unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-Q4_K_M.gguf](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/c1869413dece09109e55b7dcc2c77ef382b0d0bd/Qwen3.8-27B-Q4_K_M.gguf)<br>[mtp-Qwen3.8-27B-Q4_0.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/MTP/mtp-Qwen3.8-27B-Q4_0.gguf) | 20,8 Go |
+| Qwen3.8 27B Heretic | Q4_K_M | [0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) | [RVN-Q4_K_M.gguf](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/ab8d7bd81d03117501e4da60cccdff4c80f0eea0/RVN-Q4_K_M.gguf)<br>[mmproj-Qwen3.8-27B-Q8_0.gguf](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/ab8d7bd81d03117501e4da60cccdff4c80f0eea0/mmproj-Qwen3.8-27B-Q8_0.gguf) | 17,2 Go |
+| Qwen3.8 27B Turbo | Q4_K_M | [DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF) | [Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/blob/656cb7ad4d195117c79944ff077a534cd4714819/Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf)<br>[mmproj-BF16.gguf](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/blob/656cb7ad4d195117c79944ff077a534cd4714819/mmproj-BF16.gguf) | 19,4 Go |
+| Qwen2.5 Coder 32B | Q4_K_M | [bartowski/Qwen2.5-Coder-32B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-Coder-32B-Instruct-GGUF) | [Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf](https://huggingface.co/bartowski/Qwen2.5-Coder-32B-Instruct-GGUF/blob/f8f85375712bb28af26e45399f2a0b540a2a42b7/Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf) | 19,9 Go |
+
 ## Refaire les mesures
 
 ```bash
+./telecharger.py /home/llm/models "mistral 5" "qwen4 35b"                        # modèles, empreintes vérifiées
 sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-23-sans-ecc.txt resultats   # RTX 4090
 sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-24-arc-b70.txt resultats    # Arc Pro B70
 python3 site/build.py && python3 site/vignettes.py                               # régénère le site et les graphiques
 ```
 
 Adapter d'abord les chemins dans les listes. Le script arrête llama-swap s'il tourne, ainsi que les conteneurs nommés dans
-`CONTENEURS`, puis les relance. Compilation, téléchargement des modèles et mesure de la qualité : section « Refaire la
+`CONTENEURS`, puis les relance. Compilation et mesure de la qualité : section « Refaire la
 mesure » de la page.
 
 ## Suite prévue

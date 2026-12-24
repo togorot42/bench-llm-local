@@ -172,6 +172,20 @@ def section(ancre, titre, intro, corps):
             f'<div class="carte">{corps}</div></section>')
 
 
+def modeles_hf():
+    """Chaque fichier mesuré, relié à sa révision sur Hugging Face et au nom qu'il porte dans les listes."""
+    lignes = []
+    for m in json.loads((ICI.parent / "modeles.json").read_text(encoding="utf-8")):
+        for i, f in enumerate(m["fichiers"]):
+            base = f"https://huggingface.co/{f['depot']}"
+            lignes.append(f"<tr><td>{e(m['nom']) if i == 0 else ''}</td><td>{e(m['quantification']) if i == 0 else ''}</td>"
+                          f'<td><a href="{e(base)}">{e(f["depot"])}</a><br><a href="{e(base)}/blob/{f["revision"]}/{e(f["fichier_hf"])}">'
+                          f'{e(f["fichier_hf"].split("/")[-1])}</a></td><td>{e(f["fichier"])}</td>'
+                          f'<td class="n">{nombre(f["taille"] / 1e9, 1)}</td></tr>')
+    return ('<div class="defile"><table><thead><tr><th>Modèle</th><th>Quantification</th><th>Dépôt et fichier sur Hugging Face</th>'
+            f'<th>Nom dans les listes</th><th class="n">Taille (Go)</th></tr></thead><tbody>{"".join(lignes)}</tbody></table></div>')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n", maxsplit=1)[0])
     ap.add_argument("--sortie", default=str(ICI / "index.html"))
@@ -281,6 +295,8 @@ def main():
     complet = tableau(["Configuration", "Génération (tok/s)", "Min – max", "Avec ECC (tok/s)", "Lecture, prompt long",
                        "Génération, prompt long", "MTP accepté", "VRAM (Mio)"], lignes)
     corps.append(section("donnees", "Toutes les mesures", textes["donnees"], complet))
+
+    corps.append(section("modeles", "Modèles et liens Hugging Face", textes["modeles"], modeles_hf()))
 
     # Reproductibilité
     fiche = tableau(["Élément", "Valeur"], c["fiche"], 2)

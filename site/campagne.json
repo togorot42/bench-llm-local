@@ -99,7 +99,8 @@
   "refaire": "Le script arrête llama-swap et les agents pendant la mesure, puis les relance. Compter 25 minutes pour les treize configurations.",
   "historique": "Mesures de début décembre, avec d'autres versions de llama.cpp, un contexte plus court et la carte en PCIe x8. Elles ne se comparent pas directement à celles du dessus.",
   "qualite": "Mistral 5 Nano ne perd rien de mesurable en IQ3, qui génère 9 % plus vite que Q4 avec le cache et laisse 11 Gio de RAM en plus. Son avance en raisonnement peut venir du hasard : une seule passe, à température 1. La marge est à 95 %, calculée sur les mêmes questions pour les deux versions.",
-  "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM."
+  "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM.",
+  "modeles": "Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici. Les quatre premiers modèles sont ceux de cette page ; les autres sont en cours de mesure ou serviront au protocole commun. telecharger.py récupère les fichiers, les vérifie et leur donne le nom utilisé dans les listes."
  },
  "fiche": [
   [
@@ -177,14 +178,9 @@
   {
    "titre": "2. Télécharger les modèles",
    "lignes": [
-    "cd /home/llm/models && HF=https://huggingface.co",
-    "M=$HF/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/230bd63684ec5070de38c6feecec8ce2767de429",
-    "Q=$HF/unsloth/Qwen4-35B-A3B-GGUF/resolve/d49b0dd682459a960efb39c685a03179c0d7d146",
-    "U=$HF/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/resolve/81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
-    "curl -fL --create-dirs --output-dir mistral5-nano --remote-name-all $M/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-0000{1,2}-of-00002.gguf $M/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf $M/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf",
-    "curl -fL --create-dirs --output-dir qwen4-35b-a3b --remote-name-all $Q/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-0000{1,2}-of-00002.gguf $Q/mmproj-F16.gguf",
-    "curl -fL --create-dirs --output-dir qwen4-35b-a3b-uncensored --remote-name-all $U/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
-    "sha256sum -c /chemin/vers/modeles-2026-12-23.sha256"
+    "cd bench-llm-local",
+    "./telecharger.py --liste                                         # modèles et tailles",
+    "./telecharger.py /home/llm/models \"mistral 5\" \"qwen4 35b\"   # ceux de cette page, empreintes vérifiées"
    ]
   },
   {

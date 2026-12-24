@@ -2,8 +2,9 @@
 """Protocole commun à toutes les cartes : llama-bench, répété, avec la consommation.
 
 sudo ./bench-carte.py --carte arc-b70 --moteur sycl --pci 0000:03:00.0 --bin /chemin/llama-bench \\
-     --modeles modeles.json --dossier-modeles /chemin/models --sortie resultats [--device Vulkan1]
+     --dossier-modeles /chemin/models --sortie resultats [--device Vulkan1]
 
+Modèles : ceux de ../modeles.json marqués pour le protocole (../telecharger.py les récupère).
 Chaque test est lancé seul, en deux passes, la seconde dans l'ordre inverse : cinq répétitions par passe, dix en tout.
 Le script refuse de mesurer si la machine n'est pas au repos, passe le processeur en mode performance puis rétablit
 son réglage, vérifie l'empreinte des modèles et relève la puissance de la carte dix fois par seconde.
@@ -131,7 +132,8 @@ def mesurer(a, puissance, modele, fichier, nom, options, passe):
     debut = time.time()
     r = subprocess.run(c, capture_output=True, text=True, check=False)
     fin = time.time()
-    base = {"carte": a.carte, "moteur": a.moteur, "modele": modele["nom"], "fichier": modele["fichier"], "test": nom, "passe": passe,
+    base = {"carte": a.carte, "moteur": a.moteur, "modele": modele["nom"], "fichier": modele["fichier"], "depot": modele["depot"], "revision": modele["revision"],
+            "test": nom, "passe": passe,
             "commande": " ".join(["llama-bench", "-m", modele["fichier"], *c[c.index(str(fichier)) + 1:]])}
     try:
         d = json.loads(r.stdout[r.stdout.index("["):])[0]
@@ -148,7 +150,7 @@ def mesurer(a, puissance, modele, fichier, nom, options, passe):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for o in ("carte", "moteur", "pci", "bin", "modeles", "dossier-modeles", "sortie"):
+    for o in ("carte", "moteur", "pci", "bin", "dossier-modeles", "sortie"):
         p.add_argument("--" + o, required=True)
     p.add_argument("--device")
     p.add_argument("--repetitions", type=int, default=5)
@@ -160,7 +162,9 @@ def main():
     sortie = Path(a.sortie)
     sortie.mkdir(parents=True, exist_ok=True)
     marque = f"{a.carte}-{a.moteur}-{time.strftime('%Y%m%d-%H%M')}"
-    modeles = [m for m in json.loads(Path(a.modeles).read_text(encoding="utf-8")) if not a.seulement or re.search(a.seulement, m["nom"])]
+    modeles = [{"nom": f"{m['nom']} {m['quantification']}", "reference": m["protocole"] == "reference", **m["fichiers"][0]}
+               for m in json.loads(Path(__file__).resolve().parent.with_name("modeles.json").read_text(encoding="utf-8")) if m["protocole"] != "non"]
+    modeles = [m for m in modeles if not a.seulement or re.search(a.seulement, m["nom"])]
 
     verifier_repos()
     for m in modeles:
@@ -183,7 +187,7 @@ def main():
         env = environnement(a)
         env["repos_w"] = round(statistics.median([x[1] for x in puissance.entre(time.time() - 8, time.time())] or [0]), 1)
         (sortie / f"env-{marque}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        plan = [(m, n, o) for m in modeles for n, o in (TESTS_REFERENCE if m.get("reference") else TESTS)]
+        plan = [(m, n, o) for m in modeles for n, o in (TESTS_REFERENCE if m["reference"] else TESTS)]
         with open(sortie / f"carte-{marque}.jsonl", "w", encoding="utf-8") as res:
             for passe in range(1, a.passes + 1):
                 for m, n, o in plan if passe % 2 else reversed(plan):
