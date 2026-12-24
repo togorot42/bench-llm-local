@@ -1,0 +1,4 @@
+{
+ "reference": {"build": 13665, "commit": "868803eb5"},
+ "temoin": ["Llama 2 7B", "Qwen3.5 9B", "gpt-oss 20B", "Qwen3.8 27B"]
+}

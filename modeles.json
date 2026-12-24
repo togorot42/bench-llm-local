@@ -153,6 +153,21 @@
   ]
  },
  {
+  "nom": "Ornith 1.0 9B",
+  "quantification": "Q4_K_M",
+  "protocole": "oui",
+  "fichiers": [
+   {
+    "fichier": "ornith-1.0-9b-q4km.gguf",
+    "depot": "ornith-ai/Ornith-1.0-9B-GGUF",
+    "revision": "3296bc7a404871a72ac3f1903f561459c09b5c17",
+    "fichier_hf": "ornith-1.0-9b-Q4_K_M.gguf",
+    "taille": 5629108704,
+    "sha256": "5720d1f671b4996481274fffe01868c3c36e87c135cc8538471cc7bd6087b106"
+   }
+  ]
+ },
+ {
   "nom": "gpt-oss 20B",
   "quantification": "MXFP4",
   "protocole": "oui",
@@ -236,6 +251,21 @@
   ]
  },
  {
+  "nom": "Qwen3.6 27B MTP",
+  "quantification": "UD-Q4_K_XL",
+  "protocole": "oui",
+  "fichiers": [
+   {
+    "fichier": "qwen3.6-27b-mtp-udq4kxl.gguf",
+    "depot": "unsloth/Qwen3.6-27B-MTP-GGUF",
+    "revision": "5cb35eb3dcbf52dbce5f87dbc64df6aaffadcace",
+    "fichier_hf": "Qwen3.6-27B-UD-Q4_K_XL.gguf",
+    "taille": 17909097600,
+    "sha256": "4085665ee36d82a672a238a43f0e5643f2f0e39f2d7bd5d373f0ef10ecf53095"
+   }
+  ]
+ },
+ {
   "nom": "Qwen3.6 35B-A3B",
   "quantification": "UD-Q3_K_M",
   "protocole": "oui",
@@ -285,6 +315,21 @@
     "fichier_hf": "MTP/mtp-Qwen3.8-27B-Q4_0.gguf",
     "taille": 1369590656,
     "sha256": "50d9ce5a6da381bbcfb31061cf73df94a90e6faf8efeddee379a9cb8f1501c6e"
+   }
+  ]
+ },
+ {
+  "nom": "Qwen3.8 27B Unsloth",
+  "quantification": "UD-Q4_K_M",
+  "protocole": "oui",
+  "fichiers": [
+   {
+    "fichier": "qwen3.8-27b-unsloth-udq4km.gguf",
+    "depot": "unsloth/Qwen3.8-27B-GGUF",
+    "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "fichier_hf": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "taille": 16564259744,
+    "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"
    }
   ]
  },
