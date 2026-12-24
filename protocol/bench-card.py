@@ -2,8 +2,12 @@
 """Common protocol for every card: llama-bench, repeated, with the power draw.
 
 sudo ./bench-card.py --card arc-b70 --backend sycl --pci 0000:03:00.0 --bin /path/llama-bench \\
-     --models-dir /path/models --output results [--device Vulkan1]
+     --build-dir /path/llama.cpp/build --models-dir /path/models --output results [--device Vulkan1] [--control]
 
+llama.cpp version: every card is measured with the one in version.json; the script refuses any other. With --control,
+it accepts another version and runs the four control models only: the difference between two versions is then measured
+on each card, instead of being credited to the card. The version number is in the file name and in every result, the
+build options are in env-*.json.
 Models: those marked for the protocol in ../models.json (../download.py fetches them).
 Each test runs alone, in two passes, the second one in reverse order: five repetitions per pass, ten in all.
 The script refuses to measure if the machine is not idle, switches the processor to performance mode and restores its
@@ -82,6 +86,23 @@ class Power(threading.Thread):
         return [r for r in list(self.readings) if start <= r[0] <= end]
 
 
+def llama_cpp(a):
+    """Version reported by the binary, build options and state of the sources."""
+    v = subprocess.run([*shlex.split(a.bin), "--version"], capture_output=True, text=True, check=False)
+    m = re.search(r"build (\d+), commit (\w+)|version: (\d+) \((\w+)\)", v.stdout + v.stderr)
+    if not m:
+        sys.exit(f"cannot read the llama.cpp version: {a.bin}")
+    compiler = re.search(r"built with (.+)", v.stdout + v.stderr)
+    cache = re.findall(r"^((?:GGML_\w+|CMAKE_BUILD_TYPE|CMAKE_(?:C|CXX|CUDA)_(?:COMPILER|FLAGS)|CMAKE_CUDA_ARCHITECTURES|AMDGPU_TARGETS)):\w+=(.+)$",
+                       read(Path(a.build_dir) / "CMakeCache.txt"), re.MULTILINE)
+    if not cache:
+        sys.exit(f"{a.build_dir}: no CMakeCache.txt")
+    git = ("git", "-c", "safe.directory=*", "-C", a.build_dir)
+    return {"build": int(m[1] or m[3]), "commit": m[2] or m[4], "compiler": compiler[1] if compiler else "",
+            "options": {k: v for k, v in cache if v not in ("OFF", "")}, "sources": cmd(*git, "rev-parse", "HEAD"),
+            "sources_diff": cmd(*git, "diff", "HEAD")}
+
+
 def environment(a):
     d = Path(f"/sys/bus/pci/devices/{a.pci}")
     links = [f"{read(p / 'current_link_speed')} x{read(p / 'current_link_width')}" for p in (d, *[Path(x) for x in Path(os.path.realpath(d)).parents][:3])
@@ -97,7 +118,7 @@ def environment(a):
         "nvidia": cmd("nvidia-smi", "-i", a.pci, "--query-gpu=name,driver_version,vbios_version,ecc.mode.current,power.limit", "--format=csv,noheader")
         if read(d / "vendor") == "0x10de" else "",
         "limit_w": [int(read(f)) / 1e6 for f in d.glob("hwmon/hwmon*/power1_cap") if read(f).isdigit()],
-        "llama_bench": a.bin,
+        "llama_cpp": a.llama, "llama_bench": a.bin,
     }
 
 
@@ -132,7 +153,7 @@ def measure(a, power, model, file, name, options, run):
     start = time.time()
     r = subprocess.run(c, capture_output=True, text=True, check=False)
     end = time.time()
-    base = {"card": a.card, "backend": a.backend, "model": model["name"], "file": model["file"], "repo": model["repo"], "revision": model["revision"],
+    base = {"card": a.card, "backend": a.backend, "llama_cpp": f"b{a.llama['build']}", "control": a.control, "model": model["name"], "file": model["file"], "repo": model["repo"], "revision": model["revision"],
             "test": name, "pass": run,
             "command": " ".join(["llama-bench", "-m", model["file"], *c[c.index(str(file)) + 1:]])}
     try:
@@ -150,20 +171,28 @@ def measure(a, power, model, file, name, options, run):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for o in ("card", "backend", "pci", "bin", "models-dir", "output"):
+    for o in ("card", "backend", "pci", "bin", "build-dir", "models-dir", "output"):
         p.add_argument("--" + o, required=True)
     p.add_argument("--device")
+    p.add_argument("--control", action="store_true", help="another llama.cpp version, control models only")
     p.add_argument("--repetitions", type=int, default=5)
     p.add_argument("--passes", type=int, default=2)
     p.add_argument("--only", help="regular expression on the model name")
     a = p.parse_args()
     if os.geteuid() != 0:
         sys.exit("run as root: processor governor and sensors")
+    here = Path(__file__).resolve().parent
+    version = json.loads((here / "version.json").read_text(encoding="utf-8"))
+    a.llama = llama_cpp(a)
+    matches = a.llama["build"] == version["reference"]["build"] and a.llama["commit"].startswith(version["reference"]["commit"][:7])
+    if matches == a.control:
+        sys.exit(f"llama.cpp b{a.llama['build']} ({a.llama['commit']}): " + ("this is the reference version, remove --control" if matches else
+                 f"the reference is b{version['reference']['build']}; add --control to measure the difference between versions"))
     output = Path(a.output)
     output.mkdir(parents=True, exist_ok=True)
-    tag = f"{a.card}-{a.backend}-{time.strftime('%Y%m%d-%H%M')}"
+    tag = f"{a.card}-{a.backend}-b{a.llama['build']}{'-control' if a.control else ''}-{time.strftime('%Y%m%d-%H%M')}"
     models = [{"name": f"{m['name']} {m['quantization']}", "reference": m["protocol"] == "reference", **m["files"][0]}
-              for m in json.loads(Path(__file__).resolve().parent.with_name("models.json").read_text(encoding="utf-8")) if m["protocol"] != "no"]
+              for m in json.loads(here.with_name("models.json").read_text(encoding="utf-8")) if m["protocol"] != "no" and (not a.control or m["name"] in version["control"])]
     models = [m for m in models if not a.only or re.search(a.only, m["name"])]
 
     check_idle()
@@ -188,9 +217,11 @@ def main():
         env["idle_w"] = round(statistics.median([x[1] for x in power.between(time.time() - 8, time.time())] or [0]), 1)
         (output / f"env-{tag}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         plan = [(m, n, o) for m in models for n, o in (REFERENCE_TESTS if m["reference"] else TESTS)]
+        log(f"campaign {a.backend} b{a.llama['build']}{' control' if a.control else ''}")
         with open(output / f"card-{tag}.jsonl", "w", encoding="utf-8") as res:
             for run in range(1, a.passes + 1):
                 for m, n, o in plan if run % 2 else reversed(plan):
+                    log(f"start | {m['name']} | {n} | pass {run} of {a.passes}")
                     r = measure(a, power, m, Path(a.models_dir) / m["file"], n, o, run)
                     res.write(json.dumps(r, ensure_ascii=False) + "\n")
                     res.flush()
