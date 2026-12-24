@@ -48,6 +48,12 @@ A common protocol for every card, in the same machine: repeated measurements wit
 the public llama.cpp tables ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
 [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 
+## Hardware vendors: have a card measured
+
+Do you make or sell graphics cards or accelerators?
+[Submit a card](https://github.com/togorot42/bench-llm-local/issues/new?template=submit-a-card.yml): it will go through the same protocol as
+the others. Results are published as measured, with the raw data, and loans and donations are disclosed.
+
 ## Limits
 
 - Each series ran only once.

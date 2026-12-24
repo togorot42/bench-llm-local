@@ -1,0 +1,31 @@
+name: Submit a card
+description: Vendors, resellers or individuals - have a graphics card or an accelerator measured.
+title: "[Card] "
+labels: ["card"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      description: Exact model and memory size.
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company or name
+  - type: dropdown
+    id: offer
+    attributes:
+      label: Offer
+      options:
+        - Loan of a card
+        - Donation of a card
+        - I ran the benchmark myself
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Recommended drivers, dates, how to reach you. This page is public.
