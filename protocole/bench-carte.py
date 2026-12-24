@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Protocole commun à toutes les cartes : llama-bench, répété, avec la consommation.
+
+sudo ./bench-carte.py --carte arc-b70 --moteur sycl --pci 0000:03:00.0 --bin /chemin/llama-bench \\
+     --modeles modeles.json --dossier-modeles /chemin/models --sortie resultats [--device Vulkan1]
+
+Chaque test est lancé seul, en deux passes, la seconde dans l'ordre inverse : cinq répétitions par passe, dix en tout.
+Le script refuse de mesurer si la machine n'est pas au repos, passe le processeur en mode performance puis rétablit
+son réglage, vérifie l'empreinte des modèles et relève la puissance de la carte dix fois par seconde.
+Résultats : une ligne JSON par test et par passe, plus un fichier env-*.json qui décrit la machine.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shlex
+import statistics
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+CPU = Path("/sys/devices/system/cpu")
+# (nom, options) : le premier est celui des tableaux publics de llama.cpp, les autres imitent l'usage réel
+TESTS_REFERENCE = [("pp512", "-p 512 -n 0 -fa 0"), ("tg128", "-p 0 -n 128 -fa 0"), ("pp512-fa", "-p 512 -n 0 -fa 1"), ("tg128-fa", "-p 0 -n 128 -fa 1")]
+TESTS = [("pp512", "-p 512 -n 0 -fa 1"), ("tg128", "-p 0 -n 128 -fa 1"), ("pp4096", "-p 4096 -n 0 -fa 1 -ub 2048"),
+         ("tg128@16k", "-p 0 -n 128 -fa 1 -d 16384")]
+
+
+def lire(p):
+    try:
+        return Path(p).read_text(errors="replace").strip()
+    except (OSError, TypeError):
+        return ""
+
+
+def cmd(*a):
+    try:
+        return subprocess.run(a, capture_output=True, text=True, check=False, timeout=60).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def journal(m):
+    print(time.strftime("[protocole %H:%M:%S]"), m, flush=True)
+
+
+class Puissance(threading.Thread):
+    """Puissance de la carte en W, avec l'heure de chaque relevé. NVIDIA : nvidia-smi. Intel et AMD : hwmon."""
+
+    def __init__(self, pci):
+        super().__init__(daemon=True)
+        self.releves, self.pci = [], pci
+        self.nvidia = lire(f"/sys/bus/pci/devices/{pci}/vendor") == "0x10de"
+        self.hwmon = next(Path(f"/sys/bus/pci/devices/{pci}/hwmon").glob("hwmon*"), None) if not self.nvidia else None
+
+    def run(self):
+        if self.nvidia:
+            with subprocess.Popen(["nvidia-smi", "-i", self.pci, "--query-gpu=power.draw.instant,temperature.gpu",
+                                   "--format=csv,noheader,nounits", "-lms", "100"], stdout=subprocess.PIPE, text=True) as p:
+                for li in p.stdout:
+                    w, t = li.split(",")
+                    self.releves.append((time.time(), float(w), float(t)))
+            return
+        avant = None
+        while self.hwmon:
+            t, uj, uw = time.time(), lire(self.hwmon / "energy1_input"), lire(self.hwmon / "power1_average")
+            temp = max((int(v) for v in (lire(f) for f in self.hwmon.glob("temp*_input")) if v.isdigit()), default=0) / 1000
+            if uj.isdigit():
+                if avant and int(uj) >= avant[1]:
+                    self.releves.append((t, (int(uj) - avant[1]) / 1e6 / (t - avant[0]), temp))
+                avant = (t, int(uj))
+            elif uw.isdigit():
+                self.releves.append((t, int(uw) / 1e6, temp))
+            time.sleep(0.1)
+
+    def entre(self, debut, fin):
+        return [r for r in list(self.releves) if debut <= r[0] <= fin]
+
+
+def environnement(a):
+    d = Path(f"/sys/bus/pci/devices/{a.pci}")
+    liens = [f"{lire(p / 'current_link_speed')} x{lire(p / 'current_link_width')}" for p in (d, *[Path(x) for x in Path(os.path.realpath(d)).parents][:3])
+             if lire(p / "current_link_width")]
+    return {
+        "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "carte": a.carte, "moteur": a.moteur, "device": a.device,
+        "pci": cmd("lspci", "-nn", "-s", a.pci), "liens_pcie": liens, "noyau": os.uname().release,
+        "processeur": next((li.split(":")[1].strip() for li in lire("/proc/cpuinfo").split("\n") if li.startswith("model name")), ""),
+        "memoire": re.findall(r"^\s(?:Size|Part Number|Configured Memory Speed): (?!No Module|Unknown)(.+)$", cmd("dmidecode", "-t", "memory"), re.MULTILINE),
+        "rebar": re.findall(r"BAR \d: current size: \S+", cmd("lspci", "-vv", "-s", a.pci)),
+        "pilotes": cmd("dpkg-query", "-W", "-f", "${Package} ${Version}\n", "mesa-vulkan-drivers", "intel-opencl-icd", "libze-intel-gpu1", "libze1",
+                       "rocm-core", "nvidia-driver").split("\n"),
+        "nvidia": cmd("nvidia-smi", "-i", a.pci, "--query-gpu=name,driver_version,vbios_version,ecc.mode.current,power.limit", "--format=csv,noheader")
+        if lire(d / "vendor") == "0x10de" else "",
+        "limite_w": [int(lire(f)) / 1e6 for f in d.glob("hwmon/hwmon*/power1_cap") if lire(f).isdigit()],
+        "llama_bench": a.bin,
+    }
+
+
+def verifier_repos(attente=180):
+    """La machine doit être au repos : aucun serveur de modèles, processeur libre à plus de 98 %."""
+    for nom in ("llama-server", "llama-bench", "ollama", "vllm"):
+        if cmd("pgrep", "-x", nom):
+            sys.exit(f"{nom} tourne déjà : mesure refusée")
+    fin = time.time() + attente
+    while time.time() < fin:
+        x = [int(v) for v in lire("/proc/stat").split("\n")[0].split()[1:9]]
+        time.sleep(3)
+        y = [int(v) for v in lire("/proc/stat").split("\n")[0].split()[1:9]]
+        occupe = 1 - (y[3] - x[3]) / (sum(y) - sum(x))
+        if occupe < 0.02:
+            return
+    sys.exit(f"processeur occupé à {occupe * 100:.0f} % : mesure refusée")
+
+
+def empreinte(f):
+    h = hashlib.sha256()
+    with open(f, "rb") as g:
+        while bloc := g.read(1 << 24):
+            h.update(bloc)
+    return h.hexdigest()
+
+
+def mesurer(a, puissance, modele, fichier, nom, options, passe):
+    c = [*shlex.split(a.bin), "-m", str(fichier), "-ngl", "99", "-r", str(a.repetitions), "-o", "json", *shlex.split(options)]
+    if a.device:
+        c += ["-dev", a.device]
+    debut = time.time()
+    r = subprocess.run(c, capture_output=True, text=True, check=False)
+    fin = time.time()
+    base = {"carte": a.carte, "moteur": a.moteur, "modele": modele["nom"], "fichier": modele["fichier"], "test": nom, "passe": passe,
+            "commande": " ".join(["llama-bench", "-m", modele["fichier"], *c[c.index(str(fichier)) + 1:]])}
+    try:
+        d = json.loads(r.stdout[r.stdout.index("["):])[0]
+    except (ValueError, IndexError):
+        erreurs = [li for li in r.stderr.split("\n") if re.search("error|failed|unable|out of memory", li, re.IGNORECASE)]
+        return {**base, "ok": False, "erreur": " / ".join(erreurs[-2:])[:300] or f"code {r.returncode}"}
+    utile = sum(d["samples_ns"]) / 1e9  # les répétitions occupent la fin du processus, juste avant sa fermeture
+    lot = puissance.entre(max(debut, fin - 0.5 - utile), fin - 0.5)
+    w = statistics.median(x[1] for x in lot) if len(lot) >= 5 else None
+    return {**base, "ok": True, "ts": d["samples_ts"], "moyenne": d["avg_ts"], "ecart_type": d["stddev_ts"], "watts": w,
+            "temp_max": max((x[2] for x in lot), default=None), "duree_s": utile, "build": d["build_number"], "commit": d["build_commit"],
+            "gpu_info": d["gpu_info"], "backends": d["backends"], "n_ubatch": d["n_ubatch"], "type": d["model_type"], "taille": d["model_size"]}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for o in ("carte", "moteur", "pci", "bin", "modeles", "dossier-modeles", "sortie"):
+        p.add_argument("--" + o, required=True)
+    p.add_argument("--device")
+    p.add_argument("--repetitions", type=int, default=5)
+    p.add_argument("--passes", type=int, default=2)
+    p.add_argument("--seulement", help="expression régulière sur le nom du modèle")
+    a = p.parse_args()
+    if os.geteuid() != 0:
+        sys.exit("à lancer en root : gouverneur du processeur et capteurs")
+    sortie = Path(a.sortie)
+    sortie.mkdir(parents=True, exist_ok=True)
+    marque = f"{a.carte}-{a.moteur}-{time.strftime('%Y%m%d-%H%M')}"
+    modeles = [m for m in json.loads(Path(a.modeles).read_text(encoding="utf-8")) if not a.seulement or re.search(a.seulement, m["nom"])]
+
+    verifier_repos()
+    for m in modeles:
+        f = Path(a.dossier_modeles) / m["fichier"]
+        temoin = sortie / f".verifie-{m['sha256'][:16]}"  # empreinte déjà contrôlée pour ce fichier, cette taille et cette date
+        etat = f"{f} {f.stat().st_size} {f.stat().st_mtime_ns}"
+        if lire(temoin) != etat:
+            journal(f"empreinte de {m['fichier']}")
+            if empreinte(f) != m["sha256"]:
+                sys.exit(f"{f} : empreinte différente de celle du protocole")
+            temoin.write_text(etat, encoding="utf-8")
+
+    gouverneurs = {f: lire(f) for f in CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
+    puissance = Puissance(a.pci)
+    puissance.start()
+    try:
+        for f in gouverneurs:
+            f.write_text("performance")
+        time.sleep(10)
+        env = environnement(a)
+        env["repos_w"] = round(statistics.median([x[1] for x in puissance.entre(time.time() - 8, time.time())] or [0]), 1)
+        (sortie / f"env-{marque}.json").write_text(json.dumps(env, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        plan = [(m, n, o) for m in modeles for n, o in (TESTS_REFERENCE if m.get("reference") else TESTS)]
+        with open(sortie / f"carte-{marque}.jsonl", "w", encoding="utf-8") as res:
+            for passe in range(1, a.passes + 1):
+                for m, n, o in plan if passe % 2 else reversed(plan):
+                    r = mesurer(a, puissance, m, Path(a.dossier_modeles) / m["fichier"], n, o, passe)
+                    res.write(json.dumps(r, ensure_ascii=False) + "\n")
+                    res.flush()
+                    journal(f"passe {passe} {m['nom']} {n} : " + (f"{r['moyenne']:.1f} ± {r['ecart_type']:.1f} tok/s, {r['watts'] or 0:.0f} W, "
+                                                                 f"{r['temp_max']} °C" if r["ok"] else "ÉCHEC " + r["erreur"]))
+    finally:
+        for f, v in gouverneurs.items():
+            f.write_text(v)
+    journal(f"terminé : carte-{marque}.jsonl")
+
+
+if __name__ == "__main__":
+    main()
