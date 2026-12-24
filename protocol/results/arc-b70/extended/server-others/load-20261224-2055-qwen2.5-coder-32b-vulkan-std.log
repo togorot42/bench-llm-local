@@ -1,0 +1,12 @@
+0.00.089.841 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.387.632 I srv  llama_server: initializing ...
+0.00.387.642 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.388.363 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.390.227 I srv    load_model: loading model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+0.00.533.765 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.794.690 I cmn          init: llama threadpool init, n_threads = 16
+0.03.430.673 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 24576, kv_unified = 'false'
+0.03.430.689 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.03.430.710 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.03.432.762 I srv  server_run_i: model loaded
+0.03.433.052 I srv  server_on_li: listening on http://localhost:18124

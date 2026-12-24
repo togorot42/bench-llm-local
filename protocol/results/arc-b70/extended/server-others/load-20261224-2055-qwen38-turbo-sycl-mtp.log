@@ -1,0 +1,19 @@
+0.00.106.967 I srv  llama_server: initializing ...
+0.00.106.978 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.107.618 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.109.633 I srv    load_model: loading model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+0.01.712.205 I cmn          init: llama threadpool init, n_threads = 16
+0.03.324.427 I common_speculative_init_result: creating MTP draft context against the target model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+0.03.330.704 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.03.330.706 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.03.330.707 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.03.330.708 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.03.330.708 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.03.435.549 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen38-turbo-davidau-mmproj-bf16.gguf'
+0.03.435.572 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.03.599.978 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.03.599.992 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.03.601.763 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.601.791 I srv  server_run_i: model loaded
+0.03.601.919 I srv  server_on_li: listening on http://localhost:18124

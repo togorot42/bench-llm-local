@@ -1,0 +1,10 @@
+0.00.102.412 I srv  llama_server: initializing ...
+0.00.102.423 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.103.053 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.104.923 I srv    load_model: loading model '/home/llm/models/qwen3.5-9b-fresh.gguf'
+0.00.697.051 I cmn          init: llama threadpool init, n_threads = 16
+0.01.857.389 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.01.857.397 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.857.404 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.858.936 I srv  server_run_i: model loaded
+0.01.859.054 I srv  server_on_li: listening on http://localhost:18124

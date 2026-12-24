@@ -1,6 +1,6 @@
 {
- "title": "Qwen4 and Mistral 5 Nano on the Arc Pro B70",
- "lead": "Two backends, SYCL and Vulkan, with a context of 131,072 tokens and the expert cache. A second part checks what Mistral loses when going from Q4 to IQ3.",
+ "title": "Local LLMs on the Arc Pro B70",
+ "lead": "Qwen4 and Mistral 5 Nano with a context of 131,072 tokens, then eleven other models, with SYCL and Vulkan. A last part checks what Mistral loses when going from Q4 to IQ3.",
  "date": "December 24, 2026",
  "machine": "Arc Pro B70 32 GB, Ryzen 9 9950X3D, 64 GB of DDR5",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
@@ -8,6 +8,10 @@
   "server": [
    "Arc Pro B70: Qwen4 and Mistral 5 Nano",
    "llama-server with its default settings and a context of 131,072 tokens. SYCL processes the long prompt 1.6 to 2.5 times faster than Vulkan and generates 1.6 to 2.4 times faster on three of the four models; on uncensored Qwen4, Vulkan generates 5% faster. With SYCL, the expert cache slows Mistral 5 Nano down by 13 to 30%. Mistral Q4 with the cache does not start with Vulkan."
+  ],
+  "b70-others": [
+   "Eleven other models on the Arc Pro B70",
+   "All of them fit entirely in the 32 GB. SYCL generates 13 to 31% faster than Vulkan and processes prompts up to 2.9 times faster, except on gpt-oss 20B, where they are level. On the two Qwen3.8 27B tried with MTP, generation doubles with SYCL: 63 tok/s instead of 27 for one, 57 instead of 29 for the other. A single series, with llama.cpp b13665."
   ],
   "quality": [
    "Quality: IQ3 against Q4",
@@ -51,6 +55,27 @@
    "nano-iq3-*-moecache": "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS and expert cache",
    "nano-q4-*-fit": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL",
    "nano-q4-*-moecache": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL and expert cache"
+  }
+ },
+ "b70": {
+  "others": {
+   "file": "arc-b70/extended/server-others/spec-20261224-2055.jsonl",
+   "sensors": "arc-b70/extended/server-others/sensors-20261224-2055.csv",
+   "models": {
+    "gpt-oss-20b-*-std": "gpt-oss 20B, MXFP4",
+    "gemma4-e4b-*-std": "Gemma 4 E4B, Q4_K_M",
+    "gemma4-26b-*-std": "Gemma 4 26B-A4B, UD-Q4_K_M",
+    "qwen3.5-9b-*-std": "Qwen3.5 9B, Q4_K_M",
+    "devstral-24b-*-std": "Devstral Small 2 24B, UD-Q4_K_XL",
+    "qwen3.5-27b-*-std": "Qwen3.5 27B, Q4_K_M",
+    "qwen3.6-27b-*-std": "Qwen3.6 27B, UD-Q4_K_XL",
+    "qwen3.8-27b-*-std": "Qwen3.8 27B, Q4_K_M",
+    "qwen3.8-27b-*-mtp": "Qwen3.8 27B, with MTP",
+    "qwen38-turbo-*-std": "Qwen3.8 27B Turbo, Q4_K_M",
+    "qwen38-turbo-*-mtp": "Qwen3.8 27B Turbo, with MTP",
+    "qwen3.8-heretic-*-std": "Qwen3.8 27B Heretic, Q4_K_M",
+    "qwen2.5-coder-32b-*-std": "Qwen2.5 Coder 32B, Q4_K_M"
+   }
   }
  },
  "quality": {
@@ -122,11 +147,11 @@
   ],
   [
    "Sampling",
-   "Mistral: temperature 1.0, min-p 0.005. Qwen4: temperature 0.6, top-p 0.95, top-k 20"
+   "Mistral: temperature 1.0, min-p 0.005. The others: temperature 0.6, top-p 0.95, top-k 20"
   ],
   [
    "llama-server",
-   "Context of 131,072 tokens, KV cache in q8_0, flash attention, one request at a time. The questions are in French"
+   "Context of 131,072 tokens for Qwen4 and Mistral, 65,536 at most for the others; KV cache in q8_0, flash attention, one request at a time. The questions are in French"
   ],
   [
    "Quality",
@@ -158,7 +183,8 @@
   {
    "title": "3. Measure",
    "lines": [
-    "sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe"
+    "sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe         # Qwen4 and Mistral 5 Nano",
+    "sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models"
    ]
   },
   {

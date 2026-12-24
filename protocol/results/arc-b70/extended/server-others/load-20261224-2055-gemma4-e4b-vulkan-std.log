@@ -1,0 +1,20 @@
+0.00.095.451 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.402.235 I srv  llama_server: initializing ...
+0.00.402.245 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.403.023 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.405.606 I srv    load_model: loading model '/home/llm/models/gemma4-e4b-fresh.gguf'
+0.00.785.401 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.785.420 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.785.425 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.786.938 W load: '</s>' is a normal token here, removing it from EOG list
+0.01.279.434 I cmn          init: llama threadpool init, n_threads = 16
+0.02.531.940 W load_hparams: image max tokens is capped to 280 by default, the model supports up to 1120
+0.02.531.942 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.02.712.308 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.02.712.724 I srv    load_model: loaded multimodal model, '/home/llm/models/gemma4-e4b-mmproj.gguf'
+0.02.735.618 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.735.633 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.735.649 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.738.049 I srv  server_run_i: model loaded
+0.02.738.324 I srv  server_on_li: listening on http://localhost:18124

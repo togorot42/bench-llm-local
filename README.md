@@ -1,7 +1,7 @@
 # Local LLM benchmark: Arc Pro B70
 
-How fast Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B run with llama.cpp on a 32 GB Arc Pro B70, with SYCL and Vulkan and a context of 131,072
-tokens. One part also checks what Mistral loses in quality when going from Q4 to IQ3.
+How fast open language models run with llama.cpp on a 32 GB Arc Pro B70, with SYCL and Vulkan: Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B with
+a context of 131,072 tokens, then eleven other models. One part also checks what Mistral loses in quality when going from Q4 to IQ3.
 
 **[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: every chart, every table and the commands.
 
@@ -18,6 +18,18 @@ tokens. One part also checks what Mistral loses in quality when going from Q4 to
 
 Details: [Arc Pro B70](reports/arc-pro-b70.md).
 
+## Eleven other models on the Arc Pro B70
+
+<p>
+<img width="49%" src="charts/b70-generation.svg" alt="Tokens generated per second on the Arc Pro B70, with SYCL and Vulkan, eleven models">
+<img width="49%" src="charts/b70-prompt.svg" alt="Prompt tokens per second on the Arc Pro B70, with SYCL and Vulkan, eleven models">
+</p>
+
+- **SYCL generates 13 to 31% faster than Vulkan** and processes prompts up to 2.9 times faster, except on gpt-oss 20B, where they are level.
+- **MTP doubles the generation speed of Qwen3.8 27B** with SYCL: 63 tok/s instead of 27, and 57 instead of 29 for the Turbo variant.
+
+Details: [eleven other models](reports/arc-pro-b70-others.md).
+
 ## Quality: IQ3 against Q4
 
 <img width="49%" src="charts/quality.svg" alt="Questions passed by Mistral 5 Nano in Q4 and IQ3: code, reasoning, tool calls">
@@ -31,7 +43,7 @@ Details: [quality](reports/quality.md).
 
 | Files | Content |
 |---|---|
-| `protocol/results/arc-b70/extended/server-moe/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs and the versions |
+| `protocol/results/arc-b70/extended/server-*/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs, the versions and one sensor reading per second |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
 | `models.json` | Hugging Face repository, revision, size and SHA-256 checksum of every model |
@@ -42,7 +54,7 @@ translation. The text of the answers is not included.
 ## Models
 
 Each link opens the exact file, at the measured revision: its SHA-256 checksum is that of the file used here.
-The first four models are those of the results above. The others are being measured on the B70 or will be used by the common protocol.
+Llama 2, Ornith, Qwen3.6 27B MTP, Qwen3.6 35B and Qwen3.8 27B Unsloth are not measured yet: they will be used by the common protocol.
 
 | Model | Quantization | Hugging Face repository | Files, at the measured revision | Size |
 |---|---|---|---|---:|
@@ -72,7 +84,8 @@ The first four models are those of the results above. The others are being measu
 
 ```bash
 ./download.py /home/llm/models "mistral 5" "qwen4 35b"   # models, checksums verified
-sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe   # Qwen4 and Mistral
+sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe         # Qwen4 and Mistral
+sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models
 python3 site/build.py && python3 site/charts.py          # rebuilds the page and the charts
 ```
 

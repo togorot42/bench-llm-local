@@ -1,0 +1,15 @@
+0.00.094.144 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.384.783 I srv  llama_server: initializing ...
+0.00.384.794 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.385.527 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.387.368 I srv    load_model: loading model '/home/llm/models/gemma4-26b-fresh.gguf'
+0.00.727.695 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.727.712 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.727.717 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.729.112 W load: '</s>' is a normal token here, removing it from EOG list
+0.02.726.138 I cmn          init: llama threadpool init, n_threads = 16
+0.03.593.518 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.03.593.530 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.03.593.545 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.03.595.984 I srv  server_run_i: model loaded
+0.03.596.258 I srv  server_on_li: listening on http://localhost:18124

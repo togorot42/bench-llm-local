@@ -47,7 +47,13 @@ def main():
     c = json.loads((HERE / "campaign.json").read_text(encoding="utf-8"))
     (HERE.parent / "charts").mkdir(exist_ok=True)
 
+    q = c["b70"]["others"]
+    d = read_server([q["file"]])
+    lines = [(name.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", with", " +").replace("Small 2 ", ""), key) for key, name in q["models"].items()]
     duo = [("b", "B70, SYCL"), ("c", "B70, Vulkan")]
+    chart("b70-generation", "Arc Pro B70: tokens generated per second", duo, [(name, [d[key.replace("*", k)]["tg_mean"] for k in ("sycl", "vulkan")]) for name, key in lines])
+    chart("b70-prompt", "Arc Pro B70: prompt tokens per second", duo, [(name, [d[key.replace("*", k)]["long"]["pp"] for k in ("sycl", "vulkan")]) for name, key in lines])
+
     d = read_server(["arc-b70/extended/server-moe/spec-20261224-2009.jsonl"])
     lines = [("Qwen4 uncensored", "qwen4-uncensored-*-fit"), ("Qwen4", "qwen4-*-fit"), ("Mistral 5 Nano IQ3", "nano-iq3-*-fit"), ("Mistral 5 Nano Q4", "nano-q4-*-fit")]
     chart("b70-moe-generation", "Arc Pro B70: tokens generated per second", duo, [(name, [d[key.replace("*", k)]["tg_mean"] for k in ("sycl", "vulkan")]) for name, key in lines])

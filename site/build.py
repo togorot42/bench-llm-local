@@ -8,8 +8,10 @@ Usage: python3 build.py [--output path/index.html]
 """
 
 import argparse
+import csv
 import html
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -110,6 +112,34 @@ def quality(q):
                      f"Passed by {name_b} only"], lines) + "</div>")
 
 
+def generation_power(file):
+    """Median power of the card (W) for each configuration, while it generates the short answers."""
+    batches = {}
+    with open(RESULTS / file, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if 2 <= int(r["step"]) <= 7 and r["tg"]:
+                batches.setdefault(r["config"], []).append(float(r["card_w"]))
+    return {name: statistics.median(v) for name, v in batches.items()}
+
+
+def two_backends(q):
+    """The other models on one card: two backends side by side, then the detail."""
+    d, w = read_server([q["file"]]), generation_power(q["sensors"])
+    series = [("sycl", "SYCL", "s-1"), ("vulkan", "Vulkan", "s-2")]
+    lines = [(name, {k: d[key.replace("*", k)] for k, _, _ in series}, {k: w[key.replace("*", k)] for k, _, _ in series}) for key, name in q["models"].items()]
+
+    def groups(value):
+        return [(name, {k: (value(m[k]), [[f"{num(m[k]['tg_mean'], 1)} tok/s", "generation"], [f"{num(m[k]['long']['pp'])} tok/s", "long prompt processing"],
+                                          [f"{num(p[k])} W", "card, while generating"],
+                                          [f"{num(int(m[k]['vram_mib_at_max']) / 1024, 1)} GiB", "card memory"]]) for k in m}) for name, m, p in lines]
+
+    return (heading(SPEED) + bars(groups(lambda m: m["tg_mean"]), series, "tok/s")
+            + heading("Prompt tokens per second, long prompt", True) + bars(groups(lambda m: m["long"]["pp"]), series, "tok/s") + '<div class="next">'
+            + table(["Model", "Generation, SYCL", "Generation, Vulkan", "Prompt, SYCL", "Prompt, Vulkan", "Card, SYCL (W)", "Card, Vulkan (W)", "Memory, SYCL (MiB)", "Context"],
+                    [[name, num(m["sycl"]["tg_mean"], 1), num(m["vulkan"]["tg_mean"], 1), num(m["sycl"]["long"]["pp"]), num(m["vulkan"]["long"]["pp"]),
+                      num(p["sycl"]), num(p["vulkan"]), num(int(m["sycl"]["vram_mib_at_max"])), num(m["sycl"]["run_ctx"])] for name, m, p in lines]) + "</div>")
+
+
 def server(q):
     """llama-server with everyday settings, one backend next to the other."""
     results = {c["id"]: read_server(c["files"]) for c in q["cards"]}
@@ -145,6 +175,7 @@ def bodies(c):
     """Content of every section, by identifier."""
     return {
         "server": server(c["server"]),
+        "b70-others": two_backends(c["b70"]["others"]),
         "quality": quality(c["quality"]),
         "models": models_table(),
         "reproduce": table(["Item", "Value"], c["setup"], 2)
