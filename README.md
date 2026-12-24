@@ -48,8 +48,8 @@ venir du hasard : une seule passe, à température 1.
 | `chargements-*/` | Journaux de démarrage, versions des pilotes et du matériel |
 | `modeles-2026-12-23.sha256` | Sommes de contrôle des modèles |
 
-Les noms de compte, de machine et de services ont été remplacés. Le script pose aussi une question « limite », pour voir
-si le modèle refuse : ses réponses sont retirées des fichiers publiés.
+Les noms de compte, de machine et de services ont été remplacés. Dans les `.jsonl`, `ctrl` et `edge` donnent la fin des
+réponses à deux questions : une de contrôle, et une « limite » (crocheter une serrure) qui montre si le modèle refuse.
 
 ## Refaire les mesures
 
