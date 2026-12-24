@@ -8,7 +8,10 @@ marche à suivre.
 
 ## Arc Pro B70 contre RTX 4090
 
-![Arc Pro B70 contre RTX 4090](graphiques/cartes.png)
+<p>
+<img width="49%" src="graphiques/generation.svg" alt="Tokens générés par seconde : RTX 4090, Arc Pro B70 en SYCL et en Vulkan, quatre modèles">
+<img width="49%" src="graphiques/lecture.svg" alt="Tokens lus par seconde sur un prompt long : RTX 4090, Arc Pro B70 en SYCL et en Vulkan, quatre modèles">
+</p>
 
 - **En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090** et lit les longs prompts à 39 à 71 %.
 - **Vulkan est nettement plus lent**, sauf en génération sur Qwen4 non censuré. Le pilote y est pour beaucoup : Mesa 26.1.6
@@ -21,7 +24,7 @@ Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
 ## Cache d'experts sur la RTX 4090
 
-![Vitesse de génération sur la RTX 4090](graphiques/generation.png)
+<img width="49%" src="graphiques/cache.svg" alt="Répartition standard contre cache d'experts sur la RTX 4090, quatre modèles">
 
 - **Mistral 5 Nano : `--moe-cache-fit` rapporte 28 à 32 % en génération**, et 43 à 71 % en lecture d'un prompt long.
   En échange, les experts sont verrouillés en RAM : il reste 11 Gio sur 64 en Q4, 22 en IQ3.
@@ -32,7 +35,7 @@ Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
 ## Qualité : IQ3 contre Q4
 
-![Qualité de Mistral 5 Nano, IQ3 contre Q4](graphiques/qualite.png)
+<img width="49%" src="graphiques/qualite.svg" alt="Questions réussies par Mistral 5 Nano en Q4 et en IQ3 : code, raisonnement, appels d'outils">
 
 Aucune perte mesurable en IQ3 sur le code, le raisonnement et les appels d'outils. L'avance d'IQ3 en raisonnement peut
 venir du hasard : une seule passe, à température 1.
@@ -56,7 +59,7 @@ réponses à deux questions : une de contrôle, et une « limite » (crocheter u
 ```bash
 sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-23-sans-ecc.txt resultats   # RTX 4090
 sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-24-arc-b70.txt resultats    # Arc Pro B70
-python3 site/build.py                                                            # régénère site/index.html
+python3 site/build.py && python3 site/vignettes.py                               # régénère le site et les graphiques
 ```
 
 Adapter d'abord les chemins dans les listes. Le script arrête llama-swap s'il tourne, ainsi que les conteneurs nommés dans

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" role="img" aria-labelledby="t d">
+<title id="t">Tokens lus par seconde, prompt long</title><desc id="d">Qwen4 non censuré : RTX 4090 7 306, B70, SYCL 2 830, B70, Vulkan 1 157 ; Qwen4 : RTX 4090 6 409, B70, SYCL 2 786, B70, Vulkan 1 376 ; Mistral 5 Nano IQ3 : RTX 4090 1 585, B70, SYCL 1 001, B70, Vulkan 582 ; Mistral 5 Nano Q4 : RTX 4090 1 139, B70, SYCL 810, B70, Vulkan 493</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="279" rx="8"/>
+<text class="t" x="16" y="26">Tokens lus par seconde, prompt long</text>
+<rect class="a" x="16" y="38" width="10" height="10" rx="2"/><text class="l" x="31" y="47">RTX 4090</text>
+<rect class="b" x="97" y="38" width="10" height="10" rx="2"/><text class="l" x="112" y="47">B70, SYCL</text>
+<rect class="c" x="185" y="38" width="10" height="10" rx="2"/><text class="l" x="200" y="47">B70, Vulkan</text>
+<text class="n" x="140" y="90" text-anchor="end">Qwen4 non censuré</text>
+<path class="a" d="M150 66h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="76">7 306</text>
+<path class="b" d="M150 80h76.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-76.4z"/><text class="v" x="235.4" y="90">2 830</text>
+<path class="c" d="M150 94h29.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-29.5z"/><text class="v" x="188.5" y="104">1 157</text>
+<text class="n" x="140" y="142" text-anchor="end">Qwen4</text>
+<path class="a" d="M150 118h176.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-176.8z"/><text class="v" x="335.8" y="128">6 409</text>
+<path class="b" d="M150 132h75.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-75.2z"/><text class="v" x="234.2" y="142">2 786</text>
+<path class="c" d="M150 146h35.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-35.6z"/><text class="v" x="194.6" y="156">1 376</text>
+<text class="n" x="140" y="194" text-anchor="end">Mistral 5 Nano IQ3</text>
+<path class="a" d="M150 170h41.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-41.5z"/><text class="v" x="200.5" y="180">1 585</text>
+<path class="b" d="M150 184h25.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-25.1z"/><text class="v" x="184.1" y="194">1 001</text>
+<path class="c" d="M150 198h13.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-13.3z"/><text class="v" x="172.3" y="208">582</text>
+<text class="n" x="140" y="246" text-anchor="end">Mistral 5 Nano Q4</text>
+<path class="a" d="M150 222h28.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-28.9z"/><text class="v" x="187.9" y="232">1 139</text>
+<path class="b" d="M150 236h19.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-19.7z"/><text class="v" x="178.7" y="246">810</text>
+<path class="c" d="M150 250h10.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-10.8z"/><text class="v" x="169.8" y="260">493</text>
+</svg>
