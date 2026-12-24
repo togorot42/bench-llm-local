@@ -104,7 +104,7 @@
  "fiche": [
   [
    "Carte",
-   "RTX 4090 24 Go, PCIe 4.0 x16, limite de 500 W, pilote 550.163.01"
+   "RTX 4090 24 Go, PCIe 4.0 x16, limite relevée à 500 W (450 W d'usine), pilote 550.163.01"
   ],
   [
    "Processeur",

@@ -86,6 +86,7 @@ every card, raw data included, results published as measured, loans and donation
 ## Limites
 
 - Chaque série n'a été exécutée qu'une fois.
+- La limite de puissance de la 4090 était relevée à 500 W, contre 450 W d'usine : un avantage possible, non mesuré.
 - Les deux cartes sont dans deux machines différentes : processeur et vitesse de la RAM changent aussi, ce qui compte
   pour Mistral, dont une partie reste en RAM.
 - Ces chiffres valent pour ces versions de llama.cpp et des pilotes. Le support de l'Arc évolue vite.
