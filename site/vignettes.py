@@ -71,7 +71,7 @@ def main():
     vignette("generation", "Tokens générés par seconde", trio, compare(generation, ["sycl", "vulkan"]))
     vignette("lecture", "Tokens lus par seconde, prompt long", trio, compare(lecture, ["sycl", "vulkan"]))
     autres = lire(c["autres"]["fichier"])
-    lignes = [(nom.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", avec", " +").replace("Small 2 ", ""), cle) for cle, nom in c["autres"]["modeles"].items()]
+    lignes = [(nom.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", avec", " +").replace("Small 2 ", "").replace("27B Turbo", "Turbo").replace("27B Heretic", "Heretic"), cle) for cle, nom in c["autres"]["modeles"].items()]
     vignette("autres", "Arc Pro B70 : tokens générés par seconde", trio[1:], [(nom, [generation(autres[cle.replace("*", k)]) for k in ("sycl", "vulkan")]) for nom, cle in lignes])
     vignette("autres-lecture", "Arc Pro B70 : tokens lus par seconde", trio[1:], [(nom, [lecture(autres[cle.replace("*", k)]) for k in ("sycl", "vulkan")]) for nom, cle in lignes])
     vignette("cache", "Cache d'experts sur la RTX 4090, tok/s", [("a", "Répartition standard"), ("b", "Cache d'experts")],

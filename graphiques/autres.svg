@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="566" viewBox="0 0 420 566" role="img" aria-labelledby="t d">
-<title id="t">Arc Pro B70 : tokens générés par seconde</title><desc id="d">gpt-oss 20B : B70, SYCL 130, B70, Vulkan 99 ; Gemma 4 E4B : B70, SYCL 110, B70, Vulkan 85 ; Gemma 4 26B-A4B : B70, SYCL 94, B70, Vulkan 78 ; Qwen3.5 9B : B70, SYCL 91, B70, Vulkan 73 ; Devstral 24B : B70, SYCL 35, B70, Vulkan 29 ; Qwen3.5 27B : B70, SYCL 29, B70, Vulkan 25 ; Qwen3.6 27B : B70, SYCL 29, B70, Vulkan 25 ; Qwen3.8 27B : B70, SYCL 27, B70, Vulkan 24 ; Qwen3.8 27B + MTP : B70, SYCL 63, B70, Vulkan 51 ; Qwen3.8 27B Turbo : B70, SYCL 29, B70, Vulkan 25 ; Qwen3.8 27B Turbo + MTP : B70, SYCL 57, B70, Vulkan 46 ; Qwen3.8 27B Heretic : B70, SYCL 31, B70, Vulkan 27 ; Qwen2.5 Coder 32B : B70, SYCL 26, B70, Vulkan 23</desc>
+<title id="t">Arc Pro B70 : tokens générés par seconde</title><desc id="d">gpt-oss 20B : B70, SYCL 130, B70, Vulkan 99 ; Gemma 4 E4B : B70, SYCL 110, B70, Vulkan 85 ; Gemma 4 26B-A4B : B70, SYCL 94, B70, Vulkan 78 ; Qwen3.5 9B : B70, SYCL 91, B70, Vulkan 73 ; Devstral 24B : B70, SYCL 35, B70, Vulkan 29 ; Qwen3.5 27B : B70, SYCL 29, B70, Vulkan 25 ; Qwen3.6 27B : B70, SYCL 29, B70, Vulkan 25 ; Qwen3.8 27B : B70, SYCL 27, B70, Vulkan 24 ; Qwen3.8 27B + MTP : B70, SYCL 63, B70, Vulkan 51 ; Qwen3.8 Turbo : B70, SYCL 29, B70, Vulkan 25 ; Qwen3.8 Turbo + MTP : B70, SYCL 57, B70, Vulkan 46 ; Qwen3.8 Heretic : B70, SYCL 31, B70, Vulkan 27 ; Qwen2.5 Coder 32B : B70, SYCL 26, B70, Vulkan 23</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
 .f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230}
@@ -36,13 +36,13 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{
 <text class="n" x="140" y="387" text-anchor="end">Qwen3.8 27B + MTP</text>
 <path class="b" d="M150 370h96.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-96.5z"/><text class="v" x="255.5" y="380">63</text>
 <path class="c" d="M150 384h76.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-76.9z"/><text class="v" x="235.9" y="394">51</text>
-<text class="n" x="140" y="425" text-anchor="end">Qwen3.8 27B Turbo</text>
+<text class="n" x="140" y="425" text-anchor="end">Qwen3.8 Turbo</text>
 <path class="b" d="M150 408h42.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-42.2z"/><text class="v" x="201.2" y="418">29</text>
 <path class="c" d="M150 422h36.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-36.8z"/><text class="v" x="195.8" y="432">25</text>
-<text class="n" x="140" y="463" text-anchor="end">Qwen3.8 27B Turbo + MTP</text>
+<text class="n" x="140" y="463" text-anchor="end">Qwen3.8 Turbo + MTP</text>
 <path class="b" d="M150 446h87.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-87.3z"/><text class="v" x="246.3" y="456">57</text>
 <path class="c" d="M150 460h69.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-69.8z"/><text class="v" x="228.8" y="470">46</text>
-<text class="n" x="140" y="501" text-anchor="end">Qwen3.8 27B Heretic</text>
+<text class="n" x="140" y="501" text-anchor="end">Qwen3.8 Heretic</text>
 <path class="b" d="M150 484h46.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-46.2z"/><text class="v" x="205.2" y="494">31</text>
 <path class="c" d="M150 498h39.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-39.0z"/><text class="v" x="198.0" y="508">27</text>
 <text class="n" x="140" y="539" text-anchor="end">Qwen2.5 Coder 32B</text>
