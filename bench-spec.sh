@@ -33,6 +33,7 @@ read -ra GPU_CONTAINERS <<<"${CONTAINERS:-}"  # containers to stop during the me
 STOPPED=()
 SWAP_STOPPED=0
 NVIDIA=0; nvidia-smi -L >/dev/null 2>&1 && NVIDIA=1
+AMD_CARD=$(cat /sys/bus/pci/devices/*/mem_info_vram_total 2>/dev/null | awk '$1 > 4e9' | head -1)  # AMD card, not the graphics unit of the processor
 
 log() { printf '[bench-spec %(%H:%M:%S)T] %s\n' -1 "$*"; }
 
@@ -56,7 +57,7 @@ RES="$OUT_DIR/spec-$STAMP.jsonl"
     nvidia-smi --query-gpu=name,driver_version,memory.total,ecc.mode.current,power.limit,pcie.link.gen.max,pcie.link.width.current --format=csv
   else
     lspci -nn | grep -iE 'vga|3d|display'
-    dpkg-query -W -f '${Package} ${Version}\n' mesa-vulkan-drivers intel-opencl-icd libze-intel-gpu1 libze1 2>/dev/null
+    dpkg-query -W -f '${Package} ${Version}\n' mesa-vulkan-drivers intel-opencl-icd libze-intel-gpu1 libze1 amdrocm-core10.2-gfx1201 firmware-amd-graphics 2>/dev/null
   fi
   grep -v '^#' "$LIST" | cut -d'|' -f2 | xargs -n1 | sort -u | while read -r b; do echo "== $b"; "$b" --version 2>&1 | grep -iE 'version|built'; done
 } > "$OUT_DIR/env-$STAMP.txt"
@@ -89,6 +90,8 @@ stop_srv() {
 # NVIDIA: memory used on the card. Otherwise (Intel, AMD): memory of the server, read from fdinfo, in MiB.
 vram() {
   if ((NVIDIA)); then nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1; return; fi
+  local amd; amd=$(cat /sys/bus/pci/devices/*/mem_info_vram_used 2>/dev/null | sort -n | tail -1)  # ROCm does not show up in fdinfo
+  if [[ -n "$AMD_CARD" ]]; then echo $((amd / 1048576)); return; fi
   cat /proc/"$SRV_PID"/fdinfo/* 2>/dev/null | awk '/^drm-client-id/{c=$2} /^drm-total-vram/{if(!(c in v)||$2>v[c])v[c]=$2} END{for(c in v)t+=v[c]; printf "%d\n", t/1024}'
 }
 

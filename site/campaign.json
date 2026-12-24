@@ -1,10 +1,14 @@
 {
- "title": "Local LLMs on the Arc Pro B70",
- "lead": "Qwen4 and Mistral 5 Nano with a context of 131,072 tokens, then eleven other models, with SYCL and Vulkan. A last part checks what Mistral loses when going from Q4 to IQ3.",
- "date": "December 24, 2026",
- "machine": "Arc Pro B70 32 GB, Ryzen 9 9950X3D, 64 GB of DDR5",
+ "title": "Local LLMs on Arc Pro B70 and Radeon AI PRO R9700",
+ "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then Qwen4 and Mistral 5 Nano on the Arc Pro B70, with a context of 131,072 tokens, and eleven other models. Finally, what Mistral loses when going from Q4 to IQ3.",
+ "date": "December 24 and 25, 2026",
+ "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: Arc Pro B70 32 GB and Radeon AI PRO R9700 32 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
  "sections": {
+  "protocol": [
+   "Common protocol: Arc Pro B70 against Radeon AI PRO R9700",
+   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. Each card with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens already in context. With a prompt of 4,096 tokens, it is 1.4 to 2 times faster on the four 20 to 35B MoE models, but the B70 processes prompts faster on almost all the dense ones. On the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models. On the B70, SYCL is ahead of Vulkan everywhere, except on Qwen2.5 Coder 32B with 16,384 tokens in context; Vulkan only appears in the table. Power comes from the sensor of each card, not from a measurement at the wall."
+  ],
   "server": [
    "Arc Pro B70: Qwen4 and Mistral 5 Nano",
    "llama-server with its default settings and a context of 131,072 tokens. SYCL processes the long prompt 1.6 to 2.5 times faster than Vulkan and generates 1.6 to 2.4 times faster on three of the four models; on uncensored Qwen4, Vulkan generates 5% faster. With SYCL, the expert cache slows Mistral 5 Nano down by 13 to 30%. Mistral Q4 with the cache does not start with Vulkan."
@@ -24,6 +28,48 @@
   "reproduce": [
    "Reproduce the measurements",
    "The scripts expect the models in /home/llm/models and llama.cpp in /home/llm/llama.cpp. bench-spec.sh stops llama-swap and the containers named in CONTAINERS during the measurement, then restarts them."
+  ]
+ },
+ "protocol": {
+  "cards": [
+   {
+    "id": "arc-b70",
+    "name": "Arc Pro B70 32 GB",
+    "backend": "sycl"
+   },
+   {
+    "id": "radeon-ai-pro-r9700",
+    "name": "Radeon AI PRO R9700 32 GB",
+    "backend": "rocm"
+   }
+  ],
+  "charts": {
+   "gpt-oss 20B MXFP4": "gpt-oss 20B, MXFP4",
+   "Gemma 4 E4B Q4_K_M": "Gemma 4 E4B, Q4_K_M",
+   "Gemma 4 26B-A4B UD-Q4_K_M": "Gemma 4 26B-A4B, UD-Q4_K_M",
+   "Qwen3.6 35B-A3B UD-Q4_K_M": "Qwen3.6 35B-A3B, UD-Q4_K_M",
+   "Qwen3.5 9B Q4_K_M": "Qwen3.5 9B, Q4_K_M",
+   "Devstral Small 2 24B UD-Q4_K_XL": "Devstral Small 2 24B, UD-Q4_K_XL",
+   "Qwen3.6 27B UD-Q4_K_XL": "Qwen3.6 27B, UD-Q4_K_XL",
+   "Qwen3.8 27B Q4_K_M": "Qwen3.8 27B, Q4_K_M",
+   "Qwen2.5 Coder 32B Q4_K_M": "Qwen2.5 Coder 32B, Q4_K_M"
+  },
+  "series": [
+   {
+    "card": "arc-b70",
+    "backend": "sycl",
+    "class": "s-1"
+   },
+   {
+    "card": "radeon-ai-pro-r9700",
+    "backend": "rocm",
+    "class": "s-3"
+   },
+   {
+    "card": "radeon-ai-pro-r9700",
+    "backend": "vulkan",
+    "class": "s-2"
+   }
   ]
  },
  "server": {
@@ -111,7 +157,7 @@
  "setup": [
   [
    "Processor",
-   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on powersave"
+   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance for the common protocol, powersave for llama-server"
   ],
   [
    "Memory",
@@ -119,19 +165,23 @@
   ],
   [
    "System",
-   "Debian 13, kernel 7.3.8, Mesa 26.1.6, Intel Compute Runtime 26.44"
+   "Debian 13, kernel 7.3.8, Mesa 26.1.6, Intel Compute Runtime 26.44, ROCm 10.2"
   ],
   [
    "llama.cpp",
-   "b13665 (868803eb5)"
+   "b13704 (0fd7adf8e) for llama-bench; b13665 (868803eb5) for llama-server and as the control version"
   ],
   [
    "Build",
-   "GCC 14.2 for Vulkan; oneAPI 2026.2 for SYCL"
+   "GCC 14.2 for ROCm and Vulkan; oneAPI 2026.2 for SYCL"
   ],
   [
    "Arc Pro B70",
    "ASUS (subsystem 1043:8020), PCIe 5.0 x16, limit of 312 W"
+  ],
+  [
+   "Radeon AI PRO R9700",
+   "Gigabyte Radeon AI PRO R9700 AI TOP 32G (GV-R9700AI TOP-32GD, revision 1.1), Samsung GDDR6, PCIe 5.0 x16, limit of 300 W, BIOS 113-R9700AT-F40"
   ],
   [
    "Mistral 5 Nano",
@@ -162,33 +212,37 @@
   {
    "title": "1. Build llama.cpp",
    "lines": [
-    "git clone https://github.com/ggml-org/llama.cpp /home/llm/llama.cpp && cd /home/llm/llama.cpp",
-    "git checkout b13665",
-    "cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_VULKAN=ON",
-    "cmake --build build -j --target llama-server",
-    "# SYCL, after loading the oneAPI environment:",
-    "cmake -B build-sycl -DCMAKE_BUILD_TYPE=Release -DGGML_SYCL=ON -DGGML_SYCL_F16=ON -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx",
-    "cmake --build build-sycl -j --target llama-server"
+    "git clone https://github.com/ggml-org/llama.cpp /home/llm/llama.cpp",
+    "git clone https://github.com/togorot42/bench-llm-local && cd bench-llm-local",
+    "protocol/build.sh b13704   # CUDA, ROCm, Vulkan and SYCL, in /home/llm/llama.cpp-b13704",
+    "# llama-server and the control version: b13665, built the same way in /home/llm/llama.cpp"
    ]
   },
   {
    "title": "2. Download the models",
    "lines": [
-    "cd bench-llm-local",
     "./download.py --list                                  # models and sizes",
     "./download.py /home/llm/models \"mistral 5\" \"qwen4 35b\"   # some of them, checksums verified",
     "./download.py /home/llm/models --all"
    ]
   },
   {
-   "title": "3. Measure",
+   "title": "3. Common protocol",
    "lines": [
+    "protocol/measure.sh --dry-run     # shows what would run on the card found",
+    "sudo protocol/measure.sh"
+   ]
+  },
+  {
+   "title": "4. Long measurements and llama-server",
+   "lines": [
+    "sudo protocol/extended.py --hours 8.5",
     "sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe         # Qwen4 and Mistral 5 Nano",
     "sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models"
    ]
   },
   {
-   "title": "4. Quality",
+   "title": "5. Quality",
    "lines": [
     "# in /home/llm/quality, with the files of quality/; Docker runs the code produced by the model",
     "python3 -m venv v && v/bin/pip install inspect_ai==0.3.298 'inspect_evals[bfcl]==0.30.0' openai==3.76.1",
@@ -200,7 +254,7 @@
    ]
   },
   {
-   "title": "5. Rebuild this page and the charts",
+   "title": "6. Rebuild this page and the charts",
    "lines": [
     "# after adding the result files to campaign.json",
     "python3 site/build.py && python3 site/charts.py"

@@ -40,6 +40,11 @@ def num(x, dec=0):
     return f"{x:,.{dec}f}".replace("-", "\u2212")
 
 
+def percent(x, dec=0):
+    x = round(x, dec) or 0  # neither "+0%" nor "-0%"
+    return ("+" if x > 0 else "") + num(x, dec) + "%"
+
+
 def points(x):
     return ("+" if x > 0 else "") + num(x, 1)
 
@@ -140,6 +145,52 @@ def two_backends(q):
                       num(p["sycl"]), num(p["vulkan"]), num(int(m["sycl"]["vram_mib_at_max"])), num(m["sycl"]["run_ctx"])] for name, m, p in lines]) + "</div>")
 
 
+def read_protocol(card):
+    """First pass of the common protocol: {(backend, control): {model: {test: measurement}}}."""
+    res = {}
+    for f in sorted((RESULTS / card).glob("card-*.jsonl")):
+        for d in read_lines(f):
+            if d["ok"] and d["pass"] == 1:
+                res.setdefault((d["backend"], d["control"]), {}).setdefault(d["model"], {})[d["test"]] = d
+    return res
+
+
+def protocol(q):
+    """Every card in the same machine: charts with the selected backends, then one table per card."""
+    results = {c["id"]: read_protocol(c["id"]) for c in q["cards"]}
+    names = {c["id"]: c["name"] for c in q["cards"]}
+    series = [((x["card"], x["backend"]), f"{names[x['card']]}, {BACKENDS[x['backend']]}", x["class"]) for x in q["series"]]
+    out = []
+    for i, (test, title) in enumerate((("tg128", "Tokens generated per second, empty context"), ("tg128@16k", "Tokens generated per second, 16,384 tokens already in context"),
+                                       ("pp4096", "Prompt tokens per second, prompt of 4,096 tokens"))):
+        groups = []
+        for model, name in q["charts"].items():
+            vals = {}
+            for key, _, _ in series:
+                d = results[key[0]].get((key[1], False), {}).get(model, {}).get(test)
+                if d:
+                    vals[key] = (d["mean"], [[f"± {num(d['stdev'], 1)}", "standard deviation, three measurements"], [f"{num(d['watts'])} W", "card power"],
+                                             [f"{num(d['mean'] / d['watts'], 2 if d['mean'] < 1000 else 0)} tok/J", "efficiency"]])
+            if vals:
+                groups.append((name, vals))
+        out.append(heading(title, i > 0) + bars(groups, series, "tok/s"))
+    tests = ("pp512", "tg128", "pp4096", "tg128@16k")
+    for c in q["cards"]:
+        m = results[c["id"]]
+        lines = [[model, BACKENDS[backend], *(num(t[x]["mean"], 1 if x.startswith("tg") else 0) if x in t else "—" for x in tests), num(t["tg128"]["watts"]) if "tg128" in t else "—"]
+                 for model in m.get((c["backend"], False), {}) for backend in (c["backend"], "vulkan") if (t := m.get((backend, False), {}).get(model))]
+        out.append(fold(f"{c['name']}: every measurement, llama.cpp b13704", table(["Model", "Backend", "Prompt 512", "Generation", "Prompt 4,096", "Generation at 16,384", "Card (W)"], lines, 2)))
+    lines = []
+    for c in q["cards"]:
+        m = results[c["id"]]
+        for backend in (c["backend"], "vulkan"):
+            for model, t in m.get((backend, True), {}).items():
+                r = m[(backend, False)][model]
+                lines.append([f"{c['name']}, {BACKENDS[backend]}", model, *(percent((r[x]["mean"] / t[x]["mean"] - 1) * 100) if x in t and x in r else "—" for x in tests)])
+    out.append(fold("What the llama.cpp version changes: b13704 against b13665", table(["Card", "Model", "Prompt 512", "Generation", "Prompt 4,096", "Generation at 16,384"], lines, 2)))
+    return "".join(out)
+
+
 def server(q):
     """llama-server with everyday settings, one backend next to the other."""
     results = {c["id"]: read_server(c["files"]) for c in q["cards"]}
@@ -174,6 +225,7 @@ def models_table():
 def bodies(c):
     """Content of every section, by identifier."""
     return {
+        "protocol": protocol(c["protocol"]),
         "server": server(c["server"]),
         "b70-others": two_backends(c["b70"]["others"]),
         "quality": quality(c["quality"]),

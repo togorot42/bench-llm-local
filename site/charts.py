@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-from build import read_server
+from build import read_protocol, read_server
 
 HERE = Path(__file__).resolve().parent
 STYLE = """
@@ -46,6 +46,13 @@ def chart(name, title, series, lines, unit="", top=None):
 def main():
     c = json.loads((HERE / "campaign.json").read_text(encoding="utf-8"))
     (HERE.parent / "charts").mkdir(exist_ok=True)
+
+    q = c["protocol"]
+    results = [read_protocol(x["card"])[x["backend"], False] for x in q["series"]]
+    legends = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan")]
+    short = {key: name.split(",")[0].replace("Small 2 ", "") for key, name in q["charts"].items()}
+    for name, test, title in (("protocol-generation", "tg128", "Tokens generated per second"), ("protocol-prompt", "pp4096", "Prompt tokens per second, prompt of 4,096")):
+        chart(name, title, legends, [(label, [m[key][test]["mean"] for m in results]) for key, label in short.items()])
 
     q = c["b70"]["others"]
     d = read_server([q["file"]])

@@ -9,7 +9,7 @@ it accepts another version and runs the four control models only: the difference
 on each card, instead of being credited to the card. The version number is in the file name and in every result, the
 build options are in env-*.json.
 Models: those marked for the protocol in ../models.json (../download.py fetches them).
-Each test runs alone, in two passes, the second one in reverse order: three repetitions per pass, six in all.
+Each test runs alone and is repeated three times. --passes 2 runs the whole series again in reverse order, to spot a drift.
 The script refuses to measure if the machine is not idle, switches the processor to performance mode and restores its
 setting afterwards, checks the checksum of the models and reads the power of the card ten times per second.
 Results: one JSON line per test and per pass, plus an env-*.json file that describes the machine.
@@ -72,7 +72,7 @@ class Power(threading.Thread):
             return
         before = None
         while self.hwmon:
-            t, uj, uw = time.time(), read(self.hwmon / "energy1_input"), read(self.hwmon / "power1_average")
+            t, uj, uw = time.time(), read(self.hwmon / "energy1_input"), read(self.hwmon / "power1_average") or read(self.hwmon / "power1_input")
             temp = max((int(v) for v in (read(f) for f in self.hwmon.glob("temp*_input")) if v.isdigit()), default=0) / 1000
             if uj.isdigit():
                 if before and int(uj) >= before[1]:
@@ -109,12 +109,13 @@ def environment(a):
              if read(p / "current_link_width")]
     return {
         "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "card": a.card, "backend": a.backend, "device": a.device,
-        "pci": cmd("lspci", "-nn", "-s", a.pci), "pcie_links": links, "kernel": os.uname().release,
+        "pci": cmd("lspci", "-nn", "-s", a.pci), "vendor": next(iter(re.findall(r"Subsystem: (.+)", cmd("lspci", "-nnv", "-s", a.pci))), ""),
+        "vbios": read(d / "vbios_version"), "memory_vendor": read(d / "mem_info_vram_vendor"), "pcie_links": links, "kernel": os.uname().release,
         "cpu": next((li.split(":")[1].strip() for li in read("/proc/cpuinfo").split("\n") if li.startswith("model name")), ""),
         "memory": re.findall(r"^\s(?:Size|Part Number|Configured Memory Speed): (?!No Module|Unknown)(.+)$", cmd("dmidecode", "-t", "memory"), re.MULTILINE),
         "rebar": re.findall(r"BAR \d: current size: \S+", cmd("lspci", "-vv", "-s", a.pci)),
         "drivers": cmd("dpkg-query", "-W", "-f", "${Package} ${Version}\n", "mesa-vulkan-drivers", "intel-opencl-icd", "libze-intel-gpu1", "libze1",
-                       "rocm-core", "nvidia-driver").split("\n"),
+                       "firmware-amd-graphics", "amdrocm-core10.2-gfx1201", "nvidia-driver").split("\n"),
         "nvidia": cmd("nvidia-smi", "-i", a.pci, "--query-gpu=name,driver_version,vbios_version,ecc.mode.current,power.limit", "--format=csv,noheader")
         if read(d / "vendor") == "0x10de" else "",
         "limit_w": [int(read(f)) / 1e6 for f in d.glob("hwmon/hwmon*/power1_cap") if read(f).isdigit()],
@@ -146,12 +147,15 @@ def checksum(f):
     return h.hexdigest()
 
 
-def measure(a, power, model, file, name, options, run):
+def measure(a, power, model, file, name, options, run, timeout=1800):
     c = [*shlex.split(a.bin), "-m", str(file), "-ngl", "99", "-r", str(a.repetitions), "-o", "json", *shlex.split(options)]
     if a.device:
         c += ["-dev", a.device]
     start = time.time()
-    r = subprocess.run(c, capture_output=True, text=True, check=False)
+    try:
+        r = subprocess.run(c, capture_output=True, text=True, check=False, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        r = subprocess.CompletedProcess(c, 1, "", f"error: timeout of {timeout} s exceeded")
     end = time.time()
     base = {"card": a.card, "backend": a.backend, "llama_cpp": f"b{a.llama['build']}", "control": a.control, "model": model["name"], "file": model["file"], "repo": model["repo"], "revision": model["revision"],
             "test": name, "pass": run,
@@ -163,7 +167,11 @@ def measure(a, power, model, file, name, options, run):
         return {**base, "ok": False, "error": " / ".join(errors[-2:])[:300] or f"code {r.returncode}"}
     useful = sum(d["samples_ns"]) / 1e9  # the repetitions are at the end of the process, just before it closes
     batch = power.between(max(start, end - 0.5 - useful), end - 0.5)
-    w = statistics.median(x[1] for x in batch) if len(batch) >= 5 else None
+    if name.startswith("pp"):  # prompt processing: too short to be located from the end; window of the same length, the busiest of the process
+        every = power.between(start, end)
+        batch = max(([y for y in every if x[0] <= y[0] <= x[0] + max(useful, 0.3)] for x in every if x[0] <= end - max(useful, 0.3)),
+                    key=lambda f: statistics.mean(y[1] for y in f), default=[])
+    w = statistics.median(x[1] for x in batch) if len(batch) >= 3 else None
     return {**base, "ok": True, "ts": d["samples_ts"], "mean": d["avg_ts"], "stdev": d["stddev_ts"], "watts": w,
             "temp_max": max((x[2] for x in batch), default=None), "duration_s": useful, "build": d["build_number"], "commit": d["build_commit"],
             "gpu_info": d["gpu_info"], "backends": d["backends"], "n_ubatch": d["n_ubatch"], "type": d["model_type"], "size": d["model_size"]}
@@ -176,7 +184,7 @@ def main():
     p.add_argument("--device")
     p.add_argument("--control", action="store_true", help="another llama.cpp version, control models only")
     p.add_argument("--repetitions", type=int, default=3)
-    p.add_argument("--passes", type=int, default=2)
+    p.add_argument("--passes", type=int, default=1)
     p.add_argument("--only", help="regular expression on the model name")
     a = p.parse_args()
     if os.geteuid() != 0:

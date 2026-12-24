@@ -1,7 +1,7 @@
 # Eleven other models on the Arc Pro B70, December 24, 2026
 
-Same machine as for [Qwen4 and Mistral](arc-pro-b70.md), `llama-server` b13665, 26 measurements without a failure. All the models fit
-entirely in the 32 GB of the card. Data: `protocol/results/arc-b70/extended/server-others/`, commands: [`lists/server-others.txt`](../lists/server-others.txt).
+Same machine as the [common protocol](protocol.md), `llama-server` b13665, 26 measurements without a failure. All the models fit entirely in
+the 32 GB of the card. Data: `protocol/results/arc-b70/extended/server-others/`, commands: [`lists/server-others.txt`](../lists/server-others.txt).
 
 Speeds in tok/s. Power: median of the card while it generates the short answers.
 

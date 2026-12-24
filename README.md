@@ -1,9 +1,27 @@
-# Local LLM benchmark: Arc Pro B70
+# Local LLM benchmark: Arc Pro B70 and Radeon AI PRO R9700
 
-How fast open language models run with llama.cpp on a 32 GB Arc Pro B70, with SYCL and Vulkan: Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B with
-a context of 131,072 tokens, then eleven other models. One part also checks what Mistral loses in quality when going from Q4 to IQ3.
+How fast open language models run with llama.cpp, card by card, **all in the same machine**: a Ryzen 9 9950X3D with 64 GB of DDR5.
+Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B are measured separately, with a context of
+131,072 tokens. One part also checks what Mistral loses in quality when going from Q4 to IQ3.
 
 **[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: every chart, every table and the commands.
+
+## Common protocol: Arc Pro B70 against Radeon AI PRO R9700
+
+<p>
+<img width="49%" src="charts/protocol-generation.svg" alt="Tokens generated per second: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, nine models">
+<img width="49%" src="charts/protocol-prompt.svg" alt="Prompt tokens per second, prompt of 4,096 tokens: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, nine models">
+</p>
+
+Two 32 GB cards, same machine, same files, same llama.cpp version.
+
+- **The R9700 generates 4 to 31% faster than the B70**, and 13 to 56% faster with 16,384 tokens in context, each card with its best backend.
+- **With a prompt of 4,096 tokens, it all depends on the model**: the R9700 is 1.4 to 2 times faster on the 20 to 35B MoE models, the B70 is
+  ahead on almost all the dense ones.
+- **On the R9700, try Vulkan**: it generates 20 to 43% faster than ROCm on those MoE models. ROCm usually processes prompts faster.
+- **On the B70, prefer SYCL**: prompt processing with Vulkan even lost 5 to 64% between llama.cpp b13665 and b13704.
+
+Details: [common protocol](reports/protocol.md).
 
 ## Arc Pro B70: Qwen4 and Mistral 5 Nano
 
@@ -43,7 +61,8 @@ Details: [quality](reports/quality.md).
 
 | Files | Content |
 |---|---|
-| `protocol/results/arc-b70/extended/server-*/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs, the versions and one sensor reading per second |
+| `protocol/results/` | Common protocol, card by card: every measurement (`card-*.jsonl`), the environment and one sensor reading per second |
+| `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs and the versions |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
 | `models.json` | Hugging Face repository, revision, size and SHA-256 checksum of every model |
@@ -54,7 +73,6 @@ translation. The text of the answers is not included.
 ## Models
 
 Each link opens the exact file, at the measured revision: its SHA-256 checksum is that of the file used here.
-Llama 2, Ornith, Qwen3.6 27B MTP, Qwen3.6 35B and Qwen3.8 27B Unsloth are not measured yet: they will be used by the common protocol.
 
 | Model | Quantization | Hugging Face repository | Files, at the measured revision | Size |
 |---|---|---|---|---:|
@@ -83,26 +101,33 @@ Llama 2, Ornith, Qwen3.6 27B MTP, Qwen3.6 35B and Qwen3.8 27B Unsloth are not me
 ## Reproduce the measurements
 
 ```bash
-./download.py /home/llm/models "mistral 5" "qwen4 35b"   # models, checksums verified
-sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe         # Qwen4 and Mistral
-sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models
+git clone https://github.com/ggml-org/llama.cpp /home/llm/llama.cpp
+protocol/build.sh b13704                                 # CUDA, ROCm, Vulkan and SYCL
+./download.py /home/llm/models "mistral 5" "qwen4 35b"   # some models, or --all; checksums verified
+sudo protocol/measure.sh                                 # common protocol, on the card found
+sudo protocol/extended.py --hours 8.5                    # long measurements
+sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe   # llama-server, Qwen4 and Mistral
 python3 site/build.py && python3 site/charts.py          # rebuilds the page and the charts
 ```
 
-Change the paths in the lists first. `bench-spec.sh` stops llama-swap if it is running, as well as the containers named in `CONTAINERS`,
-then restarts them. Building llama.cpp and running the quality test: see the end of the page.
+The scripts expect the models in `/home/llm/models` and llama.cpp in `/home/llm/llama.cpp`: change the paths in the lists first if yours
+differ. `bench-spec.sh` stops llama-swap if it is running, as well as the containers named in `CONTAINERS`, then restarts them. The commands
+of the quality test are at the end of the page.
 
-## Next: a common protocol
+## The common protocol
 
-Every card will go into the same machine, with [`protocol/bench-card.py`](protocol/bench-card.py):
+Every card goes into the same machine. [`protocol/measure.sh`](protocol/measure.sh) recognizes the card and runs
+[`protocol/bench-card.py`](protocol/bench-card.py) with each backend:
 
 - **The same llama.cpp version for every card**, set in [`protocol/version.json`](protocol/version.json): b13704, from December 24, 2026,
   built with [`protocol/build.sh`](protocol/build.sh). The script refuses any other. Four control models are also measured with a second
   version, so that a gain due to llama.cpp is not mistaken for a gain of the card. Version, build options and source changes are saved with
   the results.
-- **Six measurements per test**, in two passes of opposite order, with their spread and the power drawn by the card.
+- **Three measurements per test**, with their spread and the power drawn by the card.
 - **The `llama-2-7b.Q4_0` test of the public llama.cpp tables** ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
+- **At least eight more hours of measurements** with [`protocol/extended.py`](protocol/extended.py): power limit, long context,
+  concurrent requests, quantizations, one hour of endurance.
 
 ## Hardware vendors: have a card measured
 
@@ -112,7 +137,8 @@ the others. Results are published as measured, with the raw data, and loans and 
 
 ## Limits
 
-- Each series ran only once.
+- Each series ran only once; in the common protocol, each test is three measurements.
+- Power comes from the sensor of each card, not from a measurement at the wall.
 - These figures hold for these versions of llama.cpp and of the drivers. Support for the Arc cards changes quickly.
 
 ## Credits
