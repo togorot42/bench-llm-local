@@ -174,10 +174,10 @@
    ]
   },
   {
-   "title": "5. Rebuild this page",
+   "title": "5. Rebuild this page and the charts",
    "lines": [
     "# after adding the result files to campaign.json",
-    "python3 site/build.py"
+    "python3 site/build.py && python3 site/charts.py"
    ]
   }
  ]

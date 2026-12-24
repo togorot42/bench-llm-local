@@ -7,6 +7,11 @@ tokens. One part also checks what Mistral loses in quality when going from Q4 to
 
 ## Arc Pro B70: Qwen4 and Mistral 5 Nano
 
+<p>
+<img width="49%" src="charts/b70-moe-generation.svg" alt="Tokens generated per second on the Arc Pro B70, with SYCL and Vulkan: Qwen4 and Mistral 5 Nano, four models">
+<img width="49%" src="charts/b70-moe-prompt.svg" alt="Prompt tokens per second on the Arc Pro B70, with SYCL and Vulkan: Qwen4 and Mistral 5 Nano, four models">
+</p>
+
 - **SYCL processes the long prompt 1.6 to 2.5 times faster than Vulkan** and generates 1.6 to 2.4 times faster on three of the four models. On
   uncensored Qwen4, Vulkan generates 5% faster.
 - **The expert cache slows the B70 down with SYCL**, by 13 to 30%.
@@ -14,6 +19,8 @@ tokens. One part also checks what Mistral loses in quality when going from Q4 to
 Details: [Arc Pro B70](reports/arc-pro-b70.md).
 
 ## Quality: IQ3 against Q4
+
+<img width="49%" src="charts/quality.svg" alt="Questions passed by Mistral 5 Nano in Q4 and IQ3: code, reasoning, tool calls">
 
 No measurable loss in IQ3 on code, reasoning and tool calls. The lead of IQ3 in reasoning may be down to chance: a single pass, at
 temperature 1. The answers depend on the model file, not on the speed of the machine: this test ran on another computer.
@@ -35,7 +42,7 @@ translation. The text of the answers is not included.
 
 ```bash
 sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe   # Qwen4 and Mistral
-python3 site/build.py                                                      # rebuilds the page
+python3 site/build.py && python3 site/charts.py                              # rebuilds the page and the charts
 ```
 
 Change the paths in the lists first. `bench-spec.sh` stops llama-swap if it is running, as well as the containers named in `CONTAINERS`,

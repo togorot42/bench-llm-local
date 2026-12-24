@@ -77,8 +77,8 @@ M=/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD
 sudo ./quality.sh nano-q4 $M-Q4_K_XL-00001-of-00002.gguf 400 250 500
 sudo MARGIN=2560 ./quality.sh nano-iq3 $M-IQ3_XXS.gguf 400 250 500
 v/bin/python export.py logs nano-q4 nano-iq3 &gt; results.json
-python3 compare.py results.json nano-q4 nano-iq3</code></pre><h3>5. Rebuild this page</h3><pre><code># after adding the result files to campaign.json
-python3 site/build.py</code></pre></div></section></main>
+python3 compare.py results.json nano-q4 nano-iq3</code></pre><h3>5. Rebuild this page and the charts</h3><pre><code># after adding the result files to campaign.json
+python3 site/build.py &amp;&amp; python3 site/charts.py</code></pre></div></section></main>
 <footer>The quality tests follow the method of <a href="https://github.com/yrougy/llm-quant-bench">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href="https://github.com/togorot42/bench-llm-local/blob/main/LICENSE">MIT + NO CLAUDE License (MITNC-1.0)</a>.</footer>
 <div id="tip" role="status"></div>
 <script>
