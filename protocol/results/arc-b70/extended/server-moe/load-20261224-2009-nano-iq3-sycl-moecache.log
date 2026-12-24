@@ -1,0 +1,19 @@
+0.00.001.184 I srv  llama_server: initializing ...
+0.00.121.699 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.122.352 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.124.186 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.01.033.449 I common_moe_cache_fit: MoE cache arguments, 35520 MiB of experts in the CPU:
+0.01.033.453 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 40132 MiB, the devices have 32571 MiB free)
+0.01.033.454 I common_moe_cache_fit:   --ubatch-size          : 2048 (2549 MiB of compute buffers on the devices)
+0.01.033.454 I common_moe_cache_fit:   --load-mode            : auto (pinned host experts only help the CUDA backend)
+0.01.033.454 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.01.033.454 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.01.033.454 I common_moe_cache_fit:   --moe-cache-mib        : 24773 (32571 free - 3415 model - 736 context - 2549 compute - 1024 margin - 72, at most the 36048 MiB of host weights)
+0.01.033.458 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 24773 --moe-cache-cpu-share 0.00 -lm auto -t 16 -tb 16 -ub 2048
+0.01.400.297 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.04.763.458 I cmn          init: llama threadpool init, n_threads = 16
+0.06.709.509 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.06.709.521 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.06.712.015 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.06.712.051 I srv  server_run_i: model loaded
+0.06.712.194 I srv  server_on_li: listening on http://localhost:18124

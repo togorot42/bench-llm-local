@@ -1,0 +1,19 @@
+0.00.001.085 I srv  llama_server: initializing ...
+0.00.193.599 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.194.305 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.196.344 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf'
+0.01.112.650 I common_moe_cache_fit: MoE cache arguments, 45696 MiB of experts in the CPU:
+0.01.112.655 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 51272 MiB, the devices have 32571 MiB free)
+0.01.112.655 I common_moe_cache_fit:   --ubatch-size          : 2048 (2272 MiB of compute buffers on the devices)
+0.01.112.655 I common_moe_cache_fit:   --load-mode            : auto (pinned host experts only help the CUDA backend)
+0.01.112.656 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.01.112.656 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.01.112.656 I common_moe_cache_fit:   --moe-cache-mib        : 24087 (32571 free - 4379 model - 736 context - 2272 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.01.112.658 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 24087 --moe-cache-cpu-share 0.00 -lm auto -t 16 -tb 16 -ub 2048
+0.01.479.802 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.14.260.023 I cmn          init: llama threadpool init, n_threads = 16
+0.17.394.230 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.17.394.500 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.17.407.959 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.17.408.120 I srv  server_run_i: model loaded
+0.17.408.942 I srv  server_on_li: listening on http://localhost:18124
