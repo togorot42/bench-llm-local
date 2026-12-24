@@ -1,0 +1,19 @@
+0.00.001.201 I srv  llama_server: initializing ...
+0.00.019.117 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.020.318 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.023.492 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf'
+0.01.205.152 I common_moe_cache_fit: MoE cache arguments, 45696 MiB of experts in the CPU:
+0.01.205.156 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 51264 MiB, the devices have 22271 MiB free)
+0.01.205.156 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (7104 MiB of compute buffers on the devices, the cache keeps 6913 MiB of experts in them during generation)
+0.01.205.156 I common_moe_cache_fit:   --load-mode            : dio (46512 MiB of host weights in pinned memory, 59149 MiB of RAM available)
+0.01.205.156 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.01.205.156 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.01.205.156 I common_moe_cache_fit:   --moe-cache-mib        : 8954 (22271 free - 4379 model - 736 context - 7104 compute - 1024 margin - 72, at most the 46512 MiB of host weights)
+0.01.205.159 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 8954 --moe-cache-cpu-share 0.00 -lm dio -t 16 -tb 16 -ub 8192 -b 8192
+0.01.205.160 I common_moe_cache_fit: the cache holds 35% of the experts in the CPU: --moe-cache-cpu-share may be faster on this machine, scripts/moe-cache-tune.py measures it (see docs/moe-cache.md)
+0.20.724.066 I cmn          init: llama threadpool init, n_threads = 16
+0.20.995.371 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.20.995.382 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.20.999.763 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.20.999.817 I srv  server_run_i: model loaded
+0.21.000.032 I srv  server_on_li: listening on http://localhost:18124

@@ -1,0 +1,27 @@
+0.00.000.876 I srv  llama_server: initializing ...
+0.00.017.428 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.018.127 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.021.062 I srv    load_model: loading model '/home/llm/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf'
+0.00.784.572 I common_moe_cache_fit: MoE cache arguments, 18600 MiB of experts in the CPU:
+0.00.784.575 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 22847 MiB, the devices have 23798 MiB free)
+0.00.784.575 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192 (2846 MiB of compute buffers on the devices, the cache keeps 1494 MiB of experts in them during generation)
+0.00.784.575 I common_moe_cache_fit:   --load-mode            : none (18872 MiB of host weights in pinned memory, 61687 MiB of RAM available)
+0.00.784.575 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.00.784.575 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.00.784.576 I common_moe_cache_fit:   --moe-cache-mib        : 14936 (23798 free - 2028 model - 1768 context - 2846 compute - 2146 margin - 72, at most the 18872 MiB of host weights)
+0.00.784.578 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 14936 --moe-cache-cpu-share 0.00 -lm none -t 16 -tb 16 -ub 8192 -b 8192
+0.08.635.684 W resolve_fused_ops: layer 1 is assigned to device CUDA0 but direct depthwise conv is assigned to device CPU (usually due to missing support)
+0.08.635.687 W resolve_fused_ops: direct depthwise conv not supported, set to disabled
+0.08.777.731 I cmn          init: llama threadpool init, n_threads = 16
+0.08.871.016 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.08.871.019 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.08.871.019 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.08.871.020 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.08.871.020 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.08.998.036 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen4-35b-a3b/mmproj-F16.gguf'
+0.09.031.224 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.09.031.233 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.09.033.291 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.09.033.343 I srv  server_run_i: model loaded
+0.09.033.507 I srv  server_on_li: listening on http://localhost:18124

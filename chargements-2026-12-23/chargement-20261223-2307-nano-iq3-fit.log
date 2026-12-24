@@ -1,0 +1,11 @@
+0.00.000.753 I srv  llama_server: initializing ...
+0.00.020.306 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.021.008 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.023.261 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.02.450.308 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.04.198.823 I cmn          init: llama threadpool init, n_threads = 16
+0.04.322.224 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.04.322.237 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.04.324.940 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.04.324.971 I srv  server_run_i: model loaded
+0.04.325.176 I srv  server_on_li: listening on http://localhost:18124

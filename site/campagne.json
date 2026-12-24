@@ -1,0 +1,349 @@
+{
+ "titre": "Mistral 5 Nano et Qwen4 sur RTX 4090 et Arc Pro B70",
+ "chapeau": "Ces modèles dépassent les 24 Go de la RTX 4090 : une partie de leurs experts reste en RAM. Ces mesures comparent la répartition standard de llama.cpp à son cache d'experts, puis une Arc Pro B70 de 32 Go à la 4090. Une dernière partie vérifie ce que Mistral perd quand on passe de Q4 à IQ3.",
+ "date": "23 et 24 décembre 2026",
+ "materiel": "RTX 4090 24 Go (Core i9-14900K) et Arc Pro B70 32 Go (Ryzen 9 9950X3D)",
+ "series": [
+  {
+   "id": "ecc",
+   "libelle": "Avec ECC",
+   "fichier": "../results-2026-12-23-spec-20261223-2307.jsonl"
+  },
+  {
+   "id": "sans-ecc",
+   "libelle": "Sans ECC",
+   "fichier": "../results-2026-12-23-spec-20261223-2342.jsonl"
+  }
+ ],
+ "reference": "sans-ecc",
+ "comparaison": "ecc",
+ "modeles": [
+  {
+   "nom": "Qwen4 35B-A3B non censuré, Q4_K_M",
+   "configs": {
+    "prod": "qwen4-uncensored-prod",
+    "standard": "qwen4-uncensored-fit-b13554",
+    "cache": "qwen4-uncensored-moecache"
+   }
+  },
+  {
+   "nom": "Qwen4 35B-A3B, UD-Q4_K_M",
+   "configs": {
+    "prod": "qwen4-prod",
+    "standard": "qwen4-fit-b13554",
+    "cache": "qwen4-moecache"
+   }
+  },
+  {
+   "nom": "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS",
+   "configs": {
+    "standard": "nano-iq3-fit",
+    "cache": "nano-iq3-moecache",
+    "cache-mtp": "nano-iq3-moecache-mtp3"
+   }
+  },
+  {
+   "nom": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL",
+   "configs": {
+    "standard": "nano-q4-fit",
+    "cache": "nano-q4-moecache",
+    "standard-mtp": "nano-q4-fit-mtp3",
+    "cache-mtp": "nano-q4-moecache-mtp3"
+   }
+  }
+ ],
+ "libelles": {
+  "qwen4-uncensored-prod": "Qwen4 non censuré, en service",
+  "qwen4-uncensored-fit-b13554": "Qwen4 non censuré, standard b13554",
+  "qwen4-uncensored-moecache": "Qwen4 non censuré, cache",
+  "qwen4-prod": "Qwen4, en service",
+  "qwen4-fit-b13554": "Qwen4, standard b13554",
+  "qwen4-moecache": "Qwen4, cache",
+  "nano-iq3-fit": "Mistral IQ3, standard",
+  "nano-iq3-moecache": "Mistral IQ3, cache",
+  "nano-iq3-moecache-mtp3": "Mistral IQ3, cache et MTP",
+  "nano-q4-fit": "Mistral Q4, standard",
+  "nano-q4-fit-mtp3": "Mistral Q4, standard et MTP",
+  "nano-q4-moecache": "Mistral Q4, cache",
+  "nano-q4-moecache-mtp3": "Mistral Q4, cache et MTP"
+ },
+ "tuiles": [
+  {
+   "type": "gain",
+   "libelle": "Cache d'experts, Mistral Q4",
+   "config": "nano-q4-moecache",
+   "base": "nano-q4-fit",
+   "note": "en génération"
+  },
+  {
+   "type": "gain",
+   "libelle": "Cache d'experts, Qwen4",
+   "config": "qwen4-moecache",
+   "base": "qwen4-fit-b13554",
+   "note": "en génération, à version égale"
+  },
+  {
+   "type": "ecc",
+   "libelle": "ECC coupé",
+   "note": "en génération, moyenne de neuf configurations"
+  }
+ ],
+ "textes": {
+  "generation": "Le cache rapporte environ 30 % sur Mistral 5 Nano, qui demande 39 à 50 Gio pour 24 Go de carte. Sur Qwen4, qui y tient presque en entier, il n'ajoute que 3 à 6 %. Contexte de 131 072 tokens, ECC coupé.",
+  "lecture": "Sur Mistral, le cache accélère beaucoup la lecture : +43 % en IQ3, +71 % en Q4. Sur Qwen4, il la ralentit de 5 à 13 %. Pour un agent qui relit de longs prompts, la répartition standard y reste donc préférable.",
+  "origine": "Une version plus récente de llama.cpp suffit à gagner 7 à 8 %, sans changer un réglage ni consommer de RAM. Le cache n'ajoute ensuite que 3 à 6 %.",
+  "ecc": "L'ECC prend 1 536 Mio de VRAM et une partie de la bande passante. Le couper fait gagner 4 à 16 %, mais la carte ne corrige plus les erreurs de mémoire. Chaque série n'a été exécutée qu'une fois, et le redémarrage a aussi fait passer le noyau de 6.12.121 à 6.12.122.",
+  "mtp": "MTP propose des tokens d'avance, que le modèle accepte ou refuse. Ici, il en accepte moins de 40 % et la génération ralentit de 8 à 13 %. L'acceptation dépend du sujet : 47 % sur du code, 25 % sur une explication en français.",
+  "ram": "Le cache verrouille les experts en RAM, que les autres programmes ne peuvent plus utiliser. En répartition standard, les poids restent dans le cache disque : le système peut les libérer, ils comptent donc comme disponibles.",
+  "donnees": "Génération : trois questions posées deux fois, 512 tokens par réponse. Le minimum et le maximum montrent l'écart entre les questions. La VRAM est celle occupée au contexte de 131 072 tokens.",
+  "refaire": "Le script arrête llama-swap et les agents pendant la mesure, puis les relance. Compter 25 minutes pour les treize configurations.",
+  "historique": "Mesures de début décembre, avec d'autres versions de llama.cpp, un contexte plus court et la carte en PCIe x8. Elles ne se comparent pas directement à celles du dessus.",
+  "qualite": "Mistral 5 Nano ne perd rien de mesurable en IQ3, qui génère 9 % plus vite que Q4 avec le cache et laisse 11 Gio de RAM en plus. Son avance en raisonnement peut venir du hasard : une seule passe, à température 1. La marge est à 95 %, calculée sur les mêmes questions pour les deux versions.",
+  "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM."
+ },
+ "fiche": [
+  [
+   "Carte",
+   "RTX 4090 24 Go, PCIe 4.0 x16, limite de 500 W, pilote 550.163.01"
+  ],
+  [
+   "Processeur",
+   "Core i9-14900K, 16 threads sur les cœurs performants (CPU 0 à 15), gouverneur powersave"
+  ],
+  [
+   "Mémoire",
+   "2 × 32 Go Corsair CMK64GX5M2B6600C32, DDR5 à 6 600 MT/s, double canal"
+  ],
+  [
+   "Système",
+   "Debian 13, noyau 6.12.121 (avec ECC) puis 6.12.122 (sans ECC)"
+  ],
+  [
+   "llama.cpp",
+   "b13554 (765f2807b) ; b13005 (0a069810e) pour les configurations « en service »"
+  ],
+  [
+   "Compilation",
+   "GCC 14.2, CUDA 12.4"
+  ],
+  [
+   "Mistral 5 Nano",
+   "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF, révision 230bd63684ec5070de38c6feecec8ce2767de429"
+  ],
+  [
+   "Qwen4",
+   "unsloth/Qwen4-35B-A3B-GGUF, révision d49b0dd682459a960efb39c685a03179c0d7d146 (fichier remplacé depuis)"
+  ],
+  [
+   "Qwen4 non censuré",
+   "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF, révision 81a0b3d826fcfb27cdc3a04ee91df94218a451d7"
+  ],
+  [
+   "Arc Pro B70",
+   "32 Go, PCIe 5.0 x16, limite de 312 W ; Ryzen 9 9950X3D, 2 × 32 Go de DDR5 à 5 600 MT/s ; Debian 13, noyau 7.3.8, Mesa 26.1.6, Intel Compute Runtime 26.44"
+  ],
+  [
+   "llama.cpp sur la B70",
+   "b13665 (868803eb5), compilé avec oneAPI 2026.2 pour SYCL. Témoin en b13554, la version de la 4090 : mêmes vitesses de génération à 1 % près"
+  ],
+  [
+   "Échantillonnage",
+   "Mistral : température 1,0, min-p 0,005. Qwen4 : température 0,6, top-p 0,95, top-k 20"
+  ],
+  [
+   "Réglages communs",
+   "Contexte 131 072, cache KV en q8_0, flash attention, une requête à la fois"
+  ],
+  [
+   "Qualité",
+   "inspect_evals 0.30.0, inspect_ai 0.3.298 ; 400 questions sur 1 140 (BigCodeBench), 250 sur 250 (MuSR, énigmes policières), 500 sur 4 981 (BFCL) ; graine 42, effort de raisonnement « low », 8 192 tokens au plus par réponse"
+  ]
+ ],
+ "refaire": [
+  {
+   "titre": "1. Compiler llama.cpp",
+   "lignes": [
+    "git clone https://github.com/ggml-org/llama.cpp llama.cpp-mistral && cd llama.cpp-mistral",
+    "git checkout b13554",
+    "# nvcc 12.4 ne compile pas immintrin.h avec GCC 14",
+    "sed -i 's/<immintrin.h>/<xmmintrin.h>/' ggml/src/ggml-cuda/internal-ops.cu",
+    "cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89",
+    "cmake --build build -j --target llama-server",
+    "# Arc Pro B70, après avoir chargé l'environnement oneAPI :",
+    "cmake -B build-sycl -DCMAKE_BUILD_TYPE=Release -DGGML_SYCL=ON -DGGML_SYCL_F16=ON -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx",
+    "cmake --build build-sycl -j --target llama-server"
+   ]
+  },
+  {
+   "titre": "2. Télécharger les modèles",
+   "lignes": [
+    "cd /home/llm/models && HF=https://huggingface.co",
+    "M=$HF/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/230bd63684ec5070de38c6feecec8ce2767de429",
+    "Q=$HF/unsloth/Qwen4-35B-A3B-GGUF/resolve/d49b0dd682459a960efb39c685a03179c0d7d146",
+    "U=$HF/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/resolve/81a0b3d826fcfb27cdc3a04ee91df94218a451d7",
+    "curl -fL --create-dirs --output-dir mistral5-nano --remote-name-all $M/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-0000{1,2}-of-00002.gguf $M/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf $M/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf",
+    "curl -fL --create-dirs --output-dir qwen4-35b-a3b --remote-name-all $Q/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-0000{1,2}-of-00002.gguf $Q/mmproj-F16.gguf",
+    "curl -fL --create-dirs --output-dir qwen4-35b-a3b-uncensored --remote-name-all $U/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+    "sha256sum -c /chemin/vers/modeles-2026-12-23.sha256"
+   ]
+  },
+  {
+   "titre": "3. Régler l'ECC, puis redémarrer",
+   "lignes": [
+    "sudo nvidia-smi -e 0   # 1 pour le réactiver"
+   ]
+  },
+  {
+   "titre": "4. Mesurer",
+   "lignes": [
+    "cd bench-llm-local",
+    "sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-23-sans-ecc.txt /home/llm/bench-results-spec",
+    "sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-24-arc-b70.txt /home/llm/bench-results-spec   # Arc Pro B70"
+   ]
+  },
+  {
+   "titre": "5. Régénérer cette page",
+   "lignes": [
+    "# après avoir ajouté le fichier .jsonl dans campagne.json",
+    "python3 site/build.py"
+   ]
+  },
+  {
+   "titre": "6. Mesurer la qualité",
+   "lignes": [
+    "# dans /home/llm/qualite, avec les fichiers de qualite/ ; Docker exécute le code produit",
+    "python3 -m venv v && v/bin/pip install inspect_ai==0.3.298 'inspect_evals[bfcl]==0.30.0' openai==3.76.1",
+    "M=/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD",
+    "sudo ./qualite.sh nano-q4 $M-Q4_K_XL-00001-of-00002.gguf 400 250 500",
+    "sudo MARGE=2560 ./qualite.sh nano-iq3 $M-IQ3_XXS.gguf 400 250 500",
+    "v/bin/python exporter.py journaux nano-q4 nano-iq3 > resultats.json",
+    "python3 comparer.py resultats.json nano-q4 nano-iq3"
+   ]
+  }
+ ],
+ "historique": [
+  {
+   "date": "4 déc.",
+   "fichier": "../results-2026-12-04-spec-20261204-2323.jsonl"
+  },
+  {
+   "date": "4 déc.",
+   "fichier": "../results-2026-12-04-spec-20261204-2333.jsonl"
+  },
+  {
+   "date": "5 déc.",
+   "fichier": "../results-2026-12-05-spec-20261205-1006.jsonl"
+  }
+ ],
+ "credits_html": "Structure inspirée de <a href=\"https://gguf-bench.com\">gguf-bench.com</a>, d'Yves Rougy. Les épreuves de qualité reprennent la méthode de son projet <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a>.",
+ "qualite": {
+  "titre": "Qualité : IQ3 contre Q4",
+  "fichier": "../results-2026-12-24-qualite.json",
+  "versions": [
+   [
+    "nano-q4",
+    "Q4"
+   ],
+   [
+    "nano-iq3",
+    "IQ3"
+   ]
+  ],
+  "epreuves": [
+   {
+    "id": "bigcodebench",
+    "nom": "Code",
+    "source": "BigCodeBench"
+   },
+   {
+    "id": "musr",
+    "nom": "Raisonnement",
+    "source": "MuSR"
+   },
+   {
+    "id": "bfcl",
+    "nom": "Appels d'outils",
+    "source": "BFCL"
+   }
+  ]
+ },
+ "cartes": {
+  "titre": "Arc Pro B70 contre RTX 4090",
+  "fichier": "../results-2026-12-24-arc-b70.jsonl",
+  "nom_reference": "RTX 4090 24 Go",
+  "moteurs": [
+   {
+    "id": "sycl",
+    "nom": "Arc Pro B70 32 Go, SYCL",
+    "classe": "s-1"
+   },
+   {
+    "id": "vulkan",
+    "nom": "Arc Pro B70 32 Go, Vulkan",
+    "classe": "s-2"
+   }
+  ],
+  "modeles": [
+   {
+    "nom": "Qwen4 35B-A3B non censuré, Q4_K_M",
+    "reference": "qwen4-uncensored-fit-b13554",
+    "configs": {
+     "sycl": "qwen4-uncensored-sycl-fit",
+     "vulkan": "qwen4-uncensored-vulkan-fit"
+    }
+   },
+   {
+    "nom": "Qwen4 35B-A3B, UD-Q4_K_M",
+    "reference": "qwen4-fit-b13554",
+    "configs": {
+     "sycl": "qwen4-sycl-fit",
+     "vulkan": "qwen4-vulkan-fit"
+    }
+   },
+   {
+    "nom": "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS",
+    "reference": "nano-iq3-fit",
+    "configs": {
+     "sycl": "nano-iq3-sycl-fit",
+     "vulkan": "nano-iq3-vulkan-fit"
+    }
+   },
+   {
+    "nom": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL",
+    "reference": "nano-q4-fit",
+    "configs": {
+     "sycl": "nano-q4-sycl-fit",
+     "vulkan": "nano-q4-vulkan-fit"
+    }
+   }
+  ],
+  "libelles": {
+   "qwen4-uncensored-vulkan-fit": "Qwen4 non censuré, Vulkan, standard",
+   "qwen4-uncensored-sycl-fit": "Qwen4 non censuré, SYCL, standard",
+   "qwen4-vulkan-fit": "Qwen4, Vulkan, standard",
+   "qwen4-sycl-fit": "Qwen4, SYCL, standard",
+   "nano-iq3-vulkan-fit": "Mistral IQ3, Vulkan, standard",
+   "nano-iq3-vulkan-moecache": "Mistral IQ3, Vulkan, cache",
+   "nano-iq3-sycl-fit": "Mistral IQ3, SYCL, standard",
+   "nano-iq3-sycl-moecache": "Mistral IQ3, SYCL, cache",
+   "nano-q4-vulkan-fit": "Mistral Q4, Vulkan, standard",
+   "nano-q4-vulkan-moecache": "Mistral Q4, Vulkan, cache",
+   "nano-q4-sycl-fit": "Mistral Q4, SYCL, standard",
+   "nano-q4-sycl-moecache": "Mistral Q4, SYCL, cache"
+  },
+  "equivalents": {
+   "qwen4-uncensored-vulkan-fit": "qwen4-uncensored-fit-b13554",
+   "qwen4-uncensored-sycl-fit": "qwen4-uncensored-fit-b13554",
+   "qwen4-vulkan-fit": "qwen4-fit-b13554",
+   "qwen4-sycl-fit": "qwen4-fit-b13554",
+   "nano-iq3-vulkan-fit": "nano-iq3-fit",
+   "nano-iq3-vulkan-moecache": "nano-iq3-moecache",
+   "nano-iq3-sycl-fit": "nano-iq3-fit",
+   "nano-iq3-sycl-moecache": "nano-iq3-moecache",
+   "nano-q4-vulkan-fit": "nano-q4-fit",
+   "nano-q4-vulkan-moecache": "nano-q4-moecache",
+   "nano-q4-sycl-fit": "nano-q4-fit",
+   "nano-q4-sycl-moecache": "nano-q4-moecache"
+  }
+ }
+}

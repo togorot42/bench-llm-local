@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Génère le site des bancs de mesure (index.html, autonome) à partir des résultats bruts.
+
+Lit   : campagne.json (textes, séries, réglages), les fichiers .jsonl de bench-spec.sh et le .json de qualite/.
+Écrit : index.html, un seul fichier sans dépendance externe.
+
+Usage : python3 build.py [--sortie chemin/index.html]
+"""
+
+import argparse
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI.parent / "qualite"))
+from comparer import comparer
+
+
+def lire_jsonl(chemin):
+    lignes = (ICI / chemin).read_text(encoding="utf-8").splitlines()
+    return {d["name"]: d for d in map(json.loads, filter(None, lignes)) if d.get("ok")}
+
+
+def e(texte):
+    """Échappe le HTML ; « % » et « : » restent collés au mot qui précède."""
+    return html.escape(re.sub(r" (?=[%:;])", "\u00a0", str(texte)), quote=True)
+
+
+def nombre(x, dec=0):
+    """1234.5 -> « 1 235 » (espace fine insécable, virgule décimale)."""
+    return f"{x:,.{dec}f}".replace(",", "\u202f").replace(".", ",").replace("-", "\u2212")
+
+
+def pourcent(x, dec=0):
+    return ("+" if x > 0 else "") + nombre(x, dec) + "\u00a0%"
+
+
+def amplitude(d):
+    v = [s["tg"] for s in d["short"]]
+    return min(v), max(v)
+
+
+def bulle(titre, lignes):
+    """Attribut data-bulle : la valeur d'abord, le libellé ensuite (rendu par textContent)."""
+    return e(json.dumps({"titre": titre, "lignes": lignes}, ensure_ascii=False))
+
+
+def libelle_html(nom):
+    """« Modèle, quantification » : la quantification passe sur une seconde ligne, plus discrète."""
+    modele, _, reste = nom.partition(", ")
+    return e(modele) + (f'<span class="sec">{e(reste)}</span>' if reste else "")
+
+
+def barres(groupes, series, unite, dec=0):
+    """Barres horizontales groupées. groupes : [(libellé, {série: (valeur, détails)})]."""
+    maxi = max(v for _, vals in groupes for v, _ in vals.values())
+    out = ['<div class="barres">']
+    for libelle, vals in groupes:
+        out.append(f'<div class="rang"><div class="nom">{libelle_html(libelle)}</div><div class="pistes">')
+        for cle, nom, classe in series:
+            if cle not in vals:
+                continue
+            v, details = vals[cle]
+            info = bulle(f"{libelle} — {nom}", [[f"{nombre(v, dec)} {unite}", "mesure"]] + details)
+            out.append(
+                f'<div class="piste" tabindex="0" data-bulle="{info}">'
+                f'<span class="barre {classe}" style="width:{v / maxi * 84:.2f}%"></span>'
+                f'<span class="val">{nombre(v, dec)}</span></div>'
+            )
+        out.append("</div></div>")
+    out.append("</div>")
+    if len(series) > 1:
+        out.insert(0, '<div class="legende">' + "".join(
+            f'<span><i class="{c}"></i>{e(n)}</span>' for _, n, c in series) + "</div>")
+    return "".join(out)
+
+
+def ecarts(lignes):
+    """Barres d'écart en % autour de zéro. lignes : [(libellé, pourcentage, détails)]."""
+    bas = min(0, min(p for _, p, _ in lignes))
+    haut = max(0, max(p for _, p, _ in lignes))
+    etendue = (haut - bas) or 1
+    # marges réservées aux valeurs écrites au bout des barres
+    gauche, droite = (14 if bas < 0 else 0), 14
+    ech = (100 - gauche - droite) / etendue
+    zero = gauche - bas * ech
+    out = ['<div class="barres ecarts">']
+    for libelle, p, details in lignes:
+        l = abs(p) * ech
+        debut = zero if p >= 0 else zero - l
+        sens = "pos" if p >= 0 else "neg"
+        pos = f"left:calc({zero + l:.2f}% + 6px)" if p >= 0 else f"right:calc({100 - zero + l:.2f}% + 6px)"
+        out.append(
+            f'<div class="rang"><div class="nom">{libelle_html(libelle)}</div><div class="pistes">'
+            f'<div class="piste ecart" tabindex="0" data-bulle="{bulle(libelle, [[pourcent(p, 1), "écart"]] + details)}">'
+            f'<span class="zero" style="left:{zero:.2f}%"></span>'
+            f'<span class="barre {sens}" style="left:{debut:.2f}%;width:{l:.2f}%"></span>'
+            f'<span class="val" style="{pos}">{pourcent(p, 1)}</span></div></div></div>'
+        )
+    out.append("</div>")
+    return "".join(out)
+
+
+def tableau(entetes, lignes, num_des=1):
+    t = "".join(f'<th{" class=n" if i >= num_des else ""}>{e(h)}</th>' for i, h in enumerate(entetes))
+    c = "".join("<tr>" + "".join(
+        f'<td{" class=n" if i >= num_des else ""}>{e(v)}</td>' for i, v in enumerate(l)) + "</tr>" for l in lignes)
+    return f'<div class="defile"><table><thead><tr>{t}</tr></thead><tbody>{c}</tbody></table></div>'
+
+
+def points(x):
+    return ("+" if x > 0 else "") + nombre(x, 1)
+
+
+def qualite(q):
+    """Réussite de deux versions d'un modèle aux mêmes questions : barres, puis tableau des écarts."""
+    modeles = json.loads((ICI / q["fichier"]).read_text(encoding="utf-8"))["modeles"]
+    (ida, noma), (idb, nomb) = q["versions"]
+    groupes, lignes = [], []
+    for ep in q["epreuves"]:
+        a, b = (modeles[i][ep["id"]] for i in (ida, idb))
+        c = comparer(a["reussies"], b["reussies"])
+        groupes.append((f"{ep['nom']}, {ep['source']}", {
+            cle: (c[cle], [[f"{sum(d['reussies'].values())} sur {d['questions']}", "questions réussies"],
+                           [nombre(d["tokens_generes"] / d["questions"]), "tokens par question"],
+                           [f"{nombre(d['duree_s'] / 60)} min", "durée"]]) for cle, d in (("a", a), ("b", b))}))
+        lignes.append([ep["nom"], str(c["n"]), nombre(c["a"], 1) + " %", nombre(c["b"], 1) + " %",
+                       f"{points(c['ecart'])} ± {nombre(c['marge'], 1)}", str(c["a_seul"]), str(c["b_seul"])])
+    return (barres(groupes, [("a", noma, "s-ref"), ("b", nomb, "s-1")], "%", 1),
+            tableau(["Épreuve", "Questions", noma, nomb, f"Écart {nomb} (points)", f"Réussies par {noma} seul",
+                     f"Réussies par {nomb} seul"], lignes))
+
+
+def cartes(q, ref):
+    """Une autre machine face à la série de référence : mêmes modèles, mêmes réglages."""
+    autre = lire_jsonl(q["fichier"])
+    series = [("ref", q["nom_reference"], "s-ref")] + [(m["id"], m["nom"], m["classe"]) for m in q["moteurs"]]
+
+    def groupes(valeur):
+        res = []
+        for m in q["modeles"]:
+            mesures = {"ref": ref[m["reference"]], **{k: autre[n] for k, n in m["configs"].items() if n in autre}}
+            res.append((m["nom"], {k: (valeur(d), [
+                [f"{nombre(d['tg_mean'], 1)} tok/s", "génération"],
+                [f"{nombre(d['long']['pp'])} tok/s", "lecture du prompt long"],
+                [f"{nombre(int(d['vram_mib_at_max']) / 1024, 1)} Gio", "mémoire de la carte"]]) for k, d in mesures.items()}))
+        return res
+
+    lignes = []
+    for ligne in (ICI / q["fichier"]).read_text(encoding="utf-8").splitlines():
+        d = json.loads(ligne)
+        nom, base = q["libelles"][d["name"]], ref[q["equivalents"][d["name"]]]
+        if d["ok"]:
+            lignes.append([nom, nombre(d["tg_mean"], 1), nombre(d["tg_mean"] / base["tg_mean"] * 100) + "\u00a0%",
+                           nombre(d["long"]["pp"]), nombre(d["long"]["pp"] / base["long"]["pp"] * 100) + "\u00a0%",
+                           nombre(int(d["vram_mib_at_max"]))])
+        else:
+            lignes.append([nom, "échec", "—", "—", "—", "—"])
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>'
+            + barres(groupes(lambda d: d["tg_mean"]), series, "tok/s")
+            + '<p class="titre-g suite">Tokens lus par seconde, prompt d\'environ 10 000 tokens</p>'
+            + barres(groupes(lambda d: d["long"]["pp"]), series, "tok/s"),
+            tableau(["Configuration", "Génération (tok/s)", "Par rapport à la 4090", "Lecture, prompt long",
+                     "Par rapport à la 4090", "Mémoire (Mio)"], lignes))
+
+
+def section(ancre, titre, intro, corps):
+    return (f'<section id="{ancre}"><h2>{e(titre)}</h2><p class="intro">{e(intro)}</p>'
+            f'<div class="carte">{corps}</div></section>')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n", maxsplit=1)[0])
+    ap.add_argument("--sortie", default=str(ICI / "index.html"))
+    args = ap.parse_args()
+
+    c = json.loads((ICI / "campagne.json").read_text(encoding="utf-8"))
+    series = {s["id"]: lire_jsonl(s["fichier"]) for s in c["series"]}
+    ref = series[c["reference"]]
+    avant = series[c["comparaison"]]
+    modeles = c["modeles"]
+    textes = c["textes"]
+
+    def details(d):
+        mini, maxi = amplitude(d)
+        lg = d["long"]
+        return [[f"{nombre(mini)} à {nombre(maxi)} tok/s", "selon la question"],
+                [f"{nombre(lg['pp'])} tok/s", "lecture du prompt long"],
+                [f"{nombre(int(d['vram_mib_at_max']) / 1024, 1)} Gio", "VRAM occupée"]]
+
+    def groupes(valeur, reglages, avec_details=True):
+        res = []
+        for m in modeles:
+            vals = {r: (valeur(ref[m["configs"][r]]), details(ref[m["configs"][r]]) if avec_details else [])
+                    for r in reglages if m["configs"].get(r) in ref}
+            if vals:
+                res.append((m["nom"], vals))
+        return res
+
+    deux = [("standard", "Répartition standard", "s-ref"), ("cache", "Cache d'experts", "s-1")]
+    corps = []
+
+    # Chiffres clés
+    tuiles = []
+    for t in c["tuiles"]:
+        if t["type"] == "valeur":
+            v = f"{nombre(ref[t['config']]['tg_mean'])} tok/s"
+        elif t["type"] == "gain":
+            v = pourcent((ref[t["config"]]["tg_mean"] / ref[t["base"]]["tg_mean"] - 1) * 100)
+        else:
+            communs = [n for n in ref if n in avant]
+            v = pourcent(sum(ref[n]["tg_mean"] / avant[n]["tg_mean"] - 1 for n in communs) / len(communs) * 100, 1)
+        tuiles.append(f'<div class="tuile"><div class="lib">{e(t["libelle"])}</div>'
+                      f'<div class="gros">{v}</div><div class="sous">{e(t["note"])}</div></div>')
+
+    corps.append(section("generation", "Vitesse de génération", textes["generation"],
+                         '<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>'
+                         + barres(groupes(lambda d: d["tg_mean"], ["standard", "cache"]), deux, "tok/s")))
+    corps.append(section("lecture", "Lecture d'un long prompt", textes["lecture"],
+                         '<p class="titre-g">Tokens lus par seconde, prompt d\'environ 10 000 tokens</p>'
+                         + barres(groupes(lambda d: d["long"]["pp"], ["standard", "cache"]), deux, "tok/s")))
+
+    # Origine du gain : même modèle, trois réglages
+    trois = [("prod", "En service (b13005, standard)", "s-ref"), ("standard", "llama.cpp b13554, standard", "s-2"),
+             ("cache", "llama.cpp b13554, cache d'experts", "s-1")]
+    origine = [g for g in groupes(lambda d: d["tg_mean"], ["prod", "standard", "cache"]) if "prod" in g[1]]
+    if origine:
+        corps.append(section("origine", "D'où vient le gain sur Qwen4", textes["origine"],
+                             '<p class="titre-g">Tokens générés par seconde</p>' + barres(origine, trois, "tok/s")))
+
+    noms = c["libelles"]
+    lignes = [(noms[n], (ref[n]["tg_mean"] / avant[n]["tg_mean"] - 1) * 100,
+               [[f"{nombre(avant[n]['tg_mean'], 1)} tok/s", "avec ECC"], [f"{nombre(ref[n]['tg_mean'], 1)} tok/s", "sans ECC"]])
+              for n in noms if n in ref and n in avant]
+    corps.append(section("ecc", "Couper l'ECC de la carte", textes["ecc"],
+                         '<p class="titre-g">Écart de vitesse de génération sans ECC, par rapport à avec ECC</p>' + ecarts(lignes)))
+
+    lignes = []
+    for m in modeles:
+        for r, nom in (("standard", "standard"), ("cache", "cache")):
+            base, mtp = m["configs"].get(r), m["configs"].get(r + "-mtp")
+            if base in ref and mtp in ref:
+                lignes.append((f"{m['nom']}, {nom}", (ref[mtp]["tg_mean"] / ref[base]["tg_mean"] - 1) * 100,
+                               [[f"{nombre(ref[base]['tg_mean'], 1)} tok/s", "sans MTP"],
+                                [f"{nombre(ref[mtp]['tg_mean'], 1)} tok/s", "avec MTP"],
+                                [pourcent(ref[mtp]["accept_rate"] * 100).lstrip("+"), "tokens acceptés"]]))
+    if lignes:
+        corps.append(section("mtp", "Décodage spéculatif (MTP)", textes["mtp"],
+                             '<p class="titre-g">Écart de vitesse de génération avec MTP, par rapport à sans MTP</p>' + ecarts(lignes)))
+
+    if all("ram_dispo_mib" in d for d in ref.values()):
+        corps.append(section("ram", "Le prix du cache : la RAM", textes["ram"],
+                             '<p class="titre-g">RAM encore disponible sur la machine, en Gio (62 au total)</p>'
+                             + barres(groupes(lambda d: d["ram_dispo_mib"] / 1024, ["standard", "cache"], False), deux, "Gio")))
+
+    if c.get("cartes"):
+        graphes, table = cartes(c["cartes"], ref)
+        corps.append(section("cartes", c["cartes"]["titre"], textes["cartes"], graphes + f'<div class="suite">{table}</div>'))
+
+    if c.get("qualite"):
+        graphe, table = qualite(c["qualite"])
+        corps.append(section("qualite", c["qualite"]["titre"], textes["qualite"],
+                             '<p class="titre-g">Questions réussies, en %</p>' + graphe
+                             + f'<div class="suite">{table}</div>'))
+
+    # Tableau complet : détails de la série de référence, rappel de l'autre série
+    lignes = []
+    for n in noms:
+        if n not in ref:
+            continue
+        d = ref[n]
+        mini, maxi = amplitude(d)
+        lignes.append([noms[n], nombre(d["tg_mean"], 1), f"{nombre(mini)} – {nombre(maxi)}",
+                       nombre(avant[n]["tg_mean"], 1) if n in avant else "—",
+                       nombre(d["long"]["pp"]), nombre(d["long"]["tg"], 1),
+                       nombre(d["accept_rate"] * 100) + "\u00a0%" if d["accept_rate"] else "—",
+                       nombre(int(d["vram_mib_at_max"]))])
+    complet = tableau(["Configuration", "Génération (tok/s)", "Min – max", "Avec ECC (tok/s)", "Lecture, prompt long",
+                       "Génération, prompt long", "MTP accepté", "VRAM (Mio)"], lignes)
+    corps.append(section("donnees", "Toutes les mesures", textes["donnees"], complet))
+
+    # Reproductibilité
+    fiche = tableau(["Élément", "Valeur"], c["fiche"], 2)
+    commandes = "".join(f"<h3>{e(b['titre'])}</h3><pre><code>{html.escape(chr(10).join(b['lignes']))}</code></pre>" for b in c["refaire"])
+    corps.append(section("refaire", "Refaire la mesure", textes["refaire"], fiche + commandes))
+
+    if c.get("historique"):
+        lignes = []
+        for h in c["historique"]:
+            for n, d in lire_jsonl(h["fichier"]).items():
+                lignes.append([h["date"], n, nombre(d["run_ctx"]), nombre(d["tg_mean"], 1),
+                               nombre(d["long"]["pp"]) if d.get("long") else "—",
+                               nombre(d["accept_rate"] * 100) + "\u00a0%" if d.get("accept_rate") else "—"])
+        corps.append(section("historique", "Campagnes précédentes", textes["historique"],
+                             tableau(["Date", "Configuration", "Contexte", "Génération (tok/s)", "Lecture, prompt long", "MTP accepté"], lignes, 2)))
+
+    page = (ICI / "modele.html").read_text(encoding="utf-8")
+    for cle, val in {"TITRE": e(c["titre"]), "CHAPEAU": e(c["chapeau"]), "DATE": e(c["date"]), "MATERIEL": e(c["materiel"]),
+                     "TUILES": "".join(tuiles), "CORPS": "".join(corps), "CREDITS": c["credits_html"]}.items():
+        page = page.replace("{{" + cle + "}}", val)
+    Path(args.sortie).write_text(page, encoding="utf-8")
+    print(f"{args.sortie} : {len(page.encode()) // 1024} Kio, {sum(len(s) for s in series.values())} mesures")
+
+
+if __name__ == "__main__":
+    main()
