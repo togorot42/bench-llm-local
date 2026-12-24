@@ -83,10 +83,11 @@ then restarts them. Building llama.cpp and running the quality test: see the end
 
 Every card will go into the same machine, with [`protocol/bench-card.py`](protocol/bench-card.py):
 
-- **The same llama.cpp version for every card**, set in [`protocol/version.json`](protocol/version.json); the script refuses any other.
-  Four control models are also measured with a second version, so that a gain due to llama.cpp is not mistaken for a gain of the card.
-  Version, build options and source changes are saved with the results.
-- **Ten measurements per test**, in two passes of opposite order, with their spread and the power drawn by the card.
+- **The same llama.cpp version for every card**, set in [`protocol/version.json`](protocol/version.json): b13704, from December 24, 2026,
+  built with [`protocol/build.sh`](protocol/build.sh). The script refuses any other. Four control models are also measured with a second
+  version, so that a gain due to llama.cpp is not mistaken for a gain of the card. Version, build options and source changes are saved with
+  the results.
+- **Six measurements per test**, in two passes of opposite order, with their spread and the power drawn by the card.
 - **The `llama-2-7b.Q4_0` test of the public llama.cpp tables** ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 

@@ -9,7 +9,7 @@ it accepts another version and runs the four control models only: the difference
 on each card, instead of being credited to the card. The version number is in the file name and in every result, the
 build options are in env-*.json.
 Models: those marked for the protocol in ../models.json (../download.py fetches them).
-Each test runs alone, in two passes, the second one in reverse order: five repetitions per pass, ten in all.
+Each test runs alone, in two passes, the second one in reverse order: three repetitions per pass, six in all.
 The script refuses to measure if the machine is not idle, switches the processor to performance mode and restores its
 setting afterwards, checks the checksum of the models and reads the power of the card ten times per second.
 Results: one JSON line per test and per pass, plus an env-*.json file that describes the machine.
@@ -175,7 +175,7 @@ def main():
         p.add_argument("--" + o, required=True)
     p.add_argument("--device")
     p.add_argument("--control", action="store_true", help="another llama.cpp version, control models only")
-    p.add_argument("--repetitions", type=int, default=5)
+    p.add_argument("--repetitions", type=int, default=3)
     p.add_argument("--passes", type=int, default=2)
     p.add_argument("--only", help="regular expression on the model name")
     a = p.parse_args()
