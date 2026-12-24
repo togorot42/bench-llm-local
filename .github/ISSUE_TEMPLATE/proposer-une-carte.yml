@@ -1,0 +1,31 @@
+name: Proposer une carte / Submit a card
+description: Fabricants, distributeurs ou particuliers - faire mesurer une carte graphique. Manufacturers and vendors welcome.
+title: "[Carte] "
+labels: ["carte"]
+body:
+  - type: input
+    id: carte
+    attributes:
+      label: Carte / Card
+      description: Modèle exact et mémoire. Exact model and memory size.
+    validations:
+      required: true
+  - type: input
+    id: societe
+    attributes:
+      label: Société ou pseudo / Company or name
+  - type: dropdown
+    id: type
+    attributes:
+      label: Proposition / Offer
+      options:
+        - Prêt d'une carte / Loan
+        - Don d'une carte / Donation
+        - Carte que j'ai mesurée moi-même / I ran the benchmark myself
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Précisions / Details
+      description: Pilotes conseillés, dates, moyen de vous joindre. Cette page est publique. Recommended drivers, dates, how to reach you. This page is public.

@@ -69,6 +69,17 @@ Un protocole commun à toutes les cartes, sur la même machine : mesures répét
 test `llama-2-7b.Q4_0` des tableaux publics de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
 [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 
+## Fabricants : faire mesurer une carte
+
+Vous fabriquez ou distribuez des cartes graphiques ou des accélérateurs ?
+[Proposez une carte](https://github.com/togorot42/bench-llm-local/issues/new?template=proposer-une-carte.yml) : elle passera
+le même protocole que les autres. Les résultats sont publiés tels quels, avec les données brutes, et le prêt ou le don est
+signalé.
+
+*Hardware vendors: want your GPU or accelerator benchmarked?
+[Open an issue](https://github.com/togorot42/bench-llm-local/issues/new?template=proposer-une-carte.yml). Same protocol for
+every card, raw data included, results published as measured, loans and donations disclosed.*
+
 ## Limites
 
 - Chaque série n'a été exécutée qu'une fois.

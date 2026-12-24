@@ -1,0 +1,15 @@
+[
+ {"nom": "Llama 2 7B Q4_0", "fichier": "llama-2-7b.Q4_0.gguf", "reference": true, "source": "TheBloke/Llama-2-7B-GGUF",
+  "sha256": "78b8f9777dd620ad29cd2cffb6653b17fa8a5b1fddc1b8821180d60eedd24d48"},
+ {"nom": "Gemma 4 E4B", "fichier": "gemma4-e4b-fresh.gguf", "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87"},
+ {"nom": "Qwen3.5 9B", "fichier": "qwen3.5-9b-fresh.gguf", "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"},
+ {"nom": "gpt-oss 20B", "fichier": "gpt-oss-20b-fresh.gguf", "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"},
+ {"nom": "Devstral Small 2 24B", "fichier": "devstral-small-2-24b.gguf", "sha256": "b44e34b78180fc3ab1abbe1edad9f1f3926fdca10eed3bfae168b065e683f6cd"},
+ {"nom": "Gemma 4 26B", "fichier": "gemma4-26b-fresh.gguf", "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f"},
+ {"nom": "Qwen3.5 27B", "fichier": "qwen3.5-27b-fresh.gguf", "sha256": "81657841d62f1821c748d0fea6c260b7d3508844fe4e9250253ef81c4e4d9edf"},
+ {"nom": "Qwen3.6 27B", "fichier": "qwen3.6-27b.gguf", "sha256": "ff6941ded525b34eb159496762c29dd0ec6e71dc31b74d57e75d871a03eec259"},
+ {"nom": "Qwen3.8 27B", "fichier": "qwen3.8-27b-q4km.gguf", "sha256": "d15d4b6de55f662ac40e867702d31afe738d032fa06b829b2b1a21a49d4a48ee"},
+ {"nom": "Qwen3.8 27B Heretic", "fichier": "qwen3.8-27b-heretic-rvn.gguf", "sha256": "6c6789d3eac010a66dd14fc2e77b83b344d82d541937777cff4ea7b8e91d0a95"},
+ {"nom": "Qwen3.8 Turbo", "fichier": "qwen38-turbo-davidau-mtp-q4km.gguf", "sha256": "bc7a6cf2bcc78d1190aaf04d1ab1c5cb845b6ff23aa0e7d24fe0d2ea6d3a7c7c"},
+ {"nom": "Qwen2.5 Coder 32B", "fichier": "qwen2.5-coder-32b-instruct.gguf", "sha256": "8e2fd78ff55e7cdf577fda257bac2776feb7d73d922613caf35468073807e815"}
+]
