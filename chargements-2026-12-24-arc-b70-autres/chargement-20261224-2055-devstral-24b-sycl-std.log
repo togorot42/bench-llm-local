@@ -1,0 +1,11 @@
+0.00.108.657 I srv  llama_server: initializing ...
+0.00.108.668 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.109.298 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.111.152 I srv    load_model: loading model '/home/llm/models/devstral-small-2-24b.gguf'
+0.01.147.987 W get_yarn_attn_factor: setting new yarn_attn_factor = 1.0000 (mscale == 1.0, mscale_all_dim = 1.0)
+0.01.193.602 I cmn          init: llama threadpool init, n_threads = 16
+0.02.379.997 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.380.004 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.380.013 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.381.576 I srv  server_run_i: model loaded
+0.02.381.690 I srv  server_on_li: listening on http://localhost:18124

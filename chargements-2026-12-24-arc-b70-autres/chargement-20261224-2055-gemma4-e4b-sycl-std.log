@@ -1,0 +1,19 @@
+0.00.121.119 I srv  llama_server: initializing ...
+0.00.121.130 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.121.765 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.124.187 I srv    load_model: loading model '/home/llm/models/gemma4-e4b-fresh.gguf'
+0.00.458.130 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.458.149 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.458.154 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.459.560 W load: '</s>' is a normal token here, removing it from EOG list
+0.00.701.620 I cmn          init: llama threadpool init, n_threads = 16
+0.02.038.287 W load_hparams: image max tokens is capped to 280 by default, the model supports up to 1120
+0.02.038.289 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.02.136.701 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.02.136.772 I srv    load_model: loaded multimodal model, '/home/llm/models/gemma4-e4b-mmproj.gguf'
+0.02.146.438 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.02.146.447 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.146.456 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.148.603 I srv  server_run_i: model loaded
+0.02.148.714 I srv  server_on_li: listening on http://localhost:18124

@@ -8,9 +8,11 @@ Usage : python3 build.py [--sortie chemin/index.html]
 """
 
 import argparse
+import csv
 import html
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -167,6 +169,34 @@ def cartes(q, ref):
                      "Par rapport à la 4090", "Mémoire (Mio)"], lignes))
 
 
+def puissances(fichier):
+    """Puissance médiane de la carte (W) par configuration, pendant la génération des réponses courtes."""
+    lots = {}
+    with open(ICI / fichier, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if 2 <= int(r["etape"]) <= 7 and r["tg"]:
+                lots.setdefault(r["config"], []).append(float(r["carte_w"]))
+    return {nom: statistics.median(v) for nom, v in lots.items()}
+
+
+def deux_moteurs(q):
+    """Les autres modèles sur une même carte : deux moteurs côte à côte, puis le détail."""
+    d, w = lire_jsonl(q["fichier"]), puissances(q["capteurs"])
+    series = [("sycl", "SYCL", "s-1"), ("vulkan", "Vulkan", "s-2")]
+    lignes = [(nom, {k: d[cle.replace("*", k)] for k, _, _ in series}, {k: w[cle.replace("*", k)] for k, _, _ in series}) for cle, nom in q["modeles"].items()]
+
+    def groupes(valeur):
+        return [(nom, {k: (valeur(m[k]), [[f"{nombre(m[k]['tg_mean'], 1)} tok/s", "génération"], [f"{nombre(m[k]['long']['pp'])} tok/s", "lecture du prompt long"],
+                                          [f"{nombre(p[k])} W", "carte, pendant la génération"],
+                                          [f"{nombre(int(m[k]['vram_mib_at_max']) / 1024, 1)} Gio", "mémoire de la carte"]]) for k in m}) for nom, m, p in lignes]
+
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes(lambda m: m["tg_mean"]), series, "tok/s")
+            + '<p class="titre-g suite">Tokens lus par seconde, prompt long</p>' + barres(groupes(lambda m: m["long"]["pp"]), series, "tok/s"),
+            tableau(["Modèle", "Génération, SYCL", "Génération, Vulkan", "Lecture, SYCL", "Lecture, Vulkan", "Carte, SYCL (W)", "Carte, Vulkan (W)", "Mémoire, SYCL (Mio)", "Contexte"],
+                    [[nom, nombre(m["sycl"]["tg_mean"], 1), nombre(m["vulkan"]["tg_mean"], 1), nombre(m["sycl"]["long"]["pp"]), nombre(m["vulkan"]["long"]["pp"]),
+                      nombre(p["sycl"]), nombre(p["vulkan"]), nombre(int(m["sycl"]["vram_mib_at_max"])), nombre(m["sycl"]["run_ctx"])] for nom, m, p in lignes]))
+
+
 def section(ancre, titre, intro, corps):
     return (f'<section id="{ancre}"><h2>{e(titre)}</h2><p class="intro">{e(intro)}</p>'
             f'<div class="carte">{corps}</div></section>')
@@ -273,6 +303,10 @@ def main():
     if c.get("cartes"):
         graphes, table = cartes(c["cartes"], ref)
         corps.append(section("cartes", c["cartes"]["titre"], textes["cartes"], graphes + f'<div class="suite">{table}</div>'))
+
+    if c.get("autres"):
+        graphes, table = deux_moteurs(c["autres"])
+        corps.append(section("autres", c["autres"]["titre"], textes["autres"], graphes + f'<div class="suite">{table}</div>'))
 
     if c.get("qualite"):
         graphe, table = qualite(c["qualite"])

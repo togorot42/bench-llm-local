@@ -1,0 +1,33 @@
+0.00.099.561 I srv  llama_server: initializing ...
+0.00.099.573 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.100.202 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.102.225 I srv    load_model: loading model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+0.00.357.192 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.357.203 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.357.211 W model has unused tensor blk.64.attn_q.weight (size = 66846720 bytes) -- ignoring
+0.00.357.217 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.357.223 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.357.232 W model has unused tensor blk.64.attn_output.weight (size = 33423360 bytes) -- ignoring
+0.00.357.238 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.357.239 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.357.241 W model has unused tensor blk.64.ffn_gate.weight (size = 94699520 bytes) -- ignoring
+0.00.357.247 W model has unused tensor blk.64.ffn_down.weight (size = 94699520 bytes) -- ignoring
+0.00.357.252 W model has unused tensor blk.64.ffn_up.weight (size = 94699520 bytes) -- ignoring
+0.00.357.260 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 55705600 bytes) -- ignoring
+0.00.357.267 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.357.268 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.357.277 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.01.434.550 I cmn          init: llama threadpool init, n_threads = 16
+0.03.071.066 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.03.071.068 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.03.071.068 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.03.071.069 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.03.071.070 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.03.175.718 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen38-turbo-davidau-mmproj-bf16.gguf'
+0.03.218.295 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.03.218.303 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.03.218.315 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.03.220.112 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.220.138 I srv  server_run_i: model loaded
+0.03.220.247 I srv  server_on_li: listening on http://localhost:18124

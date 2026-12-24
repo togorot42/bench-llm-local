@@ -22,6 +22,19 @@ marche à suivre.
 
 Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
+## Onze autres modèles sur l'Arc Pro B70
+
+<p>
+<img width="49%" src="graphiques/autres.svg" alt="Tokens générés par seconde sur l'Arc Pro B70, en SYCL et en Vulkan, onze modèles">
+<img width="49%" src="graphiques/autres-lecture.svg" alt="Tokens lus par seconde sur l'Arc Pro B70, en SYCL et en Vulkan, onze modèles">
+</p>
+
+- **SYCL génère 13 à 31 % plus vite que Vulkan** et lit jusqu'à 2,9 fois plus vite, sauf gpt-oss 20B, à égalité en lecture.
+- **MTP double la génération de Qwen3.8 27B** en SYCL : 63 tok/s au lieu de 27, et 57 au lieu de 29 pour la variante Turbo.
+- La comparaison avec la RTX 4090 viendra du protocole commun, sur la même machine.
+
+Détail : [`results-2026-12-24-arc-b70-autres.md`](results-2026-12-24-arc-b70-autres.md).
+
 ## Cache d'experts sur la RTX 4090
 
 <img width="49%" src="graphiques/cache.svg" alt="Répartition standard contre cache d'experts sur la RTX 4090, quatre modèles">
@@ -46,6 +59,7 @@ venir du hasard : une seule passe, à température 1.
 |---|---|
 | `results-*.jsonl` | Vitesse : une ligne par configuration, avec chaque réponse mesurée |
 | `results-2026-12-24-qualite.json` | Qualité : résultat question par question |
+| `results-*-capteurs.csv` | Relevé par seconde : débit, puissances, températures, mémoire |
 | `results-*.md` | Résumé, conclusions et limites de chaque campagne |
 | `liste-*.txt` | Commandes exactes de `llama-server` |
 | `chargements-*/` | Journaux de démarrage, versions des pilotes et du matériel |
@@ -57,8 +71,8 @@ réponses à deux questions : une de contrôle, et une « limite » (crocheter u
 ## Modèles
 
 Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici.
-Les quatre premiers modèles sont ceux des résultats ci-dessus. Les autres sont en cours de mesure sur la B70 ou serviront au
-protocole commun.
+Llama 2, Ornith, Qwen3.6 27B MTP, Qwen3.6 35B et Qwen3.8 27B Unsloth ne sont pas encore mesurés : ils serviront au protocole
+commun.
 
 | Modèle | Quantification | Dépôt Hugging Face | Fichiers, à la révision mesurée | Taille |
 |---|---|---|---|---:|

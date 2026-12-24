@@ -1,0 +1,16 @@
+0.00.104.956 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.524.397 I srv  llama_server: initializing ...
+0.00.524.407 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.525.119 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.526.962 I srv    load_model: loading model '/home/llm/models/gpt-oss-20b-fresh.gguf'
+0.00.809.090 W load: setting token '<|channel|>' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.809.205 W load: setting token '<|message|>' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.809.225 W load: setting token '<|constrain|>' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.809.969 W load: setting token '<|start|>' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.810.181 W load: special_eog_ids contains both '<|return|>' and '<|call|>', or '<|calls|>' and '<|flush|>' tokens, removing '<|end|>' token from EOG list
+0.02.176.746 I cmn          init: llama threadpool init, n_threads = 16
+0.02.969.441 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.969.452 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.969.465 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.971.596 I srv  server_run_i: model loaded
+0.02.971.876 I srv  server_on_li: listening on http://localhost:18124

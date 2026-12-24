@@ -1,0 +1,11 @@
+0.00.097.856 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.400.216 I srv  llama_server: initializing ...
+0.00.400.226 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.400.944 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.402.793 I srv    load_model: loading model '/home/llm/models/qwen3.5-9b-fresh.gguf'
+0.01.273.297 I cmn          init: llama threadpool init, n_threads = 16
+0.02.485.600 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.485.611 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.485.625 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.487.600 I srv  server_run_i: model loaded
+0.02.487.867 I srv  server_on_li: listening on http://localhost:18124

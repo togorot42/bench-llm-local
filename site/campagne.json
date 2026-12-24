@@ -100,7 +100,8 @@
   "historique": "Mesures de début décembre, avec d'autres versions de llama.cpp, un contexte plus court et la carte en PCIe x8. Elles ne se comparent pas directement à celles du dessus.",
   "qualite": "Mistral 5 Nano ne perd rien de mesurable en IQ3, qui génère 9 % plus vite que Q4 avec le cache et laisse 11 Gio de RAM en plus. Son avance en raisonnement peut venir du hasard : une seule passe, à température 1. La marge est à 95 %, calculée sur les mêmes questions pour les deux versions.",
   "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM.",
-  "modeles": "Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici. Les quatre premiers modèles sont ceux de cette page ; les autres sont en cours de mesure ou serviront au protocole commun. telecharger.py récupère les fichiers, les vérifie et leur donne le nom utilisé dans les listes."
+  "modeles": "Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici. telecharger.py récupère les fichiers, les vérifie et leur donne le nom utilisé dans les listes.",
+  "autres": "Tous tiennent en entier dans les 32 Go. SYCL génère 13 à 31 % plus vite que Vulkan et lit jusqu'à 2,9 fois plus vite, sauf gpt-oss 20B, à égalité en lecture. Sur les deux Qwen3.8 27B essayés avec MTP, la génération double en SYCL : 63 tok/s au lieu de 27 pour l'un, 57 au lieu de 29 pour l'autre. Une seule série, avec llama.cpp b13665 ; la comparaison avec la RTX 4090 viendra du protocole commun, sur la même machine."
  },
  "fiche": [
   [
@@ -194,7 +195,8 @@
    "lignes": [
     "cd bench-llm-local",
     "sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-23-sans-ecc.txt /home/llm/bench-results-spec",
-    "sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-24-arc-b70.txt /home/llm/bench-results-spec   # Arc Pro B70"
+    "sudo CTX_MESURE=131072 ./bench-spec.sh liste-2026-12-24-arc-b70.txt /home/llm/bench-results-spec   # Arc Pro B70",
+    "sudo CTX_MESURE=65536 ./bench-spec.sh liste-2026-12-24-arc-b70-autres.txt /home/llm/bench-results-spec"
    ]
   },
   {
@@ -340,6 +342,26 @@
    "nano-q4-vulkan-moecache": "nano-q4-moecache",
    "nano-q4-sycl-fit": "nano-q4-fit",
    "nano-q4-sycl-moecache": "nano-q4-moecache"
+  }
+ },
+ "autres": {
+  "titre": "Onze autres modèles sur l'Arc Pro B70",
+  "fichier": "../results-2026-12-24-arc-b70-autres.jsonl",
+  "capteurs": "../results-2026-12-24-arc-b70-autres-capteurs.csv",
+  "modeles": {
+   "gpt-oss-20b-*-std": "gpt-oss 20B, MXFP4",
+   "gemma4-e4b-*-std": "Gemma 4 E4B, Q4_K_M",
+   "gemma4-26b-*-std": "Gemma 4 26B-A4B, UD-Q4_K_M",
+   "qwen3.5-9b-*-std": "Qwen3.5 9B, Q4_K_M",
+   "devstral-24b-*-std": "Devstral Small 2 24B, UD-Q4_K_XL",
+   "qwen3.5-27b-*-std": "Qwen3.5 27B, Q4_K_M",
+   "qwen3.6-27b-*-std": "Qwen3.6 27B, UD-Q4_K_XL",
+   "qwen3.8-27b-*-std": "Qwen3.8 27B, Q4_K_M",
+   "qwen3.8-27b-*-mtp": "Qwen3.8 27B, avec MTP",
+   "qwen38-turbo-*-std": "Qwen3.8 27B Turbo, Q4_K_M",
+   "qwen38-turbo-*-mtp": "Qwen3.8 27B Turbo, avec MTP",
+   "qwen3.8-heretic-*-std": "Qwen3.8 27B Heretic, Q4_K_M",
+   "qwen2.5-coder-32b-*-std": "Qwen2.5 Coder 32B, Q4_K_M"
   }
  }
 }
