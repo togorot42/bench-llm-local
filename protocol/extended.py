@@ -287,6 +287,33 @@ class Extended:
         if reference in base:
             self.idle(output, {"default": binary, **{k: wrap(k, v, binary) for k, v in waits.items()}}, ctx, options)
 
+    def mtp(self):
+        """Speculative decoding (MTP): the llama-server configurations that worked and whose model has an MTP layer, threads kept awake."""
+        output = self.output / "server-mtp"
+        if (output / "done").exists():
+            return
+        output.mkdir(exist_ok=True)
+        layers = {"Qwen4-35B-A3B-Uncensored-Q4_K_M": "qwen4-35b-a3b-uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf",
+                  "Qwen4-35B-A3B-UD-Q4_K_M": "qwen4-35b-a3b/mtp-Qwen4-35B-A3B-Q8_0.gguf", "NemoChonk-Nano": "mistral5-nano/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf"}
+        lines = []
+        for d in ("server-moe", "server-others"):
+            if not (self.output / d / "list.txt").exists():
+                continue
+            succeeded = {x["name"] for f in (self.output / d).glob("spec-*.jsonl") for x in map(json.loads, filter(None, bc.read(f).split("\n"))) if x["ok"]}
+            for li in filter(None, (self.output / d / "list.txt").read_text(encoding="utf-8").split("\n")):
+                name, binary, ctx, options, *sampling = li.split(" | ")
+                layer = next((f"-md {MODELS / f} " for k, f in layers.items() if k in options), None)
+                if name.startswith("qwen3.6-27b-"):  # the MTP layer is in another file of the same model
+                    options, layer = options.replace("/qwen3.6-27b.gguf", "/qwen3.6-27b-mtp-udq4kxl.gguf"), ""
+                if name not in succeeded or layer is None:
+                    continue
+                f = output / f"{Path(binary).name}-spin-3M"
+                f.write_text(f'#!/bin/sh\nGOMP_SPINCOUNT=3000000 exec {binary} "$@"\n', encoding="utf-8")
+                f.chmod(0o755)
+                lines.append(" | ".join([name.removesuffix("-std") + "-mtp", str(f), ctx, f"{options} {layer}--spec-type draft-mtp --spec-draft-n-max 3", *sampling]))
+        if lines:
+            self.bench_spec(output, lines, 131072)
+
     def idle(self, output, binaries, ctx, options):
         """Power of the processor after an answer: threads that stay awake also draw power when the server does nothing."""
         rapl = Path("/sys/class/powercap/intel-rapl:0")
@@ -342,6 +369,7 @@ class Extended:
         stages = [(self.protocol, "common protocol"), (self.vulkan, "Vulkan settings"), (self.server, "llama-server"), (self.context, "long context"),
                   (self.concurrent, "concurrent requests"), (self.settings, "batch size and cache"), (self.power, "power limit"),
                   (self.quantizations, "quantizations"), (self.endurance, "endurance"), (self.spin, "model larger than the card"),
+                  (self.mtp, "speculative decoding (MTP)"),
                   (self.repeats, "protocol repeats")]
         governors = {f: bc.read(f) for f in bc.CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
         self.say(f"program | {self.card} | {self.start:.0f} | {self.end:.0f}")

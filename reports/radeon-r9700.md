@@ -62,6 +62,8 @@ answers:
 - The processor threads are kept awake in all the measurements with MTP. Without MTP, Qwen4 and the 27B models use the default setting: they
   fit entirely on the card and do not depend on it. For Qwen3.6 27B, the file with the MTP layer is not the one measured without MTP, with
   the same quantization.
+- The processor governor was `performance` for the measurements without MTP and `powersave` for those with it. Three configurations repeated
+  with `performance` give the same speeds within 1%.
 
 ## Repeats: are the figures stable?
 

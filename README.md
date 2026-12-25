@@ -148,7 +148,7 @@ Every card goes into the same machine. [`protocol/measure.sh`](protocol/measure.
 - **The `llama-2-7b.Q4_0` test of the public llama.cpp tables** ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 - **At least eight more hours of measurements** with [`protocol/extended.py`](protocol/extended.py): power limit, long context,
-  concurrent requests, quantizations, one hour of endurance.
+  concurrent requests, quantizations, one hour of endurance, `llama-server` with and without MTP.
 
 ## Hardware vendors: have a card measured
 
