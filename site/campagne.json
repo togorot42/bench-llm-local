@@ -117,7 +117,7 @@
     "b70-contexte": "Avec 65 536 tokens en contexte, la génération perd 32 à 55 % en SYCL, contre 17 à 36 % sur la R9700. SYCL reste devant, sauf sur Qwen3.6 35B à partir de 32 768 tokens. Qwen3.8 27B n'a pas été mesuré aussi loin en Vulkan.",
     "b70-simultanees": "SYCL est devant Vulkan ou à égalité, sauf sur gpt-oss 20B avec 32 requêtes. En Vulkan, le débit baisse entre 8 et 16 requêtes ; la cause n'est pas connue. Chaque requête lit 512 tokens et en écrit 128.",
     "materiel": "Pour écrire un token, un modèle dense relit tous ses poids. Le débit de la mémoire vidéo divisé par la taille du modèle donne donc un plafond de vitesse : environ 31 tok/s sur la B70 et 23 sur la 5060 Ti pour Qwen3.8 27B en Q4 (19,4 Go). Les caractéristiques des puces et des mémoires viennent des fabricants ou de sites de référence, le reste est relevé sur les machines.",
-    "meilleur": "Le même llama-server, chaque carte avec le réglage qui génère le plus vite : moteur, MTP, cache d'experts et, pour les deux RTX 5060 Ti, partage tensor. Sur les quatre modèles essayés en tensor, elles ont 15 à 40 % d'avance sur la meilleure des deux cartes de 32 Go. Qwen4 standard et Mistral n'ont été mesurés qu'en layer. Pour Qwen4 non censuré, leur contexte est de 65 536 tokens, contre 131 072 sur les autres cartes. La RTX 4090 n'y est pas : elle a été mesurée dans une autre machine, avec d'autres versions.",
+    "meilleur": "Le même llama-server, chaque carte avec le réglage qui génère le plus vite : moteur, MTP, cache d'experts et, pour les deux RTX 5060 Ti, partage tensor. Sur les quatre premiers modèles, mesurés en tensor, elles ont 15 à 40 % d'avance sur la meilleure des deux cartes de 32 Go. Qwen4 standard et Mistral n'ont été mesurés qu'en layer. Pour Qwen4 non censuré, leur contexte est de 65 536 tokens, contre 131 072 sur les autres cartes. La RTX 4090 n'y est pas : elle a été mesurée dans une autre machine, avec d'autres versions.",
     "rtx5060ti-partage": "Avec layer, chaque carte garde ses couches et attend l'autre. Avec tensor, les deux calculent chaque couche ensemble : la génération gagne 27 à 83 %, surtout sur les modèles denses. Un joule produit alors 9 à 12 % de tokens en plus sur gpt-oss, Qwen3.5 9B et Qwen3.8 27B, mais 7 à 12 % de moins sur Gemma et Qwen3.6 35B, dont la lecture perd aussi 10 %. Le troisième mode, row, n'existe pas pour CUDA dans ces versions de llama.cpp.",
     "rtx5060ti-serveur": "Les gains de tensor et de MTP se cumulent : Qwen3.8 27B passe de 21,5 à 88,3 tok/s, quatre fois plus. Pour Qwen4 non censuré, les deux ensemble ne tiennent pas avec 131 072 tokens de contexte : mesuré avec 65 536. Une seule carte suffit pour Qwen3.8 27B en Q3, à 61 tok/s avec MTP et 32 768 tokens de contexte.",
     "rtx5060ti-simultanees": "Pour servir beaucoup de requêtes avec un modèle qui tient sur une carte, mieux vaut une copie par carte : 44 % de débit en plus avec 32 requêtes sur gpt-oss 20B. Chaque requête lit 512 tokens et en écrit 128. Deux modèles différents, un par carte, gardent chacun leur vitesse quand ils travaillent en même temps."
@@ -1031,7 +1031,8 @@
           "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-autres/spec-20261225-1738.jsonl",
           "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-mtp/spec-20261225-1841.jsonl",
           "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor/spec-20261225-1859.jsonl",
-          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-reprise/spec-20261225-1910.jsonl"
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-reprise/spec-20261225-1910.jsonl",
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-heretic/spec-20261225-1918.jsonl"
         ]
       }
     ],
@@ -1059,7 +1060,8 @@
       "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-autres/spec-20261225-1738.jsonl",
       "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-mtp/spec-20261225-1841.jsonl",
       "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor/spec-20261225-1859.jsonl",
-      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-reprise/spec-20261225-1910.jsonl"
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-reprise/spec-20261225-1910.jsonl",
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-heretic/spec-20261225-1918.jsonl"
     ],
     "une_carte": [
       "../protocole/resultats/geforce-rtx-5060-ti/nuit/serveur-une-carte/spec-20261225-1651.jsonl",
@@ -1093,6 +1095,12 @@
         "qwen3.6-27b-cuda-mtp",
         null,
         "qwen3.6-27b-cuda-tensormtp"
+      ],
+      "Qwen3.8 27B Heretic (non censuré), Q4_K_M": [
+        "qwen3.8-heretic-cuda-std",
+        null,
+        "qwen3.8-heretic-cuda-tensor",
+        "qwen3.8-heretic-cuda-tensormtp"
       ],
       "Qwen4 35B-A3B non censuré, Q4_K_M": [
         "qwen4-uncensored-cuda-fit",
@@ -1142,6 +1150,8 @@
       "qwen38-turbo-cuda-std": "Qwen3.8 27B Turbo Q4",
       "qwen38-turbo-cuda-mtp": "Qwen3.8 27B Turbo Q4, MTP",
       "qwen3.8-heretic-cuda-std": "Qwen3.8 27B Heretic Q4",
+      "qwen3.8-heretic-cuda-tensor": "Qwen3.8 27B Heretic Q4, tensor",
+      "qwen3.8-heretic-cuda-tensormtp": "Qwen3.8 27B Heretic Q4, tensor et MTP",
       "qwen3.6-27b-cuda-std": "Qwen3.6 27B Q4",
       "qwen3.6-27b-cuda-mtp": "Qwen3.6 27B Q4, MTP",
       "qwen3.6-27b-cuda-tensormtp": "Qwen3.6 27B Q4, tensor et MTP",

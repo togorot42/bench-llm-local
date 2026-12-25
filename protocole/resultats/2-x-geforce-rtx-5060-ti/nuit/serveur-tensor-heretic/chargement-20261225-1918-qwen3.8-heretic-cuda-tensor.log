@@ -1,0 +1,20 @@
+0.00.493.316 I srv  llama_server: initializing ...
+0.00.493.326 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.493.968 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.495.864 I srv    load_model: loading model '/home/llm/models/qwen3.8-27b-heretic-rvn.gguf'
+0.00.555.469 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.01.869.003 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.01.913.471 I cmn          init: llama threadpool init, n_threads = 16
+0.01.987.587 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.01.987.590 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.01.987.590 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.01.987.592 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.01.987.592 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.02.045.092 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen3.8-27b-heretic-rvn-mmproj.gguf'
+0.02.080.276 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.080.286 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.080.301 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.082.197 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.082.241 I srv  server_run_i: model loaded
+0.02.082.426 I srv  server_on_li: listening on http://localhost:18124

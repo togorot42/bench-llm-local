@@ -89,7 +89,7 @@ def main():
     q = c["cartes_5060"]
     d = {k: x["tg_mean"] for f in q["serveur"] for k, x in lire(f).items()}
     vignette("rtx5060ti", "Deux RTX 5060 Ti : tok/s générés", [("a", "layer"), ("c", "layer + MTP"), ("b", "tensor"), ("d", "tensor + MTP")],
-             [(NOMS.get(nom, nom.split(",")[0]), [d.get(k) for k in cles]) for nom, cles in list(q["graphe_serveur"].items())[:4]])
+             [(NOMS.get(nom, nom.split(",")[0].split(" (")[0].replace("27B Heretic", "Heretic")), [d.get(k) for k in cles]) for nom, cles in list(q["graphe_serveur"].items())[:5]])
     q = c["attente"]
     d = {k: x for f in q["fichiers"] for k, x in lire(f).items()}
     vignette("nuit-attente", "R9700, Mistral 5 Nano : tok/s générés", [("a", "Par défaut"), ("b", "Threads éveillés")],

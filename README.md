@@ -11,10 +11,10 @@ marche à suivre.
 
 <p>
 <img width="49%" src="graphiques/meilleur.svg" alt="Tokens générés par seconde avec le meilleur réglage de chaque carte : Arc Pro B70, Radeon AI PRO R9700 et deux RTX 5060 Ti, sept configurations">
-<img width="49%" src="graphiques/rtx5060ti.svg" alt="Deux RTX 5060 Ti : tokens générés par seconde en layer et en tensor, avec et sans MTP, quatre modèles">
+<img width="49%" src="graphiques/rtx5060ti.svg" alt="Deux RTX 5060 Ti : tokens générés par seconde en layer et en tensor, avec et sans MTP, cinq modèles">
 </p>
 
-- **Deux RTX 5060 Ti 16 Go passent devant les cartes de 32 Go** sur les quatre modèles essayés avec `--split-mode tensor` : 15 à 40 % d'avance sur la
+- **Deux RTX 5060 Ti 16 Go passent devant les cartes de 32 Go** sur les quatre modèles comparés avec `--split-mode tensor` : 15 à 40 % d'avance sur la
   meilleure des deux.
 - **`tensor` et MTP se cumulent** : Qwen3.8 27B passe de 21,5 à 88,3 tok/s. Avec les réglages par défaut, la paire est derrière la B70 sur ce modèle.
 - **Une seule 5060 Ti suffit pour Qwen3.8 27B en Q3** : 61 tok/s avec MTP, avec 32 768 tokens de contexte.

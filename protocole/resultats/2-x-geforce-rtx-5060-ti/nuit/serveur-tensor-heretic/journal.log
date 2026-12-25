@@ -1,0 +1,10 @@
+[bench-spec 19:18:05] === qwen3.8-heretic-cuda-tensor
+[bench-spec 19:18:11] qwen3.8-heretic-cuda-tensor : ctx 65536 OK (19623 MiB)
+[bench-spec 19:18:18] qwen3.8-heretic-cuda-tensor : VRAM 19579 MiB, RAM disponible 58839 MiB
+[bench-spec 19:20:01] qwen3.8-heretic-cuda-tensor : tg moyen 45 tok/s
+[bench-spec 19:20:01] === qwen3.8-heretic-cuda-tensormtp
+[bench-spec 19:20:04] qwen3.8-heretic-cuda-tensormtp : ctx 65536 OK (21033 MiB)
+[bench-spec 19:20:10] qwen3.8-heretic-cuda-tensormtp : VRAM 20981 MiB, RAM disponible 58554 MiB
+[bench-spec 19:21:05] qwen3.8-heretic-cuda-tensormtp : tg moyen 101 tok/s
+[bench-spec 19:21:05] résultats : /home/llm/bench/nuit-2-x-geforce-rtx-5060-ti/serveur-tensor-heretic/spec-20261225-1918.jsonl
+FIN
