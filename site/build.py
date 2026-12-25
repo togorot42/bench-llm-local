@@ -246,6 +246,145 @@ def protocole(q):
     return "".join(out)
 
 
+def serveur(q):
+    """llama-server avec les réglages d'usage, sur deux cartes montées dans la même machine."""
+    mesures = {c["id"]: {k: v for f in c["fichiers"] for k, v in lire_jsonl(f).items()} for c in q["cartes"]}
+    for c in q["cartes"]:
+        m, suffixe = mesures[c["id"]], c.get("suffixe")
+        if suffixe:  # débordement sur la RAM : la mesure refaite avec le bon réglage remplace la première
+            m |= {k.removesuffix(suffixe): v for k, v in m.items() if k.startswith("nano-") and k.endswith(suffixe)}
+    noms = {c["id"]: c["nom"] for c in q["cartes"]}
+    series = [((x["carte"], x["moteur"]), f"{noms[x['carte']]}, {MOTEURS[x['moteur']]}", x["classe"]) for x in q["series"]]
+
+    def groupes(valeur):
+        res = []
+        for cle, nom in q["modeles"].items():
+            vals = {s: (valeur(d), [[f"{nombre(d['tg_mean'], 1)} tok/s", "génération"], [f"{nombre(d['long']['pp'])} tok/s", "lecture du prompt long"],
+                                    [f"{nombre(d['run_ctx'])} tokens", "contexte"]]) for s, _, _ in series if (d := mesures[s[0]].get(cle.replace("*", s[1])))}
+            if vals:
+                res.append((nom, vals))
+        return res
+
+    lignes = [[nom, *(nombre(d[k], 1) if k == "tg_mean" else nombre(d["long"]["pp"]) for k in ("tg_mean", "pp") for s, _, _ in series
+                      if (d := mesures[s[0]].get(cle.replace("*", s[1])) or {"tg_mean": float("nan"), "long": {"pp": float("nan")}}))]
+              for cle, nom in q["modeles"].items()]
+    lignes = [["échec" if v == "nan" else v for v in li] for li in lignes]
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes(lambda d: d["tg_mean"]), series, "tok/s")
+            + "<details><summary>Toutes les mesures</summary>"
+            + tableau(["Modèle", *(f"{t}, {n}" for t in ("Génération", "Lecture") for _, n, _ in series)], lignes) + "</details>")
+
+
+def attente(q):
+    """Un modèle qui déborde sur la RAM : threads du processeur endormis ou éveillés entre deux calculs, et ce que cela consomme."""
+    d = {k: v for f in q["fichiers"] for k, v in lire_jsonl(f).items()}
+    series = [("base", "Par défaut", "s-ref"), ("actif", "Threads éveillés", "s-1")]
+    groupes = [(nom, {k: (x["tg_mean"], [[f"{nombre(x['long']['pp'])} tok/s", "lecture du prompt long"]]) for k, x in (("base", d[cle]), ("actif", d[cle + "-actif"]))})
+               for cle, nom in q["modeles"].items()]
+    variantes = [[nom, nombre(d[cle]["tg_mean"], 1), nombre(d[cle]["long"]["pp"])] for cle, nom in q["variantes"].items()]
+    with open(ICI / q["repos"], encoding="utf-8") as f:
+        repos = list(csv.DictReader(f))
+    au_repos = []
+    for cle, nom in q["attentes"].items():
+        w = [(int(r["secondes"]), float(r["cpu_w"])) for r in repos if r["attente"] == cle]
+        fin = next((s for s, x in w if x < q["seuil_repos"]), None)
+        au_repos.append([nom, f"{nombre(w[0][1])} W", f"non atteint en {nombre(w[-1][0] / 60)} min" if fin is None else "moins de 5 s" if fin <= 5 else f"{nombre(fin / 60)} min"])
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes, series, "tok/s")
+            + f"<details><summary>{e(q['titre_variantes'])}</summary>" + tableau(["Réglage", "Génération (tok/s)", "Lecture (tok/s)"], variantes) + "</details>"
+            + "<details><summary>Ce que consomment les threads après une réponse</summary>"
+            + tableau(["Réglage", "Processeur, cinq premières secondes", "Retour au repos"], au_repos) + "</details>")
+
+
+def nuit(q):
+    """Les mesures longues d'une seule carte : puissance, contexte, requêtes simultanées, quantifications, réglages."""
+    d = [x for x in map(json.loads, filter(None, (ICI / q["fichier"]).read_text(encoding="utf-8").splitlines())) if x["ok"]]
+    m = {(x["etape"], x["modele"], x["moteur"], x["test"]): x for x in d if x["passe"] == 1}
+    series = [(k, MOTEURS[k], c) for k, c in q["moteurs"].items()]
+    modeles = q["modeles"]
+    out = {}
+
+    def paires(etape, test, valeur, details):
+        return [(nom, {k: (valeur(x), details(x)) for k, _, _ in series if (x := m.get((etape, modele, k, test)))}) for modele, nom in modeles.items()]
+
+    # limite de puissance : ce que l'on perd, ce que l'on économise
+    haut, bas, moteur = q["limites"][0], q["limites"][-1], q["moteur_limites"]
+    lignes, detail = [], []
+    for modele, nom in modeles.items():
+        for k, _, _ in series:
+            for test, titre in (("tg128", "génération"), ("pp4096", "lecture")):
+                x = [m.get(("consommation", modele, k, f"{test}, limite {w} W")) for w in q["limites"]]
+                if all(x):
+                    rendement = [y["moyenne"] / y["watts"] for y in x]
+                    detail.append([nom, MOTEURS[k], titre, *(nombre(y["moyenne"], 1 if test == "tg128" else 0) for y in x), pourcent((x[-1]["moyenne"] / x[0]["moyenne"] - 1) * 100),
+                                   pourcent((rendement[-1] / rendement[0] - 1) * 100)])
+                    if k == moteur:
+                        infos = [[f"{nombre(y['moyenne'], 1)} tok/s, {nombre(y['watts'])} W", f"limite de {w} W"] for y, w in zip(x, q["limites"], strict=True)]
+                        lignes.append((f"{nom.split(',')[0]}, {titre}", (x[-1]["moyenne"] / x[0]["moyenne"] - 1) * 100, infos))
+                        if test == "tg128":
+                            lignes.append((f"{nom.split(',')[0]}, tokens générés par joule", (rendement[-1] / rendement[0] - 1) * 100,
+                                           [[f"{nombre(j, 2)} tok/J", f"limite de {w} W"] for j, w in zip(rendement, q["limites"], strict=True)]))
+    lignes.sort(key=lambda li: ("lecture" in li[0], "joule" in li[0]))
+    out["puissance"] = (f'<p class="titre-g">Ce que change une limite de {bas} W au lieu de {haut} W, {MOTEURS[moteur]}</p>' + ecarts(lignes)
+                        + "<details><summary>Toutes les limites, en tok/s</summary>"
+                        + tableau(["Modèle", "Moteur", "Test", *(f"{w} W" for w in q["limites"]), "Vitesse", "Tokens par joule"], detail, 3) + "</details>")
+
+    # endurance : début, fin, dispersion, températures en régime établi
+    x = next((x for x in d if x["test"] == "endurance 1 h"), None)
+    if x:
+        dixieme = len(x["ts"]) // 10
+        debut, fin = (sum(v) / dixieme for v in (x["ts"][:dixieme], x["ts"][-dixieme:]))
+        with open((ICI / q["fichier"]).parent / "endurance.csv", encoding="utf-8") as f:
+            minutes = list(csv.DictReader(f))
+        chaud = max(float(r["temp_max"]) for r in minutes)
+        out["endurance"] = '<div class="tuiles serree">' + "".join(
+            f'<div class="tuile"><div class="lib">{e(lib)}</div><div class="gros">{v}</div><div class="sous">{e(note)}</div></div>' for lib, v, note in (
+                ("Six premières minutes", f"{nombre(debut, 1)} tok/s", f"{len(x['ts'])} mesures de 128 tokens en une heure"),
+                ("Six dernières minutes", f"{nombre(fin, 1)} tok/s", f"mesure la plus lente : {nombre(min(x['ts']), 1)} tok/s"),
+                ("Puissance de la carte", f"{nombre(x['watts'])} W", "la limite d'usine, tenue toute l'heure"),
+                ("Point le plus chaud", f"{nombre(chaud)} °C", q["point_chaud"]))) + "</div>"
+
+    # contexte long
+    prof = q["contextes"]
+    out["contexte"] = (f'<p class="titre-g">Tokens générés par seconde avec {nombre(prof[-1])} tokens déjà en contexte</p>'
+                       + barres(paires("contexte", f"tg64@{prof[-1]}", lambda x: x["moyenne"], lambda x: [[f"{nombre(x['watts'])} W", "puissance de la carte"]]), series, "tok/s")
+                       + "<details><summary>Toutes les tailles de contexte, en tok/s</summary>"
+                       + tableau(["Modèle", "Moteur", "Test", *(nombre(p) for p in prof)],
+                                 [[nom, MOTEURS[k], titre, *(nombre(m[("contexte", modele, k, f"{t}@{p}")]["moyenne"], 1 if t == "tg64" else 0) for p in prof)]
+                                  for modele, nom in modeles.items() for k, _, _ in series for t, titre in (("tg64", "génération"), ("pp2048", "lecture"))], 3) + "</details>")
+
+    # requêtes simultanées
+    test = q["simultanees"]
+    clients = [p["pl"] for p in next(x for x in d if x["test"] == test)["points"]]
+    out["simultanees"] = (f'<p class="titre-g">Tokens générés par seconde au total, {clients[-1]} requêtes en même temps</p>'
+                          + barres(paires("simultanees", test, lambda x: x["points"][-1]["speed_tg"],
+                                          lambda x: [[f"{nombre(p['speed_tg'])} tok/s", f"{p['pl']} requête{'s' if p['pl'] > 1 else ''}"] for p in x["points"]]), series, "tok/s")
+                          + "<details><summary>De une à trente-deux requêtes, en tok/s au total</summary>"
+                          + tableau(["Modèle", "Moteur", *map(str, clients)], [[nom, MOTEURS[k], *(nombre(p["speed_tg"]) for p in m[("simultanees", modele, k, test)]["points"])]
+                                                                              for modele, nom in modeles.items() for k, _, _ in series], 2) + "</details>")
+
+    # quantifications
+    noms = list(dict.fromkeys(x["modele"] for x in d if x["etape"] == "quantifications"))
+    quantifs = {n: {(k, t): m[("quantifications", n, k, t)] for k, _, _ in series for t in ("tg128", "pp4096")} for n in noms}
+    corps = ""
+    for i, (prefixe, titre) in enumerate(q["quantifications"].items()):
+        groupes = [(f"{n[len(prefixe):].strip()}, {nombre(v[(series[0][0], 'tg128')]['taille'] / 1e9, 1)} Go",
+                    {k: (v[(k, "tg128")]["moyenne"], [[f"{nombre(v[(k, 'pp4096')]['moyenne'])} tok/s", "lecture de 4 096 tokens"], [f"{nombre(v[(k, 'tg128')]['watts'])} W", "puissance de la carte"]])
+                     for k, _, _ in series}) for n, v in quantifs.items() if n.startswith(prefixe)]
+        corps += f"<details><summary>{e(titre)}</summary>{barres(groupes, series, 'tok/s')}</details>" if i else f'<p class="titre-g">{e(titre)}</p>{barres(groupes, series, "tok/s")}'
+    out["quantifications"] = corps
+
+    # réglages
+    accel = q["acceleration"]
+    lus = ("pp512", "pp4096")
+    out["reglages"] = ('<p class="titre-g">Accélérations du moteur Vulkan : tokens lus par seconde</p>'
+                       + tableau(["Modèle", "Prompt", *(t.capitalize() for t in accel)],
+                                 [[modele, nombre(int(t[2:])), *(nombre(m[("vulkan", modele, "vulkan", f"{t}, {a}")]["moyenne"]) for a in accel)] for modele in dict.fromkeys(x["modele"] for x in d if x["etape"] == "vulkan") for t in lus], 2)
+                       + '<p class="titre-g suite">Taille de lot (<code>--ubatch-size</code>) : tokens lus par seconde, prompt de 4 096 tokens. Cache du contexte : tokens générés par seconde</p>'
+                       + tableau(["Modèle", "Moteur", *(f"Lot de {nombre(u)}" for u in q["lots"]), "Cache f16", "Cache q8_0"],
+                                 [[nom, MOTEURS[k], *(nombre(m[("reglages", modele, k, f"pp4096, ub {u}")]["moyenne"]) for u in q["lots"]),
+                                   *(nombre(m[("reglages", modele, k, f"tg128@4096, cache {c}")]["moyenne"], 1) for c in ("f16", "q8_0"))] for modele, nom in modeles.items() for k, _, _ in series], 2))
+    return out
+
+
 def section(ancre, titre, intro, corps):
     return (f'<section id="{ancre}"><h2>{e(titre)}</h2><p class="intro">{e(intro)}</p>'
             f'<div class="carte">{corps}</div></section>')
@@ -351,6 +490,14 @@ def main():
 
     if c.get("protocole"):
         corps.insert(0, section("protocole", c["protocole"]["titre"], textes["protocole"], protocole(c["protocole"])))
+
+    if c.get("serveur"):
+        corps.insert(1, section("serveur", c["serveur"]["titre"], textes["serveur"], serveur(c["serveur"])))
+        corps.insert(2, section("attente", c["attente"]["titre"], textes["attente"], attente(c["attente"])))
+
+    if c.get("nuit"):
+        n = nuit(c["nuit"])
+        corps[3:3] = [section(f"nuit-{k}", titre, textes[f"nuit-{k}"], n[k]) for k, titre in c["nuit"]["titres"].items() if k in n]
 
     if c.get("cartes"):
         graphes, table = cartes(c["cartes"], ref)

@@ -1,0 +1,22 @@
+0.00.067.910 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.284.078 I srv  llama_server: initializing ...
+0.00.284.089 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.284.639 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.286.353 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.01.302.064 I common_moe_cache_fit: MoE cache arguments, 35520 MiB of experts in the CPU:
+0.01.302.068 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 40114 MiB, the devices have 32558 MiB free)
+0.01.302.068 I common_moe_cache_fit:   --ubatch-size          : 2048 (2360 MiB of compute buffers on the devices)
+0.01.302.068 I common_moe_cache_fit:   --load-mode            : auto (pinned host experts only help the CUDA backend)
+0.01.302.069 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.01.302.069 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.01.302.069 I common_moe_cache_fit:   --moe-cache-mib        : 24949 (32558 free - 3415 model - 736 context - 2360 compute - 1024 margin - 72, at most the 36048 MiB of host weights)
+0.01.302.072 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 24949 --moe-cache-cpu-share 0.00 -lm auto -t 16 -tb 16 -ub 2048
+0.01.703.346 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.04.531.949 I cmn          init: llama threadpool init, n_threads = 16
+0.05.677.619 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.05.677.633 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.05.677.648 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.05.680.304 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.05.680.347 I srv  server_run_i: model loaded
+0.05.680.618 I srv  server_on_li: listening on http://localhost:18124

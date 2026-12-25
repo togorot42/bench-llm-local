@@ -1,0 +1,22 @@
+0.00.206.332 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.436.558 I srv  llama_server: initializing ...
+0.00.436.568 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.437.105 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.438.801 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.03.394.195 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.05.005.617 I cmn          init: llama threadpool init, n_threads = 16
+0.05.298.661 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.05.298.681 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.05.301.325 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.05.301.374 I srv  server_run_i: model loaded
+0.05.301.502 I srv  server_on_li: listening on http://localhost:18099
+0.06.009.500 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.06.009.552 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.08.349.688 I slot print_timing: id  0 | task 0 | prompt eval time =     130.22 ms /     6 tokens (   21.70 ms per token,    46.08 tokens per second)
+0.08.349.691 I slot print_timing: id  0 | task 0 |        eval time =    2209.89 ms /   128 tokens (   17.40 ms per token,    57.47 tokens per second)
+0.08.349.692 I slot print_timing: id  0 | task 0 |       total time =    2340.11 ms /   134 tokens
+0.08.349.696 I slot print_timing: id  0 | task 0 |    graphs reused =        127
+0.08.349.696 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+0.08.349.719 I slot      release: id  0 | task 0 | stop processing: n_tokens = 133, truncated = 0
+6.13.360.703 I srv    operator(): operator(): cleaning up before exit...

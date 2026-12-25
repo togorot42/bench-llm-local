@@ -82,6 +82,14 @@ def main():
     courts = {cle: nom.split(",")[0].replace("Small 2 ", "") for cle, nom in q["graphes"].items()}
     for nom, test, titre in (("protocole-generation", "tg128", "Tokens générés par seconde"), ("protocole-lecture", "pp4096", "Tokens lus par seconde, prompt de 4 096")):
         vignette(nom, titre, legendes, [(court, [m[cle][test]["moyenne"] for m in mesures]) for cle, court in courts.items()])
+    q = c["attente"]
+    d = {k: x for f in q["fichiers"] for k, x in lire(f).items()}
+    vignette("nuit-attente", "R9700, Mistral 5 Nano : tok/s générés", [("a", "Par défaut"), ("b", "Threads éveillés")],
+             [(nom.replace("Mistral 5 Nano ", ""), [d[cle]["tg_mean"], d[cle + "-actif"]["tg_mean"]]) for cle, nom in q["modeles"].items() if cle.endswith("-fit") and cle.startswith("nano-")])
+    q = c["nuit"]
+    d = {(x["modele"], x["moteur"]): x["points"][-1]["speed_tg"] for x in map(json.loads, (ICI / q["fichier"]).read_text(encoding="utf-8").splitlines()) if x["ok"] and x["test"] == q["simultanees"]}
+    vignette("nuit-simultanees", "R9700 : tok/s au total, 32 requêtes", [("d", "ROCm"), ("c", "Vulkan")],
+             [(nom.split(",")[0], [d[modele, k] for k in ("rocm", "vulkan")]) for modele, nom in q["modeles"].items()])
     vignette("cache", "Cache d'experts sur la RTX 4090, tok/s", [("a", "Répartition standard"), ("b", "Cache d'experts")],
              [(NOMS[m["nom"]], [ref[m["configs"][k]]["tg_mean"] for k in ("standard", "cache")]) for m in c["modeles"]])
     notes = json.loads((ICI / c["qualite"]["fichier"]).read_text(encoding="utf-8"))["modeles"]

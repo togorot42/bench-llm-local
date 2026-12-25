@@ -4,9 +4,9 @@
 sudo ./nuit.py [--heures 8.5]
 
 Enchaîne le protocole commun s'il manque pour cette carte, puis : réglages du moteur Vulkan, llama-server, contexte
-long, requêtes simultanées, réglages, limite de puissance, quantifications de gguf-bench.com, endurance. Le temps
-restant sert à répéter le protocole. Une étape en échec n'arrête pas les suivantes ; relancé, le programme reprend où
-il en était. Résultats : une ligne JSON par test dans nuit-<carte>.jsonl.
+long, requêtes simultanées, réglages, limite de puissance, quantifications de gguf-bench.com, endurance, modèle plus
+gros que la carte. Le temps restant sert à répéter le protocole. Une étape en échec n'arrête pas les suivantes ;
+relancé, le programme reprend où il en était. Résultats : une ligne JSON par test dans nuit-<carte>.jsonl.
 """
 
 import argparse
@@ -126,15 +126,19 @@ class Nuit:
                     binaire = "/home/llm/llama.cpp/build/bin/llama-server"
                 reste[1] = re.sub(r"--device \S+ ?", "", reste[1]) + (f" --device {a.device}" if a.device else "")
                 lignes.append(" | ".join([nom.replace("-sycl-", f"-{a.moteur}-"), binaire, *reste]))
-            sortie.mkdir(exist_ok=True)
-            (sortie / "liste.txt").write_text("\n".join(lignes) + "\n", encoding="utf-8")
-            self.suivre(sortie / "journal.log", sortie / "liste.txt", sortie)
-            with open(sortie / "journal.log", "w", encoding="utf-8") as j:
-                r = subprocess.run(["bash", str(BANC / "bench-spec.sh"), str(sortie / "liste.txt"), str(sortie)], env={**os.environ, "CTX_MESURE": str(ctx)},
-                                   stdout=j, stderr=subprocess.STDOUT, check=False, timeout=3 * 3600)
-            if r.returncode == 0:
-                (sortie / "fini").touch()
-            self.suivre(self.journal, self.journal, self.sortie)
+            self.bench_spec(sortie, lignes, ctx)
+
+    def bench_spec(self, sortie, lignes, ctx):
+        """Lance bench-spec.sh sur ces configurations ; « fini » évite de les refaire à la reprise."""
+        sortie.mkdir(exist_ok=True)
+        (sortie / "liste.txt").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+        self.suivre(sortie / "journal.log", sortie / "liste.txt", sortie)
+        with open(sortie / "journal.log", "w", encoding="utf-8") as j:
+            r = subprocess.run(["bash", str(BANC / "bench-spec.sh"), str(sortie / "liste.txt"), str(sortie)], env={**os.environ, "CTX_MESURE": str(ctx)},
+                               stdout=j, stderr=subprocess.STDOUT, check=False, timeout=3 * 3600)
+        if r.returncode == 0:
+            (sortie / "fini").touch()
+        self.suivre(self.journal, self.journal, self.sortie)
 
     def contexte(self):
         """Vitesse quand le contexte se remplit, jusqu'à 65 536 tokens."""
@@ -148,15 +152,15 @@ class Nuit:
         """Débit total avec 1 à 32 requêtes en même temps : 512 tokens lus, 128 écrits par requête."""
         for nom in VARIES:
             for a in self.moteurs:
-                m, test = CATALOGUE[nom], "simultanées 1 à 32"
+                m, test = CATALOGUE[nom], "simultanées 1 à 32, à chaud"
                 if (self.etape, a.moteur, nom, test, 1) in self.faits:
                     continue
                 self.dire(f"début | {nom} | {a.moteur} | {test}")
                 c = [*shlex.split(a.bin.replace("llama-bench", "llama-batched-bench")), "-m", str(MODELES / m["fichier"]), "-ngl", "99", "-c", "20480", "-b", "2048", "-ub", "512",
-                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device] if a.device else [])]
+                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32,1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device] if a.device else [])]
                 try:
                     r = subprocess.run(c, capture_output=True, text=True, check=False, timeout=1200)
-                    points = [json.loads(li) for li in r.stdout.split("\n") if li.startswith("{")]
+                    points = [json.loads(li) for li in r.stdout.split("\n") if li.startswith("{")][6:]  # premier tour : Vulkan compile ses programmes
                     erreur = "" if points else r.stderr[-300:]
                 except subprocess.TimeoutExpired:
                     points, erreur = [], "délai dépassé"
@@ -251,6 +255,74 @@ class Nuit:
             with open(self.sortie / "endurance.csv", "w", encoding="utf-8") as f:
                 f.write("minute,watts,temp_max\n" + "".join(f"{k},{statistics.mean(x[0] for x in v):.1f},{max(x[1] for x in v):.0f}\n" for k, v in minutes.items()))
 
+    def attente(self):
+        """Mistral 5 Nano déborde sur la RAM : les mêmes configurations, avec des threads du processeur qui restent éveillés entre deux calculs.
+
+        libgomp, la bibliothèque OpenMP de GCC, les endort trop tôt ; llama.cpp ne règle que celle d'Intel (KMP_BLOCKTIME).
+        """
+        sortie, moe = self.sortie / "serveur-attente", self.sortie / "serveur-moe"
+        if not (moe / "liste.txt").exists():
+            return
+        sortie.mkdir(exist_ok=True)
+
+        def enrober(nom, variable, binaire):
+            f = sortie / f"{Path(binaire).name}-{nom}"
+            f.write_text(f'#!/bin/sh\n{variable} exec {binaire} "$@"\n', encoding="utf-8")
+            f.chmod(0o755)
+            return str(f)
+
+        attentes = {"actif": "OMP_WAIT_POLICY=active", "tours-3M": "GOMP_SPINCOUNT=3000000", "tours-30M": "GOMP_SPINCOUNT=30000000"}
+        faites = {d["name"] for f in moe.glob("spec-*.jsonl") for d in map(json.loads, filter(None, bc.lire(f).split("\n"))) if d["ok"]}
+        base = {li.split(" | ")[0]: li.split(" | ")[1:] for li in (moe / "liste.txt").read_text(encoding="utf-8").split("\n") if li.split(" | ")[0] in faites}
+        reference, lignes = f"nano-iq3-{self.principal.moteur}-fit", []
+        for nom, (binaire, *reste) in base.items():
+            if nom.startswith("nano-") or nom == f"qwen4-{self.principal.moteur}-fit":  # Qwen4, entier dans 32 Go, sert de témoin
+                lignes += [" | ".join([f"{nom}-{k}", enrober(k, v, binaire), *reste]) for k, v in attentes.items() if k == "actif" or nom == reference]
+        if reference in base:
+            binaire, ctx, options, tirage = base[reference]
+            seul = re.sub(r"--device \S+ ?", "", options) + " --device none -fit off -ngl 0"
+            lignes.append(" | ".join(["nano-iq3-processeur-actif", enrober("actif", attentes["actif"], binaire), ctx, seul, tirage]))
+        if not (sortie / "fini").exists():
+            self.bench_spec(sortie, lignes, 131072)
+        if reference in base:
+            self.repos(sortie, {"par défaut": binaire, **{k: enrober(k, v, binaire) for k, v in attentes.items()}}, ctx, options)
+
+    def repos(self, sortie, binaires, ctx, options):
+        """Puissance du processeur après une réponse : des threads qui restent éveillés consomment aussi quand le serveur ne fait rien."""
+        rapl = Path("/sys/class/powercap/intel-rapl:0")
+        tour = int(bc.lire(rapl / "max_energy_range_uj"))  # le compteur repart de zéro
+
+        def watts(duree):
+            a, t = int(bc.lire(rapl / "energy_uj")), time.time()
+            time.sleep(duree)
+            return (int(bc.lire(rapl / "energy_uj")) - a) % tour / 1e6 / (time.time() - t)
+
+        f = sortie / "repos.csv"
+        faites = {li.split(",")[0] for li in bc.lire(f).split("\n")}
+        if set(binaires) <= faites:
+            return
+        time.sleep(20)
+        vide = watts(20)
+        if not f.exists():
+            f.write_text(f"attente,secondes,cpu_w\nsans serveur,0,{vide:.1f}\n", encoding="utf-8")
+        for nom, binaire in ((n, b) for n, b in binaires.items() if n not in faites):
+            lignes, journal = [], sortie / f"repos-{nom.replace(' ', '-')}.log"
+            self.dire(f"début | repos | {nom}")
+            with open(journal, "w", encoding="utf-8") as j, subprocess.Popen([binaire, *shlex.split(options), "--ctx-size", ctx, "--host", "127.0.0.1", "--port", "18099"], stdout=j, stderr=j) as serveur:
+                try:
+                    pret = subprocess.run(["curl", "-sf", "--retry", "150", "--retry-all-errors", "--retry-delay", "2", "-o", "/dev/null", "http://127.0.0.1:18099/health"], check=False).returncode == 0
+                    corps = json.dumps({"prompt": "Raconte une histoire.", "n_predict": 128, "ignore_eos": True})
+                    if pret and subprocess.run(["curl", "-sf", "-m", "120", "-o", "/dev/null", "-d", corps, "http://127.0.0.1:18099/completion"], check=False).returncode == 0:
+                        t0, w = time.time(), None
+                        while (passe := time.time() - t0) < 60 or (w > vide * 1.3 and passe < 600):
+                            w = watts(5)
+                            lignes.append(f"{nom},{time.time() - t0:.0f},{w:.1f}")
+                finally:
+                    serveur.terminate()
+            self.dire(f"résultat | repos | {nom} | " + (lignes[-1] if lignes else "échec, voir " + journal.name))
+            with open(f, "a", encoding="utf-8") as sortie_csv:
+                sortie_csv.writelines(li + "\n" for li in lignes)
+
     def repetitions(self):
         """Le protocole de référence, repris jusqu'à la fin du temps prévu."""
         passe = 2
@@ -269,7 +341,8 @@ class Nuit:
     def derouler(self):
         etapes = [(self.protocole, "protocole commun"), (self.vulkan, "réglages de Vulkan"), (self.serveur, "llama-server"), (self.contexte, "contexte long"),
                   (self.simultanees, "requêtes simultanées"), (self.reglages, "taille de lot et cache"), (self.consommation, "limite de puissance"),
-                  (self.quantifications, "quantifications"), (self.endurance, "endurance"), (self.repetitions, "répétitions du protocole")]
+                  (self.quantifications, "quantifications"), (self.endurance, "endurance"), (self.attente, "modèle plus gros que la carte"),
+                  (self.repetitions, "répétitions du protocole")]
         gouverneurs = {f: bc.lire(f) for f in bc.CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
         self.dire(f"programme | {self.carte} | {self.debut:.0f} | {self.fin:.0f}")
         self.puissance = bc.Puissance(self.pci)
@@ -289,7 +362,7 @@ class Nuit:
                             (self.sortie / f"env-{a.moteur}.json").write_text(json.dumps(bc.environnement(a), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
                     else:
                         f()
-                except Exception as ex:  # une étape en échec ne doit pas perdre la nuit
+                except Exception as ex:  # noqa: BLE001 -- une étape en échec ne doit pas perdre la nuit
                     self.dire(f"étape en échec : {type(ex).__name__} {ex}")
                     self.suivre(self.journal, self.journal, self.sortie)
         finally:

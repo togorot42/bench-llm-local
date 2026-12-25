@@ -1,0 +1,13 @@
+0.00.068.574 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.279.016 I srv  llama_server: initializing ...
+0.00.279.025 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.279.573 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.281.275 I srv    load_model: loading model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+0.00.421.061 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.170.666 I cmn          init: llama threadpool init, n_threads = 16
+0.01.330.649 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 24576, kv_unified = 'false'
+0.01.330.673 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.330.684 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.332.451 I srv  server_run_i: model loaded
+0.01.332.558 I srv  server_on_li: listening on http://localhost:18124

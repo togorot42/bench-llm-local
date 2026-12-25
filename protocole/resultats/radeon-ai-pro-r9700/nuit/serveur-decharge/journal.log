@@ -1,0 +1,51 @@
+[bench-spec 04:53:42] === nano-iq3-vulkan-fit
+[bench-spec 04:54:08] nano-iq3-vulkan-fit : ctx 131072 OK (31677 MiB)
+[bench-spec 04:54:20] nano-iq3-vulkan-fit : VRAM 31664 MiB, RAM disponible 58532 MiB
+[bench-spec 04:57:44] nano-iq3-vulkan-fit : tg moyen 22 tok/s
+[bench-spec 04:57:44] === nano-iq3-vulkan-fit-sans-mmap
+[bench-spec 04:58:03] nano-iq3-vulkan-fit-sans-mmap : ctx 131072 OK (31678 MiB)
+[bench-spec 04:58:19] nano-iq3-vulkan-fit-sans-mmap : VRAM 31665 MiB, RAM disponible 43814 MiB
+[bench-spec 05:01:36] nano-iq3-vulkan-fit-sans-mmap : tg moyen 23 tok/s
+[bench-spec 05:01:36] === nano-iq3-rocm-fit
+[bench-spec 05:01:47] nano-iq3-rocm-fit : ctx 131072 OK (31879 MiB)
+[bench-spec 05:01:56] nano-iq3-rocm-fit : VRAM 31733 MiB, RAM disponible 43923 MiB
+[bench-spec 05:07:27] nano-iq3-rocm-fit : tg moyen 12 tok/s
+[bench-spec 05:07:27] === nano-iq3-rocm-fit-sans-mmap
+[bench-spec 05:07:43] nano-iq3-rocm-fit-sans-mmap : ctx 131072 OK (31894 MiB)
+[bench-spec 05:07:58] nano-iq3-rocm-fit-sans-mmap : VRAM 31745 MiB, RAM disponible 35610 MiB
+[bench-spec 05:13:03] nano-iq3-rocm-fit-sans-mmap : tg moyen 13 tok/s
+[bench-spec 05:13:03] === nano-iq3-rocm-fit-sans-verrou
+[bench-spec 05:13:12] nano-iq3-rocm-fit-sans-verrou : ctx 131072 OK (31919 MiB)
+[bench-spec 05:13:21] nano-iq3-rocm-fit-sans-verrou : VRAM 31773 MiB, RAM disponible 47061 MiB
+[bench-spec 05:18:57] nano-iq3-rocm-fit-sans-verrou : tg moyen 12 tok/s
+[bench-spec 05:18:57] === nano-iq3-rocm-fit-no-host
+[bench-spec 05:19:08] nano-iq3-rocm-fit-no-host : ctx 131072 OK (31836 MiB)
+[bench-spec 05:19:18] nano-iq3-rocm-fit-no-host : VRAM 31689 MiB, RAM disponible 42587 MiB
+[bench-spec 05:24:56] nano-iq3-rocm-fit-no-host : tg moyen 12 tok/s
+[bench-spec 05:24:56] === nano-iq3-rocm-fit-ub512
+[bench-spec 05:25:04] nano-iq3-rocm-fit-ub512 : ctx 131072 OK (31950 MiB)
+[bench-spec 05:25:12] nano-iq3-rocm-fit-ub512 : VRAM 31804 MiB, RAM disponible 46901 MiB
+[bench-spec 05:30:54] nano-iq3-rocm-fit-ub512 : tg moyen 12 tok/s
+[bench-spec 05:30:54] === nano-iq3-rocm-fit-attente-active
+[bench-spec 05:31:00] nano-iq3-rocm-fit-attente-active : ctx 131072 OK (31880 MiB)
+[bench-spec 05:31:10] nano-iq3-rocm-fit-attente-active : VRAM 31733 MiB, RAM disponible 46357 MiB
+[bench-spec 05:32:33] nano-iq3-rocm-fit-attente-active : tg moyen 54 tok/s
+[bench-spec 05:32:33] === nano-iq3-vulkan-fit-attente-active
+[bench-spec 05:32:42] nano-iq3-vulkan-fit-attente-active : ctx 131072 OK (31677 MiB)
+[bench-spec 05:32:53] nano-iq3-vulkan-fit-attente-active : VRAM 31664 MiB, RAM disponible 47152 MiB
+[bench-spec 05:34:40] nano-iq3-vulkan-fit-attente-active : tg moyen 47 tok/s
+[bench-spec 05:34:40] === nano-iq3-rocm-fit-iomp
+[bench-spec 05:34:46] nano-iq3-rocm-fit-iomp : ctx 131072 OK (31879 MiB)
+[bench-spec 05:34:56] nano-iq3-rocm-fit-iomp : VRAM 31733 MiB, RAM disponible 46259 MiB
+[bench-spec 05:36:19] nano-iq3-rocm-fit-iomp : tg moyen 54 tok/s
+[bench-spec 05:36:19] === nano-iq3-vulkan-fit-iomp
+[bench-spec 05:36:28] nano-iq3-vulkan-fit-iomp : ctx 131072 OK (31677 MiB)
+[bench-spec 05:36:39] nano-iq3-vulkan-fit-iomp : VRAM 31664 MiB, RAM disponible 47160 MiB
+[bench-spec 05:38:20] nano-iq3-vulkan-fit-iomp : tg moyen 50 tok/s
+[bench-spec 05:38:20] === nano-iq3-processeur-gcc
+[bench-spec 05:38:44] nano-iq3-processeur-gcc : ctx 131072 OK (65 MiB)
+[bench-spec 05:39:13] nano-iq3-processeur-gcc : VRAM 65 MiB, RAM disponible 47405 MiB
+[bench-spec 05:45:55] nano-iq3-processeur-gcc : tg moyen 13 tok/s
+[bench-spec 05:45:55] === nano-iq3-processeur-icx
+[bench-spec 05:45:56] nano-iq3-processeur-icx : ctx 131072 ÉCHEC 
+[bench-spec 05:45:59] résultats : /home/llm/bench/nuit-radeon-ai-pro-r9700/serveur-decharge/spec-20261225-0453.jsonl

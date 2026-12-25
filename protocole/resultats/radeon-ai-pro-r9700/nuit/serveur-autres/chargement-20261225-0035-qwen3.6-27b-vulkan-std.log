@@ -1,0 +1,20 @@
+0.00.076.895 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.332.684 I srv  llama_server: initializing ...
+0.00.332.692 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.333.233 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.335.121 I srv    load_model: loading model '/home/llm/models/qwen3.6-27b.gguf'
+0.02.367.582 I cmn          init: llama threadpool init, n_threads = 16
+0.03.596.831 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.03.596.834 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.03.596.834 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.03.596.836 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.03.596.836 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.03.738.033 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen3.6-27b-mmproj.gguf'
+0.03.789.493 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.03.789.510 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.03.789.528 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.03.791.461 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.791.501 I srv  server_run_i: model loaded
+0.03.791.756 I srv  server_on_li: listening on http://localhost:18124

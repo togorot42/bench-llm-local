@@ -10,6 +10,7 @@ COMMUN=(-DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML
   cmake -S . -B build -G Ninja "${COMMUN[@]}" -DGGML_CUDA=ON -DGGML_VULKAN=ON -DGGML_HIP=ON \
     -DGPU_TARGETS="gfx1030;gfx1100;gfx1101;gfx1102;gfx1200;gfx1201" -DCMAKE_PREFIX_PATH=$ROCM
   cmake --build build -j 32 )
+# shellcheck disable=SC1091
 ( set +e; set --; source /opt/intel/oneapi/setvars.sh --force; source /opt/intel/oneapi/compiler/2026.2/env/vars.sh; set -e
   cmake -S . -B build-sycl "${COMMUN[@]}" -DGGML_SYCL=ON -DGGML_SYCL_F16=ON -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx
   cmake --build build-sycl -j 32 )

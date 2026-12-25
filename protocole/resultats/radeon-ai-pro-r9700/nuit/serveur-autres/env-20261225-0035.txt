@@ -1,0 +1,24 @@
+2026-12-25T00:35:29+01:00
+7.3.8+deb13-amd64
+CTX_MESURE=65536
+gouverneur : performance
+model name	: AMD Ryzen 9 9950X3D 16-Core Processor
+	Size: 32 GB
+	Type: DDR5
+	Part Number: CMK64GX5M2B6600C32
+	Configured Memory Speed: 5600 MT/s
+	Size: 32 GB
+	Type: DDR5
+	Part Number: CMK64GX5M2B6600C32
+	Configured Memory Speed: 5600 MT/s
+03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 48 [Radeon AI PRO R9700] [1002:7551] (rev c0)
+7a:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Granite Ridge [Radeon Graphics] [1002:13c0] (rev c9)
+amdrocm-core10.2-gfx1201 10.2.0-2
+firmware-amd-graphics 20261019-1~bpo13+1
+intel-opencl-icd 26.44.40734.8-0
+libze-intel-gpu1 26.44.40734.8-0
+libze1 1.34.0
+mesa-vulkan-drivers 26.1.6-1~bpo13+1
+== /home/llm/llama.cpp/build/bin/llama-server
+version: 1.2.0-dev (build 13665, commit 868803eb5)
+built with GNU 14.2.0 for Linux x86_64

@@ -1,0 +1,111 @@
+attente,secondes,cpu_w
+sans serveur,0,21.5
+par défaut,5,21.7
+par défaut,10,21.3
+par défaut,15,21.3
+par défaut,20,21.4
+par défaut,25,21.3
+par défaut,30,21.1
+par défaut,35,21.9
+par défaut,40,22.0
+par défaut,45,22.5
+par défaut,50,21.8
+par défaut,55,23.3
+par défaut,60,22.4
+actif,5,103.7
+actif,10,103.9
+actif,15,103.8
+actif,20,103.7
+actif,25,103.9
+actif,30,104.0
+actif,35,103.9
+actif,40,103.9
+actif,45,103.9
+actif,50,104.1
+actif,55,103.9
+actif,60,103.7
+actif,65,103.5
+actif,70,103.6
+actif,75,103.7
+actif,80,103.7
+actif,85,103.6
+actif,90,103.5
+actif,95,103.7
+actif,100,103.7
+actif,105,103.6
+actif,110,103.6
+actif,115,103.5
+actif,120,103.5
+actif,125,103.6
+actif,130,103.5
+actif,135,103.5
+actif,140,103.4
+actif,145,103.6
+actif,150,103.7
+actif,155,103.7
+actif,160,103.8
+actif,165,103.9
+actif,170,103.8
+actif,175,103.9
+actif,180,103.7
+actif,185,103.6
+actif,190,103.7
+actif,195,103.8
+actif,200,103.7
+actif,205,103.8
+actif,210,103.8
+actif,215,103.7
+actif,220,103.8
+actif,225,103.8
+actif,230,103.7
+actif,235,103.8
+actif,240,103.7
+actif,245,103.7
+actif,250,103.8
+actif,255,103.9
+actif,260,103.6
+actif,265,103.8
+actif,270,104.0
+actif,275,103.9
+actif,280,103.7
+actif,285,103.4
+actif,290,103.4
+actif,295,103.4
+actif,300,103.3
+actif,305,103.4
+actif,310,103.2
+actif,315,103.2
+actif,320,103.3
+actif,325,103.4
+actif,330,103.3
+actif,335,103.3
+actif,340,103.4
+actif,345,103.4
+actif,350,103.3
+actif,355,99.1
+actif,360,51.1
+actif,365,21.9
+tours-3M,5,22.3
+tours-3M,10,21.5
+tours-3M,15,22.5
+tours-3M,20,21.9
+tours-3M,25,23.3
+tours-3M,30,21.8
+tours-3M,35,21.6
+tours-3M,40,21.7
+tours-3M,45,21.9
+tours-3M,50,21.8
+tours-3M,55,21.2
+tours-3M,60,21.3
+tours-30M,5,28.7
+tours-30M,10,21.2
+tours-30M,15,21.3
+tours-30M,20,21.6
+tours-30M,25,21.7
+tours-30M,30,21.4
+tours-30M,35,21.3
+tours-30M,40,21.7
+tours-30M,45,21.7
+tours-30M,50,21.0
+tours-30M,55,21.6
+tours-30M,60,22.0

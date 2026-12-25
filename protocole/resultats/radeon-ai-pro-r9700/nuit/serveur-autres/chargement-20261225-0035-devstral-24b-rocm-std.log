@@ -1,0 +1,13 @@
+0.00.072.457 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.304.378 I srv  llama_server: initializing ...
+0.00.304.387 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.304.933 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.306.651 I srv    load_model: loading model '/home/llm/models/devstral-small-2-24b.gguf'
+0.01.009.494 W get_yarn_attn_factor: setting new yarn_attn_factor = 1.0000 (mscale == 1.0, mscale_all_dim = 1.0)
+0.01.051.642 I cmn          init: llama threadpool init, n_threads = 16
+0.01.199.413 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.01.199.428 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.199.439 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.201.119 I srv  server_run_i: model loaded
+0.01.201.221 I srv  server_on_li: listening on http://localhost:18124

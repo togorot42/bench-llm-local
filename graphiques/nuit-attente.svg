@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="224" viewBox="0 0 420 224" role="img" aria-labelledby="t d">
+<title id="t">R9700, Mistral 5 Nano : tok/s générés</title><desc id="d">IQ3, ROCm : Par défaut 12, Threads éveillés 55 ; IQ3, Vulkan : Par défaut 26, Threads éveillés 51 ; Q4, ROCm : Par défaut 12, Threads éveillés 42 ; Q4, Vulkan : Par défaut 25, Threads éveillés 37</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="223" rx="8"/>
+<text class="t" x="16" y="26">R9700, Mistral 5 Nano : tok/s générés</text>
+<rect class="a" x="16" y="38" width="10" height="10" rx="2"/><text class="l" x="31" y="47">Par défaut</text>
+<rect class="b" x="118" y="38" width="10" height="10" rx="2"/><text class="l" x="133" y="47">Threads éveillés</text>
+<text class="n" x="140" y="83" text-anchor="end">IQ3, ROCm</text>
+<path class="a" d="M150 66h41.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-41.9z"/><text class="v" x="200.9" y="76">12</text>
+<path class="b" d="M150 80h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="90">55</text>
+<text class="n" x="140" y="121" text-anchor="end">IQ3, Vulkan</text>
+<path class="a" d="M150 104h93.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-93.9z"/><text class="v" x="252.9" y="114">26</text>
+<path class="b" d="M150 118h187.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-187.2z"/><text class="v" x="346.2" y="128">51</text>
+<text class="n" x="140" y="159" text-anchor="end">Q4, ROCm</text>
+<path class="a" d="M150 142h40.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-40.7z"/><text class="v" x="199.7" y="152">12</text>
+<path class="b" d="M150 156h153.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-153.3z"/><text class="v" x="312.3" y="166">42</text>
+<text class="n" x="140" y="197" text-anchor="end">Q4, Vulkan</text>
+<path class="a" d="M150 180h90.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-90.3z"/><text class="v" x="249.3" y="190">25</text>
+<path class="b" d="M150 194h135.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-135.3z"/><text class="v" x="294.3" y="204">37</text>
+</svg>

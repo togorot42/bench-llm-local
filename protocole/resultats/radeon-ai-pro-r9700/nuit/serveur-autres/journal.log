@@ -1,0 +1,105 @@
+[bench-spec 00:35:29] === gpt-oss-20b-rocm-std
+[bench-spec 00:35:31] gpt-oss-20b-rocm-std : ctx 65536 OK (12499 MiB)
+[bench-spec 00:35:36] gpt-oss-20b-rocm-std : VRAM 12409 MiB, RAM disponible 58892 MiB
+[bench-spec 00:36:07] gpt-oss-20b-rocm-std : tg moyen 140 tok/s
+[bench-spec 00:36:07] === gemma4-26b-rocm-std
+[bench-spec 00:36:13] gemma4-26b-rocm-std : ctx 65536 OK (17671 MiB)
+[bench-spec 00:36:18] gemma4-26b-rocm-std : VRAM 17579 MiB, RAM disponible 59201 MiB
+[bench-spec 00:37:15] gemma4-26b-rocm-std : tg moyen 90 tok/s
+[bench-spec 00:37:15] === gemma4-e4b-rocm-std
+[bench-spec 00:37:18] gemma4-e4b-rocm-std : ctx 32768 OK (4908 MiB)
+[bench-spec 00:37:23] gemma4-e4b-rocm-std : VRAM 4815 MiB, RAM disponible 59123 MiB
+[bench-spec 00:38:07] gemma4-e4b-rocm-std : tg moyen 104 tok/s
+[bench-spec 00:38:07] === qwen3.5-9b-rocm-std
+[bench-spec 00:38:09] qwen3.5-9b-rocm-std : ctx 65536 OK (6772 MiB)
+[bench-spec 00:38:13] qwen3.5-9b-rocm-std : VRAM 6760 MiB, RAM disponible 59201 MiB
+[bench-spec 00:39:06] qwen3.5-9b-rocm-std : tg moyen 94 tok/s
+[bench-spec 00:39:06] === devstral-24b-rocm-std
+[bench-spec 00:39:10] devstral-24b-rocm-std : ctx 65536 OK (19709 MiB)
+[bench-spec 00:39:16] devstral-24b-rocm-std : VRAM 19651 MiB, RAM disponible 59274 MiB
+[bench-spec 00:41:21] devstral-24b-rocm-std : tg moyen 37 tok/s
+[bench-spec 00:41:21] === qwen3.8-27b-rocm-std
+[bench-spec 00:41:24] qwen3.8-27b-rocm-std : ctx 65536 OK (20976 MiB)
+[bench-spec 00:41:29] qwen3.8-27b-rocm-std : VRAM 20939 MiB, RAM disponible 59177 MiB
+[bench-spec 00:44:11] qwen3.8-27b-rocm-std : tg moyen 28 tok/s
+[bench-spec 00:44:11] === qwen3.8-27b-rocm-mtp
+[bench-spec 00:44:14] qwen3.8-27b-rocm-mtp : ctx 65536 OK (22078 MiB)
+[bench-spec 00:44:20] qwen3.8-27b-rocm-mtp : VRAM 22027 MiB, RAM disponible 59027 MiB
+[bench-spec 00:45:51] qwen3.8-27b-rocm-mtp : tg moyen 57 tok/s
+[bench-spec 00:45:51] === qwen38-turbo-rocm-std
+[bench-spec 00:45:58] qwen38-turbo-rocm-std : ctx 65536 OK (20862 MiB)
+[bench-spec 00:46:03] qwen38-turbo-rocm-std : VRAM 20827 MiB, RAM disponible 59101 MiB
+[bench-spec 00:48:05] qwen38-turbo-rocm-std : tg moyen 30 tok/s
+[bench-spec 00:48:05] === qwen38-turbo-rocm-mtp
+[bench-spec 00:48:07] qwen38-turbo-rocm-mtp : ctx 65536 OK (21619 MiB)
+[bench-spec 00:48:12] qwen38-turbo-rocm-mtp : VRAM 21568 MiB, RAM disponible 58996 MiB
+[bench-spec 00:49:26] qwen38-turbo-rocm-mtp : tg moyen 54 tok/s
+[bench-spec 00:49:26] === qwen3.8-heretic-rocm-std
+[bench-spec 00:49:32] qwen3.8-heretic-rocm-std : ctx 65536 OK (19144 MiB)
+[bench-spec 00:49:37] qwen3.8-heretic-rocm-std : VRAM 19107 MiB, RAM disponible 59162 MiB
+[bench-spec 00:52:04] qwen3.8-heretic-rocm-std : tg moyen 32 tok/s
+[bench-spec 00:52:04] === qwen3.6-27b-rocm-std
+[bench-spec 00:52:10] qwen3.6-27b-rocm-std : ctx 65536 OK (20409 MiB)
+[bench-spec 00:52:15] qwen3.6-27b-rocm-std : VRAM 20408 MiB, RAM disponible 59072 MiB
+[bench-spec 00:54:28] qwen3.6-27b-rocm-std : tg moyen 30 tok/s
+[bench-spec 00:54:28] === qwen3.5-27b-rocm-std
+[bench-spec 00:54:35] qwen3.5-27b-rocm-std : ctx 65536 OK (19160 MiB)
+[bench-spec 00:54:40] qwen3.5-27b-rocm-std : VRAM 19158 MiB, RAM disponible 59272 MiB
+[bench-spec 00:57:14] qwen3.5-27b-rocm-std : tg moyen 30 tok/s
+[bench-spec 00:57:14] === qwen2.5-coder-32b-rocm-std
+[bench-spec 00:57:20] qwen2.5-coder-32b-rocm-std : ctx 24576 OK (22327 MiB)
+[bench-spec 00:57:25] qwen2.5-coder-32b-rocm-std : VRAM 22296 MiB, RAM disponible 59397 MiB
+[bench-spec 01:00:01] qwen2.5-coder-32b-rocm-std : tg moyen 27 tok/s
+[bench-spec 01:00:01] === gpt-oss-20b-vulkan-std
+[bench-spec 01:00:07] gpt-oss-20b-vulkan-std : ctx 65536 OK (12031 MiB)
+[bench-spec 01:00:14] gpt-oss-20b-vulkan-std : VRAM 11999 MiB, RAM disponible 59277 MiB
+[bench-spec 01:00:40] gpt-oss-20b-vulkan-std : tg moyen 170 tok/s
+[bench-spec 01:00:40] === gemma4-26b-vulkan-std
+[bench-spec 01:00:47] gemma4-26b-vulkan-std : ctx 65536 OK (17245 MiB)
+[bench-spec 01:00:53] gemma4-26b-vulkan-std : VRAM 17241 MiB, RAM disponible 59250 MiB
+[bench-spec 01:01:41] gemma4-26b-vulkan-std : tg moyen 111 tok/s
+[bench-spec 01:01:41] === gemma4-e4b-vulkan-std
+[bench-spec 01:01:45] gemma4-e4b-vulkan-std : ctx 32768 OK (4570 MiB)
+[bench-spec 01:01:51] gemma4-e4b-vulkan-std : VRAM 4567 MiB, RAM disponible 59237 MiB
+[bench-spec 01:02:30] gemma4-e4b-vulkan-std : tg moyen 123 tok/s
+[bench-spec 01:02:30] === qwen3.5-9b-vulkan-std
+[bench-spec 01:02:36] qwen3.5-9b-vulkan-std : ctx 65536 OK (6244 MiB)
+[bench-spec 01:02:41] qwen3.5-9b-vulkan-std : VRAM 6242 MiB, RAM disponible 59272 MiB
+[bench-spec 01:03:35] qwen3.5-9b-vulkan-std : tg moyen 90 tok/s
+[bench-spec 01:03:35] === devstral-24b-vulkan-std
+[bench-spec 01:03:43] devstral-24b-vulkan-std : ctx 65536 OK (19366 MiB)
+[bench-spec 01:03:49] devstral-24b-vulkan-std : VRAM 19281 MiB, RAM disponible 59252 MiB
+[bench-spec 01:05:59] devstral-24b-vulkan-std : tg moyen 37 tok/s
+[bench-spec 01:05:59] === qwen3.8-27b-vulkan-std
+[bench-spec 01:06:08] qwen3.8-27b-vulkan-std : ctx 65536 OK (20440 MiB)
+[bench-spec 01:06:15] qwen3.8-27b-vulkan-std : VRAM 20422 MiB, RAM disponible 59257 MiB
+[bench-spec 01:08:55] qwen3.8-27b-vulkan-std : tg moyen 28 tok/s
+[bench-spec 01:08:55] === qwen3.8-27b-vulkan-mtp
+[bench-spec 01:09:02] qwen3.8-27b-vulkan-mtp : ctx 65536 OK (21534 MiB)
+[bench-spec 01:09:09] qwen3.8-27b-vulkan-mtp : VRAM 21507 MiB, RAM disponible 59044 MiB
+[bench-spec 01:10:34] qwen3.8-27b-vulkan-mtp : tg moyen 62 tok/s
+[bench-spec 01:10:34] === qwen38-turbo-vulkan-std
+[bench-spec 01:10:45] qwen38-turbo-vulkan-std : ctx 65536 OK (20352 MiB)
+[bench-spec 01:10:52] qwen38-turbo-vulkan-std : VRAM 20334 MiB, RAM disponible 59148 MiB
+[bench-spec 01:12:58] qwen38-turbo-vulkan-std : tg moyen 30 tok/s
+[bench-spec 01:12:58] === qwen38-turbo-vulkan-mtp
+[bench-spec 01:13:04] qwen38-turbo-vulkan-mtp : ctx 65536 OK (21098 MiB)
+[bench-spec 01:13:12] qwen38-turbo-vulkan-mtp : VRAM 21073 MiB, RAM disponible 58853 MiB
+[bench-spec 01:14:28] qwen38-turbo-vulkan-mtp : tg moyen 59 tok/s
+[bench-spec 01:14:28] === qwen3.8-heretic-vulkan-std
+[bench-spec 01:14:36] qwen3.8-heretic-vulkan-std : ctx 65536 OK (18633 MiB)
+[bench-spec 01:14:43] qwen3.8-heretic-vulkan-std : VRAM 18615 MiB, RAM disponible 59231 MiB
+[bench-spec 01:17:06] qwen3.8-heretic-vulkan-std : tg moyen 32 tok/s
+[bench-spec 01:17:06] === qwen3.6-27b-vulkan-std
+[bench-spec 01:17:17] qwen3.6-27b-vulkan-std : ctx 65536 OK (19920 MiB)
+[bench-spec 01:17:24] qwen3.6-27b-vulkan-std : VRAM 19916 MiB, RAM disponible 59285 MiB
+[bench-spec 01:19:46] qwen3.6-27b-vulkan-std : tg moyen 31 tok/s
+[bench-spec 01:19:46] === qwen3.5-27b-vulkan-std
+[bench-spec 01:19:56] qwen3.5-27b-vulkan-std : ctx 65536 OK (18641 MiB)
+[bench-spec 01:20:03] qwen3.5-27b-vulkan-std : VRAM 18639 MiB, RAM disponible 59205 MiB
+[bench-spec 01:22:10] qwen3.5-27b-vulkan-std : tg moyen 31 tok/s
+[bench-spec 01:22:10] === qwen2.5-coder-32b-vulkan-std
+[bench-spec 01:22:18] qwen2.5-coder-32b-vulkan-std : ctx 24576 OK (21975 MiB)
+[bench-spec 01:22:25] qwen2.5-coder-32b-vulkan-std : VRAM 21962 MiB, RAM disponible 59242 MiB
+[bench-spec 01:24:51] qwen2.5-coder-32b-vulkan-std : tg moyen 28 tok/s
+[bench-spec 01:24:51] résultats : /home/llm/bench/nuit-radeon-ai-pro-r9700/serveur-autres/spec-20261225-0035.jsonl

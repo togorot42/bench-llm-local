@@ -1,0 +1,47 @@
+[bench-spec 01:24:52] === qwen4-uncensored-vulkan-fit
+[bench-spec 01:25:05] qwen4-uncensored-vulkan-fit : ctx 131072 OK (24379 MiB)
+[bench-spec 01:25:13] qwen4-uncensored-vulkan-fit : VRAM 24354 MiB, RAM disponible 58931 MiB
+[bench-spec 01:26:01] qwen4-uncensored-vulkan-fit : tg moyen 106 tok/s
+[bench-spec 01:26:01] === qwen4-uncensored-rocm-fit
+[bench-spec 01:26:04] qwen4-uncensored-rocm-fit : ctx 131072 OK (25473 MiB)
+[bench-spec 01:26:09] qwen4-uncensored-rocm-fit : VRAM 25329 MiB, RAM disponible 58552 MiB
+[bench-spec 01:27:15] qwen4-uncensored-rocm-fit : tg moyen 73 tok/s
+[bench-spec 01:27:15] === qwen4-vulkan-fit
+[bench-spec 01:27:27] qwen4-vulkan-fit : ctx 131072 OK (25408 MiB)
+[bench-spec 01:27:35] qwen4-vulkan-fit : VRAM 25383 MiB, RAM disponible 58847 MiB
+[bench-spec 01:28:25] qwen4-vulkan-fit : tg moyen 102 tok/s
+[bench-spec 01:28:25] === qwen4-rocm-fit
+[bench-spec 01:28:28] qwen4-rocm-fit : ctx 131072 OK (26520 MiB)
+[bench-spec 01:28:33] qwen4-rocm-fit : VRAM 26371 MiB, RAM disponible 58491 MiB
+[bench-spec 01:29:47] qwen4-rocm-fit : tg moyen 64 tok/s
+[bench-spec 01:29:47] === nano-iq3-vulkan-fit
+[bench-spec 01:30:08] nano-iq3-vulkan-fit : ctx 131072 OK (31677 MiB)
+[bench-spec 01:30:20] nano-iq3-vulkan-fit : VRAM 31664 MiB, RAM disponible 58388 MiB
+[bench-spec 01:33:27] nano-iq3-vulkan-fit : tg moyen 25 tok/s
+[bench-spec 01:33:27] === nano-iq3-vulkan-moecache
+[bench-spec 01:33:34] nano-iq3-vulkan-moecache : ctx 131072 OK (32440 MiB)
+[bench-spec 01:33:44] nano-iq3-vulkan-moecache : VRAM 32430 MiB, RAM disponible 57441 MiB
+[bench-spec 01:35:32] nano-iq3-vulkan-moecache : tg moyen 47 tok/s
+[bench-spec 01:35:32] === nano-iq3-rocm-fit
+[bench-spec 01:35:41] nano-iq3-rocm-fit : ctx 131072 OK (31879 MiB)
+[bench-spec 01:35:51] nano-iq3-rocm-fit : VRAM 31732 MiB, RAM disponible 57496 MiB
+[bench-spec 01:41:16] nano-iq3-rocm-fit : tg moyen 11 tok/s
+[bench-spec 01:41:16] === nano-iq3-rocm-moecache
+[bench-spec 01:41:21] nano-iq3-rocm-moecache : ctx 131072 OK (31576 MiB)
+[bench-spec 01:41:28] nano-iq3-rocm-moecache : VRAM 31415 MiB, RAM disponible 55505 MiB
+[bench-spec 01:42:51] nano-iq3-rocm-moecache : tg moyen 56 tok/s
+[bench-spec 01:42:51] === nano-q4-vulkan-fit
+[bench-spec 01:43:11] nano-q4-vulkan-fit : ctx 131072 OK (31694 MiB)
+[bench-spec 01:43:23] nano-q4-vulkan-fit : VRAM 31684 MiB, RAM disponible 58401 MiB
+[bench-spec 01:46:27] nano-q4-vulkan-fit : tg moyen 24 tok/s
+[bench-spec 01:46:27] === nano-q4-vulkan-moecache
+[bench-spec 01:46:30] nano-q4-vulkan-moecache : ctx 131072 ÉCHEC 0.02.751.979 E srv    load_model: failed to create_context with model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf' 0.02.752.481 E srv  server_run_i: exiting due to model loading error 
+[bench-spec 01:46:33] === nano-q4-rocm-fit
+[bench-spec 01:46:44] nano-q4-rocm-fit : ctx 131072 OK (31479 MiB)
+[bench-spec 01:46:53] nano-q4-rocm-fit : VRAM 31370 MiB, RAM disponible 57779 MiB
+[bench-spec 01:52:38] nano-q4-rocm-fit : tg moyen 11 tok/s
+[bench-spec 01:52:38] === nano-q4-rocm-moecache
+[bench-spec 01:52:42] nano-q4-rocm-moecache : ctx 131072 OK (31564 MiB)
+[bench-spec 01:52:50] nano-q4-rocm-moecache : VRAM 31438 MiB, RAM disponible 55840 MiB
+[bench-spec 01:54:18] nano-q4-rocm-moecache : tg moyen 50 tok/s
+[bench-spec 01:54:18] résultats : /home/llm/bench/nuit-radeon-ai-pro-r9700/serveur-moe/spec-20261225-0124.jsonl

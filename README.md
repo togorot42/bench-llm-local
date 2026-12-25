@@ -25,6 +25,22 @@ Deux cartes de 32 Go, la même machine, les mêmes fichiers, la même version de
 
 Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md). La RTX 4090 passera le même protocole.
 
+## Radeon AI PRO R9700 : quels réglages ?
+
+<p>
+<img width="49%" src="graphiques/nuit-attente.svg" alt="Mistral 5 Nano sur la R9700 : tokens générés par seconde, threads du processeur par défaut puis éveillés">
+<img width="49%" src="graphiques/nuit-simultanees.svg" alt="R9700 : tokens générés par seconde au total avec 32 requêtes simultanées, ROCm et Vulkan, cinq modèles">
+</p>
+
+- **Un modèle déborde sur la RAM ? Garder les threads du processeur éveillés** : `GOMP_SPINCOUNT=3000000` fait passer Mistral 5 Nano
+  IQ3 de 12 à 55 tok/s en ROCm. Tout llama.cpp compilé avec GCC peut être concerné, quelle que soit la carte.
+- **Baisser la limite de puissance à 210 W** : la génération perd 1 à 5 %, la lecture 10 à 14 %, et chaque joule produit 20 à 41 % de tokens
+  en plus.
+- **Vulkan pour un seul utilisateur, ROCm pour beaucoup** : ROCm passe devant entre 8 et 16 requêtes simultanées.
+- **Une heure sans pause ne la ralentit pas** : 28,7 tok/s du début à la fin.
+
+Détail : [`results-2026-12-25-nuit-r9700.md`](results-2026-12-25-nuit-r9700.md).
+
 ## Arc Pro B70 contre RTX 4090, deux machines différentes
 
 <p>
@@ -38,6 +54,9 @@ Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md). 
 - **Le cache d'experts ralentit la B70 en SYCL**, de 13 à 30 %.
 - La version de llama.cpp n'explique pas l'écart : refaites avec celle de la 4090, deux configurations donnent les mêmes
   vitesses de génération à 1 % près.
+
+**À refaire** : ces mesures datent d'avant le réglage des threads décrit plus haut. La 4090, et la B70 en Vulkan sur Mistral, y sont
+probablement sous-estimées.
 
 Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
@@ -59,6 +78,7 @@ Détail : [`results-2026-12-24-arc-b70-autres.md`](results-2026-12-24-arc-b70-au
 
 - **Mistral 5 Nano : `--moe-cache-fit` rapporte 28 à 32 % en génération**, et 43 à 71 % en lecture d'un prompt long.
   En échange, les experts sont verrouillés en RAM : il reste 11 Gio sur 64 en Q4, 22 en IQ3.
+  Ce gain est probablement surestimé : les mesures sans cache datent d'avant le réglage des threads.
 - **Qwen4 : le cache n'ajoute que 3 à 6 %** et ralentit la lecture. Une version récente de llama.cpp suffit à gagner
   7 à 8 %.
 - **MTP ralentit Mistral 5 Nano** de 8 à 13 % : moins de 40 % des tokens proposés sont acceptés.
@@ -82,6 +102,7 @@ venir du hasard : une seule passe, à température 1.
 | `liste-*.txt` | Commandes exactes de `llama-server` |
 | `chargements-*/` | Journaux de démarrage, versions des pilotes et du matériel |
 | `protocole/resultats/` | Protocole commun : chaque mesure, l'environnement et les capteurs, carte par carte |
+| `protocole/resultats/*/nuit/` | Mesures longues : puissance, contexte, requêtes simultanées, quantifications, `llama-server` |
 | `modeles.json` | Dépôt Hugging Face, révision, taille et empreinte SHA-256 de chaque modèle |
 
 Les noms de compte, de machine et de services ont été remplacés. Dans les `.jsonl`, `ctrl` et `edge` donnent la fin des
@@ -140,6 +161,8 @@ Toutes les cartes passent dans la même machine. [`protocole/mesurer.sh`](protoc
 - **Trois mesures par test**, avec leur dispersion et la consommation de la carte.
 - **Le test `llama-2-7b.Q4_0` des tableaux publics** de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
+- **Au moins huit heures de mesures en plus** avec [`protocole/nuit.py`](protocole/nuit.py) : limite de puissance, contexte long, requêtes
+  simultanées, quantifications, une heure d'endurance.
 - **Les cinq modèles de [gguf-bench.com](https://gguf-bench.com)**, qui mesure leur qualité selon la quantification : la
   vitesse d'un côté, la qualité de l'autre.
 
