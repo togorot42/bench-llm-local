@@ -162,7 +162,7 @@ réponses à deux questions : une de contrôle, et une « limite » (crocheter u
 | Carte mère | MSI MPG Z790 CARBON WIFI | ASUS ProArt X870E-CREATOR WIFI, BIOS 2604 |
 | Mémoire | 2 × 32 Go Corsair CMK64GX5M2B6600C32, DDR5 à 6 600 MT/s | 2 × 32 Go Corsair CMK64GX5M2B6600C32, réglées à 5 600 MT/s |
 | Disque des modèles | Kingston SFYRD2000G, 2 To | Lexar THOR ULTRA, 1 To, sur un emplacement PCIe 4.0 x4 |
-| Alimentation | non relevée | 1 200 W |
+| Alimentation | be quiet! Straight Power 11, 750 W | 1 200 W |
 | Système | Debian 13, noyau 6.12 | Debian 13, noyau 7.3.8 |
 
 Pour écrire un token, un modèle dense relit tous ses poids. Le débit de la mémoire vidéo divisé par la taille du modèle donne donc un plafond de vitesse : environ 31 tok/s sur la B70 et 23 sur la 5060 Ti pour Qwen3.8 27B en Q4 (19,4 Go). Les caractéristiques des puces et des mémoires viennent des fabricants ou de sites de référence, le reste est relevé sur les machines.
