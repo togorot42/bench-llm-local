@@ -165,7 +165,7 @@ Toutes les cartes passent dans la même machine. [`protocole/mesurer.sh`](protoc
 - **Le test `llama-2-7b.Q4_0` des tableaux publics** de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
 - **Au moins huit heures de mesures en plus** avec [`protocole/nuit.py`](protocole/nuit.py) : limite de puissance, contexte long, requêtes
-  simultanées, quantifications, une heure d'endurance.
+  simultanées, quantifications, une heure d'endurance, `llama-server` avec et sans MTP.
 - **Les cinq modèles de [gguf-bench.com](https://gguf-bench.com)**, qui mesure leur qualité selon la quantification : la
   vitesse d'un côté, la qualité de l'autre.
 

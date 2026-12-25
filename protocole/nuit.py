@@ -287,6 +287,33 @@ class Nuit:
         if reference in base:
             self.repos(sortie, {"par défaut": binaire, **{k: enrober(k, v, binaire) for k, v in attentes.items()}}, ctx, options)
 
+    def mtp(self):
+        """Tokens proposés d'avance (MTP) : les configurations de llama-server qui ont marché et dont le modèle a une couche MTP, threads éveillés."""
+        sortie = self.sortie / "serveur-mtp"
+        if (sortie / "fini").exists():
+            return
+        sortie.mkdir(exist_ok=True)
+        couches = {"Qwen4-35B-A3B-Uncensored-Q4_K_M": "qwen4-35b-a3b-uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf",
+                   "Qwen4-35B-A3B-UD-Q4_K_M": "qwen4-35b-a3b/mtp-Qwen4-35B-A3B-Q8_0.gguf", "NemoChonk-Nano": "mistral5-nano/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf"}
+        lignes = []
+        for d in ("serveur-moe", "serveur-autres"):
+            if not (self.sortie / d / "liste.txt").exists():
+                continue
+            faites = {x["name"] for f in (self.sortie / d).glob("spec-*.jsonl") for x in map(json.loads, filter(None, bc.lire(f).split("\n"))) if x["ok"]}
+            for li in filter(None, (self.sortie / d / "liste.txt").read_text(encoding="utf-8").split("\n")):
+                nom, binaire, ctx, options, *tirage = li.split(" | ")
+                couche = next((f"-md {MODELES / f} " for k, f in couches.items() if k in options), None)
+                if nom.startswith("qwen3.6-27b-"):  # la couche MTP est dans un autre fichier du même modèle
+                    options, couche = options.replace("/qwen3.6-27b.gguf", "/qwen3.6-27b-mtp-udq4kxl.gguf"), ""
+                if nom not in faites or couche is None:
+                    continue
+                f = sortie / f"{Path(binaire).name}-tours-3M"
+                f.write_text(f'#!/bin/sh\nGOMP_SPINCOUNT=3000000 exec {binaire} "$@"\n', encoding="utf-8")
+                f.chmod(0o755)
+                lignes.append(" | ".join([nom.removesuffix("-std") + "-mtp", str(f), ctx, f"{options} {couche}--spec-type draft-mtp --spec-draft-n-max 3", *tirage]))
+        if lignes:
+            self.bench_spec(sortie, lignes, 131072)
+
     def repos(self, sortie, binaires, ctx, options):
         """Puissance du processeur après une réponse : des threads qui restent éveillés consomment aussi quand le serveur ne fait rien."""
         rapl = Path("/sys/class/powercap/intel-rapl:0")
@@ -342,6 +369,7 @@ class Nuit:
         etapes = [(self.protocole, "protocole commun"), (self.vulkan, "réglages de Vulkan"), (self.serveur, "llama-server"), (self.contexte, "contexte long"),
                   (self.simultanees, "requêtes simultanées"), (self.reglages, "taille de lot et cache"), (self.consommation, "limite de puissance"),
                   (self.quantifications, "quantifications"), (self.endurance, "endurance"), (self.attente, "modèle plus gros que la carte"),
+                  (self.mtp, "tokens proposés d'avance"),
                   (self.repetitions, "répétitions du protocole")]
         gouverneurs = {f: bc.lire(f) for f in bc.CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
         self.dire(f"programme | {self.carte} | {self.debut:.0f} | {self.fin:.0f}")
