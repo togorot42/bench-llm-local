@@ -3,11 +3,14 @@
 
 import html
 import json
+import re
 from pathlib import Path
 
 from build import read_lines, read_protocol, read_server
 
 HERE = Path(__file__).resolve().parent
+NAMES = {"Qwen4 35B-A3B uncensored, Q4_K_M": "Qwen4 uncensored", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
+         "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS": "Mistral 5 Nano IQ3", "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL": "Mistral 5 Nano Q4"}
 STYLE = """
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
 .f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
@@ -50,12 +53,22 @@ def main():
     def generation(files):
         return {k: x["tg_mean"] for k, x in read_server(files).items()}
 
+    q = c["best"]
+    d = [generation(x["files"]) for x in q["cards"]]
+    chart("best", "Best setting: tokens generated per second", [("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
+          [(NAMES.get(name, name.split(",")[0]), [max(v for k, v in m.items() if re.match(start, k)) for m in d]) for start, name in q["models"].items()])
+
     q = c["protocol"]
     results = [read_protocol(x["card"])[x["backend"], False] for x in q["series"]]
-    legends = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan")]
+    legends = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
     short = {key: name.split(",")[0].replace("Small 2 ", "") for key, name in q["charts"].items()}
     for name, test, title in (("protocol-generation", "tg128", "Tokens generated per second"), ("protocol-prompt", "pp4096", "Prompt tokens per second, prompt of 4,096")):
         chart(name, title, legends, [(label, [m[key][test]["mean"] for m in results]) for key, label in short.items()])
+
+    q = c["rtx5060ti"]
+    d = generation(q["server"])
+    chart("rtx5060ti", "Two RTX 5060 Ti: tok/s generated", [("a", "layer"), ("c", "layer + MTP"), ("b", "tensor"), ("d", "tensor + MTP")],
+          [(NAMES.get(name, name.split(",")[0]), [d.get(k) for k in keys]) for name, keys in list(q["server_chart"].items())[:4]])
 
     q = c["r9700"]["spin"]
     d = generation(q["files"])

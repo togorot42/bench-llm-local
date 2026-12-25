@@ -11,6 +11,7 @@ import argparse
 import csv
 import html
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -273,6 +274,77 @@ def mtp(q):
         ["Model", "Backend", "Without MTP (tok/s)", "With MTP (tok/s)", "Difference", "Difference after a long prompt", "Difference in prompt processing", "Tokens accepted"], lines, 2))
 
 
+def best(q):
+    """Each card with the setting that generates fastest: backend, MTP, expert cache, split."""
+    d = {c["id"]: read_server(c["files"]) for c in q["cards"]}
+    series = [(c["id"], c["name"], c["class"]) for c in q["cards"]]
+
+    def setting(name):
+        words = name.split("-")
+        return ", ".join([BACKENDS[next(m for m in words if m in BACKENDS)], *(t for m, t in q["settings"].items() if m in words)])
+
+    groups, lines = [], []
+    for start, name in q["models"].items():
+        vals = {}
+        for c, _, _ in series:
+            k = max((k for k in d[c] if re.match(start, k)), key=lambda k: d[c][k]["tg_mean"])
+            x = d[c][k]
+            vals[c] = (x["tg_mean"], [[setting(k), "setting"], [f"{num(x['long']['pp'])} tok/s", "long prompt processing"], [f"{num(x['run_ctx'])} tokens", "context"]])
+        groups.append((name, vals))
+        lines.append([name, *(f"{num(v, 1)} ({det[0][0]})" for v, det in vals.values())])
+    return heading(SPEED) + bars(groups, series, "tok/s") + fold("The setting used for each card", table(["Model", *(n for _, n, _ in series)], lines, 9))
+
+
+def two_cards(q):
+    """A model split across two identical cards: split mode, llama-server with and without MTP, concurrent requests, two models at once."""
+    m = {(x["stage"], x["model"], x["test"]): x for x in read_lines(q["extended"]) if x["ok"]}
+    out = {}
+
+    # split: each card has its own layers, or both cards work on every layer
+    series = [("layer", "layer (default)", "s-ref"), ("tensor", "tensor", "s-1")]
+    body, lines = "", []
+    for i, (t, title) in enumerate((("tg128", "Tokens generated per second, empty context"), ("pp4096", "Prompt tokens per second, prompt of 4,096 tokens"))):
+        groups = [(name, {k: (x["mean"], [[f"{num(x['watts'])} W", "both cards"], [f"{num(x['mean'] / x['watts'], 2 if i == 0 else 0)} tok/J", "efficiency"]])
+                          for k, _, _ in series if (x := m.get(("split", model, f"{t}, {k}")))}) for model, name in q["models"].items()]
+        body += heading(title, i > 0) + bars(groups, series, "tok/s")
+    for model, name in q["models"].items():
+        a, b, la, lb = (m["split", model, f"{t}, {k}"] for t in ("tg128", "pp4096") for k in ("layer", "tensor"))
+        lines.append([name, num(a["mean"], 1), num(b["mean"], 1), percent((b["mean"] / a["mean"] - 1) * 100), f"{num(a['watts'])} → {num(b['watts'])}",
+                      percent((b["mean"] / b["watts"] / (a["mean"] / a["watts"]) - 1) * 100), percent((lb["mean"] / la["mean"] - 1) * 100)])
+    out["split"] = body + fold("Every measurement", table(["Model", "layer (tok/s)", "tensor (tok/s)", "Generation", "Power (W)", "Tokens per joule", "Prompt processing"], lines))
+
+    # llama-server: split mode and MTP
+    dd, one = read_server(q["server"]), read_server(q["one_card"])
+    series = [("std", "layer", "s-ref"), ("mtp", "layer and MTP", "s-2"), ("tensor", "tensor", "s-1"), ("tensormtp", "tensor and MTP", "s-3")]
+    groups = [(name, {k: (dd[key]["tg_mean"], [[f"{num(dd[key]['long']['pp'])} tok/s", "long prompt processing"], [f"{num(dd[key]['run_ctx'])} tokens", "context"]])
+                      for (k, _, _), key in zip(series, keys, strict=True) if key}) for name, keys in q["server_chart"].items()]
+    lines = [[name, cards, num(x["run_ctx"]), num(x["tg_mean"], 1), num(x["long"]["pp"]) if x["long"] else "—", num(int(x["vram_mib_at_max"]))]
+             for source, cards, names in ((one, "one", q["names_one"]), (dd, "two", q["names_two"])) for key, name in names.items() for x in [source[key]]]
+    out["server"] = heading(SPEED) + bars(groups, series, "tok/s") + fold(
+        "Every measurement, one or two cards", table(["Configuration", "Cards", "Context", "Generation (tok/s)", "Prompt (tok/s)", "Memory (MiB)"], lines, 2))
+
+    # concurrent requests, then two models at once
+    test, copy = q["concurrent"], q["copy"]
+    clients = [p["pl"] for p in m["concurrent", next(iter(q["models"])), test]["points"]]
+    lines = [[f"{name}, split", *(num(p["speed_tg"]) for p in m["concurrent", model, test]["points"])] for model, name in q["models"].items()]
+    total = {2 * p[0]["pl"]: sum(x["speed_tg"] for x in p) for p in zip(*m["split", copy, q["copy_test"]]["points"], strict=True)}
+    lines.insert(1, [f"{q['models'][copy]}, one copy per card", *(num(total[c]) if c in total else "—" for c in clients)])
+    body = heading("Tokens generated per second in total, by number of requests at once") + table(["Model", *map(str, clients)], lines)
+    x = json.loads((RESULTS / q["two_models"]).read_text(encoding="utf-8"))["series"]
+
+    def speed(serie, name, key):
+        per = {}
+        for y in x[serie]["answers"][name]:
+            if key == "generation_speed" or y["prompt_tokens"] > 1000:
+                per.setdefault(y["question"], []).append(y[key])
+        return statistics.mean(statistics.mean(v) for v in per.values())
+
+    alone = [(next(iter(x[k]["answers"])), k) for k in ("first alone", "second alone")]
+    lines = [[name, *(num(speed(s, name, key), 1 if key == "generation_speed" else 0) for key in ("generation_speed", "prompt_speed") for s in (k, "together"))] for name, k in alone]
+    out["concurrent"] = body + heading("Two different models, one per card (tok/s)", True) + table(["Model", "Generation, alone", "Generation, together", "Prompt, alone", "Prompt, together"], lines)
+    return out
+
+
 def extended(q):
     """The long measurements of a single card: power, context, concurrent requests, quantizations, settings."""
     d = [x for x in read_lines(q["file"]) if x["ok"]]
@@ -384,8 +456,10 @@ def models_table():
 def bodies(c):
     """Content of every section, by identifier."""
     return {
+        "best": best(c["best"]),
         "protocol": protocol(c["protocol"]),
         "server": server(c["server"]),
+        **{f"rtx5060ti-{k}": v for k, v in two_cards(c["rtx5060ti"]).items()},
         "r9700-mtp": mtp(c["r9700"]["mtp"]),
         "r9700-spin": spin(c["r9700"]["spin"]),
         **{f"r9700-{k}": v for k, v in extended(c["r9700"]["extended"]).items()},
@@ -393,6 +467,7 @@ def bodies(c):
         **{f"b70-{k}": v for k, v in extended(c["b70"]["extended"]).items()},
         "b70-others": two_backends(c["b70"]["others"]),
         "quality": quality(c["quality"]),
+        "hardware": "".join(f"<h3>{title}</h3>" + table(rows[0], rows[1:], 9) for title, rows in c["hardware"].items()),
         "models": models_table(),
         "reproduce": table(["Item", "Value"], c["setup"], 2)
         + "".join(f"<h3>{e(b['title'])}</h3><pre><code>{html.escape(chr(10).join(b['lines']))}</code></pre>" for b in c["reproduce"]),

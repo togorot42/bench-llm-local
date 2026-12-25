@@ -1,0 +1,19 @@
+0.00.520.659 I srv  llama_server: initializing ...
+0.00.520.670 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.521.321 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.523.341 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.02.079.474 I common_moe_cache_fit: MoE cache arguments, 35520 MiB of experts in the CPU:
+0.02.079.478 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 41533 MiB, the devices have 31514 MiB free)
+0.02.079.478 I common_moe_cache_fit:   --ubatch-size          : 4096, with --batch-size 4096 (7497 MiB of compute buffers on the devices, the cache keeps 2568 MiB of experts in them during generation)
+0.02.079.478 I common_moe_cache_fit:   --load-mode            : dio (36048 MiB of host weights in pinned memory, 59129 MiB of RAM available)
+0.02.079.479 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.02.079.479 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.02.079.479 I common_moe_cache_fit:   --moe-cache-mib        : 17339 (what 2 devices have free after the model, the context, the compute buffers and the margins)
+0.02.079.482 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 17339 --moe-cache-cpu-share 0.00 -lm dio -t 16 -tb 16 -ub 4096 -b 4096
+0.16.658.841 I cmn          init: llama threadpool init, n_threads = 16
+0.16.818.458 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.16.818.480 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.16.818.506 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.16.823.078 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.16.823.125 I srv  server_run_i: model loaded
+0.16.823.432 I srv  server_on_li: listening on http://localhost:18124

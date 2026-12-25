@@ -1,0 +1,6 @@
+[bench-spec 19:10:34] === qwen4-uncensored-cuda-tensormtp
+[bench-spec 19:10:45] qwen4-uncensored-cuda-tensormtp: ctx 65536 OK (28531 MiB)
+[bench-spec 19:10:59] qwen4-uncensored-cuda-tensormtp: VRAM 28097 MiB, RAM available 58356 MiB
+[bench-spec 19:11:37] qwen4-uncensored-cuda-tensormtp: mean tg 148 tok/s
+[bench-spec 19:11:37] results: /home/llm/bench/extended-2-x-geforce-rtx-5060-ti/server-tensor-rerun/spec-20261225-1910.jsonl
+END

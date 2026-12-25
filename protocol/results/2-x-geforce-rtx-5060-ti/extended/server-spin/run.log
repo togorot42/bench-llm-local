@@ -1,0 +1,25 @@
+[bench-spec 18:30:01] === qwen4-cuda-fit-active
+[bench-spec 18:30:10] qwen4-cuda-fit-active: ctx 131072 OK (28209 MiB)
+[bench-spec 18:30:17] qwen4-cuda-fit-active: VRAM 28005 MiB, RAM available 58172 MiB
+[bench-spec 18:31:09] qwen4-cuda-fit-active: mean tg 94 tok/s
+[bench-spec 18:31:09] === nano-iq3-cuda-fit-active
+[bench-spec 18:31:29] nano-iq3-cuda-fit-active: ctx 131072 OK (29341 MiB)
+[bench-spec 18:31:39] nano-iq3-cuda-fit-active: VRAM 29137 MiB, RAM available 58349 MiB
+[bench-spec 18:33:15] nano-iq3-cuda-fit-active: mean tg 54 tok/s
+[bench-spec 18:33:15] === nano-iq3-cuda-fit-spin-3M
+[bench-spec 18:33:23] nano-iq3-cuda-fit-spin-3M: ctx 131072 OK (29341 MiB)
+[bench-spec 18:33:34] nano-iq3-cuda-fit-spin-3M: VRAM 29137 MiB, RAM available 58307 MiB
+[bench-spec 18:35:08] nano-iq3-cuda-fit-spin-3M: mean tg 54 tok/s
+[bench-spec 18:35:08] === nano-iq3-cuda-moecache-active
+[bench-spec 18:35:25] nano-iq3-cuda-moecache-active: ctx 131072 OK (29705 MiB)
+[bench-spec 18:35:48] nano-iq3-cuda-moecache-active: VRAM 29499 MiB, RAM available 20920 MiB
+[bench-spec 18:37:09] nano-iq3-cuda-moecache-active: mean tg 60 tok/s
+[bench-spec 18:37:09] === nano-q4-cuda-fit-active
+[bench-spec 18:37:27] nano-q4-cuda-fit-active: ctx 131072 OK (29477 MiB)
+[bench-spec 18:37:38] nano-q4-cuda-fit-active: VRAM 29465 MiB, RAM available 58196 MiB
+[bench-spec 18:39:23] nano-q4-cuda-fit-active: mean tg 43 tok/s
+[bench-spec 18:39:23] === nano-q4-cuda-moecache-active
+[bench-spec 18:39:44] nano-q4-cuda-moecache-active: ctx 131072 OK (29483 MiB)
+[bench-spec 18:40:11] nano-q4-cuda-moecache-active: VRAM 29467 MiB, RAM available 10220 MiB
+[bench-spec 18:41:42] nano-q4-cuda-moecache-active: mean tg 54 tok/s
+[bench-spec 18:41:42] results: /home/llm/bench/extended-2-x-geforce-rtx-5060-ti/server-spin/spec-20261225-1830.jsonl

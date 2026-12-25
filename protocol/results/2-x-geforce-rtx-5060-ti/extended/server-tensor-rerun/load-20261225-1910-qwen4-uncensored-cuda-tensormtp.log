@@ -1,0 +1,27 @@
+0.00.433.728 I srv  llama_server: initializing ...
+0.00.433.737 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.434.370 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.436.258 I srv    load_model: loading model '/home/llm/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf'
+0.00.493.110 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.10.160.000 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.10.187.000 W resolve_fused_ops: layer 1 is assigned to device Meta() but direct depthwise conv is assigned to device CPU (usually due to missing support)
+0.10.187.004 W resolve_fused_ops: direct depthwise conv not supported, set to disabled
+0.10.215.848 I cmn          init: llama threadpool init, n_threads = 16
+0.10.306.325 I common_speculative_init_result: loading draft model '/home/llm/models/qwen4-35b-a3b-uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf'
+0.10.684.985 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.10.715.232 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.10.715.234 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.10.715.234 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.10.715.236 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.10.715.236 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.10.788.192 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen4-35b-a3b/mmproj-F16.gguf'
+0.10.788.216 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.10.788.264 W set_sampler: backend sampling not supported with SPLIT_MODE_TENSOR; using CPU
+0.10.788.265 W spec common_specu: backend offload failed for seq_id=0; using CPU sampler
+0.10.788.407 W h_nextn_dev_alloc: the device has no events, extracting the h_nextn rows to host memory
+0.10.798.344 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.10.798.362 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.10.800.435 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.10.800.478 I srv  server_run_i: model loaded
+0.10.800.663 I srv  server_on_li: listening on http://localhost:18124

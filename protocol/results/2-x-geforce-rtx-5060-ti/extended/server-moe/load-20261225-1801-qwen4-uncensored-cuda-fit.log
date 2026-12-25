@@ -1,0 +1,20 @@
+0.00.487.654 I srv  llama_server: initializing ...
+0.00.487.664 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.488.297 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.490.294 I srv    load_model: loading model '/home/llm/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf'
+0.01.970.587 W resolve_fused_ops: layer 1 is assigned to device CUDA0 but direct depthwise conv is assigned to device CPU (usually due to missing support)
+0.01.970.591 W resolve_fused_ops: direct depthwise conv not supported, set to disabled
+0.02.070.339 I cmn          init: llama threadpool init, n_threads = 16
+0.02.134.300 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.02.134.303 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.02.134.303 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.02.134.305 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.02.134.305 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.02.209.735 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen4-35b-a3b/mmproj-F16.gguf'
+0.02.228.761 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.02.228.772 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.228.787 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.231.013 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.231.058 I srv  server_run_i: model loaded
+0.02.231.247 I srv  server_on_li: listening on http://localhost:18124

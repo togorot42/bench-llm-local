@@ -1,0 +1,14 @@
+0.00.454.558 I srv  llama_server: initializing ...
+0.00.454.567 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.455.195 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.456.906 I srv    load_model: loading model '/home/llm/models/gemma4-26b-fresh.gguf'
+0.00.889.475 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.889.495 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.889.500 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.891.017 W load: '</s>' is a normal token here, removing it from EOG list
+0.01.850.403 I cmn          init: llama threadpool init, n_threads = 16
+0.01.916.094 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.01.916.104 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.916.114 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.918.331 I srv  server_run_i: model loaded
+0.01.918.513 I srv  server_on_li: listening on http://localhost:18124

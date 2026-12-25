@@ -1,0 +1,25 @@
+0.00.437.509 I srv  llama_server: initializing ...
+0.00.437.518 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.438.170 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.440.188 I srv    load_model: loading model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+0.00.498.806 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.01.860.689 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.01.913.934 I cmn          init: llama threadpool init, n_threads = 16
+0.02.008.906 I common_speculative_init_result: creating MTP draft context against the target model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+0.02.009.196 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.02.037.930 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.02.037.933 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.02.037.934 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.02.037.935 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.02.037.935 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.02.115.253 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen3.6-27b-mmproj.gguf'
+0.02.115.280 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.115.330 W set_sampler: backend sampling not supported with SPLIT_MODE_TENSOR; using CPU
+0.02.115.332 W spec common_specu: backend offload failed for seq_id=0; using CPU sampler
+0.02.115.477 W h_nextn_dev_alloc: the device has no events, extracting the h_nextn rows to host memory
+0.02.123.932 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.123.948 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.125.552 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.125.593 I srv  server_run_i: model loaded
+0.02.125.771 I srv  server_on_li: listening on http://localhost:18124

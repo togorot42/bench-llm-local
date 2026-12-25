@@ -1,4 +1,4 @@
-# Local LLM benchmark: Arc Pro B70 and Radeon AI PRO R9700
+# Local LLM benchmark: Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti
 
 How fast open language models run with llama.cpp, card by card, **all in the same machine**: a Ryzen 9 9950X3D with 64 GB of DDR5.
 Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B are measured separately, with a context of
@@ -6,14 +6,29 @@ Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 
 
 **[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: every chart, every table and the commands.
 
-## Common protocol: Arc Pro B70 against Radeon AI PRO R9700
+## Each card with its best setting
 
 <p>
-<img width="49%" src="charts/protocol-generation.svg" alt="Tokens generated per second: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, nine models">
-<img width="49%" src="charts/protocol-prompt.svg" alt="Prompt tokens per second, prompt of 4,096 tokens: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, nine models">
+<img width="49%" src="charts/best.svg" alt="Tokens generated per second with the best setting of each card: Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven configurations">
+<img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, four models">
 </p>
 
-Two 32 GB cards, same machine, same files, same llama.cpp version.
+- **Two 16 GB RTX 5060 Ti beat the 32 GB cards** on the four models tried with `--split-mode tensor`: 15 to 40% ahead of the better of
+  the two.
+- **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s. With the default settings, the pair is behind the B70 on this model.
+- **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.
+- **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
+
+Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
+
+## Common protocol: the default settings
+
+<p>
+<img width="49%" src="charts/protocol-generation.svg" alt="Tokens generated per second: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, two RTX 5060 Ti with CUDA, nine models">
+<img width="49%" src="charts/protocol-prompt.svg" alt="Prompt tokens per second, prompt of 4,096 tokens: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, two RTX 5060 Ti with CUDA, nine models">
+</p>
+
+Same machine, same files, same llama.cpp version. The two RTX 5060 Ti share the layers of the model (`layer`).
 
 - **The R9700 generates 4 to 31% faster than the B70**, and 13 to 56% faster with 16,384 tokens in context, each card with its best backend.
 - **With a prompt of 4,096 tokens, it all depends on the model**: the R9700 is 1.4 to 2 times faster on the 20 to 35B MoE models, the B70 is
@@ -74,7 +89,7 @@ Details: [quality](reports/quality.md).
 | Files | Content |
 |---|---|
 | `protocol/results/` | Common protocol, card by card: every measurement (`card-*.jsonl`), the environment and one sensor reading per second |
-| `protocol/results/*/extended/` | Long measurements: power, context, concurrent requests, quantizations, one hour of endurance |
+| `protocol/results/*/extended/` | Long measurements: power, context, concurrent requests, split between two cards, quantizations, one hour of endurance |
 | `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs and the versions |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
@@ -82,6 +97,36 @@ Details: [quality](reports/quality.md).
 
 Account, machine and service names have been replaced. The questions put to `llama-server` were asked in French; the scripts contain their English
 translation. The text of the answers is not included.
+
+## Hardware
+
+### Cards
+
+|  | Arc Pro B70 | Radeon AI PRO R9700 | RTX 5060 Ti 16 GB (two) |
+|---|---|---|---|
+| Manufacturer | ASUS | Gigabyte AI TOP 32G (GV-R9700AI TOP-32GD, revision 1.1) | Gigabyte |
+| Chip | 32 Xe2 cores, 256 XMX engines | Navi 48, 64 compute units, 4,096 stream processors | GB206, 4,608 CUDA cores |
+| Memory | 32 GB GDDR6, 256-bit | 32 GB GDDR6, 256-bit | 16 GB GDDR7 per card, 128-bit |
+| Memory bandwidth | 608 GB/s | 640 GB/s | 448 GB/s per card |
+| PCIe | 5.0 x16 | 5.0 x16 | 5.0 x8 per card |
+| Power limit (factory) | 312 W | 300 W | 180 W per card |
+| Backends measured | SYCL, Vulkan | ROCm, Vulkan | CUDA, Vulkan |
+| Drivers | Mesa 26.1.6, Intel Compute Runtime 26.44 | Mesa 26.1.6, ROCm 10.2 | NVIDIA 620.70.10 (open modules) |
+
+### Machine
+
+|  | The same for every card |
+|---|---|
+| Processor | Ryzen 9 9950X3D, 16 cores, 128 MB of L3 cache |
+| Motherboard | ASUS ProArt X870E-CREATOR WIFI, BIOS 2604 |
+| Memory | 2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s |
+| Model drive | Lexar THOR ULTRA, 1 TB, in a PCIe 4.0 x4 slot |
+| Power supply | 1,200 W |
+| System | Debian 13, kernel 7.3.8 |
+
+To write one token, a dense model reads all its weights again. The bandwidth of the video memory divided by the size of the model therefore
+gives a speed ceiling: about 31 tok/s on the B70 and 23 on the 5060 Ti for Qwen3.8 27B in Q4 (19.4 GB). The specifications of the chips and
+memories come from the manufacturers or from reference sites, the rest was read on the machine.
 
 ## Models
 
