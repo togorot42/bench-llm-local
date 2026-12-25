@@ -1,0 +1,15 @@
+0.00.217.766 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.469.994 I srv  llama_server: initializing ...
+0.00.470.004 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.470.550 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.472.260 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf'
+0.03.445.304 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.05.050.304 I cmn          init: llama threadpool init, n_threads = 16
+0.05.207.111 I common_speculative_init_result: loading draft model '/home/llm/models/mistral5-nano/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf'
+0.05.523.817 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.05.532.278 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.05.532.293 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.05.534.768 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.05.534.811 I srv  server_run_i: model loaded
+0.05.534.926 I srv  server_on_li: listening on http://localhost:18124

@@ -294,6 +294,23 @@ def attente(q):
             + tableau(["Réglage", "Processeur, cinq premières secondes", "Retour au repos"], au_repos) + "</details>")
 
 
+def mtp_carte(q):
+    """Avec et sans tokens proposés d'avance (MTP), sur une carte : un graphique des configurations retenues, puis toutes dans un tableau."""
+    d = {k: v for f in q["fichiers"] for k, v in lire_jsonl(f).items()}
+    series = [("sans", "Sans MTP", "s-ref"), ("avec", "Avec MTP", "s-1")]
+    groupes, lignes = [], []
+    for nom, moteur, sans, avec, graphe in q["paires"]:
+        a, b = d[sans], d[avec]
+        accepte = f"{nombre(b['accept_rate'] * 100)}\u202f%"
+        if graphe:
+            groupes.append((f"{nom}, {moteur}", {"sans": (a["tg_mean"], []), "avec": (b["tg_mean"], [[accepte, "tokens acceptés"]])}))
+        lignes.append([nom, moteur, nombre(a["tg_mean"], 1), nombre(b["tg_mean"], 1), pourcent((b["tg_mean"] / a["tg_mean"] - 1) * 100),
+                       pourcent((b["long"]["tg"] / a["long"]["tg"] - 1) * 100), pourcent((b["long"]["pp"] / a["long"]["pp"] - 1) * 100), accepte])
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes, series, "tok/s")
+            + "<details><summary>Toutes les mesures</summary>"
+            + tableau(["Modèle", "Moteur", "Sans MTP (tok/s)", "Avec MTP (tok/s)", "Écart", "Écart après un prompt long", "Écart en lecture", "Tokens acceptés"], lignes, 2) + "</details>")
+
+
 def nuit(q):
     """Les mesures longues d'une seule carte : puissance, contexte, requêtes simultanées, quantifications, réglages."""
     d = [x for x in map(json.loads, filter(None, (ICI / q["fichier"]).read_text(encoding="utf-8").splitlines())) if x["ok"]]
@@ -495,9 +512,12 @@ def main():
         corps.insert(1, section("serveur", c["serveur"]["titre"], textes["serveur"], serveur(c["serveur"])))
         corps.insert(2, section("attente", c["attente"]["titre"], textes["attente"], attente(c["attente"])))
 
+    if c.get("mtp_carte"):
+        corps.insert(3, section("mtp-r9700", c["mtp_carte"]["titre"], textes["mtp-r9700"], mtp_carte(c["mtp_carte"])))
+
     if c.get("nuit"):
         n = nuit(c["nuit"])
-        corps[3:3] = [section(f"nuit-{k}", titre, textes[f"nuit-{k}"], n[k]) for k, titre in c["nuit"]["titres"].items() if k in n]
+        corps[4:4] = [section(f"nuit-{k}", titre, textes[f"nuit-{k}"], n[k]) for k, titre in c["nuit"]["titres"].items() if k in n]
 
     if c.get("cartes"):
         graphes, table = cartes(c["cartes"], ref)

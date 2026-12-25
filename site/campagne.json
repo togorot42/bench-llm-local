@@ -95,22 +95,23 @@
     "nuit-simultanees": "Vulkan est devant pour un seul utilisateur sur les MoE, ROCm à partir de 8 à 16 requêtes. À 32, ROCm produit 18 à 47 % de tokens de plus sur tous les modèles. Chaque requête lit 512 tokens et en écrit 128.",
     "nuit-quantifications": "Ces quantifications sont celles dont gguf-bench.com mesure la qualité. Sur Qwen3.6 35B, un MoE, passer de Q4 (22 Go) à IQ2 (11 Go) ne fait gagner que 20 % environ : on y gagne surtout de la place. Sur Qwen3.5 9B, dense, la vitesse suit la taille du fichier.",
     "nuit-reglages": "L'extension matricielle de Vulkan (coopmat) multiplie la lecture par 1,5 à 2,2. Un lot de 2 048 fait lire les MoE 16 à 30 % plus vite qu'un lot de 512 ; les modèles denses y gagnent 5 % au plus.",
-    "generation": "Le cache rapporte environ 30 % sur Mistral 5 Nano, qui demande 39 à 50 Gio pour 24 Go de carte. Sur Qwen4, qui y tient presque en entier, il n'ajoute que 3 à 6 %. Contexte de 131 072 tokens, ECC coupé. Depuis, un réglage du processeur s'est révélé décisif quand un modèle déborde sur la RAM (voir la R9700, un modèle plus gros que la carte) : sans cache, ces vitesses sont probablement trop basses et le gain du cache surestimé.",
+    "generation": "Le cache rapporte environ 30 % sur Mistral 5 Nano, qui demande 39 à 50 Gio pour 24 Go de carte. Sur Qwen4, qui y tient presque en entier, il n'ajoute que 3 à 6 %. Contexte de 131 072 tokens, ECC coupé. Depuis, un réglage du processeur s'est révélé décisif quand un modèle déborde sur la RAM (voir la R9700, un modèle plus gros que la carte) : sans cache, ces vitesses sont probablement trop basses et le gain du cache surestimé. Refaits le 25 décembre avec GOMP_SPINCOUNT=3000000, les deux Qwen4 y gagnent 5 à 7 % sur la 4090 ; Mistral reste à refaire.",
     "lecture": "Sur Mistral, le cache accélère beaucoup la lecture : +43 % en IQ3, +71 % en Q4. Sur Qwen4, il la ralentit de 5 à 13 %. Pour un agent qui relit de longs prompts, la répartition standard y reste donc préférable.",
     "origine": "Une version plus récente de llama.cpp suffit à gagner 7 à 8 %, sans changer un réglage ni consommer de RAM. Le cache n'ajoute ensuite que 3 à 6 %.",
     "ecc": "L'ECC prend 1 536 Mio de VRAM et une partie de la bande passante. Le couper fait gagner 4 à 16 %, mais la carte ne corrige plus les erreurs de mémoire. Chaque série n'a été exécutée qu'une fois, et le redémarrage a aussi fait passer le noyau de 6.12.121 à 6.12.122.",
-    "mtp": "MTP propose des tokens d'avance, que le modèle accepte ou refuse. Ici, il en accepte moins de 40 % et la génération ralentit de 8 à 13 %. L'acceptation dépend du sujet : 47 % sur du code, 25 % sur une explication en français.",
+    "mtp": "MTP propose des tokens d'avance, que le modèle accepte ou refuse. Ici, il en accepte moins de 40 % et la génération ralentit de 8 à 13 %. L'acceptation dépend du sujet : 47 % sur du code, 25 % sur une explication en français. Sur la R9700, le résultat est différent : voir plus haut.",
     "ram": "Le cache verrouille les experts en RAM, que les autres programmes ne peuvent plus utiliser. En répartition standard, les poids restent dans le cache disque : le système peut les libérer, ils comptent donc comme disponibles.",
     "donnees": "Génération : trois questions posées deux fois, 512 tokens par réponse. Le minimum et le maximum montrent l'écart entre les questions. La VRAM est celle occupée au contexte de 131 072 tokens.",
     "refaire": "Le script arrête llama-swap et les agents pendant la mesure, puis les relance. Compter 25 minutes pour les treize configurations.",
     "historique": "Mesures de début décembre, avec d'autres versions de llama.cpp, un contexte plus court et la carte en PCIe x8. Elles ne se comparent pas directement à celles du dessus.",
     "qualite": "Mistral 5 Nano ne perd rien de mesurable en IQ3, qui génère 9 % plus vite que Q4 avec le cache et laisse 11 Gio de RAM en plus. Son avance en raisonnement peut venir du hasard : une seule passe, à température 1. La marge est à 95 %, calculée sur les mêmes questions pour les deux versions.",
-    "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM. Depuis, un réglage du processeur s'est révélé décisif quand un modèle déborde sur la RAM (voir la R9700, un modèle plus gros que la carte) : les vitesses de la 4090 et celles de Mistral en Vulkan sur la B70 sont probablement sous-estimées ici. Elles seront refaites.",
+    "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM. Depuis, un réglage du processeur s'est révélé décisif quand un modèle déborde sur la RAM (voir la R9700, un modèle plus gros que la carte) : les vitesses de la 4090 et celles de Mistral en Vulkan sur la B70 sont probablement sous-estimées ici. Elles seront refaites. Refaits le 25 décembre avec GOMP_SPINCOUNT=3000000, les deux Qwen4 y gagnent 5 à 7 % sur la 4090 ; Mistral reste à refaire.",
     "modeles": "Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici. telecharger.py récupère les fichiers, les vérifie et leur donne le nom utilisé dans les listes.",
     "autres": "Tous tiennent en entier dans les 32 Go. SYCL génère 13 à 31 % plus vite que Vulkan et lit jusqu'à 2,9 fois plus vite, sauf gpt-oss 20B, à égalité en lecture. Sur les deux Qwen3.8 27B essayés avec MTP, la génération double en SYCL : 63 tok/s au lieu de 27 pour l'un, 57 au lieu de 29 pour l'autre. Une seule série, avec llama.cpp b13665 ; le protocole commun, plus haut, compare les cartes sur la même machine.",
     "protocole": "Même machine, mêmes fichiers, même version de llama.cpp (b13704), trois mesures par test. Chaque carte prise avec son meilleur moteur, la R9700 génère 4 à 31 % plus vite que la B70, et 13 à 56 % plus vite quand 16 384 tokens sont déjà en contexte. En lecture de 4 096 tokens, elle va 1,4 à 2 fois plus vite sur les quatre modèles MoE de 20 à 35B, mais la B70 lit plus vite presque tous les modèles denses. Sur la R9700, Vulkan génère 20 à 43 % plus vite que ROCm sur ces mêmes MoE. Sur la B70, SYCL est devant Vulkan partout, sauf sur Qwen2.5 Coder 32B avec 16 384 tokens en contexte ; Vulkan y figure dans le tableau seulement. Repassé quatre fois sur la R9700, le protocole donne les mêmes conclusions : la génération s'écarte de 4,5 % au plus de la première passe, la lecture de 18 %. La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.",
     "nuit-endurance": "Qwen3.8 27B en ROCm, à la limite d'usine de 300 W : la carte ne ralentit pas en chauffant.",
-    "attente": "Mistral 5 Nano ne tient pas dans 32 Go : le processeur en calcule une partie. Par défaut, ses threads s'endorment entre deux calculs, et les réveiller coûte plus cher que le calcul. OMP_WAIT_POLICY=active multiplie la vitesse par 1,5 à 4,6 sans cache d'experts ; un modèle entier sur la carte n'y gagne rien. Mieux vaut GOMP_SPINCOUNT=3000000 : même vitesse, alors qu'avec active, le processeur reste à 104 W pendant six minutes après chaque réponse."
+    "attente": "Mistral 5 Nano ne tient pas dans 32 Go : le processeur en calcule une partie. Par défaut, ses threads s'endorment entre deux calculs, et les réveiller coûte plus cher que le calcul. OMP_WAIT_POLICY=active multiplie la vitesse par 1,5 à 4,6 sans cache d'experts ; un modèle entier sur la carte n'y gagne rien. Mieux vaut GOMP_SPINCOUNT=3000000 : même vitesse, alors qu'avec active, le processeur reste à 104 W pendant six minutes après chaque réponse.",
+    "mtp-r9700": "MTP propose jusqu'à trois tokens d'avance, que le modèle accepte ou refuse. Sur les modèles denses de 27B, la vitesse est multipliée par 1,8 à 2,3. Sur Qwen4, un MoE entier sur la carte, le gain est de 21 à 23 % en Vulkan et de 58 à 65 % en ROCm. Mistral 5 Nano gagne 10 à 21 % avec le cache d'experts, mais rien ou moins que rien sans lui. En échange, la lecture d'un prompt long perd 2 à 26 % dans presque tous les cas. Le protocole commun, mesuré avec llama-bench, est sans MTP."
   },
   "fiche": [
     [
@@ -571,5 +572,121 @@
       "tours-30M": "GOMP_SPINCOUNT=30000000"
     },
     "seuil_repos": 40
+  },
+  "mtp_carte": {
+    "titre": "R9700 : décodage spéculatif (MTP)",
+    "fichiers": [
+      "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-autres/spec-20261225-0035.jsonl",
+      "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-moe/spec-20261225-0124.jsonl",
+      "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-attente/spec-20261225-0548.jsonl",
+      "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-mtp/spec-20261225-1224.jsonl"
+    ],
+    "paires": [
+      [
+        "Qwen3.8 27B",
+        "Vulkan",
+        "qwen3.8-27b-vulkan-std",
+        "qwen3.8-27b-vulkan-mtp",
+        true
+      ],
+      [
+        "Qwen3.8 27B",
+        "ROCm",
+        "qwen3.8-27b-rocm-std",
+        "qwen3.8-27b-rocm-mtp",
+        false
+      ],
+      [
+        "Qwen3.8 27B Turbo",
+        "Vulkan",
+        "qwen38-turbo-vulkan-std",
+        "qwen38-turbo-vulkan-mtp",
+        true
+      ],
+      [
+        "Qwen3.8 27B Turbo",
+        "ROCm",
+        "qwen38-turbo-rocm-std",
+        "qwen38-turbo-rocm-mtp",
+        false
+      ],
+      [
+        "Qwen3.6 27B",
+        "Vulkan",
+        "qwen3.6-27b-vulkan-std",
+        "qwen3.6-27b-vulkan-mtp",
+        true
+      ],
+      [
+        "Qwen3.6 27B",
+        "ROCm",
+        "qwen3.6-27b-rocm-std",
+        "qwen3.6-27b-rocm-mtp",
+        false
+      ],
+      [
+        "Qwen4 non censuré",
+        "Vulkan",
+        "qwen4-uncensored-vulkan-fit",
+        "qwen4-uncensored-vulkan-fit-mtp",
+        true
+      ],
+      [
+        "Qwen4 non censuré",
+        "ROCm",
+        "qwen4-uncensored-rocm-fit",
+        "qwen4-uncensored-rocm-fit-mtp",
+        true
+      ],
+      [
+        "Qwen4",
+        "Vulkan",
+        "qwen4-vulkan-fit",
+        "qwen4-vulkan-fit-mtp",
+        true
+      ],
+      [
+        "Qwen4",
+        "ROCm",
+        "qwen4-rocm-fit",
+        "qwen4-rocm-fit-mtp",
+        true
+      ],
+      [
+        "Mistral 5 Nano IQ3, cache d'experts",
+        "ROCm",
+        "nano-iq3-rocm-moecache-actif",
+        "nano-iq3-rocm-moecache-mtp",
+        true
+      ],
+      [
+        "Mistral 5 Nano IQ3, sans cache",
+        "ROCm",
+        "nano-iq3-rocm-fit-actif",
+        "nano-iq3-rocm-fit-mtp",
+        true
+      ],
+      [
+        "Mistral 5 Nano IQ3, sans cache",
+        "Vulkan",
+        "nano-iq3-vulkan-fit-actif",
+        "nano-iq3-vulkan-fit-mtp",
+        false
+      ],
+      [
+        "Mistral 5 Nano Q4, cache d'experts",
+        "ROCm",
+        "nano-q4-rocm-moecache-actif",
+        "nano-q4-rocm-moecache-mtp",
+        true
+      ],
+      [
+        "Mistral 5 Nano Q4, sans cache",
+        "ROCm",
+        "nano-q4-rocm-fit-actif",
+        "nano-q4-rocm-fit-mtp",
+        true
+      ]
+    ]
   }
 }

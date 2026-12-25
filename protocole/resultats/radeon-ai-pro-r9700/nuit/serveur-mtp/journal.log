@@ -1,0 +1,45 @@
+[bench-spec 12:24:04] === qwen4-uncensored-vulkan-fit-mtp
+[bench-spec 12:24:20] qwen4-uncensored-vulkan-fit-mtp : ctx 131072 OK (26173 MiB)
+[bench-spec 12:24:29] qwen4-uncensored-vulkan-fit-mtp : VRAM 26144 MiB, RAM disponible 59184 MiB
+[bench-spec 12:25:12] qwen4-uncensored-vulkan-fit-mtp : tg moyen 129 tok/s
+[bench-spec 12:25:12] === qwen4-uncensored-rocm-fit-mtp
+[bench-spec 12:25:18] qwen4-uncensored-rocm-fit-mtp : ctx 131072 OK (27338 MiB)
+[bench-spec 12:25:24] qwen4-uncensored-rocm-fit-mtp : VRAM 27120 MiB, RAM disponible 59010 MiB
+[bench-spec 12:26:10] qwen4-uncensored-rocm-fit-mtp : tg moyen 115 tok/s
+[bench-spec 12:26:10] === nano-iq3-rocm-fit-mtp
+[bench-spec 12:26:32] nano-iq3-rocm-fit-mtp : ctx 131072 OK (31449 MiB)
+[bench-spec 12:26:44] nano-iq3-rocm-fit-mtp : VRAM 31227 MiB, RAM disponible 58554 MiB
+[bench-spec 12:28:29] nano-iq3-rocm-fit-mtp : tg moyen 49 tok/s
+[bench-spec 12:28:29] === nano-iq3-rocm-moecache-mtp
+[bench-spec 12:28:37] nano-iq3-rocm-moecache-mtp : ctx 131072 OK (31749 MiB)
+[bench-spec 12:28:47] nano-iq3-rocm-moecache-mtp : VRAM 31512 MiB, RAM disponible 56471 MiB
+[bench-spec 12:30:13] nano-iq3-rocm-moecache-mtp : tg moyen 62 tok/s
+[bench-spec 12:30:13] === nano-iq3-vulkan-fit-mtp
+[bench-spec 12:30:24] nano-iq3-vulkan-fit-mtp : ctx 131072 OK (31197 MiB)
+[bench-spec 12:30:36] nano-iq3-vulkan-fit-mtp : VRAM 31181 MiB, RAM disponible 58526 MiB
+[bench-spec 12:32:35] nano-iq3-vulkan-fit-mtp : tg moyen 44 tok/s
+[bench-spec 12:32:35] === qwen3.6-27b-vulkan-mtp
+[bench-spec 12:32:45] qwen3.6-27b-vulkan-mtp : ctx 65536 OK (20512 MiB)
+[bench-spec 12:32:53] qwen3.6-27b-vulkan-mtp : VRAM 20508 MiB, RAM disponible 59274 MiB
+[bench-spec 12:34:06] qwen3.6-27b-vulkan-mtp : tg moyen 73 tok/s
+[bench-spec 12:34:06] === qwen3.6-27b-rocm-mtp
+[bench-spec 12:34:09] qwen3.6-27b-rocm-mtp : ctx 65536 OK (21014 MiB)
+[bench-spec 12:34:14] qwen3.6-27b-rocm-mtp : VRAM 21005 MiB, RAM disponible 59161 MiB
+[bench-spec 12:35:32] qwen3.6-27b-rocm-mtp : tg moyen 67 tok/s
+[bench-spec 12:35:32] === qwen4-vulkan-fit-mtp
+[bench-spec 12:35:46] qwen4-vulkan-fit-mtp : ctx 131072 OK (27757 MiB)
+[bench-spec 12:35:54] qwen4-vulkan-fit-mtp : VRAM 27728 MiB, RAM disponible 59041 MiB
+[bench-spec 12:36:38] qwen4-vulkan-fit-mtp : tg moyen 127 tok/s
+[bench-spec 12:36:38] === qwen4-rocm-fit-mtp
+[bench-spec 12:36:41] qwen4-rocm-fit-mtp : ctx 131072 OK (28942 MiB)
+[bench-spec 12:36:47] qwen4-rocm-fit-mtp : VRAM 28721 MiB, RAM disponible 58801 MiB
+[bench-spec 12:37:36] qwen4-rocm-fit-mtp : tg moyen 106 tok/s
+[bench-spec 12:37:36] === nano-q4-rocm-fit-mtp
+[bench-spec 12:37:54] nano-q4-rocm-fit-mtp : ctx 131072 OK (31851 MiB)
+[bench-spec 12:38:03] nano-q4-rocm-fit-mtp : VRAM 31666 MiB, RAM disponible 58505 MiB
+[bench-spec 12:40:00] nano-q4-rocm-fit-mtp : tg moyen 41 tok/s
+[bench-spec 12:40:00] === nano-q4-rocm-moecache-mtp
+[bench-spec 12:40:08] nano-q4-rocm-moecache-mtp : ctx 131072 OK (31733 MiB)
+[bench-spec 12:40:17] nano-q4-rocm-moecache-mtp : VRAM 31533 MiB, RAM disponible 56406 MiB
+[bench-spec 12:41:39] nano-q4-rocm-moecache-mtp : tg moyen 61 tok/s
+[bench-spec 12:41:39] résultats : /home/llm/bench/nuit-radeon-ai-pro-r9700/serveur-mtp/spec-20261225-1224.jsonl

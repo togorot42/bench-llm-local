@@ -30,10 +30,13 @@ Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md). 
 <p>
 <img width="49%" src="graphiques/nuit-attente.svg" alt="Mistral 5 Nano sur la R9700 : tokens générés par seconde, threads du processeur par défaut puis éveillés">
 <img width="49%" src="graphiques/nuit-simultanees.svg" alt="R9700 : tokens générés par seconde au total avec 32 requêtes simultanées, ROCm et Vulkan, cinq modèles">
+<img width="49%" src="graphiques/mtp-r9700.svg" alt="R9700 : tokens générés par seconde avec et sans MTP, Qwen3.8 27B, Qwen3.6 27B, Qwen4 et Mistral 5 Nano">
 </p>
 
 - **Un modèle déborde sur la RAM ? Garder les threads du processeur éveillés** : `GOMP_SPINCOUNT=3000000` fait passer Mistral 5 Nano
   IQ3 de 12 à 55 tok/s en ROCm. Tout llama.cpp compilé avec GCC peut être concerné, quelle que soit la carte.
+- **Activer MTP sur les 27B et sur Qwen4** : vitesse multipliée par 1,8 à 2,3 sur les premiers, +21 à +65 % sur Qwen4. Sur Mistral 5 Nano, il
+  n'aide qu'avec le cache d'experts.
 - **Baisser la limite de puissance à 210 W** : la génération perd 1 à 5 %, la lecture 10 à 14 %, et chaque joule produit 20 à 41 % de tokens
   en plus.
 - **Vulkan pour un seul utilisateur, ROCm pour beaucoup** : ROCm passe devant entre 8 et 16 requêtes simultanées.
@@ -56,7 +59,7 @@ Détail : [`results-2026-12-25-nuit-r9700.md`](results-2026-12-25-nuit-r9700.md)
   vitesses de génération à 1 % près.
 
 **À refaire** : ces mesures datent d'avant le réglage des threads décrit plus haut. La 4090, et la B70 en Vulkan sur Mistral, y sont
-probablement sous-estimées.
+probablement sous-estimées. Refaits sur la 4090, les deux Qwen4 ne gagnent que 5 à 7 % ; Mistral reste à refaire.
 
 Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 

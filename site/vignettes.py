@@ -86,6 +86,10 @@ def main():
     d = {k: x for f in q["fichiers"] for k, x in lire(f).items()}
     vignette("nuit-attente", "R9700, Mistral 5 Nano : tok/s générés", [("a", "Par défaut"), ("b", "Threads éveillés")],
              [(nom.replace("Mistral 5 Nano ", ""), [d[cle]["tg_mean"], d[cle + "-actif"]["tg_mean"]]) for cle, nom in q["modeles"].items() if cle.endswith("-fit") and cle.startswith("nano-")])
+    q = c["mtp_carte"]
+    d = {k: x for f in q["fichiers"] for k, x in lire(f).items()}
+    vignette("mtp-r9700", "R9700 : tok/s générés, avec et sans MTP", [("a", "Sans MTP"), ("b", "Avec MTP")],
+             [(f"{nom.split(',')[0].replace('Mistral 5 Nano', 'Mistral')}, {moteur}", [d[sans]["tg_mean"], d[avec]["tg_mean"]]) for nom, moteur, sans, avec, graphe in q["paires"] if graphe and not any(x in nom for x in ("sans cache", "non censuré", "Turbo"))])
     q = c["nuit"]
     d = {(x["modele"], x["moteur"]): x["points"][-1]["speed_tg"] for x in map(json.loads, (ICI / q["fichier"]).read_text(encoding="utf-8").splitlines()) if x["ok"] and x["test"] == q["simultanees"]}
     vignette("nuit-simultanees", "R9700 : tok/s au total, 32 requêtes", [("d", "ROCm"), ("c", "Vulkan")],
