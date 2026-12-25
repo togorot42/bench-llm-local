@@ -339,6 +339,9 @@ def extended(q):
         table(["Model", "Backend", *map(str, clients)], [[name, BACKENDS[k], *(num(p["speed_tg"]) for p in m[("concurrent", model, k, test)]["points"])]
                                                          for model, name in models.items() for k, _, _ in series if ("concurrent", model, k, test) in m], 2))
 
+    if "quantizations" not in q:  # card measured without these two stages
+        return out
+
     # quantizations
     names = list(dict.fromkeys(x["model"] for x in d if x["stage"] == "quantizations"))
     quants = {n: {(k, t): m[("quantizations", n, k, t)] for k, _, _ in series for t in ("tg128", "pp4096")} for n in names}
@@ -386,6 +389,8 @@ def bodies(c):
         "r9700-mtp": mtp(c["r9700"]["mtp"]),
         "r9700-spin": spin(c["r9700"]["spin"]),
         **{f"r9700-{k}": v for k, v in extended(c["r9700"]["extended"]).items()},
+        "b70-mtp": mtp(c["b70"]["mtp"]),
+        **{f"b70-{k}": v for k, v in extended(c["b70"]["extended"]).items()},
         "b70-others": two_backends(c["b70"]["others"]),
         "quality": quality(c["quality"]),
         "models": models_table(),

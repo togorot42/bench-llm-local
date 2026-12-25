@@ -1,6 +1,6 @@
 {
  "title": "Local LLMs on Arc Pro B70 and Radeon AI PRO R9700",
- "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then llama-server, and the settings that matter on the Radeon AI PRO R9700: MTP, processor threads, power, long context. Finally, eleven other models on the Arc Pro B70, and what Mistral loses when going from Q4 to IQ3.",
+ "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then the settings that matter on each card: MTP, processor threads, power, long context. Finally, what Mistral loses when going from Q4 to IQ3.",
  "date": "December 24 and 25, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: Arc Pro B70 32 GB and Radeon AI PRO R9700 32 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
@@ -11,7 +11,7 @@
   ],
   "server": [
    "llama-server: B70 against R9700",
-   "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. Its measurements on the R9700 use the thread setting described below; those of the B70 with Vulkan, made before, are probably too low."
+   "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. For this model, the backends built with GCC (ROCm and Vulkan) use the thread setting described below; SYCL does not need it."
   ],
   "r9700-mtp": [
    "R9700: speculative decoding (MTP)",
@@ -19,7 +19,7 @@
   ],
   "r9700-spin": [
    "R9700: a model larger than the card",
-   "Mistral 5 Nano does not fit in 32 GB: the processor computes part of it. By default, its threads fall asleep between two computations, and waking them up costs more than the computation itself. OMP_WAIT_POLICY=active multiplies the speed by 1.5 to 4.6 without the expert cache; a model that fits entirely on the card gains nothing. GOMP_SPINCOUNT=3000000 is the better choice: same speed, whereas with active the processor stays at 104 W for six minutes after each answer."
+   "Mistral 5 Nano does not fit in 32 GB: the processor computes part of it. By default, its threads fall asleep between two computations, and waking them up costs more than the computation itself. OMP_WAIT_POLICY=active multiplies the speed by 1.5 to 4.6 without the expert cache; a model that fits entirely on the card gains nothing. GOMP_SPINCOUNT=3000000 is the better choice: same speed, whereas with active the processor stays at 104 W for six minutes after each answer. On the B70, the same setting takes Mistral with Vulkan from 23 to 40 tok/s in IQ3 and from 19 to 29 in Q4; SYCL, built with Intel's OpenMP, does not need it."
   ],
   "r9700-power": [
    "R9700: lowering the power limit",
@@ -44,6 +44,22 @@
   "r9700-settings": [
    "R9700: llama.cpp settings",
    "The matrix extension of Vulkan (coopmat) multiplies prompt processing by 1.5 to 2.2. With a batch of 2,048, the MoE models process prompts 16 to 30% faster than with a batch of 512; the dense models gain 5% at most."
+  ],
+  "b70-mtp": [
+   "B70: speculative decoding (MTP)",
+   "Same setting as on the R9700. With SYCL, the dense 27B models run 2 to 2.4 times faster and Qwen4 gains 16 to 38%. Mistral 5 Nano gains nothing, with or without the expert cache, except in Q4 with Vulkan (+15%)."
+  ],
+  "b70-power": [
+   "B70: lowering the power limit",
+   "From 312 to 218 W with SYCL, generation loses 5% at most and prompt processing 2 to 15%. Gemma 4 26B and Qwen3.6 35B already drew about 220 W in generation: the limit hardly changes anything for them. With Vulkan, prompt processing varies too much from one run to the next to measure the effect of the limit."
+  ],
+  "b70-context": [
+   "B70: long context",
+   "With 65,536 tokens in context, generation loses 32 to 55% with SYCL, against 17 to 36% on the R9700. SYCL stays ahead, except on Qwen3.6 35B from 32,768 tokens upwards. Qwen3.8 27B was not measured that far with Vulkan."
+  ],
+  "b70-concurrent": [
+   "B70: concurrent requests",
+   "SYCL is ahead of Vulkan or level with it, except on gpt-oss 20B with 32 requests. With Vulkan, throughput drops between 8 and 16 requests; the cause is not known. Each request reads 512 tokens and writes 128."
   ],
   "b70-others": [
    "Eleven other models on the Arc Pro B70",
@@ -111,7 +127,8 @@
     "name": "Arc Pro B70 32 GB",
     "files": [
      "arc-b70/extended/server-others/spec-20261224-2055.jsonl",
-     "arc-b70/extended/server-moe/spec-20261224-2009.jsonl"
+     "arc-b70/extended/server-moe/spec-20261224-2009.jsonl",
+     "arc-b70/extended/server-spin/spec-20261225-1436.jsonl"
     ],
     "suffix": "-active"
    },
@@ -365,6 +382,165 @@
   }
  },
  "b70": {
+  "mtp": {
+   "files": [
+    "arc-b70/extended/server-others/spec-20261224-2055.jsonl",
+    "arc-b70/extended/server-moe/spec-20261224-2009.jsonl",
+    "arc-b70/extended/server-spin/spec-20261225-1436.jsonl",
+    "arc-b70/extended/server-mtp/spec-20261225-1407.jsonl",
+    "arc-b70/extended/server-mtp-rerun/spec-20261225-1602.jsonl"
+   ],
+   "pairs": [
+    [
+     "Qwen3.8 27B",
+     "SYCL",
+     "qwen3.8-27b-sycl-std",
+     "qwen3.8-27b-sycl-mtp",
+     true
+    ],
+    [
+     "Qwen3.8 27B",
+     "Vulkan",
+     "qwen3.8-27b-vulkan-std",
+     "qwen3.8-27b-vulkan-mtp",
+     false
+    ],
+    [
+     "Qwen3.8 27B Turbo",
+     "SYCL",
+     "qwen38-turbo-sycl-std",
+     "qwen38-turbo-sycl-mtp",
+     true
+    ],
+    [
+     "Qwen3.8 27B Turbo",
+     "Vulkan",
+     "qwen38-turbo-vulkan-std",
+     "qwen38-turbo-vulkan-mtp",
+     false
+    ],
+    [
+     "Qwen3.6 27B",
+     "SYCL",
+     "qwen3.6-27b-sycl-std",
+     "qwen3.6-27b-sycl-mtp",
+     true
+    ],
+    [
+     "Qwen3.6 27B",
+     "Vulkan",
+     "qwen3.6-27b-vulkan-std",
+     "qwen3.6-27b-vulkan-mtp",
+     false
+    ],
+    [
+     "Qwen4 uncensored",
+     "SYCL",
+     "qwen4-uncensored-sycl-fit",
+     "qwen4-uncensored-sycl-fit-mtp",
+     true
+    ],
+    [
+     "Qwen4 uncensored",
+     "Vulkan",
+     "qwen4-uncensored-vulkan-fit",
+     "qwen4-uncensored-vulkan-fit-mtp",
+     false
+    ],
+    [
+     "Qwen4",
+     "SYCL",
+     "qwen4-sycl-fit",
+     "qwen4-sycl-fit-mtp",
+     true
+    ],
+    [
+     "Qwen4",
+     "Vulkan",
+     "qwen4-vulkan-fit",
+     "qwen4-vulkan-fit-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano IQ3, no cache",
+     "SYCL",
+     "nano-iq3-sycl-fit",
+     "nano-iq3-sycl-fit-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano IQ3, no cache",
+     "Vulkan",
+     "nano-iq3-vulkan-fit-active",
+     "nano-iq3-vulkan-fit-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano IQ3, expert cache",
+     "SYCL",
+     "nano-iq3-sycl-moecache",
+     "nano-iq3-sycl-moecache-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano IQ3, expert cache",
+     "Vulkan",
+     "nano-iq3-vulkan-moecache-active",
+     "nano-iq3-vulkan-moecache-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano Q4, no cache",
+     "SYCL",
+     "nano-q4-sycl-fit",
+     "nano-q4-sycl-fit-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano Q4, no cache",
+     "Vulkan",
+     "nano-q4-vulkan-fit-active",
+     "nano-q4-vulkan-fit-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano Q4, expert cache",
+     "SYCL",
+     "nano-q4-sycl-moecache",
+     "nano-q4-sycl-moecache-mtp",
+     true
+    ]
+   ]
+  },
+  "extended": {
+   "file": "arc-b70/extended/extended.jsonl",
+   "backends": {
+    "sycl": "s-1",
+    "vulkan": "s-2"
+   },
+   "models": {
+    "gpt-oss 20B MXFP4": "gpt-oss 20B, MXFP4",
+    "Gemma 4 26B-A4B UD-Q4_K_M": "Gemma 4 26B-A4B, UD-Q4_K_M",
+    "Qwen3.6 35B-A3B UD-Q4_K_M": "Qwen3.6 35B-A3B, UD-Q4_K_M",
+    "Qwen3.5 9B Q4_K_M": "Qwen3.5 9B, Q4_K_M",
+    "Qwen3.8 27B Q4_K_M": "Qwen3.8 27B, Q4_K_M"
+   },
+   "limits": [
+    312,
+    281,
+    250,
+    218
+   ],
+   "limits_backend": "sycl",
+   "contexts": [
+    0,
+    4096,
+    8192,
+    32768,
+    65536
+   ],
+   "concurrent": "concurrent 1 to 32, warm"
+  },
   "others": {
    "file": "arc-b70/extended/server-others/spec-20261224-2055.jsonl",
    "sensors": "arc-b70/extended/server-others/sensors-20261224-2055.csv",
@@ -491,7 +667,8 @@
    "title": "3. Common protocol",
    "lines": [
     "protocol/measure.sh --dry-run     # shows what would run on the card found",
-    "sudo protocol/measure.sh"
+    "sudo protocol/measure.sh",
+    "sudo CARDS=2 BACKENDS=cuda protocol/measure.sh   # each model split across two identical cards"
    ]
   },
   {

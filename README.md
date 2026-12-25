@@ -41,32 +41,24 @@ Details: [common protocol](reports/protocol.md).
 
 Details: [Radeon AI PRO R9700](reports/radeon-r9700.md).
 
-## Arc Pro B70: Qwen4 and Mistral 5 Nano
-
-<p>
-<img width="49%" src="charts/b70-moe-generation.svg" alt="Tokens generated per second on the Arc Pro B70, with SYCL and Vulkan: Qwen4 and Mistral 5 Nano, four models">
-<img width="49%" src="charts/b70-moe-prompt.svg" alt="Prompt tokens per second on the Arc Pro B70, with SYCL and Vulkan: Qwen4 and Mistral 5 Nano, four models">
-</p>
-
-- **SYCL processes the long prompt 1.6 to 2.5 times faster than Vulkan** and generates 1.6 to 2.4 times faster on three of the four models. On
-  uncensored Qwen4, Vulkan generates 5% faster.
-- **The expert cache slows the B70 down with SYCL**, by 13 to 30%.
-
-**To be repeated**: Mistral with Vulkan was measured before the thread setting described above. It is probably underestimated.
-
-Details: [Arc Pro B70](reports/arc-pro-b70.md).
-
-## Eleven other models on the Arc Pro B70
+## Arc Pro B70: which settings?
 
 <p>
 <img width="49%" src="charts/b70-generation.svg" alt="Tokens generated per second on the Arc Pro B70, with SYCL and Vulkan, eleven models">
 <img width="49%" src="charts/b70-prompt.svg" alt="Prompt tokens per second on the Arc Pro B70, with SYCL and Vulkan, eleven models">
 </p>
 
-- **SYCL generates 13 to 31% faster than Vulkan** and processes prompts up to 2.9 times faster, except on gpt-oss 20B, where they are level.
-- **MTP doubles the generation speed of Qwen3.8 27B** with SYCL: 63 tok/s instead of 27, and 57 instead of 29 for the Turbo variant.
+- **Prefer SYCL to Vulkan**: on eleven models, it generates 13 to 31% faster and processes prompts up to 2.9 times faster, except on
+  gpt-oss 20B, where they are level. Vulkan only leads on gpt-oss 20B with 32 requests at once, on Qwen3.6 35B with a long context, and on
+  uncensored Qwen4 without MTP.
+- **Turn MTP on for the 27B models and Qwen4**: with SYCL, 2 to 2.4 times faster on the former, +16 to +38% on Qwen4. Mistral 5 Nano gains
+  nothing, except in Q4 with Vulkan.
+- **Mistral 5 Nano with Vulkan: keep the processor threads awake**, as on the R9700. IQ3 goes from 23 to 40 tok/s, Q4 from 19 to 29.
+- **No expert cache with SYCL**: it slows Mistral 5 Nano down by 13 to 30%.
+- **A limit of 218 W instead of 312 W** costs 5% of generation at most, but up to 15% of prompt processing.
+- **A long context costs it more than the R9700**: with 65,536 tokens, generation loses 32 to 55%, against 17 to 36%.
 
-Details: [eleven other models](reports/arc-pro-b70-others.md).
+Details: [Arc Pro B70](reports/arc-pro-b70.md) and [eleven other models](reports/arc-pro-b70-others.md).
 
 ## Quality: IQ3 against Q4
 
@@ -115,6 +107,7 @@ Each link opens the exact file, at the measured revision: its SHA-256 checksum i
 | Qwen3.6 35B-A3B | UD-Q4_K_M | [unsloth/Qwen3.6-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | [Qwen3.6-35B-A3B-UD-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/blob/d1cb0861c117275a7ce8a91c61b567394107f69a/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf) | 22.1 GB |
 | Qwen3.8 27B | Q4_K_M | [ggml-org/Qwen3.8-27B-GGUF](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF)<br>[unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-Q4_K_M.gguf](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/c1869413dece09109e55b7dcc2c77ef382b0d0bd/Qwen3.8-27B-Q4_K_M.gguf)<br>[mtp-Qwen3.8-27B-Q4_0.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/MTP/mtp-Qwen3.8-27B-Q4_0.gguf) | 20.8 GB |
 | Qwen3.8 27B Unsloth | UD-Q4_K_M | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-UD-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q4_K_M.gguf) | 16.6 GB |
+| Qwen3.8 27B Unsloth | UD-Q3_K_XL | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-UD-Q3_K_XL.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q3_K_XL.gguf) | 13.1 GB |
 | Qwen3.8 27B Heretic | Q4_K_M | [0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) | [RVN-Q4_K_M.gguf](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/ab8d7bd81d03117501e4da60cccdff4c80f0eea0/RVN-Q4_K_M.gguf)<br>[mmproj-Qwen3.8-27B-Q8_0.gguf](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/ab8d7bd81d03117501e4da60cccdff4c80f0eea0/mmproj-Qwen3.8-27B-Q8_0.gguf) | 17.2 GB |
 | Qwen3.8 27B Turbo | Q4_K_M | [DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF) | [Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/blob/656cb7ad4d195117c79944ff077a534cd4714819/Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf)<br>[mmproj-BF16.gguf](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/blob/656cb7ad4d195117c79944ff077a534cd4714819/mmproj-BF16.gguf) | 19.4 GB |
 | Qwen2.5 Coder 32B | Q4_K_M | [bartowski/Qwen2.5-Coder-32B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-Coder-32B-Instruct-GGUF) | [Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf](https://huggingface.co/bartowski/Qwen2.5-Coder-32B-Instruct-GGUF/blob/f8f85375712bb28af26e45399f2a0b540a2a42b7/Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf) | 19.9 GB |
@@ -147,7 +140,7 @@ Every card goes into the same machine. [`protocol/measure.sh`](protocol/measure.
 - **Three measurements per test**, with their spread and the power drawn by the card.
 - **The `llama-2-7b.Q4_0` test of the public llama.cpp tables** ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
-- **At least eight more hours of measurements** with [`protocol/extended.py`](protocol/extended.py): power limit, long context,
+- **More measurements, up to eight hours per card,** with [`protocol/extended.py`](protocol/extended.py): power limit, long context,
   concurrent requests, quantizations, one hour of endurance, `llama-server` with and without MTP.
 
 ## Hardware vendors: have a card measured

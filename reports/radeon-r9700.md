@@ -36,7 +36,7 @@ Tokens generated per second, mean of six answers.
   (54.4 tok/s), whereas four other settings, on model loading or batch size, change nothing.
 - **Recommended setting: `GOMP_SPINCOUNT=3000000`.** Same speed, and the processor is back to idle, 22 W, less than five seconds after the
   answer. With `OMP_WAIT_POLICY=active`, it stays at 104 W for six minutes.
-- **Consequence for the measurements already published**: Mistral with Vulkan on the B70 is probably underestimated. It will be repeated.
+- **Arc Pro B70**: Mistral with Vulkan goes from 23.1 to 40.0 tok/s in IQ3 and from 18.7 to 29.2 in Q4 ([details](arc-pro-b70.md)).
 
 ## MTP: with or without tokens proposed ahead?
 

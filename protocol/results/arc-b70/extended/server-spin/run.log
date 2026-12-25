@@ -1,0 +1,21 @@
+[bench-spec 14:36:16] === qwen4-vulkan-fit-active
+[bench-spec 14:36:29] qwen4-vulkan-fit-active: ctx 131072 OK (25545 MiB)
+[bench-spec 14:36:37] qwen4-vulkan-fit-active: VRAM 25523 MiB, RAM available 59158 MiB
+[bench-spec 14:38:17] qwen4-vulkan-fit-active: mean tg 50 tok/s
+[bench-spec 14:38:17] === nano-iq3-vulkan-fit-active
+[bench-spec 14:38:38] nano-iq3-vulkan-fit-active: ctx 131072 OK (28425 MiB)
+[bench-spec 14:38:49] nano-iq3-vulkan-fit-active: VRAM 28419 MiB, RAM available 58703 MiB
+[bench-spec 14:40:58] nano-iq3-vulkan-fit-active: mean tg 39 tok/s
+[bench-spec 14:40:58] === nano-iq3-vulkan-fit-spin-3M
+[bench-spec 14:41:07] nano-iq3-vulkan-fit-spin-3M: ctx 131072 OK (28425 MiB)
+[bench-spec 14:41:19] nano-iq3-vulkan-fit-spin-3M: VRAM 28419 MiB, RAM available 58705 MiB
+[bench-spec 14:43:34] nano-iq3-vulkan-fit-spin-3M: mean tg 38 tok/s
+[bench-spec 14:43:34] === nano-iq3-vulkan-moecache-active
+[bench-spec 14:43:42] nano-iq3-vulkan-moecache-active: ctx 131072 OK (29157 MiB)
+[bench-spec 14:43:51] nano-iq3-vulkan-moecache-active: VRAM 29155 MiB, RAM available 57912 MiB
+[bench-spec 14:46:00] nano-iq3-vulkan-moecache-active: mean tg 39 tok/s
+[bench-spec 14:46:00] === nano-q4-vulkan-fit-active
+[bench-spec 14:46:20] nano-q4-vulkan-fit-active: ctx 131072 OK (28476 MiB)
+[bench-spec 14:46:31] nano-q4-vulkan-fit-active: VRAM 28472 MiB, RAM available 58728 MiB
+[bench-spec 14:49:14] nano-q4-vulkan-fit-active: mean tg 29 tok/s
+[bench-spec 14:49:14] results: /home/llm/bench/extended-arc-pro-b70/server-spin/spec-20261225-1436.jsonl

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Extended programme on the mounted card: at least eight hours of measurements, unattended.
 
-sudo ./extended.py [--hours 8.5]
+sudo ./extended.py [--hours 8.5] [--stages mtp,spin,vulkan] [--cards 2] [--backends cuda]
 
 Runs the common protocol if it is missing for this card, then: Vulkan backend settings, llama-server, long context,
 concurrent requests, settings, power limit, quantizations, endurance, model larger than the card. The remaining time is
 used to repeat the protocol. A failed stage does not stop the next ones; started again, the programme resumes where it
-stopped. Results: one JSON line per test in extended-<card>.jsonl.
+stopped.
+With --stages, only these stages run, in this order, and no test starts after the planned time. Results: one JSON line
+per test in extended-<card>.jsonl.
 """
 
 import argparse
@@ -42,7 +44,8 @@ VARIED = ["gpt-oss 20B MXFP4", "Qwen3.5 9B Q4_K_M", "Gemma 4 26B-A4B UD-Q4_K_M",
 
 
 class Extended:
-    def __init__(self, hours):
+    def __init__(self, hours, choice=(), skip=""):
+        self.choice, self.skip = choice, skip
         self.start, self.end = time.time(), time.time() + hours * 3600
         lines = subprocess.run([str(HERE / "measure.sh"), "--dry-run"], capture_output=True, text=True, check=True).stdout.split("\n")
         self.backends = []
@@ -80,7 +83,7 @@ class Extended:
 
     def test(self, a, model, name, options, run=1, prefix="", repetitions=3, timeout=900):
         """One llama-bench run, skipped if already done or if the backend no longer answers."""
-        if (self.stage, a.backend, model["name"], name, run) in self.done or self.failures.get(a.backend, 0) >= 4:
+        if (self.stage, a.backend, model["name"], name, run) in self.done or self.failures.get(a.backend, 0) >= 4 or (self.choice and time.time() >= self.end):
             return None
         self.say(f"start | {model['name']} | {a.backend} | {name}")
         b = SimpleNamespace(**{**vars(a), "bin": prefix + a.bin, "repetitions": repetitions})
@@ -94,7 +97,7 @@ class Extended:
 
     def protocol(self):
         """Common protocol, with its own log."""
-        finished = [f for f in BENCH.glob("protocol-*/card-*vulkan-b13665-control*.jsonl") if f.name.startswith(f"card-{self.card}-")]
+        finished = list(BENCH.glob(f"protocol-{self.card}/card-{self.card}-{self.backends[-1].backend}-*-control-*.jsonl"))  # the last file written
         if finished:
             return
         subprocess.run([str(HERE / "measure.sh")], check=False)
@@ -120,11 +123,11 @@ class Extended:
                     continue
                 name, binary, *rest = (x.strip() for x in li.split(" | "))
                 a = vk if "-vulkan-" in name else self.main
-                if a is None:
+                if a is None or (self.skip and re.search(self.skip, name)):
                     continue
                 if a.backend != "sycl":
                     binary = "/home/llm/llama.cpp/build/bin/llama-server"
-                rest[1] = re.sub(r"--device \S+ ?", "", rest[1]) + (f" --device {a.device}" if a.device else "")
+                rest[1] = re.sub(r"--device \S+ ?", "", rest[1]) + (f" --device {a.device.replace('/', ',')}" if a.device else "")
                 lines.append(" | ".join([name.replace("-sycl-", f"-{a.backend}-"), binary, *rest]))
             self.bench_spec(output, lines, ctx)
 
@@ -153,11 +156,11 @@ class Extended:
         for name in VARIED:
             for a in self.backends:
                 m, test = CATALOGUE[name], "concurrent 1 to 32, warm"
-                if (self.stage, a.backend, name, test, 1) in self.done:
+                if (self.stage, a.backend, name, test, 1) in self.done or (self.choice and time.time() >= self.end):
                     continue
                 self.say(f"start | {name} | {a.backend} | {test}")
                 c = [*shlex.split(a.bin.replace("llama-bench", "llama-batched-bench")), "-m", str(MODELS / m["file"]), "-ngl", "99", "-c", "20480", "-b", "2048", "-ub", "512",
-                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32,1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device] if a.device else [])]
+                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32,1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device.replace("/", ",")] if a.device else [])]  # llama-bench separates cards with /, the other programs with a comma
                 try:
                     r = subprocess.run(c, capture_output=True, text=True, check=False, timeout=1200)
                     points = [json.loads(li) for li in r.stdout.split("\n") if li.startswith("{")][6:]  # first round: Vulkan compiles its programs
@@ -167,6 +170,26 @@ class Extended:
                 self.write({"stage": self.stage, "card": self.card, "backend": a.backend, "llama_cpp": f"b{a.llama['build']}", "model": name, "file": m["file"], "test": test, "pass": 1,
                             "ok": bool(points), "points": points, "error": error})
                 self.say(f"result | {name} | {a.backend} | {test} | " + (f"{max(x['speed_tg'] for x in points):.1f} | 0" if points else "failed"))
+
+    def split(self):
+        """Two cards: layers placed one after the other (layer), or every computation shared by both (row, tensor)."""
+        for a in (m for m in self.backends if m.device and "/" in m.device):
+            for name in VARIED:
+                for sm in ("layer", "row", "tensor"):
+                    self.test(a, CATALOGUE[name], f"tg128, {sm}", f"-p 0 -n 128 -fa 1 -sm {sm}")
+                    self.test(a, CATALOGUE[name], f"pp4096, {sm}", f"-p 4096 -n 0 -fa 1 -ub 2048 -sm {sm}")
+            name, test = "gpt-oss 20B MXFP4", "one copy per card, concurrent 1 to 16, warm"
+            if (self.stage, a.backend, name, test, 1) in self.done:
+                continue
+            self.say(f"start | {name} | {a.backend} | {test}")
+            npl, m = "1,2,4,8,16", CATALOGUE[name]
+            copies = [subprocess.Popen([*shlex.split(a.bin.replace("llama-bench", "llama-batched-bench")), "-m", str(MODELS / m["file"]), "-ngl", "99", "-c", "10240", "-b", "2048", "-ub", "512", "-fa", "on",
+                                        "-npp", "512", "-ntg", "128", "-npl", f"{npl},{npl}", "--output-format", "jsonl", "-dev", d], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) for d in a.device.split("/")]
+            points = [[json.loads(li) for li in p.communicate()[0].split("\n") if li.startswith("{")][5:] for p in copies]
+            ok = all(points)
+            self.write({"stage": self.stage, "card": self.card, "backend": a.backend, "llama_cpp": f"b{a.llama['build']}", "model": name, "file": m["file"], "test": test, "pass": 1,
+                        "ok": ok, "points": points, "error": "" if ok else "one of the copies failed"})
+            self.say(f"result | {name} | {a.backend} | {test} | " + (f"{sum(max(x['speed_tg'] for x in p) for p in points):.1f} | 0" if ok else "failed"))
 
     def settings(self):
         """Batch size for prompt processing, precision of the context cache for generation."""
@@ -178,9 +201,9 @@ class Extended:
                     self.test(a, CATALOGUE[name], f"tg128@4096, cache {kv}", f"-p 0 -n 128 -fa 1 -d 4096 -ctk {kv} -ctv {kv}")
 
     def limits(self):
-        """(values to try in W, function that sets them), from the factory limit down; never above."""
+        """(values to try in W, function that sets them), from the factory limit down to 200 W; never above, and nothing useful below for these cards."""
         if self.power_meter.nvidia:
-            v = [float(x) for x in bc.cmd("nvidia-smi", "-i", self.pci, "--query-gpu=power.default_limit,power.min_limit", "--format=csv,noheader,nounits").split(",")]
+            v = [float(x) for x in bc.cmd("nvidia-smi", "-i", self.pci, "--query-gpu=power.default_limit,power.min_limit", "--format=csv,noheader,nounits").split("\n")[0].split(",")]
 
             def set_limit(w):
                 return subprocess.run(["nvidia-smi", "-i", self.pci, "-pl", str(int(w))], capture_output=True, check=False).returncode == 0
@@ -195,7 +218,7 @@ class Extended:
                     return False
                 time.sleep(1)
                 return abs(int(bc.read(f)) / 1e6 - w) < 3
-        return sorted({max(round(v[0] * k), int(v[1])) for k in (1, 0.9, 0.8, 0.7, 0.6, 0.5)}, reverse=True), set_limit
+        return sorted({w for k in (1, 0.9, 0.8, 0.7, 0.6, 0.5) if (w := max(round(v[0] * k), int(v[1]))) >= 200 or k == 1}, reverse=True), set_limit
 
     def power(self):
         """Speed for each power limit of the card, then back to its factory value."""
@@ -259,7 +282,9 @@ class Extended:
         """Mistral 5 Nano overflows into RAM: the same configurations, with processor threads that stay awake between two computations.
 
         libgomp, the OpenMP library of GCC, puts them to sleep too early; llama.cpp only tunes the one from Intel (KMP_BLOCKTIME).
+        The detail is therefore measured on a backend built with GCC: Vulkan for an Intel card, where SYCL uses the Intel library.
         """
+        backend = next((m.backend for m in self.backends if m.backend != "sycl"), self.main.backend)
         output, moe = self.output / "server-spin", self.output / "server-moe"
         if not (moe / "list.txt").exists():
             return
@@ -272,19 +297,24 @@ class Extended:
             return str(f)
 
         waits = {"active": "OMP_WAIT_POLICY=active", "spin-3M": "GOMP_SPINCOUNT=3000000", "spin-30M": "GOMP_SPINCOUNT=30000000"}
+        known = any(f.parent.parent != self.output for f in BENCH.glob("extended-*/server-spin/idle.csv"))  # processor already measured with another card
+        if known:
+            del waits["spin-30M"]
         succeeded = {d["name"] for f in moe.glob("spec-*.jsonl") for d in map(json.loads, filter(None, bc.read(f).split("\n"))) if d["ok"]}
         base = {li.split(" | ")[0]: li.split(" | ")[1:] for li in (moe / "list.txt").read_text(encoding="utf-8").split("\n") if li.split(" | ")[0] in succeeded}
-        reference, lines = f"nano-iq3-{self.main.backend}-fit", []
+        reference, lines = f"nano-iq3-{backend}-fit", []
         for name, (binary, *rest) in base.items():
-            if name.startswith("nano-") or name == f"qwen4-{self.main.backend}-fit":  # Qwen4 fits entirely in 32 GB and serves as the control
+            if "-sycl-" in name:
+                continue
+            if name.startswith("nano-") or name == f"qwen4-{backend}-fit":  # Qwen4, which fits in 32 GB, is the control
                 lines += [" | ".join([f"{name}-{k}", wrap(k, v, binary), *rest]) for k, v in waits.items() if k == "active" or name == reference]
-        if reference in base:
+        if reference in base and not known:
             binary, ctx, options, sampling = base[reference]
             alone = re.sub(r"--device \S+ ?", "", options) + " --device none -fit off -ngl 0"
             lines.append(" | ".join(["nano-iq3-cpu-active", wrap("active", waits["active"], binary), ctx, alone, sampling]))
         if not (output / "done").exists():
             self.bench_spec(output, lines, 131072)
-        if reference in base:
+        if reference in base and not known:
             self.idle(output, {"default": binary, **{k: wrap(k, v, binary) for k, v in waits.items()}}, ctx, options)
 
     def mtp(self):
@@ -367,10 +397,13 @@ class Extended:
 
     def go(self):
         stages = [(self.protocol, "common protocol"), (self.vulkan, "Vulkan settings"), (self.server, "llama-server"), (self.context, "long context"),
-                  (self.concurrent, "concurrent requests"), (self.settings, "batch size and cache"), (self.power, "power limit"),
+                  (self.concurrent, "concurrent requests"), (self.split, "split across two cards"),
+                  (self.settings, "batch size and cache"), (self.power, "power limit"),
                   (self.quantizations, "quantizations"), (self.endurance, "endurance"), (self.spin, "model larger than the card"),
                   (self.mtp, "speculative decoding (MTP)"),
                   (self.repeats, "protocol repeats")]
+        if self.choice:
+            stages = stages[:1] + [next(e for e in stages if e[0].__name__ == c) for c in self.choice]
         governors = {f: bc.read(f) for f in bc.CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
         self.say(f"program | {self.card} | {self.start:.0f} | {self.end:.0f}")
         self.power_meter = bc.Power(self.pci)
@@ -404,7 +437,12 @@ class Extended:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--hours", type=float, default=8.5)
+    p.add_argument("--stages", default="", help="stages to run, separated by commas: vulkan, server, context, concurrent, settings, power, quantizations, endurance, spin, mtp, split, repeats")
+    p.add_argument("--skip", default="", help="regular expression: llama-server configurations to leave out")
+    p.add_argument("--cards", default="1", help="number of identical cards over which each model is split")
+    p.add_argument("--backends", default="", help="backends to measure, separated by commas; all by default")
     o = p.parse_args()
     if os.geteuid() != 0:
         sys.exit("run as root: processor governor, sensors and power limit")
-    Extended(o.hours).run()
+    os.environ.update(CARDS=o.cards, CUDA_DEVICE_ORDER="PCI_BUS_ID", **({"BACKENDS": o.backends.replace(",", " ")} if o.backends else {}))  # read by measure.sh
+    Extended(o.hours, [x for x in o.stages.split(",") if x], o.skip).go()
