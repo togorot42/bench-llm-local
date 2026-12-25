@@ -1,6 +1,6 @@
 {
  "title": "Local LLMs on Arc Pro B70 and Radeon AI PRO R9700",
- "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then llama-server, and the settings that matter on the Radeon AI PRO R9700: processor threads, power, long context. Finally, eleven other models on the Arc Pro B70, and what Mistral loses when going from Q4 to IQ3.",
+ "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then llama-server, and the settings that matter on the Radeon AI PRO R9700: MTP, processor threads, power, long context. Finally, eleven other models on the Arc Pro B70, and what Mistral loses when going from Q4 to IQ3.",
  "date": "December 24 and 25, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: Arc Pro B70 32 GB and Radeon AI PRO R9700 32 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
@@ -12,6 +12,10 @@
   "server": [
    "llama-server: B70 against R9700",
    "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. Its measurements on the R9700 use the thread setting described below; those of the B70 with Vulkan, made before, are probably too low."
+  ],
+  "r9700-mtp": [
+   "R9700: speculative decoding (MTP)",
+   "MTP proposes up to three tokens ahead, which the model accepts or rejects. On the dense 27B models, the speed is multiplied by 1.8 to 2.3. On Qwen4, a MoE that fits entirely on the card, the gain is 21 to 23% with Vulkan and 58 to 65% with ROCm. Mistral 5 Nano gains 10 to 21% with the expert cache, but nothing or less than nothing without it. In exchange, processing a long prompt loses 2 to 26% in almost every case. The common protocol, measured with llama-bench, does not use MTP."
   ],
   "r9700-spin": [
    "R9700: a model larger than the card",
@@ -162,6 +166,121 @@
   }
  },
  "r9700": {
+  "mtp": {
+   "files": [
+    "radeon-ai-pro-r9700/extended/server-others/spec-20261225-0035.jsonl",
+    "radeon-ai-pro-r9700/extended/server-moe/spec-20261225-0124.jsonl",
+    "radeon-ai-pro-r9700/extended/server-spin/spec-20261225-0548.jsonl",
+    "radeon-ai-pro-r9700/extended/server-mtp/spec-20261225-1224.jsonl"
+   ],
+   "pairs": [
+    [
+     "Qwen3.8 27B",
+     "Vulkan",
+     "qwen3.8-27b-vulkan-std",
+     "qwen3.8-27b-vulkan-mtp",
+     true
+    ],
+    [
+     "Qwen3.8 27B",
+     "ROCm",
+     "qwen3.8-27b-rocm-std",
+     "qwen3.8-27b-rocm-mtp",
+     false
+    ],
+    [
+     "Qwen3.8 27B Turbo",
+     "Vulkan",
+     "qwen38-turbo-vulkan-std",
+     "qwen38-turbo-vulkan-mtp",
+     true
+    ],
+    [
+     "Qwen3.8 27B Turbo",
+     "ROCm",
+     "qwen38-turbo-rocm-std",
+     "qwen38-turbo-rocm-mtp",
+     false
+    ],
+    [
+     "Qwen3.6 27B",
+     "Vulkan",
+     "qwen3.6-27b-vulkan-std",
+     "qwen3.6-27b-vulkan-mtp",
+     true
+    ],
+    [
+     "Qwen3.6 27B",
+     "ROCm",
+     "qwen3.6-27b-rocm-std",
+     "qwen3.6-27b-rocm-mtp",
+     false
+    ],
+    [
+     "Qwen4 uncensored",
+     "Vulkan",
+     "qwen4-uncensored-vulkan-fit",
+     "qwen4-uncensored-vulkan-fit-mtp",
+     true
+    ],
+    [
+     "Qwen4 uncensored",
+     "ROCm",
+     "qwen4-uncensored-rocm-fit",
+     "qwen4-uncensored-rocm-fit-mtp",
+     true
+    ],
+    [
+     "Qwen4",
+     "Vulkan",
+     "qwen4-vulkan-fit",
+     "qwen4-vulkan-fit-mtp",
+     true
+    ],
+    [
+     "Qwen4",
+     "ROCm",
+     "qwen4-rocm-fit",
+     "qwen4-rocm-fit-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano IQ3, expert cache",
+     "ROCm",
+     "nano-iq3-rocm-moecache-active",
+     "nano-iq3-rocm-moecache-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano IQ3, no cache",
+     "ROCm",
+     "nano-iq3-rocm-fit-active",
+     "nano-iq3-rocm-fit-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano IQ3, no cache",
+     "Vulkan",
+     "nano-iq3-vulkan-fit-active",
+     "nano-iq3-vulkan-fit-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano Q4, expert cache",
+     "ROCm",
+     "nano-q4-rocm-moecache-active",
+     "nano-q4-rocm-moecache-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano Q4, no cache",
+     "ROCm",
+     "nano-q4-rocm-fit-active",
+     "nano-q4-rocm-fit-mtp",
+     true
+    ]
+   ]
+  },
   "spin": {
    "files": [
     "radeon-ai-pro-r9700/extended/server-offload/spec-20261225-0453.jsonl",
@@ -299,7 +418,7 @@
  "setup": [
   [
    "Processor",
-   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance, except for llama-server on the B70: powersave"
+   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance, except for llama-server on December 24 on the B70 and with MTP on the R9700: powersave"
   ],
   [
    "Memory",

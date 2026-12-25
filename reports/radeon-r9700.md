@@ -38,6 +38,31 @@ Tokens generated per second, mean of six answers.
   answer. With `OMP_WAIT_POLICY=active`, it stays at 104 W for six minutes.
 - **Consequence for the measurements already published**: Mistral with Vulkan on the B70 is probably underestimated. It will be repeated.
 
+## MTP: with or without tokens proposed ahead?
+
+`--spec-type draft-mtp --spec-draft-n-max 3`, context of 131,072 tokens (65,536 for the 27B models). Tokens generated per second, mean of six
+answers:
+
+| Model | Vulkan, without → with | ROCm, without → with | Tokens accepted |
+|---|---:|---:|---:|
+| Qwen3.8 27B | 28.7 → 62.0 | 28.4 → 57.1 | 57% |
+| Qwen3.8 27B Turbo | 30.4 → 59.1 | 30.3 → 54.4 | 71 to 73% |
+| Qwen3.6 27B | 31.3 → 73.5 | 30.8 → 67.5 | 73 to 74% |
+| Qwen4 | 103.0 → 127.1 | 64.5 → 106.6 | 46% |
+| Qwen4 uncensored | 106.9 → 129.1 | 73.2 → 115.7 | 45 to 47% |
+| Mistral 5 Nano IQ3, expert cache | — | 56.8 → 62.5 | 38% |
+| Mistral 5 Nano IQ3, no cache | 50.8 → 44.5 | 54.7 → 49.2 | 36% |
+| Mistral 5 Nano Q4, expert cache | — | 50.7 → 61.1 | 38% |
+| Mistral 5 Nano Q4, no cache | — | 41.7 → 41.7 | 38% |
+
+- **Turn it on for the 27B models and Qwen4.** Vulkan stays ahead of ROCm with MTP, but the gap on Qwen4 falls to 12 to 19%.
+- **On Mistral 5 Nano, only with the expert cache**: +10% in IQ3, +21% in Q4.
+- **Processing a long prompt gets slower**: 2 to 4% on the 27B models, 4 to 16% on Qwen4, 17 to 26% on Mistral with ROCm.
+- **The gain depends on the text**: on Qwen4 with Vulkan, 24 to 33% on code or a calculation, 6 to 14% on an explanation in French.
+- The processor threads are kept awake in all the measurements with MTP. Without MTP, Qwen4 and the 27B models use the default setting: they
+  fit entirely on the card and do not depend on it. For Qwen3.6 27B, the file with the MTP layer is not the one measured without MTP, with
+  the same quantization.
+
 ## Repeats: are the figures stable?
 
 The common protocol ran four more times in full, and a fifth time by half: 610 tests, no failure. Difference between each test and the first
@@ -64,4 +89,4 @@ pass, in the worst case:
 - Power comes from the sensors of the card and of the processor, not from a measurement at the wall.
 
 Raw measurements: `protocol/results/radeon-ai-pro-r9700/extended/`. The `server-offload` folder holds the settings tried to find the cause,
-`server-spin` the measurements repeated with the threads kept awake.
+`server-spin` the measurements repeated with the threads kept awake, `server-mtp` the measurements with MTP.

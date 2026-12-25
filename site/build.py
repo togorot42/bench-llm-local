@@ -257,6 +257,22 @@ def spin(q):
             + fold("What the threads draw after an answer", table(["Setting", "Processor, first five seconds", "Back to idle"], after)))
 
 
+def mtp(q):
+    """With and without speculative decoding (MTP) on one card: a chart of the selected configurations, then all of them in a table."""
+    d = read_server(q["files"])
+    series = [("without", "Without MTP", "s-ref"), ("with", "With MTP", "s-1")]
+    groups, lines = [], []
+    for name, backend, without, using, charted in q["pairs"]:
+        a, b = d[without], d[using]
+        accepted = f"{num(b['accept_rate'] * 100)}%"
+        if charted:
+            groups.append((f"{name}, {backend}", {"without": (a["tg_mean"], []), "with": (b["tg_mean"], [[accepted, "tokens accepted"]])}))
+        lines.append([name, backend, num(a["tg_mean"], 1), num(b["tg_mean"], 1), percent((b["tg_mean"] / a["tg_mean"] - 1) * 100),
+                      percent((b["long"]["tg"] / a["long"]["tg"] - 1) * 100), percent((b["long"]["pp"] / a["long"]["pp"] - 1) * 100), accepted])
+    return heading(SPEED) + bars(groups, series, "tok/s") + fold("Every measurement", table(
+        ["Model", "Backend", "Without MTP (tok/s)", "With MTP (tok/s)", "Difference", "Difference after a long prompt", "Difference in prompt processing", "Tokens accepted"], lines, 2))
+
+
 def extended(q):
     """The long measurements of a single card: power, context, concurrent requests, quantizations, settings."""
     d = [x for x in read_lines(q["file"]) if x["ok"]]
@@ -367,6 +383,7 @@ def bodies(c):
     return {
         "protocol": protocol(c["protocol"]),
         "server": server(c["server"]),
+        "r9700-mtp": mtp(c["r9700"]["mtp"]),
         "r9700-spin": spin(c["r9700"]["spin"]),
         **{f"r9700-{k}": v for k, v in extended(c["r9700"]["extended"]).items()},
         "b70-others": two_backends(c["b70"]["others"]),

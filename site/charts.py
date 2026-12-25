@@ -61,6 +61,11 @@ def main():
     d = generation(q["files"])
     chart("r9700-threads", "R9700, Mistral 5 Nano: tok/s generated", [("a", "Default"), ("b", "Threads kept awake")],
           [(name.replace("Mistral 5 Nano ", ""), [d[key], d[key + "-active"]]) for key, name in q["models"].items() if key.endswith("-fit") and key.startswith("nano-")])
+    q = c["r9700"]["mtp"]
+    d = generation(q["files"])
+    chart("r9700-mtp", "R9700: tok/s generated, with and without MTP", [("a", "Without MTP"), ("b", "With MTP")],
+          [(f"{name.split(',')[0].replace('Mistral 5 Nano', 'Mistral')}, {backend}", [d[without], d[using]])
+           for name, backend, without, using, charted in q["pairs"] if charted and not any(x in name for x in ("no cache", "uncensored", "Turbo"))])
     q = c["r9700"]["extended"]
     d = {(x["model"], x["backend"]): x["points"][-1]["speed_tg"] for x in read_lines(q["file"]) if x["ok"] and x["test"] == q["concurrent"]}
     chart("r9700-concurrent", "R9700: total tok/s, 32 requests at once", [("d", "ROCm"), ("c", "Vulkan")],

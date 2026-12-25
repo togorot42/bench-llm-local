@@ -28,10 +28,13 @@ Details: [common protocol](reports/protocol.md).
 <p>
 <img width="49%" src="charts/r9700-threads.svg" alt="Mistral 5 Nano on the R9700: tokens generated per second, processor threads by default, then kept awake">
 <img width="49%" src="charts/r9700-concurrent.svg" alt="R9700: tokens generated per second in total with 32 concurrent requests, ROCm and Vulkan, five models">
+<img width="49%" src="charts/r9700-mtp.svg" alt="R9700: tokens generated per second with and without MTP, Qwen3.8 27B, Qwen3.6 27B, Qwen4 and Mistral 5 Nano">
 </p>
 
 - **Does the model overflow into RAM? Keep the processor threads awake**: `GOMP_SPINCOUNT=3000000` takes Mistral 5 Nano IQ3 from 12 to
   55 tok/s with ROCm. Any llama.cpp built with GCC can be affected, whatever the card.
+- **Turn MTP on for the 27B models and Qwen4**: 1.8 to 2.3 times faster on the former, +21 to +65% on Qwen4. On Mistral 5 Nano, it only helps
+  with the expert cache.
 - **Lower the power limit to 210 W**: generation loses 1 to 5%, prompt processing 10 to 14%, and each joule produces 20 to 41% more tokens.
 - **Vulkan for a single user, ROCm for many**: ROCm takes the lead between 8 and 16 concurrent requests.
 - **One hour without a pause does not slow it down**: 28.7 tok/s from start to finish.
