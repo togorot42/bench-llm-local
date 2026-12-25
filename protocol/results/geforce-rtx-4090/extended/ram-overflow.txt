@@ -1,0 +1,1 @@
+	Configured Memory Speed: 6000 MT/s

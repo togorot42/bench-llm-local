@@ -1,0 +1,22 @@
+0.00.273.429 I srv  llama_server: initializing ...
+0.00.273.439 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.274.082 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.275.980 I srv    load_model: loading model '/home/llm/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf'
+0.02.021.156 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.02.946.239 W resolve_fused_ops: layer 1 is assigned to device CUDA0 but direct depthwise conv is assigned to device CPU (usually due to missing support)
+0.02.946.243 W resolve_fused_ops: direct depthwise conv not supported, set to disabled
+0.02.975.894 I cmn          init: llama threadpool init, n_threads = 16
+0.03.173.156 I common_speculative_init_result: loading draft model '/home/llm/models/qwen4-35b-a3b-uncensored/mtp-Qwen4-35B-A3B-Uncensored-Q8_0.gguf'
+0.03.373.076 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.03.373.080 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.03.373.080 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.03.373.082 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.03.373.082 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.03.449.772 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen4-35b-a3b/mmproj-F16.gguf'
+0.03.449.798 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.03.457.666 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.03.457.683 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.03.459.898 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.459.940 I srv  server_run_i: model loaded
+0.03.460.095 I srv  server_on_li: listening on http://localhost:18124

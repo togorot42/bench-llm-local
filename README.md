@@ -1,4 +1,4 @@
-# Local LLM benchmark: Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti
+# Local LLM benchmark: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti
 
 How fast open language models run with llama.cpp, card by card, **all in the same machine**: a Ryzen 9 9950X3D with 64 GB of DDR5.
 Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B are measured separately, with a context of
@@ -9,27 +9,31 @@ Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 
 ## Each card with its best setting
 
 <p>
-<img width="49%" src="charts/best.svg" alt="Tokens generated per second with the best setting of each card: Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven configurations">
+<img width="49%" src="charts/best.svg" alt="Tokens generated per second with the best setting of each card: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven configurations">
 <img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, five models">
 </p>
 
+- **The RTX 4090 leads everywhere**: 15 to 24% ahead of the two 5060 Ti on the first four models, 34 to 42% ahead of the best of the other
+  cards on the last three. Qwen4 and Mistral exceed its 24 GB: it uses the expert cache for them.
 - **Two 16 GB RTX 5060 Ti beat the 32 GB cards** on the four models compared with `--split-mode tensor`: 15 to 40% ahead of the better of
   the two.
 - **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s. With the default settings, the pair is behind the B70 on this model.
 - **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.
 - **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
 
-Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
+Details: [RTX 4090](reports/rtx-4090.md) and [RTX 5060 Ti](reports/rtx-5060-ti.md).
 
 ## Common protocol: the default settings
 
 <p>
-<img width="49%" src="charts/protocol-generation.svg" alt="Tokens generated per second: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, two RTX 5060 Ti with CUDA, nine models">
-<img width="49%" src="charts/protocol-prompt.svg" alt="Prompt tokens per second, prompt of 4,096 tokens: Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, two RTX 5060 Ti with CUDA, nine models">
+<img width="49%" src="charts/protocol-generation.svg" alt="Tokens generated per second: RTX 4090 with CUDA, Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, two RTX 5060 Ti with CUDA, nine models">
+<img width="49%" src="charts/protocol-prompt.svg" alt="Prompt tokens per second, prompt of 4,096 tokens: RTX 4090 with CUDA, Arc Pro B70 with SYCL, Radeon AI PRO R9700 with ROCm and Vulkan, two RTX 5060 Ti with CUDA, nine models">
 </p>
 
 Same machine, same files, same llama.cpp version. The two RTX 5060 Ti share the layers of the model (`layer`).
 
+- **The RTX 4090 generates 1.5 to 1.6 times faster than the R9700** and processes prompts 2.3 to 3.1 times faster. It also produces the most
+  tokens per joule.
 - **The R9700 generates 4 to 31% faster than the B70**, and 13 to 56% faster with 16,384 tokens in context, each card with its best backend.
 - **With a prompt of 4,096 tokens, it all depends on the model**: the R9700 is 1.4 to 2 times faster on the 20 to 35B MoE models, the B70 is
   ahead on almost all the dense ones.
@@ -37,6 +41,23 @@ Same machine, same files, same llama.cpp version. The two RTX 5060 Ti share the 
 - **On the B70, prefer SYCL**: prompt processing with Vulkan even lost 5 to 64% between llama.cpp b13665 and b13704.
 
 Details: [common protocol](reports/protocol.md).
+
+## RTX 4090: which settings?
+
+<p>
+<img width="49%" src="charts/rtx4090-ram.svg" alt="RTX 4090, Qwen4 and Mistral 5 Nano: tokens generated per second by default, with threads kept awake, with the expert cache, with and without MTP">
+<img width="49%" src="charts/rtx4090-mtp.svg" alt="RTX 4090: tokens generated per second with and without MTP, three 27B models, then Qwen4 with the expert cache">
+</p>
+
+- **Qwen4: expert cache and MTP together** (`--moe-cache-fit`). The uncensored version reaches 184 tok/s, against 145 to 149 with only one of
+  them or neither. It takes 20 GiB more RAM.
+- **Does the model overflow into RAM? Keep the processor threads awake**: without `GOMP_SPINCOUNT=3000000` or the expert cache, Qwen4 and
+  Mistral drop to 15 to 17 tok/s.
+- **Mistral 5 Nano: expert cache, without MTP.** 89 tok/s in IQ3, 82 in Q4.
+- **MTP on the 27B models**: 1.9 to 2.3 times faster, for 4% less in prompt processing.
+- **A limit of 315 W instead of 450 W does not change generation.** Prompt processing loses 8 to 12%.
+
+Details: [RTX 4090](reports/rtx-4090.md).
 
 ## Radeon AI PRO R9700: which settings?
 
@@ -102,16 +123,16 @@ translation. The text of the answers is not included.
 
 ### Cards
 
-|  | Arc Pro B70 | Radeon AI PRO R9700 | RTX 5060 Ti 16 GB (two) |
-|---|---|---|---|
-| Manufacturer | ASUS | Gigabyte AI TOP 32G (GV-R9700AI TOP-32GD, revision 1.1) | Gigabyte |
-| Chip | 32 Xe2 cores, 256 XMX engines | Navi 48, 64 compute units, 4,096 stream processors | GB206, 4,608 CUDA cores |
-| Memory | 32 GB GDDR6, 256-bit | 32 GB GDDR6, 256-bit | 16 GB GDDR7 per card, 128-bit |
-| Memory bandwidth | 608 GB/s | 640 GB/s | 448 GB/s per card |
-| PCIe | 5.0 x16 | 5.0 x16 | 5.0 x8 per card |
-| Power limit (factory) | 312 W | 300 W | 180 W per card |
-| Backends measured | SYCL, Vulkan | ROCm, Vulkan | CUDA, Vulkan |
-| Drivers | Mesa 26.1.6, Intel Compute Runtime 26.44 | Mesa 26.1.6, ROCm 10.2 | NVIDIA 620.70.10 (open modules) |
+|  | RTX 4090 | Arc Pro B70 | Radeon AI PRO R9700 | RTX 5060 Ti 16 GB (two) |
+|---|---|---|---|---|
+| Manufacturer | ASUS | ASUS | Gigabyte AI TOP 32G (GV-R9700AI TOP-32GD, revision 1.1) | Gigabyte |
+| Chip | AD102, 16,384 CUDA cores | 32 Xe2 cores, 256 XMX engines | Navi 48, 64 compute units, 4,096 stream processors | GB206, 4,608 CUDA cores |
+| Memory | 24 GB GDDR6X, 384-bit | 32 GB GDDR6, 256-bit | 32 GB GDDR6, 256-bit | 16 GB GDDR7 per card, 128-bit |
+| Memory bandwidth | 1,008 GB/s | 608 GB/s | 640 GB/s | 448 GB/s per card |
+| PCIe | 4.0 x16 | 5.0 x16 | 5.0 x16 | 5.0 x8 per card |
+| Power limit (factory) | 450 W | 312 W | 300 W | 180 W per card |
+| Backends measured | CUDA, Vulkan | SYCL, Vulkan | ROCm, Vulkan | CUDA, Vulkan |
+| Drivers | NVIDIA 620.70.10 (open modules) | Mesa 26.1.6, Intel Compute Runtime 26.44 | Mesa 26.1.6, ROCm 10.2 | NVIDIA 620.70.10 (open modules) |
 
 ### Machine
 
@@ -119,7 +140,7 @@ translation. The text of the answers is not included.
 |---|---|
 | Processor | Ryzen 9 9950X3D, 16 cores, 128 MB of L3 cache |
 | Motherboard | ASUS ProArt X870E-CREATOR WIFI, BIOS 2604 |
-| Memory | 2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s |
+| Memory | 2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s, then to 6,000 for the RTX 4090 |
 | Model drive | Lexar THOR ULTRA, 1 TB, in a PCIe 4.0 x4 slot |
 | Power supply | 1,200 W |
 | System | Debian 13, kernel 7.3.8 |
@@ -200,6 +221,8 @@ the others. Results are published as measured, with the raw data, and loans and 
 - The protocol ran four more times on the R9700: generation is within 4.5% of the first pass, prompt processing within 18%. A difference of
   less than 5% in generation between two cards therefore proves nothing.
 - Power comes from the sensor of each card, not from a measurement at the wall.
+- RAM ran at 6,000 MT/s for the 4090 and at 5,600 for the other cards: possibly a small advantage on Qwen4 and Mistral, part of which stays
+  in RAM.
 - These figures hold for these versions of llama.cpp and of the drivers. Support for the Arc cards changes quickly.
 
 ## Credits

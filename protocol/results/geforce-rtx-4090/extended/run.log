@@ -1,0 +1,222 @@
+[extended 20:18:02] program | geforce-rtx-4090 | 1798226281 | 1798232401
+[extended 20:18:02] stage | 1 | 6 | common protocol
+[extended 20:29:27] stage | 2 | 6 | concurrent requests
+[extended 20:29:27] start | gpt-oss 20B MXFP4 | cuda | concurrent 1 to 32, warm
+[extended 20:29:45] result | gpt-oss 20B MXFP4 | cuda | concurrent 1 to 32, warm | 2308.2 | 0
+[extended 20:29:45] start | Qwen3.5 9B Q4_K_M | cuda | concurrent 1 to 32, warm
+[extended 20:30:06] result | Qwen3.5 9B Q4_K_M | cuda | concurrent 1 to 32, warm | 2146.6 | 0
+[extended 20:30:06] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | concurrent 1 to 32, warm
+[extended 20:30:33] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | concurrent 1 to 32, warm | 1561.1 | 0
+[extended 20:30:33] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | concurrent 1 to 32, warm
+[extended 20:30:59] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | concurrent 1 to 32, warm | 1673.4 | 0
+[extended 20:30:59] start | Qwen3.8 27B Q4_K_M | cuda | concurrent 1 to 32, warm
+[extended 20:31:01] result | Qwen3.8 27B Q4_K_M | cuda | concurrent 1 to 32, warm | failed
+[extended 20:31:01] stage | 3 | 6 | llama-server
+[extended 20:43:16] stage | 4 | 6 | speculative decoding (MTP)
+[extended 20:44:12] stage | 5 | 6 | power limit
+[extended 20:44:12] start | gpt-oss 20B MXFP4 | cuda | tg128, limit 450 W
+[extended 20:44:18] result | gpt-oss 20B MXFP4 | cuda | tg128, limit 450 W | 279.8 | 331
+[extended 20:44:18] start | gpt-oss 20B MXFP4 | cuda | pp4096, limit 450 W
+[extended 20:44:20] result | gpt-oss 20B MXFP4 | cuda | pp4096, limit 450 W | 17414.6 | 466
+[extended 20:44:20] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 450 W
+[extended 20:44:27] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 450 W | 184.3 | 277
+[extended 20:44:27] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 450 W
+[extended 20:44:30] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 450 W | 14230.1 | 455
+[extended 20:44:30] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 450 W
+[extended 20:44:38] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 450 W | 218.4 | 254
+[extended 20:44:38] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 450 W
+[extended 20:44:41] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 450 W | 16818.0 | 451
+[extended 20:44:41] start | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 450 W
+[extended 20:44:55] result | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 450 W | 46.2 | 340
+[extended 20:44:55] start | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 450 W
+[extended 20:45:01] result | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 450 W | 3718.8 | 454
+[extended 20:45:01] start | gpt-oss 20B MXFP4 | cuda | tg128, limit 405 W
+[extended 20:45:05] result | gpt-oss 20B MXFP4 | cuda | tg128, limit 405 W | 279.8 | 208
+[extended 20:45:05] start | gpt-oss 20B MXFP4 | cuda | pp4096, limit 405 W
+[extended 20:45:08] result | gpt-oss 20B MXFP4 | cuda | pp4096, limit 405 W | 17130.8 | 415
+[extended 20:45:08] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 405 W
+[extended 20:45:15] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 405 W | 183.8 | 276
+[extended 20:45:15] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 405 W
+[extended 20:45:18] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 405 W | 13939.8 | 422
+[extended 20:45:18] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 405 W
+[extended 20:45:30] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 405 W | 212.0 | 253
+[extended 20:45:30] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 405 W
+[extended 20:45:33] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 405 W | 16650.8 | 397
+[extended 20:45:33] start | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 405 W
+[extended 20:45:47] result | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 405 W | 46.2 | 339
+[extended 20:45:47] start | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 405 W
+[extended 20:45:54] result | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 405 W | 3603.5 | 413
+[extended 20:45:54] start | gpt-oss 20B MXFP4 | cuda | tg128, limit 360 W
+[extended 20:45:59] result | gpt-oss 20B MXFP4 | cuda | tg128, limit 360 W | 279.5 | 332
+[extended 20:45:59] start | gpt-oss 20B MXFP4 | cuda | pp4096, limit 360 W
+[extended 20:46:01] result | gpt-oss 20B MXFP4 | cuda | pp4096, limit 360 W | 16729.9 | 378
+[extended 20:46:01] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 360 W
+[extended 20:46:09] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 360 W | 184.3 | 275
+[extended 20:46:09] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 360 W
+[extended 20:46:12] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 360 W | 13496.1 | 371
+[extended 20:46:12] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 360 W
+[extended 20:46:17] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 360 W | 218.4 | 260
+[extended 20:46:17] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 360 W
+[extended 20:46:20] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 360 W | 16167.2 | 375
+[extended 20:46:20] start | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 360 W
+[extended 20:46:31] result | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 360 W | 46.2 | 339
+[extended 20:46:31] start | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 360 W
+[extended 20:46:37] result | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 360 W | 3453.4 | 360
+[extended 20:46:37] start | gpt-oss 20B MXFP4 | cuda | tg128, limit 315 W
+[extended 20:46:42] result | gpt-oss 20B MXFP4 | cuda | tg128, limit 315 W | 278.8 | 329
+[extended 20:46:42] start | gpt-oss 20B MXFP4 | cuda | pp4096, limit 315 W
+[extended 20:46:45] result | gpt-oss 20B MXFP4 | cuda | pp4096, limit 315 W | 15921.7 | 337
+[extended 20:46:45] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 315 W
+[extended 20:46:52] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 315 W | 184.0 | 276
+[extended 20:46:52] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 315 W
+[extended 20:46:55] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 315 W | 12799.6 | 319
+[extended 20:46:55] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 315 W
+[extended 20:47:02] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 315 W | 219.2 | 260
+[extended 20:47:02] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 315 W
+[extended 20:47:05] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 315 W | 15468.6 | 338
+[extended 20:47:05] start | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 315 W
+[extended 20:47:18] result | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 315 W | 46.1 | 320
+[extended 20:47:18] start | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 315 W
+[extended 20:47:25] result | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 315 W | 3275.0 | 318
+[extended 20:47:25] start | gpt-oss 20B MXFP4 | cuda | tg128, limit 270 W
+[extended 20:47:30] result | gpt-oss 20B MXFP4 | cuda | tg128, limit 270 W | 273.7 | 289
+[extended 20:47:30] start | gpt-oss 20B MXFP4 | cuda | pp4096, limit 270 W
+[extended 20:47:32] result | gpt-oss 20B MXFP4 | cuda | pp4096, limit 270 W | 14659.8 | 293
+[extended 20:47:32] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 270 W
+[extended 20:47:38] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 270 W | 184.0 | 260
+[extended 20:47:38] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 270 W
+[extended 20:47:42] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 270 W | 11462.2 | 283
+[extended 20:47:42] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 270 W
+[extended 20:47:49] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 270 W | 216.9 | 247
+[extended 20:47:49] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 270 W
+[extended 20:47:52] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 270 W | 14134.4 | 297
+[extended 20:47:52] start | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 270 W
+[extended 20:48:03] result | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 270 W | 45.8 | 269
+[extended 20:48:03] start | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 270 W
+[extended 20:48:11] result | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 270 W | 2836.1 | 267
+[extended 20:48:11] start | gpt-oss 20B MXFP4 | cuda | tg128, limit 225 W
+[extended 20:48:16] result | gpt-oss 20B MXFP4 | cuda | tg128, limit 225 W | 256.6 | 242
+[extended 20:48:16] start | gpt-oss 20B MXFP4 | cuda | pp4096, limit 225 W
+[extended 20:48:20] result | gpt-oss 20B MXFP4 | cuda | pp4096, limit 225 W | 11772.3 | 243
+[extended 20:48:20] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 225 W
+[extended 20:48:26] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limit 225 W | 179.3 | 233
+[extended 20:48:26] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 225 W
+[extended 20:48:29] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limit 225 W | 9199.6 | 229
+[extended 20:48:29] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 225 W
+[extended 20:48:33] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limit 225 W | 215.0 | 231
+[extended 20:48:33] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 225 W
+[extended 20:48:37] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limit 225 W | 11209.6 | 242
+[extended 20:48:37] start | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 225 W
+[extended 20:48:51] result | Qwen3.8 27B Q4_K_M | cuda | tg128, limit 225 W | 40.9 | 228
+[extended 20:48:51] start | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 225 W
+[extended 20:49:00] result | Qwen3.8 27B Q4_K_M | cuda | pp4096, limit 225 W | 2262.2 | 222
+[extended 20:49:00] stage | 6 | 6 | long context
+[extended 20:49:00] start | gpt-oss 20B MXFP4 | cuda | tg64@0
+[extended 20:49:05] result | gpt-oss 20B MXFP4 | cuda | tg64@0 | 279.2 | 78
+[extended 20:49:05] start | gpt-oss 20B MXFP4 | cuda | pp2048@0
+[extended 20:49:07] result | gpt-oss 20B MXFP4 | cuda | pp2048@0 | 17252.8 | 329
+[extended 20:49:07] start | gpt-oss 20B MXFP4 | cuda | tg64@4096
+[extended 20:49:09] result | gpt-oss 20B MXFP4 | cuda | tg64@4096 | 261.1 | 280
+[extended 20:49:09] start | gpt-oss 20B MXFP4 | cuda | pp2048@4096
+[extended 20:49:11] result | gpt-oss 20B MXFP4 | cuda | pp2048@4096 | 15689.4 | 391
+[extended 20:49:11] start | gpt-oss 20B MXFP4 | cuda | tg64@8192
+[extended 20:49:14] result | gpt-oss 20B MXFP4 | cuda | tg64@8192 | 251.5 | 324
+[extended 20:49:14] start | gpt-oss 20B MXFP4 | cuda | pp2048@8192
+[extended 20:49:17] result | gpt-oss 20B MXFP4 | cuda | pp2048@8192 | 14480.8 | 462
+[extended 20:49:17] start | gpt-oss 20B MXFP4 | cuda | tg64@32768
+[extended 20:49:21] result | gpt-oss 20B MXFP4 | cuda | tg64@32768 | 217.5 | 313
+[extended 20:49:21] start | gpt-oss 20B MXFP4 | cuda | pp2048@32768
+[extended 20:49:26] result | gpt-oss 20B MXFP4 | cuda | pp2048@32768 | 10050.8 | 484
+[extended 20:49:26] start | gpt-oss 20B MXFP4 | cuda | tg64@65536
+[extended 20:49:35] result | gpt-oss 20B MXFP4 | cuda | tg64@65536 | 182.4 | 227
+[extended 20:49:35] start | gpt-oss 20B MXFP4 | cuda | pp2048@65536
+[extended 20:49:44] result | gpt-oss 20B MXFP4 | cuda | pp2048@65536 | 7053.7 | 493
+[extended 20:49:44] start | Qwen3.5 9B Q4_K_M | cuda | tg64@0
+[extended 20:49:48] result | Qwen3.5 9B Q4_K_M | cuda | tg64@0 | 157.5 | 275
+[extended 20:49:48] start | Qwen3.5 9B Q4_K_M | cuda | pp2048@0
+[extended 20:49:49] result | Qwen3.5 9B Q4_K_M | cuda | pp2048@0 | 12147.3 | 443
+[extended 20:49:49] start | Qwen3.5 9B Q4_K_M | cuda | tg64@4096
+[extended 20:49:52] result | Qwen3.5 9B Q4_K_M | cuda | tg64@4096 | 154.4 | 351
+[extended 20:49:52] start | Qwen3.5 9B Q4_K_M | cuda | pp2048@4096
+[extended 20:49:54] result | Qwen3.5 9B Q4_K_M | cuda | pp2048@4096 | 11619.1 | 479
+[extended 20:49:54] start | Qwen3.5 9B Q4_K_M | cuda | tg64@8192
+[extended 20:49:57] result | Qwen3.5 9B Q4_K_M | cuda | tg64@8192 | 150.8 | 353
+[extended 20:49:57] start | Qwen3.5 9B Q4_K_M | cuda | pp2048@8192
+[extended 20:50:00] result | Qwen3.5 9B Q4_K_M | cuda | pp2048@8192 | 11190.1 | 474
+[extended 20:50:00] start | Qwen3.5 9B Q4_K_M | cuda | tg64@32768
+[extended 20:50:05] result | Qwen3.5 9B Q4_K_M | cuda | tg64@32768 | 133.6 | 227
+[extended 20:50:05] start | Qwen3.5 9B Q4_K_M | cuda | pp2048@32768
+[extended 20:50:11] result | Qwen3.5 9B Q4_K_M | cuda | pp2048@32768 | 9079.2 | 468
+[extended 20:50:11] start | Qwen3.5 9B Q4_K_M | cuda | tg64@65536
+[extended 20:50:21] result | Qwen3.5 9B Q4_K_M | cuda | tg64@65536 | 115.8 | 359
+[extended 20:50:21] start | Qwen3.5 9B Q4_K_M | cuda | pp2048@65536
+[extended 20:50:30] result | Qwen3.5 9B Q4_K_M | cuda | pp2048@65536 | 7230.9 | 470
+[extended 20:50:30] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@0
+[extended 20:50:35] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@0 | 183.7 | 277
+[extended 20:50:35] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@0
+[extended 20:50:37] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@0 | 14417.4 | 421
+[extended 20:50:37] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@4096
+[extended 20:50:40] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@4096 | 169.0 | 279
+[extended 20:50:40] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@4096
+[extended 20:50:43] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@4096 | 12662.4 | 455
+[extended 20:50:43] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@8192
+[extended 20:50:47] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@8192 | 164.4 | 280
+[extended 20:50:47] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@8192
+[extended 20:50:50] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@8192 | 11767.4 | 456
+[extended 20:50:50] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@32768
+[extended 20:50:56] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@32768 | 150.8 | 196
+[extended 20:50:56] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@32768
+[extended 20:51:02] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@32768 | 8241.4 | 458
+[extended 20:51:02] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@65536
+[extended 20:51:13] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@65536 | 136.0 | 276
+[extended 20:51:13] start | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@65536
+[extended 20:51:24] result | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@65536 | 5839.5 | 458
+[extended 20:51:24] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@0
+[extended 20:51:31] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@0 | 217.1 | 260
+[extended 20:51:31] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@0
+[extended 20:51:34] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@0 | 16906.5 | 424
+[extended 20:51:34] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@4096
+[extended 20:51:37] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@4096 | 212.2 | 438
+[extended 20:51:37] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@4096
+[extended 20:51:40] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@4096 | 15719.3 | 394
+[extended 20:51:40] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@8192
+[extended 20:51:43] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@8192 | 207.7 | 458
+[extended 20:51:43] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@8192
+[extended 20:51:46] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@8192 | 14821.4 | 451
+[extended 20:51:46] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@32768
+[extended 20:51:52] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@32768 | 186.3 | 444
+[extended 20:51:52] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@32768
+[extended 20:51:57] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@32768 | 10778.0 | 467
+[extended 20:51:57] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@65536
+[extended 20:51:59] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@65536 | failed : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[extended 20:51:59] start | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@65536
+[extended 20:52:01] result | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@65536 | failed : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[extended 20:52:01] start | Qwen3.8 27B Q4_K_M | cuda | tg64@0
+[extended 20:52:07] result | Qwen3.8 27B Q4_K_M | cuda | tg64@0 | 46.2 | 338
+[extended 20:52:07] start | Qwen3.8 27B Q4_K_M | cuda | pp2048@0
+[extended 20:52:11] result | Qwen3.8 27B Q4_K_M | cuda | pp2048@0 | 3765.2 | 477
+[extended 20:52:11] start | Qwen3.8 27B Q4_K_M | cuda | tg64@4096
+[extended 20:52:18] result | Qwen3.8 27B Q4_K_M | cuda | tg64@4096 | 45.5 | 338
+[extended 20:52:18] start | Qwen3.8 27B Q4_K_M | cuda | pp2048@4096
+[extended 20:52:23] result | Qwen3.8 27B Q4_K_M | cuda | pp2048@4096 | 3609.3 | 479
+[extended 20:52:23] start | Qwen3.8 27B Q4_K_M | cuda | tg64@8192
+[extended 20:52:32] result | Qwen3.8 27B Q4_K_M | cuda | tg64@8192 | 45.0 | 339
+[extended 20:52:32] start | Qwen3.8 27B Q4_K_M | cuda | pp2048@8192
+[extended 20:52:38] result | Qwen3.8 27B Q4_K_M | cuda | pp2048@8192 | 3467.4 | 462
+[extended 20:52:38] start | Qwen3.8 27B Q4_K_M | cuda | tg64@32768
+[extended 20:52:55] result | Qwen3.8 27B Q4_K_M | cuda | tg64@32768 | 41.7 | 335
+[extended 20:52:55] start | Qwen3.8 27B Q4_K_M | cuda | pp2048@32768
+[extended 20:53:10] result | Qwen3.8 27B Q4_K_M | cuda | pp2048@32768 | 2769.5 | 475
+[extended 20:53:10] start | Qwen3.8 27B Q4_K_M | cuda | tg64@65536
+[extended 20:53:12] result | Qwen3.8 27B Q4_K_M | cuda | tg64@65536 | failed : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[extended 20:53:12] start | Qwen3.8 27B Q4_K_M | cuda | pp2048@65536
+[extended 20:53:14] result | Qwen3.8 27B Q4_K_M | cuda | pp2048@65536 | failed : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[extended 20:53:14] finished after 0.6 h, 103 tests
+END
+[extended 20:53:16] program | geforce-rtx-4090 | 1798228394 | 1798231994
+[extended 20:53:16] stage | 1 | 4 | common protocol
+[extended 20:53:26] stage | 2 | 4 | llama-server
+[extended 21:16:20] stage | 3 | 4 | model larger than the card
+[extended 21:25:34] stage | 4 | 4 | speculative decoding (MTP)
+[extended 21:36:29] finished after 0.7 h, 103 tests
+END

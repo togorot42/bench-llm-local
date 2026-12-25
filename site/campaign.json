@@ -1,21 +1,41 @@
 {
- "title": "Local LLMs on Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti",
+ "title": "Local LLMs on RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti",
  "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine, including a pair of 16 GB RTX 5060 Ti. Then the settings that matter on each card: MTP, expert cache, power, long context. Finally, what Mistral loses when going from Q4 to IQ3.",
  "date": "December 24 and 25, 2026",
- "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: Arc Pro B70 32 GB, Radeon AI PRO R9700 32 GB and two RTX 5060 Ti 16 GB",
+ "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: RTX 4090 24 GB, Arc Pro B70 32 GB, Radeon AI PRO R9700 32 GB and two RTX 5060 Ti 16 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
  "sections": {
   "best": [
    "Each card with its best setting",
-   "The same llama-server, each card with the setting that generates fastest: backend, MTP, expert cache and, for the two RTX 5060 Ti, the tensor split. On the first four models, measured in tensor mode, they are 15 to 40% ahead of the better of the two 32 GB cards. Standard Qwen4 and Mistral were only measured in layer mode. For uncensored Qwen4, their context is 65,536 tokens, against 131,072 on the other cards."
+   "The same llama-server, each card with the setting that generates fastest. The RTX 4090 leads everywhere: 15 to 24% ahead of the two 5060 Ti on the first four models, which they run in tensor mode, and 34 to 42% ahead of the best of the other cards on the last three. Yet Qwen4 and Mistral exceed its 24 GB: it uses the expert cache for them. On the 5060 Ti, standard Qwen4 and Mistral were only measured in layer mode, and uncensored Qwen4 runs with a context of 65,536 tokens, against 131,072 elsewhere. RAM ran at 6,000 MT/s for the 4090 and at 5,600 for the others: possibly a small advantage on Qwen4 and Mistral."
   ],
   "protocol": [
-   "Common protocol: Arc Pro B70, Radeon AI PRO R9700 and RTX 5060 Ti",
-   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. Between the two 32 GB cards, each with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens already in context. With a prompt of 4,096 tokens, it is 1.4 to 2 times faster on the four 20 to 35B MoE models, but the B70 processes prompts faster on almost all the dense ones. On the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models. On the B70, SYCL is ahead of Vulkan everywhere, except on Qwen2.5 Coder 32B with 16,384 tokens in context; Vulkan only appears in the table. Here the two RTX 5060 Ti share the layers of the model (layer, the default setting): they do not generate faster than a single one, but their 32 GB are enough for all seventeen models. They stay 6 to 22% behind the B70 on the dense 27B models; on the MoE models, they are level or up to 12% ahead. The previous section shows what they give with a better split. Run four more times on the R9700, the protocol leads to the same conclusions: generation stays within 4.5% of the first pass, prompt processing within 18%. Power comes from the sensor of each card, not from a measurement at the wall."
+   "Common protocol: four card models in the same machine",
+   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. The RTX 4090 generates 1.5 to 1.6 times faster than the R9700, processes a 4,096-token prompt 2.3 to 3.1 times faster and produces the most tokens per joule. All seventeen models fit in its 24 GB. Between the two 32 GB cards, each with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens in context; in prompt processing, it leads on the 20 to 35B MoE models, the B70 on almost all the dense ones. Here the two RTX 5060 Ti share the layers of the model (layer, the default) and generate no faster than a single one; a section below shows what they do with a better split. As for backends: on the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models; on the B70, SYCL beats Vulkan almost everywhere; on the 4090, both generate at about the same speed, but CUDA processes prompts 3 to 24% faster than Vulkan. From one pass to the next, generation varies by 4.5% at most, prompt processing by 18%. Power comes from the sensor of each card."
   ],
   "server": [
    "llama-server: B70 against R9700",
    "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. For this model, the backends built with GCC (ROCm and Vulkan) use the thread setting described below; SYCL does not need it."
+  ],
+  "rtx4090-mtp": [
+   "RTX 4090: speculative decoding (MTP)",
+   "MTP multiplies the speed by 1.9 to 2.3 on the dense 27B models. On Qwen4, it brings 26 to 29% with the expert cache, 3 to 10% without. Mistral 5 Nano is slower with it in every case. In exchange, processing a long prompt loses 4% on the 27B models, and 14 to 34% on Qwen4."
+  ],
+  "rtx4090-ram": [
+   "RTX 4090: models larger than the card",
+   "Qwen4 slightly exceeds the 24 GB of the card, Mistral by a lot: the processor computes the rest. By default, its threads fall asleep between two computations and the speed drops to 15 to 17 tok/s. GOMP_SPINCOUNT=3000000 multiplies it by 4 to 9. The expert cache also avoids this trap, at the cost of 20 to 50 GiB of RAM. With the cache and MTP, uncensored Qwen4 reaches 184 tok/s, and Qwen4 172. For Mistral, the cache alone is the best choice. Context of 131,072 tokens, RAM at 6,000 MT/s."
+  ],
+  "rtx4090-concurrent": [
+   "RTX 4090: concurrent requests",
+   "With 32 requests, the 4090 produces 1.6 to 2 times more tokens than the R9700, and twice as many as the two 5060 Ti sharing a model. Qwen3.8 27B runs out of memory with 32 requests; it is measured up to 16. Each request reads 512 tokens and writes 128."
+  ],
+  "rtx4090-power": [
+   "RTX 4090: lowering the power limit",
+   "From 450 to 315 W, generation does not change and prompt processing loses 8 to 12%. This saves little energy in generation, where the card already draws 260 to 360 W without a lower limit. At 270 W, generation loses 2% at most, but prompt processing 16 to 24%."
+  ],
+  "rtx4090-context": [
+   "RTX 4090: long context",
+   "With 32,768 tokens in context, generation loses 10 to 22%, about the same as on the R9700. At 65,536 tokens, three models out of five still fit and lose 26 to 35%; Qwen3.6 35B and Qwen3.8 27B run out of memory in this test, which does not quantize the cache."
   ],
   "rtx5060ti-split": [
    "Two RTX 5060 Ti: layer or tensor",
@@ -83,7 +103,7 @@
   ],
   "quality": [
    "Quality: IQ3 against Q4",
-   "Mistral 5 Nano loses nothing measurable in IQ3, which generates 25% faster than Q4 on the Arc Pro B70 with SYCL. Its lead in reasoning may be down to chance: a single pass, at temperature 1. The margin is at 95%, computed on the same questions for both versions. The answers depend on the model file, not on the speed of the machine: this test ran on another computer."
+   "Mistral 5 Nano loses nothing measurable in IQ3, which generates 9% faster than Q4 on the RTX 4090 with the expert cache and leaves 10 GiB more RAM free. Its lead in reasoning may be down to chance: a single pass, at temperature 1. The margin is at 95%, computed on the same questions for both versions. The answers depend on the model file, not on the speed of the machine: this test ran on another computer."
   ],
   "hardware": [
    "Hardware",
@@ -100,6 +120,20 @@
  },
  "best": {
   "cards": [
+   {
+    "id": "4090",
+    "name": "RTX 4090 24 GB",
+    "class": "s-ref",
+    "files": [
+     "geforce-rtx-4090/extended/server-others/spec-20261225-2031.jsonl",
+     "geforce-rtx-4090/extended/server-moe/spec-20261225-2053.jsonl",
+     "geforce-rtx-4090/extended/server-spin/spec-20261225-2116.jsonl",
+     "geforce-rtx-4090/extended/server-mtp-others/spec-20261225-2043.jsonl",
+     "geforce-rtx-4090/extended/server-mtp/spec-20261225-2125.jsonl",
+     "geforce-rtx-4090/extended/server-qwen4/spec-20261225-2149.jsonl",
+     "geforce-rtx-4090/extended/server-qwen4-rerun/spec-20261225-2156.jsonl"
+    ]
+   },
    {
     "id": "b70",
     "name": "Arc Pro B70 32 GB",
@@ -157,6 +191,11 @@
  "protocol": {
   "cards": [
    {
+    "id": "geforce-rtx-4090",
+    "name": "RTX 4090 24 GB",
+    "backend": "cuda"
+   },
+   {
     "id": "arc-b70",
     "name": "Arc Pro B70 32 GB",
     "backend": "sycl"
@@ -189,6 +228,11 @@
    "Qwen2.5 Coder 32B Q4_K_M": "Qwen2.5 Coder 32B, Q4_K_M"
   },
   "series": [
+   {
+    "card": "geforce-rtx-4090",
+    "backend": "cuda",
+    "class": "s-ref"
+   },
    {
     "card": "arc-b70",
     "backend": "sycl",
@@ -271,6 +315,205 @@
    "qwen38-turbo-*-mtp": "Qwen3.8 27B Turbo, with MTP",
    "qwen3.8-heretic-*-std": "Qwen3.8 27B Heretic, Q4_K_M",
    "qwen2.5-coder-32b-*-std": "Qwen2.5 Coder 32B, Q4_K_M"
+  }
+ },
+ "rtx4090": {
+  "mtp": {
+   "files": [
+    "geforce-rtx-4090/extended/server-others/spec-20261225-2031.jsonl",
+    "geforce-rtx-4090/extended/server-moe/spec-20261225-2053.jsonl",
+    "geforce-rtx-4090/extended/server-spin/spec-20261225-2116.jsonl",
+    "geforce-rtx-4090/extended/server-mtp-others/spec-20261225-2043.jsonl",
+    "geforce-rtx-4090/extended/server-mtp/spec-20261225-2125.jsonl",
+    "geforce-rtx-4090/extended/server-qwen4/spec-20261225-2149.jsonl",
+    "geforce-rtx-4090/extended/server-qwen4-rerun/spec-20261225-2156.jsonl"
+   ],
+   "pairs": [
+    [
+     "Qwen3.8 27B",
+     "CUDA",
+     "qwen3.8-27b-cuda-std",
+     "qwen3.8-27b-cuda-mtp",
+     true
+    ],
+    [
+     "Qwen3.6 27B",
+     "CUDA",
+     "qwen3.6-27b-cuda-std",
+     "qwen3.6-27b-cuda-mtp",
+     true
+    ],
+    [
+     "Qwen3.8 27B Turbo",
+     "CUDA",
+     "qwen38-turbo-cuda-std",
+     "qwen38-turbo-cuda-mtp",
+     true
+    ],
+    [
+     "Qwen4 uncensored, no cache",
+     "CUDA",
+     "qwen4-uncensored-cuda-fit-awake",
+     "qwen4-uncensored-cuda-fit-mtp",
+     false
+    ],
+    [
+     "Qwen4, no cache",
+     "CUDA",
+     "qwen4-cuda-fit-active",
+     "qwen4-cuda-fit-mtp",
+     false
+    ],
+    [
+     "Qwen4 uncensored, expert cache",
+     "CUDA",
+     "qwen4-uncensored-cuda-moecache",
+     "qwen4-uncensored-cuda-moecache-mtp",
+     true
+    ],
+    [
+     "Qwen4, expert cache",
+     "CUDA",
+     "qwen4-cuda-moecache",
+     "qwen4-cuda-moecache-mtp",
+     true
+    ],
+    [
+     "Mistral 5 Nano IQ3, no cache",
+     "CUDA",
+     "nano-iq3-cuda-fit-active",
+     "nano-iq3-cuda-fit-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano IQ3, expert cache",
+     "CUDA",
+     "nano-iq3-cuda-moecache-active",
+     "nano-iq3-cuda-moecache-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano Q4, no cache",
+     "CUDA",
+     "nano-q4-cuda-fit-active",
+     "nano-q4-cuda-fit-mtp",
+     false
+    ],
+    [
+     "Mistral 5 Nano Q4, expert cache",
+     "CUDA",
+     "nano-q4-cuda-moecache-active",
+     "nano-q4-cuda-moecache-mtp",
+     false
+    ]
+   ]
+  },
+  "ram": {
+   "files": [
+    "geforce-rtx-4090/extended/server-others/spec-20261225-2031.jsonl",
+    "geforce-rtx-4090/extended/server-moe/spec-20261225-2053.jsonl",
+    "geforce-rtx-4090/extended/server-spin/spec-20261225-2116.jsonl",
+    "geforce-rtx-4090/extended/server-mtp-others/spec-20261225-2043.jsonl",
+    "geforce-rtx-4090/extended/server-mtp/spec-20261225-2125.jsonl",
+    "geforce-rtx-4090/extended/server-qwen4/spec-20261225-2149.jsonl",
+    "geforce-rtx-4090/extended/server-qwen4-rerun/spec-20261225-2156.jsonl"
+   ],
+   "series": [
+    [
+     "base",
+     "Default",
+     "s-ref"
+    ],
+    [
+     "awake",
+     "Threads kept awake",
+     "s-1"
+    ],
+    [
+     "awake-mtp",
+     "Threads kept awake and MTP",
+     "s-2"
+    ],
+    [
+     "cache",
+     "Expert cache",
+     "s-3"
+    ],
+    [
+     "cache-mtp",
+     "Expert cache and MTP",
+     "s-4"
+    ]
+   ],
+   "models": {
+    "Qwen4 35B-A3B uncensored, Q4_K_M": [
+     "qwen4-uncensored-cuda-fit",
+     "qwen4-uncensored-cuda-fit-awake",
+     "qwen4-uncensored-cuda-fit-mtp",
+     "qwen4-uncensored-cuda-moecache",
+     "qwen4-uncensored-cuda-moecache-mtp"
+    ],
+    "Qwen4 35B-A3B, UD-Q4_K_M": [
+     "qwen4-cuda-fit",
+     "qwen4-cuda-fit-active",
+     "qwen4-cuda-fit-mtp",
+     "qwen4-cuda-moecache",
+     "qwen4-cuda-moecache-mtp"
+    ],
+    "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS": [
+     "nano-iq3-cuda-fit",
+     "nano-iq3-cuda-fit-active",
+     "nano-iq3-cuda-fit-mtp",
+     "nano-iq3-cuda-moecache-active",
+     "nano-iq3-cuda-moecache-mtp"
+    ],
+    "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL": [
+     "nano-q4-cuda-fit",
+     "nano-q4-cuda-fit-active",
+     "nano-q4-cuda-fit-mtp",
+     "nano-q4-cuda-moecache-active",
+     "nano-q4-cuda-moecache-mtp"
+    ]
+   }
+  },
+  "extended": {
+   "file": "geforce-rtx-4090/extended/extended.jsonl",
+   "backends": {
+    "cuda": "s-ref"
+   },
+   "models": {
+    "gpt-oss 20B MXFP4": "gpt-oss 20B, MXFP4",
+    "Gemma 4 26B-A4B UD-Q4_K_M": "Gemma 4 26B-A4B, UD-Q4_K_M",
+    "Qwen3.6 35B-A3B UD-Q4_K_M": "Qwen3.6 35B-A3B, UD-Q4_K_M",
+    "Qwen3.5 9B Q4_K_M": "Qwen3.5 9B, Q4_K_M",
+    "Qwen3.8 27B Q4_K_M": "Qwen3.8 27B, Q4_K_M"
+   },
+   "limits": [
+    450,
+    405,
+    360,
+    315,
+    270,
+    225
+   ],
+   "limits_backend": "cuda",
+   "contexts": [
+    0,
+    4096,
+    8192,
+    32768,
+    65536
+   ],
+   "concurrent": "concurrent 1 to 32, warm",
+   "chart_limit": 315,
+   "chart_context": 32768,
+   "partial_concurrent": [
+    [
+     "Qwen3.8 27B, Q4_K_M",
+     "CUDA",
+     "geforce-rtx-4090/extended/concurrent-qwen38.jsonl"
+    ]
+   ]
   }
  },
  "rtx5060ti": {
@@ -800,6 +1043,7 @@
   "Cards": [
    [
     "",
+    "RTX 4090",
     "Arc Pro B70",
     "Radeon AI PRO R9700",
     "RTX 5060 Ti 16 GB (two)"
@@ -807,47 +1051,55 @@
    [
     "Manufacturer",
     "ASUS",
+    "ASUS",
     "Gigabyte AI TOP 32G (GV-R9700AI TOP-32GD, revision 1.1)",
     "Gigabyte"
    ],
    [
     "Chip",
+    "AD102, 16,384 CUDA cores",
     "32 Xe2 cores, 256 XMX engines",
     "Navi 48, 64 compute units, 4,096 stream processors",
     "GB206, 4,608 CUDA cores"
    ],
    [
     "Memory",
+    "24 GB GDDR6X, 384-bit",
     "32 GB GDDR6, 256-bit",
     "32 GB GDDR6, 256-bit",
     "16 GB GDDR7 per card, 128-bit"
    ],
    [
     "Memory bandwidth",
+    "1,008 GB/s",
     "608 GB/s",
     "640 GB/s",
     "448 GB/s per card"
    ],
    [
     "PCIe",
+    "4.0 x16",
     "5.0 x16",
     "5.0 x16",
     "5.0 x8 per card"
    ],
    [
     "Power limit (factory)",
+    "450 W",
     "312 W",
     "300 W",
     "180 W per card"
    ],
    [
     "Backends measured",
+    "CUDA, Vulkan",
     "SYCL, Vulkan",
     "ROCm, Vulkan",
     "CUDA, Vulkan"
    ],
    [
     "Drivers",
+    "NVIDIA 620.70.10 (open modules)",
     "Mesa 26.1.6, Intel Compute Runtime 26.44",
     "Mesa 26.1.6, ROCm 10.2",
     "NVIDIA 620.70.10 (open modules)"
@@ -868,7 +1120,7 @@
    ],
    [
     "Memory",
-    "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s"
+    "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s, then to 6,000 for the RTX 4090"
    ],
    [
     "Model drive",
@@ -891,7 +1143,7 @@
   ],
   [
    "Memory",
-   "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 at 5,600 MT/s"
+   "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 at 5,600 MT/s, 6,000 for the RTX 4090"
   ],
   [
    "System",
@@ -904,6 +1156,10 @@
   [
    "Build",
    "GCC 14.2 for CUDA, ROCm and Vulkan; oneAPI 2026.2 for SYCL"
+  ],
+  [
+   "RTX 4090",
+   "ASUS, PCIe 4.0 x16, factory limit of 450 W, ECC off, BIOS 95.02.3C.40.B7"
   ],
   [
    "Arc Pro B70",

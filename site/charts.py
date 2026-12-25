@@ -55,15 +55,24 @@ def main():
 
     q = c["best"]
     d = [generation(x["files"]) for x in q["cards"]]
-    chart("best", "Best setting: tokens generated per second", [("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
+    chart("best", "Best setting: tokens generated per second", [("a", "RTX 4090"), ("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
           [(NAMES.get(name, name.split(",")[0]), [max(v for k, v in m.items() if re.match(start, k)) for m in d]) for start, name in q["models"].items()])
 
     q = c["protocol"]
     results = [read_protocol(x["card"])[x["backend"], False] for x in q["series"]]
-    legends = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
+    legends = [("a", "RTX 4090"), ("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
     short = {key: name.split(",")[0].replace("Small 2 ", "") for key, name in q["charts"].items()}
     for name, test, title in (("protocol-generation", "tg128", "Tokens generated per second"), ("protocol-prompt", "pp4096", "Prompt tokens per second, prompt of 4,096")):
         chart(name, title, legends, [(label, [m[key][test]["mean"] for m in results]) for key, label in short.items()])
+
+    q = c["rtx4090"]["ram"]
+    d = generation(q["files"])
+    chart("rtx4090-ram", "RTX 4090, Qwen4 and Mistral: tok/s generated", [("a", "Default"), ("b", "Threads awake"), ("c", "Awake + MTP"), ("d", "Expert cache"), ("e", "Cache + MTP")],
+          [(NAMES[name], [d.get(k) for k in keys]) for name, keys in q["models"].items()])
+    q = c["rtx4090"]["mtp"]
+    d = generation(q["files"])
+    chart("rtx4090-mtp", "RTX 4090: tok/s generated, with and without MTP", [("a", "Without MTP"), ("b", "With MTP")],
+          [(name.split(",")[0].replace("27B Turbo", "Turbo"), [d[without], d[using]]) for name, _, without, using, charted in q["pairs"] if charted])
 
     q = c["rtx5060ti"]
     d = generation(q["server"])

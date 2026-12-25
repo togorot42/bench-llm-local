@@ -55,6 +55,8 @@ Tokens generated per second, mean of six answers. Context of 65,536 tokens, 131,
 - `tensor` and MTP together on uncensored Qwen4: with a context of 131,072 tokens, the server starts, then runs out of memory on the first
   question. The measurement uses 65,536.
 - In `tensor` mode, llama.cpp cannot fit the model to the free memory (`--fit`): you have to choose the context yourself.
+- For reference, the RTX 4090 generates 102.3 tok/s on Qwen3.8 27B with MTP and 184.2 on uncensored Qwen4, in the same machine:
+  [results](rtx-4090.md).
 
 ### Mistral 5 Nano, which overflows into RAM
 

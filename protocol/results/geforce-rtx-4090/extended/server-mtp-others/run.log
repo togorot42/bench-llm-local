@@ -1,0 +1,5 @@
+[bench-spec 20:43:16] === qwen3.6-27b-cuda-mtp
+[bench-spec 20:43:23] qwen3.6-27b-cuda-mtp: ctx 65536 OK (21121 MiB)
+[bench-spec 20:43:28] qwen3.6-27b-cuda-mtp: VRAM 21087 MiB, RAM available 59097 MiB
+[bench-spec 20:44:12] qwen3.6-27b-cuda-mtp: mean tg 113 tok/s
+[bench-spec 20:44:12] results: /home/llm/bench/extended-geforce-rtx-4090/server-mtp/spec-20261225-2043.jsonl

@@ -133,6 +133,8 @@ class Extended:
 
     def bench_spec(self, output, lines, ctx):
         """Runs bench-spec.sh on these configurations; "done" avoids running them again when resuming."""
+        if not lines:  # all left out by --skip
+            return
         output.mkdir(exist_ok=True)
         (output / "list.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
         self.follow(output / "run.log", output / "list.txt", output)
@@ -236,7 +238,7 @@ class Extended:
             set_limit(values[0])
 
     def quantizations(self):
-        """Speed of the other quantizations of two models, a dense one and a MoE."""
+        """Speed for each quantization: one dense model, one MoE."""
         known = {f["sha256"]: MODELS / f["file"] for m in dl.MODELS for f in m["files"]}
         limit, ready = time.time() + 5400, []
         for q in json.loads((HERE / "quantizations.json").read_text(encoding="utf-8")):

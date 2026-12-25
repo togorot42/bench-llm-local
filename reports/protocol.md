@@ -2,7 +2,7 @@
 
 Same machine, same files, same llama.cpp version. 168 tests per card, no failure.
 
-Two RTX 5060 Ti went through the same protocol afterwards: [results](rtx-5060-ti.md).
+Two RTX 5060 Ti, then an RTX 4090, went through the same protocol afterwards: [5060 Ti](rtx-5060-ti.md), [4090](rtx-4090.md).
 
 ## Hardware and versions
 

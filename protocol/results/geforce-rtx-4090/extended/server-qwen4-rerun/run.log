@@ -1,0 +1,10 @@
+[bench-spec 21:56:30] === qwen4-uncensored-cuda-fit-awake
+[bench-spec 21:56:34] qwen4-uncensored-cuda-fit-awake: ctx 131072 OK (23175 MiB)
+[bench-spec 21:56:42] qwen4-uncensored-cuda-fit-awake: VRAM 23143 MiB, RAM available 58898 MiB
+[bench-spec 21:57:17] qwen4-uncensored-cuda-fit-awake: mean tg 145 tok/s
+[bench-spec 21:57:17] === qwen4-uncensored-cuda-fit-mtp
+[bench-spec 21:57:22] qwen4-uncensored-cuda-fit-mtp: ctx 131072 OK (23279 MiB)
+[bench-spec 21:57:29] qwen4-uncensored-cuda-fit-mtp: VRAM 23203 MiB, RAM available 58809 MiB
+[bench-spec 21:58:06] qwen4-uncensored-cuda-fit-mtp: mean tg 148 tok/s
+[bench-spec 21:58:06] results: /home/llm/bench/extended-geforce-rtx-4090/server-qwen4-rerun/spec-20261225-2156.jsonl
+END

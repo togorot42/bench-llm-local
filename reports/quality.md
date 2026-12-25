@@ -15,7 +15,8 @@ deterministic scoring, the same questions for both versions. Result of every que
 - **No measurable loss in IQ3.** On code, a loss of more than 3 points is unlikely.
 - **That does not make IQ3 "better".** The lead in reasoning (p = 0.02 for three tests) may come from the draw: a single pass, at
   temperature 1. It would have to be repeated with other seeds to settle the question.
-- **IQ3 is therefore the default choice**: on the Arc Pro B70 with SYCL, it generates 55.9 tok/s against 44.7.
+- **IQ3 is therefore the default choice**: on the [RTX 4090](rtx-4090.md) with the expert cache, 88.7 tok/s against 81.7, and 20 GiB of free
+  RAM against 9.
 
 ## Running out of video memory in IQ3
 

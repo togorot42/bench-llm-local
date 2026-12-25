@@ -274,6 +274,17 @@ def mtp(q):
         ["Model", "Backend", "Without MTP (tok/s)", "With MTP (tok/s)", "Difference", "Difference after a long prompt", "Difference in prompt processing", "Tokens accepted"], lines, 2))
 
 
+def overflow(q):
+    """Models larger than the card: threads asleep or awake, expert cache, with and without MTP."""
+    d = read_server(q["files"])
+    groups = [(name, {k: (d[key]["tg_mean"], [[f"{num(d[key]['long']['pp'])} tok/s", "long prompt processing"], [f"{num(d[key]['ram_available_mib'] / 1024)} GiB", "RAM available"]])
+                      for (k, _, _), key in zip(q["series"], keys, strict=True) if key}) for name, keys in q["models"].items()]
+    lines = [[name.split(", ")[0] + (" IQ3" if "IQ3" in name else " Q4" if "Mistral" in name else ""), label, num(d[key]["tg_mean"], 1), num(d[key]["long"]["pp"]), num(d[key]["ram_available_mib"] / 1024)]
+             for name, keys in q["models"].items() for (_, label, _), key in zip(q["series"], keys, strict=True) if key]
+    return heading(SPEED) + bars(groups, q["series"], "tok/s") + fold(
+        "Every measurement", table(["Model", "Setting", "Generation (tok/s)", "Prompt (tok/s)", "RAM available (GiB)"], lines, 2))
+
+
 def best(q):
     """Each card with the setting that generates fastest: backend, MTP, expert cache, split."""
     d = {c["id"]: read_server(c["files"]) for c in q["cards"]}
@@ -358,7 +369,8 @@ def extended(q):
         return [g for g in res if g[1]]
 
     # power limit: what is lost, what is saved
-    high, low, chosen = q["limits"][0], q["limits"][-1], q["limits_backend"]
+    high, low, chosen = q["limits"][0], q.get("chart_limit", q["limits"][-1]), q["limits_backend"]
+    i = q["limits"].index(low)
     lines, detail = [], []
     for model, name in models.items():
         for k, _, _ in series:
@@ -366,13 +378,13 @@ def extended(q):
                 x = [m.get(("power", model, k, f"{test}, limit {w} W")) for w in q["limits"]]
                 if all(x):
                     eff = [y["mean"] / y["watts"] for y in x]
-                    detail.append([name, BACKENDS[k], title, *(num(y["mean"], 1 if test == "tg128" else 0) for y in x), percent((x[-1]["mean"] / x[0]["mean"] - 1) * 100),
-                                   percent((eff[-1] / eff[0] - 1) * 100)])
+                    detail.append([name, BACKENDS[k], title, *(num(y["mean"], 1 if test == "tg128" else 0) for y in x), percent((x[i]["mean"] / x[0]["mean"] - 1) * 100),
+                                   percent((eff[i] / eff[0] - 1) * 100)])
                     if k == chosen:
                         info = [[f"{num(y['mean'], 1)} tok/s, {num(y['watts'])} W", f"limit of {w} W"] for y, w in zip(x, q["limits"], strict=True)]
-                        lines.append((f"{name.split(',')[0]}, {title}", (x[-1]["mean"] / x[0]["mean"] - 1) * 100, info))
+                        lines.append((f"{name.split(',')[0]}, {title}", (x[i]["mean"] / x[0]["mean"] - 1) * 100, info))
                         if test == "tg128":
-                            lines.append((f"{name.split(',')[0]}, tokens generated per joule", (eff[-1] / eff[0] - 1) * 100,
+                            lines.append((f"{name.split(',')[0]}, tokens generated per joule", (eff[i] / eff[0] - 1) * 100,
                                           [[f"{num(j, 2)} tok/J", f"limit of {w} W"] for j, w in zip(eff, q["limits"], strict=True)]))
     lines.sort(key=lambda li: ("prompt" in li[0], "joule" in li[0]))
     out["power"] = heading(f"What a limit of {low} W changes compared with {high} W, {BACKENDS[chosen]}") + deltas(lines) + fold(
@@ -394,7 +406,7 @@ def extended(q):
 
     # long context
     depths = q["contexts"]
-    long = depths[-1]
+    long = q.get("chart_context", depths[-1])
     out["context"] = heading(f"Tokens generated per second with {num(long)} tokens already in context") + bars(
         pairs("context", f"tg64@{long}", lambda x: x["mean"], lambda x: [[f"{num(x['watts'])} W", "card power"]]), series, "tok/s") + fold(
         "Every context size, in tok/s", table(["Model", "Backend", "Test", *(num(p) for p in depths)],
@@ -404,12 +416,17 @@ def extended(q):
     # concurrent requests
     test = q["concurrent"]
     clients = [p["pl"] for p in next(x for x in d if x["test"] == test)["points"]]
+    partial = []  # not enough memory for all the requests: measured apart, with fewer requests
+    for name, backend, file in q.get("partial_concurrent", ()):
+        rows = read_lines(file)
+        partial.append((name, backend, [x["speed_tg"] for x in rows[len(rows) // 2:]]))
     out["concurrent"] = heading(f"Tokens generated per second in total, {clients[-1]} requests at once") + bars(
         pairs("concurrent", test, lambda x: x["points"][-1]["speed_tg"],
               lambda x: [[f"{num(p['speed_tg'])} tok/s", f"{p['pl']} request{'s' if p['pl'] > 1 else ''}"] for p in x["points"]]), series, "tok/s") + fold(
         "From one to thirty-two requests, in tok/s in total",
         table(["Model", "Backend", *map(str, clients)], [[name, BACKENDS[k], *(num(p["speed_tg"]) for p in m[("concurrent", model, k, test)]["points"])]
-                                                         for model, name in models.items() for k, _, _ in series if ("concurrent", model, k, test) in m], 2))
+                                                         for model, name in models.items() for k, _, _ in series if ("concurrent", model, k, test) in m]
+              + [[name, backend, *(num(v) for v in p), *["—"] * (len(clients) - len(p))] for name, backend, p in partial], 2))
 
     if "quantizations" not in q:  # card measured without these two stages
         return out
@@ -459,6 +476,9 @@ def bodies(c):
         "best": best(c["best"]),
         "protocol": protocol(c["protocol"]),
         "server": server(c["server"]),
+        "rtx4090-mtp": mtp(c["rtx4090"]["mtp"]),
+        "rtx4090-ram": overflow(c["rtx4090"]["ram"]),
+        **{f"rtx4090-{k}": v for k, v in extended(c["rtx4090"]["extended"]).items()},
         **{f"rtx5060ti-{k}": v for k, v in two_cards(c["rtx5060ti"]).items()},
         "r9700-mtp": mtp(c["r9700"]["mtp"]),
         "r9700-spin": spin(c["r9700"]["spin"]),

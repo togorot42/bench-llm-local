@@ -37,6 +37,7 @@ Tokens generated per second, mean of six answers.
 - **Recommended setting: `GOMP_SPINCOUNT=3000000`.** Same speed, and the processor is back to idle, 22 W, less than five seconds after the
   answer. With `OMP_WAIT_POLICY=active`, it stays at 104 W for six minutes.
 - **Arc Pro B70**: Mistral with Vulkan goes from 23.1 to 40.0 tok/s in IQ3 and from 18.7 to 29.2 in Q4 ([details](arc-pro-b70.md)).
+- **RTX 4090**: Mistral IQ3 goes from 16.4 to 70.9 tok/s without the expert cache ([results](rtx-4090.md)).
 
 ## MTP: with or without tokens proposed ahead?
 
