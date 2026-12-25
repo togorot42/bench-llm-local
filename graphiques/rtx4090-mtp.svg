@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" aria-labelledby="t d">
+<title id="t">RTX 4090 : tok/s générés, avec et sans MTP</title><desc id="d">Qwen3.8 27B : Sans MTP 46, Avec MTP 102 ; Qwen3.6 27B : Sans MTP 49, Avec MTP 114 ; Qwen3.8 Turbo : Sans MTP 49, Avec MTP 93 ; Qwen4 non censuré : Sans MTP 147, Avec MTP 184 ; Qwen4 : Sans MTP 133, Avec MTP 172</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888} .e{fill:#9887ef}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="261" rx="8"/>
+<text class="t" x="16" y="26">RTX 4090 : tok/s générés, avec et sans MTP</text>
+<rect class="a" x="16" y="38" width="10" height="10" rx="2"/><text class="l" x="31" y="47">Sans MTP</text>
+<rect class="b" x="104" y="38" width="10" height="10" rx="2"/><text class="l" x="119" y="47">Avec MTP</text>
+<text class="n" x="140" y="83" text-anchor="end">Qwen3.8 27B</text>
+<path class="a" d="M150 66h47.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-47.8z"/><text class="v" x="206.8" y="76">46</text>
+<path class="b" d="M150 80h110.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-110.9z"/><text class="v" x="269.9" y="90">102</text>
+<text class="n" x="140" y="121" text-anchor="end">Qwen3.6 27B</text>
+<path class="a" d="M150 104h51.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-51.8z"/><text class="v" x="210.8" y="114">49</text>
+<path class="b" d="M150 118h123.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-123.5z"/><text class="v" x="282.5" y="128">114</text>
+<text class="n" x="140" y="159" text-anchor="end">Qwen3.8 Turbo</text>
+<path class="a" d="M150 142h51.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-51.2z"/><text class="v" x="210.2" y="152">49</text>
+<path class="b" d="M150 156h100.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-100.4z"/><text class="v" x="259.4" y="166">93</text>
+<text class="n" x="140" y="197" text-anchor="end">Qwen4 non censuré</text>
+<path class="a" d="M150 180h160.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-160.3z"/><text class="v" x="319.3" y="190">147</text>
+<path class="b" d="M150 194h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="204">184</text>
+<text class="n" x="140" y="235" text-anchor="end">Qwen4</text>
+<path class="a" d="M150 218h145.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-145.1z"/><text class="v" x="304.1" y="228">133</text>
+<path class="b" d="M150 232h188.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-188.4z"/><text class="v" x="347.4" y="242">172</text>
+</svg>

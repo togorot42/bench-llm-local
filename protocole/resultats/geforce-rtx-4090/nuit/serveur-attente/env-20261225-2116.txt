@@ -1,0 +1,21 @@
+2026-12-25T21:16:20+01:00
+7.3.8+deb13-amd64
+CTX_MESURE=131072
+gouverneur : performance
+model name	: AMD Ryzen 9 9950X3D 16-Core Processor
+	Size: 32 GB
+	Type: DDR5
+	Part Number: CMK64GX5M2B6600C32
+	Configured Memory Speed: 6000 MT/s
+	Size: 32 GB
+	Type: DDR5
+	Part Number: CMK64GX5M2B6600C32
+	Configured Memory Speed: 6000 MT/s
+name, driver_version, memory.total [MiB], ecc.mode.current, power.limit [W], pcie.link.gen.max, pcie.link.width.current
+NVIDIA GeForce RTX 4090, 620.70.10, 24564 MiB, Disabled, 450.00 W, 4, 16
+== /home/llm/bench/nuit-geforce-rtx-4090/serveur-attente/llama-server-actif
+version: 1.2.0-dev (build 13665, commit 868803eb5)
+built with GNU 14.2.0 for Linux x86_64
+== /home/llm/bench/nuit-geforce-rtx-4090/serveur-attente/llama-server-tours-3M
+version: 1.2.0-dev (build 13665, commit 868803eb5)
+built with GNU 14.2.0 for Linux x86_64

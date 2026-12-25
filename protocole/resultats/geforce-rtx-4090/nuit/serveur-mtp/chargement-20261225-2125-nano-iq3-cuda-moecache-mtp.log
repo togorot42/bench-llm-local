@@ -1,0 +1,21 @@
+0.00.314.501 I srv  llama_server: initializing ...
+0.00.314.511 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.315.140 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.316.859 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.03.073.935 I common_moe_cache_fit: MoE cache arguments, 35520 MiB of experts in the CPU:
+0.03.073.940 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 42842 MiB, the devices have 23704 MiB free)
+0.03.073.941 I common_moe_cache_fit:   --ubatch-size          : 8192, with --batch-size 8192, the draft context keeps 512 (7804 MiB of compute buffers on the devices, the cache keeps 4428 MiB of experts in them during generation)
+0.03.073.941 I common_moe_cache_fit:   --load-mode            : dio (36048 MiB of host weights in pinned memory, 59259 MiB of RAM available)
+0.03.073.941 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)
+0.03.073.941 I common_moe_cache_fit:   --threads              : 16, batch 16 (not changed)
+0.03.073.941 I common_moe_cache_fit:   --moe-cache-mib        : 7941 (23704 free - 5948 model - 914 context - 7804 compute - 1024 margin - 72, at most the 36048 MiB of host weights)
+0.03.073.944 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 7941 --moe-cache-cpu-share 0.00 -lm dio -t 16 -tb 16 -ub 8192 -b 8192 --spec-draft-n-ubatch 512
+0.03.073.945 I common_moe_cache_fit: the cache holds 35% of the experts in the CPU: --moe-cache-cpu-share may be faster on this machine, scripts/moe-cache-tune.py measures it (see docs/moe-cache.md)
+0.17.161.170 I cmn          init: llama threadpool init, n_threads = 16
+0.17.248.497 I common_speculative_init_result: loading draft model '/home/llm/models/mistral5-nano/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf'
+0.18.180.078 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.18.191.308 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.18.191.336 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.18.195.614 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.18.195.660 I srv  server_run_i: model loaded
+0.18.195.893 I srv  server_on_li: listening on http://localhost:18124

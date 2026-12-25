@@ -30,11 +30,13 @@ def vignette(nom, titre, series, lignes, unite="", maxi=None):
     """series : [(classe, légende)] ; lignes : [(étiquette, [valeur par série])]. Barres depuis zéro."""
     larg, x0, plein, pas = 420, 150, 205, 14
     maxi = maxi or max(v for _, vals in lignes for v in vals if v is not None)
-    corps, x = [], 16
+    corps, x, y = [], 16, 38
     for classe, legende in series:
-        corps.append(f'<rect class="{classe}" x="{x}" y="38" width="10" height="10" rx="2"/><text class="l" x="{x + 15}" y="47">{html.escape(legende)}</text>')
+        if x + 15 + len(legende) * 6.8 > larg - 10:  # légende trop longue : seconde ligne
+            x, y = 16, y + 17
+        corps.append(f'<rect class="{classe}" x="{x}" y="{y}" width="10" height="10" rx="2"/><text class="l" x="{x + 15}" y="{y + 9}">{html.escape(legende)}</text>')
         x += 34 + round(len(legende) * 6.8)
-    y = 66
+    y += 28
     for etiquette, vals in lignes:
         corps.append(f'<text class="n" x="{x0 - 10}" y="{y + sum(v is not None for v in vals) * pas / 2 + 3:.0f}" text-anchor="end">{html.escape(etiquette)}</text>')
         presents = [(classe, v) for (classe, _), v in zip(series, vals, strict=True) if v is not None]
@@ -78,14 +80,22 @@ def main():
     vignette("autres-lecture", "Arc Pro B70 : tokens lus par seconde", trio[1:], [(nom, [lecture(autres[cle.replace("*", k)]) for k in ("sycl", "vulkan")]) for nom, cle in lignes])
     q = c["protocole"]
     mesures = [lire_protocole(x["carte"])[x["moteur"], False] for x in q["series"]]
-    legendes = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
+    legendes = [("a", "RTX 4090"), ("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
     courts = {cle: nom.split(",")[0].replace("Small 2 ", "") for cle, nom in q["graphes"].items()}
     for nom, test, titre in (("protocole-generation", "tg128", "Tokens générés par seconde"), ("protocole-lecture", "pp4096", "Tokens lus par seconde, prompt de 4 096")):
         vignette(nom, titre, legendes, [(court, [m[cle][test]["moyenne"] for m in mesures]) for cle, court in courts.items()])
     q = c["meilleur"]
     d = [{k: x["tg_mean"] for f in x["fichiers"] for k, x in lire(f).items()} for x in q["cartes"]]
-    vignette("meilleur", "Meilleur réglage : tok/s générés", [("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
+    vignette("meilleur", "Meilleur réglage : tok/s générés", [("a", "RTX 4090"), ("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
              [(NOMS.get(nom, nom.split(",")[0]), [max(v for k, v in m.items() if re.match(debut, k)) for m in d]) for debut, nom in q["modeles"].items()])
+    q = c["rtx4090"]["ram"]
+    d = {k: x["tg_mean"] for f in q["fichiers"] for k, x in lire(f).items()}
+    vignette("rtx4090-ram", "RTX 4090, Qwen4 et Mistral : tok/s générés", [("a", "Par défaut"), ("b", "Threads éveillés"), ("c", "Éveillés + MTP"), ("d", "Cache d'experts"), ("e", "Cache + MTP")],
+             [(NOMS[nom], [d.get(k) for k in cles]) for nom, cles in q["modeles"].items()])
+    q = c["rtx4090"]["mtp"]
+    d = {k: x["tg_mean"] for f in q["fichiers"] for k, x in lire(f).items()}
+    vignette("rtx4090-mtp", "RTX 4090 : tok/s générés, avec et sans MTP", [("a", "Sans MTP"), ("b", "Avec MTP")],
+             [(nom.split(",")[0].replace("27B Turbo", "Turbo"), [d[sans], d[avec]]) for nom, _, sans, avec, graphe in q["paires"] if graphe])
     q = c["cartes_5060"]
     d = {k: x["tg_mean"] for f in q["serveur"] for k, x in lire(f).items()}
     vignette("rtx5060ti", "Deux RTX 5060 Ti : tok/s générés", [("a", "layer"), ("c", "layer + MTP"), ("b", "tensor"), ("d", "tensor + MTP")],

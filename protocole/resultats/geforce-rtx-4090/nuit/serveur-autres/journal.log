@@ -1,0 +1,45 @@
+[bench-spec 20:31:01] === gpt-oss-20b-cuda-std
+[bench-spec 20:31:05] gpt-oss-20b-cuda-std : ctx 65536 OK (12529 MiB)
+[bench-spec 20:31:11] gpt-oss-20b-cuda-std : VRAM 12509 MiB, RAM disponible 59162 MiB
+[bench-spec 20:31:29] gpt-oss-20b-cuda-std : tg moyen 257 tok/s
+[bench-spec 20:31:29] === gemma4-26b-cuda-std
+[bench-spec 20:31:35] gemma4-26b-cuda-std : ctx 65536 OK (17873 MiB)
+[bench-spec 20:31:41] gemma4-26b-cuda-std : VRAM 17867 MiB, RAM disponible 59315 MiB
+[bench-spec 20:32:12] gemma4-26b-cuda-std : tg moyen 167 tok/s
+[bench-spec 20:32:12] === gemma4-e4b-cuda-std
+[bench-spec 20:32:16] gemma4-e4b-cuda-std : ctx 32768 OK (4999 MiB)
+[bench-spec 20:32:21] gemma4-e4b-cuda-std : VRAM 4995 MiB, RAM disponible 59151 MiB
+[bench-spec 20:32:49] gemma4-e4b-cuda-std : tg moyen 183 tok/s
+[bench-spec 20:32:49] === qwen3.5-9b-cuda-std
+[bench-spec 20:32:51] qwen3.5-9b-cuda-std : ctx 65536 OK (6849 MiB)
+[bench-spec 20:32:55] qwen3.5-9b-cuda-std : VRAM 6849 MiB, RAM disponible 59316 MiB
+[bench-spec 20:33:29] qwen3.5-9b-cuda-std : tg moyen 152 tok/s
+[bench-spec 20:33:29] === devstral-24b-cuda-std
+[bench-spec 20:33:34] devstral-24b-cuda-std : ctx 65536 OK (19757 MiB)
+[bench-spec 20:33:39] devstral-24b-cuda-std : VRAM 19729 MiB, RAM disponible 59233 MiB
+[bench-spec 20:34:56] devstral-24b-cuda-std : tg moyen 59 tok/s
+[bench-spec 20:34:56] === qwen3.8-27b-cuda-std
+[bench-spec 20:35:03] qwen3.8-27b-cuda-std : ctx 65536 OK (21049 MiB)
+[bench-spec 20:35:08] qwen3.8-27b-cuda-std : VRAM 21035 MiB, RAM disponible 59306 MiB
+[bench-spec 20:36:52] qwen3.8-27b-cuda-std : tg moyen 45 tok/s
+[bench-spec 20:36:52] === qwen3.8-27b-cuda-mtp
+[bench-spec 20:36:55] qwen3.8-27b-cuda-mtp : ctx 65536 OK (22151 MiB)
+[bench-spec 20:37:01] qwen3.8-27b-cuda-mtp : VRAM 22111 MiB, RAM disponible 59107 MiB
+[bench-spec 20:37:51] qwen3.8-27b-cuda-mtp : tg moyen 102 tok/s
+[bench-spec 20:37:51] === qwen38-turbo-cuda-std
+[bench-spec 20:37:57] qwen38-turbo-cuda-std : ctx 65536 OK (20935 MiB)
+[bench-spec 20:38:03] qwen38-turbo-cuda-std : VRAM 20921 MiB, RAM disponible 59095 MiB
+[bench-spec 20:39:13] qwen38-turbo-cuda-std : tg moyen 48 tok/s
+[bench-spec 20:39:13] === qwen38-turbo-cuda-mtp
+[bench-spec 20:39:16] qwen38-turbo-cuda-mtp : ctx 65536 OK (21681 MiB)
+[bench-spec 20:39:21] qwen38-turbo-cuda-mtp : VRAM 21651 MiB, RAM disponible 59070 MiB
+[bench-spec 20:40:02] qwen38-turbo-cuda-mtp : tg moyen 92 tok/s
+[bench-spec 20:40:02] === qwen3.8-heretic-cuda-std
+[bench-spec 20:40:08] qwen3.8-heretic-cuda-std : ctx 65536 OK (19219 MiB)
+[bench-spec 20:40:13] qwen3.8-heretic-cuda-std : VRAM 19205 MiB, RAM disponible 59157 MiB
+[bench-spec 20:41:39] qwen3.8-heretic-cuda-std : tg moyen 52 tok/s
+[bench-spec 20:41:39] === qwen3.6-27b-cuda-std
+[bench-spec 20:41:45] qwen3.6-27b-cuda-std : ctx 65536 OK (20521 MiB)
+[bench-spec 20:41:50] qwen3.6-27b-cuda-std : VRAM 20505 MiB, RAM disponible 59070 MiB
+[bench-spec 20:43:16] qwen3.6-27b-cuda-std : tg moyen 49 tok/s
+[bench-spec 20:43:16] résultats : /home/llm/bench/nuit-geforce-rtx-4090/serveur-autres/spec-20261225-2031.jsonl

@@ -1,0 +1,15 @@
+0.00.307.912 I srv  llama_server: initializing ...
+0.00.307.922 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.308.551 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.310.237 I srv    load_model: loading model '/home/llm/models/gpt-oss-20b-fresh.gguf'
+0.00.623.245 W load: setting token '<|channel|>' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.623.400 W load: setting token '<|message|>' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.623.422 W load: setting token '<|constrain|>' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.624.185 W load: setting token '<|start|>' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.624.397 W load: special_eog_ids contains both '<|return|>' and '<|call|>', or '<|calls|>' and '<|flush|>' tokens, removing '<|end|>' token from EOG list
+0.01.245.811 I cmn          init: llama threadpool init, n_threads = 16
+0.01.289.617 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.01.289.627 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.289.636 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.291.388 I srv  server_run_i: model loaded
+0.01.291.534 I srv  server_on_li: listening on http://localhost:18124

@@ -1,0 +1,10 @@
+[bench-spec 21:56:30] === qwen4-uncensored-cuda-fit-eveille
+[bench-spec 21:56:34] qwen4-uncensored-cuda-fit-eveille : ctx 131072 OK (23175 MiB)
+[bench-spec 21:56:42] qwen4-uncensored-cuda-fit-eveille : VRAM 23143 MiB, RAM disponible 58898 MiB
+[bench-spec 21:57:17] qwen4-uncensored-cuda-fit-eveille : tg moyen 145 tok/s
+[bench-spec 21:57:17] === qwen4-uncensored-cuda-fit-mtp
+[bench-spec 21:57:22] qwen4-uncensored-cuda-fit-mtp : ctx 131072 OK (23279 MiB)
+[bench-spec 21:57:29] qwen4-uncensored-cuda-fit-mtp : VRAM 23203 MiB, RAM disponible 58809 MiB
+[bench-spec 21:58:06] qwen4-uncensored-cuda-fit-mtp : tg moyen 148 tok/s
+[bench-spec 21:58:06] résultats : /home/llm/bench/nuit-geforce-rtx-4090/serveur-qwen4-reprise/spec-20261225-2156.jsonl
+FIN

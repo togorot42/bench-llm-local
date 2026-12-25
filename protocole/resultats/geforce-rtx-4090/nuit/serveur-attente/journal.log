@@ -1,0 +1,25 @@
+[bench-spec 21:16:20] === qwen4-cuda-fit-actif
+[bench-spec 21:16:30] qwen4-cuda-fit-actif : ctx 131072 OK (23049 MiB)
+[bench-spec 21:16:38] qwen4-cuda-fit-actif : VRAM 23017 MiB, RAM disponible 58937 MiB
+[bench-spec 21:17:20] qwen4-cuda-fit-actif : tg moyen 119 tok/s
+[bench-spec 21:17:20] === nano-iq3-cuda-fit-actif
+[bench-spec 21:17:37] nano-iq3-cuda-fit-actif : ctx 131072 OK (22423 MiB)
+[bench-spec 21:17:45] nano-iq3-cuda-fit-actif : VRAM 22403 MiB, RAM disponible 58560 MiB
+[bench-spec 21:18:55] nano-iq3-cuda-fit-actif : tg moyen 70 tok/s
+[bench-spec 21:18:55] === nano-iq3-cuda-fit-tours-3M
+[bench-spec 21:19:00] nano-iq3-cuda-fit-tours-3M : ctx 131072 OK (22423 MiB)
+[bench-spec 21:19:09] nano-iq3-cuda-fit-tours-3M : VRAM 22403 MiB, RAM disponible 58571 MiB
+[bench-spec 21:20:20] nano-iq3-cuda-fit-tours-3M : tg moyen 70 tok/s
+[bench-spec 21:20:20] === nano-iq3-cuda-moecache-actif
+[bench-spec 21:20:37] nano-iq3-cuda-moecache-actif : ctx 131072 OK (23487 MiB)
+[bench-spec 21:20:58] nano-iq3-cuda-moecache-actif : VRAM 23467 MiB, RAM disponible 20192 MiB
+[bench-spec 21:21:57] nano-iq3-cuda-moecache-actif : tg moyen 88 tok/s
+[bench-spec 21:21:57] === nano-q4-cuda-fit-actif
+[bench-spec 21:22:13] nano-q4-cuda-fit-actif : ctx 131072 OK (22579 MiB)
+[bench-spec 21:22:21] nano-q4-cuda-fit-actif : VRAM 22575 MiB, RAM disponible 58575 MiB
+[bench-spec 21:23:47] nano-q4-cuda-fit-actif : tg moyen 55 tok/s
+[bench-spec 21:23:47] === nano-q4-cuda-moecache-actif
+[bench-spec 21:24:06] nano-q4-cuda-moecache-actif : ctx 131072 OK (23499 MiB)
+[bench-spec 21:24:32] nano-q4-cuda-moecache-actif : VRAM 23495 MiB, RAM disponible 9429 MiB
+[bench-spec 21:25:34] nano-q4-cuda-moecache-actif : tg moyen 81 tok/s
+[bench-spec 21:25:34] résultats : /home/llm/bench/nuit-geforce-rtx-4090/serveur-attente/spec-20261225-2116.jsonl

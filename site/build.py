@@ -311,6 +311,18 @@ def mtp_carte(q):
             + tableau(["Modèle", "Moteur", "Sans MTP (tok/s)", "Avec MTP (tok/s)", "Écart", "Écart après un prompt long", "Écart en lecture", "Tokens acceptés"], lignes, 2) + "</details>")
 
 
+def debordement(q):
+    """Les modèles plus gros que la carte : threads endormis ou éveillés, cache d'experts, avec et sans MTP."""
+    d = {k: v for f in q["fichiers"] for k, v in lire_jsonl(f).items()}
+    series = [(k, nom, classe) for k, nom, classe in q["series"]]
+    groupes = [(nom, {k: (d[cle]["tg_mean"], [[f"{nombre(d[cle]['long']['pp'])} tok/s", "lecture du prompt long"], [f"{nombre(d[cle]['ram_dispo_mib'] / 1024)} Gio", "RAM disponible"]])
+                      for (k, _, _), cle in zip(series, cles, strict=True) if cle}) for nom, cles in q["modeles"].items()]
+    lignes = [[nom.split(", ")[0] + (" IQ3" if "IQ3" in nom else " Q4" if "Mistral" in nom else ""), libelle, nombre(d[cle]["tg_mean"], 1), nombre(d[cle]["long"]["pp"]), nombre(d[cle]["ram_dispo_mib"] / 1024)]
+              for nom, cles in q["modeles"].items() for (_, libelle, _), cle in zip(series, cles, strict=True) if cle]
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes, series, "tok/s")
+            + "<details><summary>Toutes les mesures</summary>" + tableau(["Modèle", "Réglage", "Génération (tok/s)", "Lecture (tok/s)", "RAM disponible (Gio)"], lignes, 2) + "</details>")
+
+
 def meilleur(q):
     """Chaque carte avec le réglage qui génère le plus vite : moteur, MTP, cache d'experts, partage."""
     d = {c["id"]: {k: v for f in c["fichiers"] for k, v in lire_jsonl(f).items()} for c in q["cartes"]}
@@ -399,10 +411,12 @@ def nuit(q):
     out = {}
 
     def paires(etape, test, valeur, details):
-        return [(nom, {k: (valeur(x), details(x)) for k, _, _ in series if (x := m.get((etape, modele, k, test)))}) for modele, nom in modeles.items()]
+        res = [(nom, {k: (valeur(x), details(x)) for k, _, _ in series if (x := m.get((etape, modele, k, test)))}) for modele, nom in modeles.items()]
+        return [g for g in res if g[1]]
 
     # limite de puissance : ce que l'on perd, ce que l'on économise
-    haut, bas, moteur = q["limites"][0], q["limites"][-1], q["moteur_limites"]
+    haut, bas, moteur = q["limites"][0], q.get("limite_graphe", q["limites"][-1]), q["moteur_limites"]
+    i = q["limites"].index(bas)
     lignes, detail = [], []
     for modele, nom in modeles.items():
         for k, _, _ in series:
@@ -410,18 +424,18 @@ def nuit(q):
                 x = [m.get(("consommation", modele, k, f"{test}, limite {w} W")) for w in q["limites"]]
                 if all(x):
                     rendement = [y["moyenne"] / y["watts"] for y in x]
-                    detail.append([nom, MOTEURS[k], titre, *(nombre(y["moyenne"], 1 if test == "tg128" else 0) for y in x), pourcent((x[-1]["moyenne"] / x[0]["moyenne"] - 1) * 100),
-                                   pourcent((rendement[-1] / rendement[0] - 1) * 100)])
+                    detail.append([nom, MOTEURS[k], titre, *(nombre(y["moyenne"], 1 if test == "tg128" else 0) for y in x), pourcent((x[i]["moyenne"] / x[0]["moyenne"] - 1) * 100),
+                                   pourcent((rendement[i] / rendement[0] - 1) * 100)])
                     if k == moteur:
                         infos = [[f"{nombre(y['moyenne'], 1)} tok/s, {nombre(y['watts'])} W", f"limite de {w} W"] for y, w in zip(x, q["limites"], strict=True)]
-                        lignes.append((f"{nom.split(',')[0]}, {titre}", (x[-1]["moyenne"] / x[0]["moyenne"] - 1) * 100, infos))
+                        lignes.append((f"{nom.split(',')[0]}, {titre}", (x[i]["moyenne"] / x[0]["moyenne"] - 1) * 100, infos))
                         if test == "tg128":
-                            lignes.append((f"{nom.split(',')[0]}, tokens générés par joule", (rendement[-1] / rendement[0] - 1) * 100,
+                            lignes.append((f"{nom.split(',')[0]}, tokens générés par joule", (rendement[i] / rendement[0] - 1) * 100,
                                            [[f"{nombre(j, 2)} tok/J", f"limite de {w} W"] for j, w in zip(rendement, q["limites"], strict=True)]))
     lignes.sort(key=lambda li: ("lecture" in li[0], "joule" in li[0]))
     out["puissance"] = (f'<p class="titre-g">Ce que change une limite de {bas} W au lieu de {haut} W, {MOTEURS[moteur]}</p>' + ecarts(lignes)
                         + "<details><summary>Toutes les limites, en tok/s</summary>"
-                        + tableau(["Modèle", "Moteur", "Test", *(f"{w} W" for w in q["limites"]), "Vitesse", "Tokens par joule"], detail, 3) + "</details>")
+                        + tableau(["Modèle", "Moteur", "Test", *(f"{w} W" for w in q["limites"]), f"Vitesse à {bas} W", f"Tokens par joule à {bas} W"], detail, 3) + "</details>")
 
     # endurance : début, fin, dispersion, températures en régime établi
     x = next((x for x in d if x["test"] == "endurance 1 h"), None)
@@ -440,8 +454,9 @@ def nuit(q):
 
     # contexte long
     prof = q["contextes"]
-    out["contexte"] = (f'<p class="titre-g">Tokens générés par seconde avec {nombre(prof[-1])} tokens déjà en contexte</p>'
-                       + barres(paires("contexte", f"tg64@{prof[-1]}", lambda x: x["moyenne"], lambda x: [[f"{nombre(x['watts'])} W", "puissance de la carte"]]), series, "tok/s")
+    long = q.get("contexte_graphe", prof[-1])
+    out["contexte"] = (f'<p class="titre-g">Tokens générés par seconde avec {nombre(long)} tokens déjà en contexte</p>'
+                       + barres(paires("contexte", f"tg64@{long}", lambda x: x["moyenne"], lambda x: [[f"{nombre(x['watts'])} W", "puissance de la carte"]]), series, "tok/s")
                        + "<details><summary>Toutes les tailles de contexte, en tok/s</summary>"
                        + tableau(["Modèle", "Moteur", "Test", *(nombre(p) for p in prof)],
                                  [[nom, MOTEURS[k], titre, *(nombre(x["moyenne"], 1 if t == "tg64" else 0) if (x := m.get(("contexte", modele, k, f"{t}@{p}"))) else "—" for p in prof)]
@@ -450,14 +465,19 @@ def nuit(q):
     # requêtes simultanées
     test = q["simultanees"]
     clients = [p["pl"] for p in next(x for x in d if x["test"] == test)["points"]]
+    partiels = []  # mémoire insuffisante pour toutes les requêtes : mesuré à part, avec moins de requêtes
+    for nom, moteur, fichier in q.get("simultanees_partielles", ()):
+        lignes = [json.loads(li) for li in (ICI / fichier).read_text(encoding="utf-8").splitlines() if li.startswith("{")]
+        partiels.append((nom, moteur, [x["speed_tg"] for x in lignes[len(lignes) // 2:]]))
     out["simultanees"] = (f'<p class="titre-g">Tokens générés par seconde au total, {clients[-1]} requêtes en même temps</p>'
                           + barres(paires("simultanees", test, lambda x: x["points"][-1]["speed_tg"],
                                           lambda x: [[f"{nombre(p['speed_tg'])} tok/s", f"{p['pl']} requête{'s' if p['pl'] > 1 else ''}"] for p in x["points"]]), series, "tok/s")
                           + "<details><summary>De une à trente-deux requêtes, en tok/s au total</summary>"
                           + tableau(["Modèle", "Moteur", *map(str, clients)], [[nom, MOTEURS[k], *(nombre(p["speed_tg"]) for p in m[("simultanees", modele, k, test)]["points"])]
-                                                                              for modele, nom in modeles.items() for k, _, _ in series], 2) + "</details>")
+                                                                              for modele, nom in modeles.items() for k, _, _ in series if ("simultanees", modele, k, test) in m]
+                                    + [[nom, moteur, *(nombre(v) for v in p), *["—"] * (len(clients) - len(p))] for nom, moteur, p in partiels], 2) + "</details>")
 
-    if "quantifications" not in q["titres"]:  # carte mesurée sans ces deux étapes
+    if "quantifications" not in q.get("titres", ()):  # carte mesurée sans ces deux étapes
         return out
 
     # quantifications
@@ -602,6 +622,11 @@ def main():
         corps[1:1] = [section("meilleur", c["meilleur"]["titre"], textes["meilleur"], meilleur(c["meilleur"])),
                       *(section(f"rtx5060ti-{k}", titre, textes[f"rtx5060ti-{k}"], n[k]) for k, titre in c["cartes_5060"]["titres"].items())]
 
+    if c.get("rtx4090"):
+        q = c["rtx4090"]
+        n = {"mtp": mtp_carte(q["mtp"]), "ram": debordement(q["ram"]), **nuit(q["nuit"])}
+        corps[2:2] = [section(f"rtx4090-{k}", titre, textes[f"rtx4090-{k}"], n[k]) for k, titre in q["titres"].items()]
+
     ajout = []
     if c.get("nuit"):
         n = nuit(c["nuit"])
@@ -611,7 +636,7 @@ def main():
     if c.get("nuit_b70"):
         n = nuit(c["nuit_b70"])
         ajout += [section(f"b70-{k}", titre, textes[f"b70-{k}"], n[k]) for k, titre in c["nuit_b70"]["titres"].items()]
-    place = 8 if c.get("cartes_5060") else 4
+    place = (8 if c.get("cartes_5060") else 4) + len(c.get("rtx4090", {}).get("titres", ()))
     corps[place:place] = ajout
 
     if c.get("cartes"):

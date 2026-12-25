@@ -1,0 +1,222 @@
+[nuit 20:18:02] programme | geforce-rtx-4090 | 1798226281 | 1798232401
+[nuit 20:18:02] étape | 1 | 6 | protocole commun
+[nuit 20:29:27] étape | 2 | 6 | requêtes simultanées
+[nuit 20:29:27] début | gpt-oss 20B MXFP4 | cuda | simultanées 1 à 32, à chaud
+[nuit 20:29:45] résultat | gpt-oss 20B MXFP4 | cuda | simultanées 1 à 32, à chaud | 2308.2 | 0
+[nuit 20:29:45] début | Qwen3.5 9B Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 20:30:06] résultat | Qwen3.5 9B Q4_K_M | cuda | simultanées 1 à 32, à chaud | 2146.6 | 0
+[nuit 20:30:06] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 20:30:33] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud | 1561.1 | 0
+[nuit 20:30:33] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 20:30:59] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud | 1673.4 | 0
+[nuit 20:30:59] début | Qwen3.8 27B Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 20:31:01] résultat | Qwen3.8 27B Q4_K_M | cuda | simultanées 1 à 32, à chaud | échec
+[nuit 20:31:01] étape | 3 | 6 | llama-server
+[nuit 20:43:16] étape | 4 | 6 | tokens proposés d'avance
+[nuit 20:44:12] étape | 5 | 6 | limite de puissance
+[nuit 20:44:12] début | gpt-oss 20B MXFP4 | cuda | tg128, limite 450 W
+[nuit 20:44:18] résultat | gpt-oss 20B MXFP4 | cuda | tg128, limite 450 W | 279.8 | 331
+[nuit 20:44:18] début | gpt-oss 20B MXFP4 | cuda | pp4096, limite 450 W
+[nuit 20:44:20] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, limite 450 W | 17414.6 | 466
+[nuit 20:44:20] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 450 W
+[nuit 20:44:27] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 450 W | 184.3 | 277
+[nuit 20:44:27] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 450 W
+[nuit 20:44:30] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 450 W | 14230.1 | 455
+[nuit 20:44:30] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 450 W
+[nuit 20:44:38] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 450 W | 218.4 | 254
+[nuit 20:44:38] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 450 W
+[nuit 20:44:41] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 450 W | 16818.0 | 451
+[nuit 20:44:41] début | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 450 W
+[nuit 20:44:55] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 450 W | 46.2 | 340
+[nuit 20:44:55] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 450 W
+[nuit 20:45:01] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 450 W | 3718.8 | 454
+[nuit 20:45:01] début | gpt-oss 20B MXFP4 | cuda | tg128, limite 405 W
+[nuit 20:45:05] résultat | gpt-oss 20B MXFP4 | cuda | tg128, limite 405 W | 279.8 | 208
+[nuit 20:45:05] début | gpt-oss 20B MXFP4 | cuda | pp4096, limite 405 W
+[nuit 20:45:08] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, limite 405 W | 17130.8 | 415
+[nuit 20:45:08] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 405 W
+[nuit 20:45:15] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 405 W | 183.8 | 276
+[nuit 20:45:15] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 405 W
+[nuit 20:45:18] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 405 W | 13939.8 | 422
+[nuit 20:45:18] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 405 W
+[nuit 20:45:30] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 405 W | 212.0 | 253
+[nuit 20:45:30] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 405 W
+[nuit 20:45:33] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 405 W | 16650.8 | 397
+[nuit 20:45:33] début | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 405 W
+[nuit 20:45:47] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 405 W | 46.2 | 339
+[nuit 20:45:47] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 405 W
+[nuit 20:45:54] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 405 W | 3603.5 | 413
+[nuit 20:45:54] début | gpt-oss 20B MXFP4 | cuda | tg128, limite 360 W
+[nuit 20:45:59] résultat | gpt-oss 20B MXFP4 | cuda | tg128, limite 360 W | 279.5 | 332
+[nuit 20:45:59] début | gpt-oss 20B MXFP4 | cuda | pp4096, limite 360 W
+[nuit 20:46:01] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, limite 360 W | 16729.9 | 378
+[nuit 20:46:01] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 360 W
+[nuit 20:46:09] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 360 W | 184.3 | 275
+[nuit 20:46:09] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 360 W
+[nuit 20:46:12] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 360 W | 13496.1 | 371
+[nuit 20:46:12] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 360 W
+[nuit 20:46:17] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 360 W | 218.4 | 260
+[nuit 20:46:17] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 360 W
+[nuit 20:46:20] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 360 W | 16167.2 | 375
+[nuit 20:46:20] début | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 360 W
+[nuit 20:46:31] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 360 W | 46.2 | 339
+[nuit 20:46:31] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 360 W
+[nuit 20:46:37] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 360 W | 3453.4 | 360
+[nuit 20:46:37] début | gpt-oss 20B MXFP4 | cuda | tg128, limite 315 W
+[nuit 20:46:42] résultat | gpt-oss 20B MXFP4 | cuda | tg128, limite 315 W | 278.8 | 329
+[nuit 20:46:42] début | gpt-oss 20B MXFP4 | cuda | pp4096, limite 315 W
+[nuit 20:46:45] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, limite 315 W | 15921.7 | 337
+[nuit 20:46:45] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 315 W
+[nuit 20:46:52] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 315 W | 184.0 | 276
+[nuit 20:46:52] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 315 W
+[nuit 20:46:55] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 315 W | 12799.6 | 319
+[nuit 20:46:55] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 315 W
+[nuit 20:47:02] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 315 W | 219.2 | 260
+[nuit 20:47:02] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 315 W
+[nuit 20:47:05] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 315 W | 15468.6 | 338
+[nuit 20:47:05] début | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 315 W
+[nuit 20:47:18] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 315 W | 46.1 | 320
+[nuit 20:47:18] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 315 W
+[nuit 20:47:25] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 315 W | 3275.0 | 318
+[nuit 20:47:25] début | gpt-oss 20B MXFP4 | cuda | tg128, limite 270 W
+[nuit 20:47:30] résultat | gpt-oss 20B MXFP4 | cuda | tg128, limite 270 W | 273.7 | 289
+[nuit 20:47:30] début | gpt-oss 20B MXFP4 | cuda | pp4096, limite 270 W
+[nuit 20:47:32] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, limite 270 W | 14659.8 | 293
+[nuit 20:47:32] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 270 W
+[nuit 20:47:38] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 270 W | 184.0 | 260
+[nuit 20:47:38] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 270 W
+[nuit 20:47:42] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 270 W | 11462.2 | 283
+[nuit 20:47:42] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 270 W
+[nuit 20:47:49] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 270 W | 216.9 | 247
+[nuit 20:47:49] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 270 W
+[nuit 20:47:52] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 270 W | 14134.4 | 297
+[nuit 20:47:52] début | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 270 W
+[nuit 20:48:03] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 270 W | 45.8 | 269
+[nuit 20:48:03] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 270 W
+[nuit 20:48:11] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 270 W | 2836.1 | 267
+[nuit 20:48:11] début | gpt-oss 20B MXFP4 | cuda | tg128, limite 225 W
+[nuit 20:48:16] résultat | gpt-oss 20B MXFP4 | cuda | tg128, limite 225 W | 256.6 | 242
+[nuit 20:48:16] début | gpt-oss 20B MXFP4 | cuda | pp4096, limite 225 W
+[nuit 20:48:20] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, limite 225 W | 11772.3 | 243
+[nuit 20:48:20] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 225 W
+[nuit 20:48:26] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, limite 225 W | 179.3 | 233
+[nuit 20:48:26] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 225 W
+[nuit 20:48:29] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, limite 225 W | 9199.6 | 229
+[nuit 20:48:29] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 225 W
+[nuit 20:48:33] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, limite 225 W | 215.0 | 231
+[nuit 20:48:33] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 225 W
+[nuit 20:48:37] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, limite 225 W | 11209.6 | 242
+[nuit 20:48:37] début | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 225 W
+[nuit 20:48:51] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, limite 225 W | 40.9 | 228
+[nuit 20:48:51] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 225 W
+[nuit 20:49:00] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, limite 225 W | 2262.2 | 222
+[nuit 20:49:00] étape | 6 | 6 | contexte long
+[nuit 20:49:00] début | gpt-oss 20B MXFP4 | cuda | tg64@0
+[nuit 20:49:05] résultat | gpt-oss 20B MXFP4 | cuda | tg64@0 | 279.2 | 78
+[nuit 20:49:05] début | gpt-oss 20B MXFP4 | cuda | pp2048@0
+[nuit 20:49:07] résultat | gpt-oss 20B MXFP4 | cuda | pp2048@0 | 17252.8 | 329
+[nuit 20:49:07] début | gpt-oss 20B MXFP4 | cuda | tg64@4096
+[nuit 20:49:09] résultat | gpt-oss 20B MXFP4 | cuda | tg64@4096 | 261.1 | 280
+[nuit 20:49:09] début | gpt-oss 20B MXFP4 | cuda | pp2048@4096
+[nuit 20:49:11] résultat | gpt-oss 20B MXFP4 | cuda | pp2048@4096 | 15689.4 | 391
+[nuit 20:49:11] début | gpt-oss 20B MXFP4 | cuda | tg64@8192
+[nuit 20:49:14] résultat | gpt-oss 20B MXFP4 | cuda | tg64@8192 | 251.5 | 324
+[nuit 20:49:14] début | gpt-oss 20B MXFP4 | cuda | pp2048@8192
+[nuit 20:49:17] résultat | gpt-oss 20B MXFP4 | cuda | pp2048@8192 | 14480.8 | 462
+[nuit 20:49:17] début | gpt-oss 20B MXFP4 | cuda | tg64@32768
+[nuit 20:49:21] résultat | gpt-oss 20B MXFP4 | cuda | tg64@32768 | 217.5 | 313
+[nuit 20:49:21] début | gpt-oss 20B MXFP4 | cuda | pp2048@32768
+[nuit 20:49:26] résultat | gpt-oss 20B MXFP4 | cuda | pp2048@32768 | 10050.8 | 484
+[nuit 20:49:26] début | gpt-oss 20B MXFP4 | cuda | tg64@65536
+[nuit 20:49:35] résultat | gpt-oss 20B MXFP4 | cuda | tg64@65536 | 182.4 | 227
+[nuit 20:49:35] début | gpt-oss 20B MXFP4 | cuda | pp2048@65536
+[nuit 20:49:44] résultat | gpt-oss 20B MXFP4 | cuda | pp2048@65536 | 7053.7 | 493
+[nuit 20:49:44] début | Qwen3.5 9B Q4_K_M | cuda | tg64@0
+[nuit 20:49:48] résultat | Qwen3.5 9B Q4_K_M | cuda | tg64@0 | 157.5 | 275
+[nuit 20:49:48] début | Qwen3.5 9B Q4_K_M | cuda | pp2048@0
+[nuit 20:49:49] résultat | Qwen3.5 9B Q4_K_M | cuda | pp2048@0 | 12147.3 | 443
+[nuit 20:49:49] début | Qwen3.5 9B Q4_K_M | cuda | tg64@4096
+[nuit 20:49:52] résultat | Qwen3.5 9B Q4_K_M | cuda | tg64@4096 | 154.4 | 351
+[nuit 20:49:52] début | Qwen3.5 9B Q4_K_M | cuda | pp2048@4096
+[nuit 20:49:54] résultat | Qwen3.5 9B Q4_K_M | cuda | pp2048@4096 | 11619.1 | 479
+[nuit 20:49:54] début | Qwen3.5 9B Q4_K_M | cuda | tg64@8192
+[nuit 20:49:57] résultat | Qwen3.5 9B Q4_K_M | cuda | tg64@8192 | 150.8 | 353
+[nuit 20:49:57] début | Qwen3.5 9B Q4_K_M | cuda | pp2048@8192
+[nuit 20:50:00] résultat | Qwen3.5 9B Q4_K_M | cuda | pp2048@8192 | 11190.1 | 474
+[nuit 20:50:00] début | Qwen3.5 9B Q4_K_M | cuda | tg64@32768
+[nuit 20:50:05] résultat | Qwen3.5 9B Q4_K_M | cuda | tg64@32768 | 133.6 | 227
+[nuit 20:50:05] début | Qwen3.5 9B Q4_K_M | cuda | pp2048@32768
+[nuit 20:50:11] résultat | Qwen3.5 9B Q4_K_M | cuda | pp2048@32768 | 9079.2 | 468
+[nuit 20:50:11] début | Qwen3.5 9B Q4_K_M | cuda | tg64@65536
+[nuit 20:50:21] résultat | Qwen3.5 9B Q4_K_M | cuda | tg64@65536 | 115.8 | 359
+[nuit 20:50:21] début | Qwen3.5 9B Q4_K_M | cuda | pp2048@65536
+[nuit 20:50:30] résultat | Qwen3.5 9B Q4_K_M | cuda | pp2048@65536 | 7230.9 | 470
+[nuit 20:50:30] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@0
+[nuit 20:50:35] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@0 | 183.7 | 277
+[nuit 20:50:35] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@0
+[nuit 20:50:37] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@0 | 14417.4 | 421
+[nuit 20:50:37] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@4096
+[nuit 20:50:40] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@4096 | 169.0 | 279
+[nuit 20:50:40] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@4096
+[nuit 20:50:43] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@4096 | 12662.4 | 455
+[nuit 20:50:43] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@8192
+[nuit 20:50:47] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@8192 | 164.4 | 280
+[nuit 20:50:47] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@8192
+[nuit 20:50:50] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@8192 | 11767.4 | 456
+[nuit 20:50:50] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@32768
+[nuit 20:50:56] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@32768 | 150.8 | 196
+[nuit 20:50:56] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@32768
+[nuit 20:51:02] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@32768 | 8241.4 | 458
+[nuit 20:51:02] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@65536
+[nuit 20:51:13] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg64@65536 | 136.0 | 276
+[nuit 20:51:13] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@65536
+[nuit 20:51:24] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp2048@65536 | 5839.5 | 458
+[nuit 20:51:24] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@0
+[nuit 20:51:31] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@0 | 217.1 | 260
+[nuit 20:51:31] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@0
+[nuit 20:51:34] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@0 | 16906.5 | 424
+[nuit 20:51:34] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@4096
+[nuit 20:51:37] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@4096 | 212.2 | 438
+[nuit 20:51:37] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@4096
+[nuit 20:51:40] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@4096 | 15719.3 | 394
+[nuit 20:51:40] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@8192
+[nuit 20:51:43] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@8192 | 207.7 | 458
+[nuit 20:51:43] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@8192
+[nuit 20:51:46] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@8192 | 14821.4 | 451
+[nuit 20:51:46] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@32768
+[nuit 20:51:52] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@32768 | 186.3 | 444
+[nuit 20:51:52] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@32768
+[nuit 20:51:57] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@32768 | 10778.0 | 467
+[nuit 20:51:57] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@65536
+[nuit 20:51:59] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg64@65536 | échec : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[nuit 20:51:59] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@65536
+[nuit 20:52:01] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp2048@65536 | échec : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[nuit 20:52:01] début | Qwen3.8 27B Q4_K_M | cuda | tg64@0
+[nuit 20:52:07] résultat | Qwen3.8 27B Q4_K_M | cuda | tg64@0 | 46.2 | 338
+[nuit 20:52:07] début | Qwen3.8 27B Q4_K_M | cuda | pp2048@0
+[nuit 20:52:11] résultat | Qwen3.8 27B Q4_K_M | cuda | pp2048@0 | 3765.2 | 477
+[nuit 20:52:11] début | Qwen3.8 27B Q4_K_M | cuda | tg64@4096
+[nuit 20:52:18] résultat | Qwen3.8 27B Q4_K_M | cuda | tg64@4096 | 45.5 | 338
+[nuit 20:52:18] début | Qwen3.8 27B Q4_K_M | cuda | pp2048@4096
+[nuit 20:52:23] résultat | Qwen3.8 27B Q4_K_M | cuda | pp2048@4096 | 3609.3 | 479
+[nuit 20:52:23] début | Qwen3.8 27B Q4_K_M | cuda | tg64@8192
+[nuit 20:52:32] résultat | Qwen3.8 27B Q4_K_M | cuda | tg64@8192 | 45.0 | 339
+[nuit 20:52:32] début | Qwen3.8 27B Q4_K_M | cuda | pp2048@8192
+[nuit 20:52:38] résultat | Qwen3.8 27B Q4_K_M | cuda | pp2048@8192 | 3467.4 | 462
+[nuit 20:52:38] début | Qwen3.8 27B Q4_K_M | cuda | tg64@32768
+[nuit 20:52:55] résultat | Qwen3.8 27B Q4_K_M | cuda | tg64@32768 | 41.7 | 335
+[nuit 20:52:55] début | Qwen3.8 27B Q4_K_M | cuda | pp2048@32768
+[nuit 20:53:10] résultat | Qwen3.8 27B Q4_K_M | cuda | pp2048@32768 | 2769.5 | 475
+[nuit 20:53:10] début | Qwen3.8 27B Q4_K_M | cuda | tg64@65536
+[nuit 20:53:12] résultat | Qwen3.8 27B Q4_K_M | cuda | tg64@65536 | échec : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[nuit 20:53:12] début | Qwen3.8 27B Q4_K_M | cuda | pp2048@65536
+[nuit 20:53:14] résultat | Qwen3.8 27B Q4_K_M | cuda | pp2048@65536 | échec : llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[nuit 20:53:14] terminé après 0.6 h, 103 tests
+FIN
+[nuit 20:53:16] programme | geforce-rtx-4090 | 1798228394 | 1798231994
+[nuit 20:53:16] étape | 1 | 4 | protocole commun
+[nuit 20:53:26] étape | 2 | 4 | llama-server
+[nuit 21:16:20] étape | 3 | 4 | modèle plus gros que la carte
+[nuit 21:25:34] étape | 4 | 4 | tokens proposés d'avance
+[nuit 21:36:29] terminé après 0.7 h, 103 tests
+FIN

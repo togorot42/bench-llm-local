@@ -10,27 +10,32 @@ marche à suivre.
 ## Chaque carte avec son meilleur réglage
 
 <p>
-<img width="49%" src="graphiques/meilleur.svg" alt="Tokens générés par seconde avec le meilleur réglage de chaque carte : Arc Pro B70, Radeon AI PRO R9700 et deux RTX 5060 Ti, sept configurations">
+<img width="49%" src="graphiques/meilleur.svg" alt="Tokens générés par seconde avec le meilleur réglage de chaque carte : RTX 4090, Arc Pro B70, Radeon AI PRO R9700 et deux RTX 5060 Ti, sept configurations">
 <img width="49%" src="graphiques/rtx5060ti.svg" alt="Deux RTX 5060 Ti : tokens générés par seconde en layer et en tensor, avec et sans MTP, cinq modèles">
 </p>
 
+- **La RTX 4090 est devant partout** : 15 à 24 % d'avance sur les deux 5060 Ti pour les quatre premiers modèles, 34 à 42 % sur la meilleure des autres
+  cartes pour les trois derniers. Qwen4 et Mistral dépassent ses 24 Go : elle utilise pour eux le cache d'experts.
 - **Deux RTX 5060 Ti 16 Go passent devant les cartes de 32 Go** sur les quatre modèles comparés avec `--split-mode tensor` : 15 à 40 % d'avance sur la
   meilleure des deux.
 - **`tensor` et MTP se cumulent** : Qwen3.8 27B passe de 21,5 à 88,3 tok/s. Avec les réglages par défaut, la paire est derrière la B70 sur ce modèle.
 - **Une seule 5060 Ti suffit pour Qwen3.8 27B en Q3** : 61 tok/s avec MTP, avec 32 768 tokens de contexte.
 - **Pour beaucoup de requêtes, une copie du modèle par carte** : 44 % de débit en plus sur gpt-oss 20B avec 32 requêtes.
 
-Détail : [`results-2026-12-25-rtx-5060-ti.md`](results-2026-12-25-rtx-5060-ti.md).
+Détail : [`results-2026-12-25-rtx-4090.md`](results-2026-12-25-rtx-4090.md) et
+[`results-2026-12-25-rtx-5060-ti.md`](results-2026-12-25-rtx-5060-ti.md).
 
 ## Protocole commun : les réglages par défaut
 
 <p>
-<img width="49%" src="graphiques/protocole-generation.svg" alt="Tokens générés par seconde : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, deux RTX 5060 Ti en CUDA, neuf modèles">
-<img width="49%" src="graphiques/protocole-lecture.svg" alt="Tokens lus par seconde, prompt de 4 096 tokens : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, deux RTX 5060 Ti en CUDA, neuf modèles">
+<img width="49%" src="graphiques/protocole-generation.svg" alt="Tokens générés par seconde : RTX 4090 en CUDA, Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, deux RTX 5060 Ti en CUDA, neuf modèles">
+<img width="49%" src="graphiques/protocole-lecture.svg" alt="Tokens lus par seconde, prompt de 4 096 tokens : RTX 4090 en CUDA, Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, deux RTX 5060 Ti en CUDA, neuf modèles">
 </p>
 
 La même machine, les mêmes fichiers, la même version de llama.cpp. Les deux RTX 5060 Ti se partagent les couches du modèle (`layer`).
 
+- **La RTX 4090 génère 1,5 à 1,6 fois plus vite que la R9700** et lit 2,3 à 3,1 fois plus vite. C'est aussi elle qui produit le plus de tokens par
+  joule.
 - **La R9700 génère 4 à 31 % plus vite que la B70**, et 13 à 56 % plus vite avec 16 384 tokens en contexte, chaque carte étant prise
   avec son meilleur moteur.
 - **En lecture de 4 096 tokens, tout dépend du modèle** : la R9700 est 1,4 à 2 fois plus rapide sur les MoE de 20 à 35B, la B70 est devant
@@ -38,7 +43,24 @@ La même machine, les mêmes fichiers, la même version de llama.cpp. Les deux R
 - **Sur la R9700, essayer Vulkan** : il génère 20 à 43 % plus vite que ROCm sur ces MoE. ROCm lit le plus souvent plus vite.
 - **Sur la B70, préférer SYCL** : la lecture en Vulkan a même perdu 5 à 64 % entre llama.cpp b13665 et b13704.
 
-Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md). La RTX 4090 passera le même protocole.
+Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md).
+
+## RTX 4090 : quels réglages ?
+
+<p>
+<img width="49%" src="graphiques/rtx4090-ram.svg" alt="RTX 4090, Qwen4 et Mistral 5 Nano : tokens générés par seconde par défaut, threads éveillés, avec cache d'experts, avec et sans MTP">
+<img width="49%" src="graphiques/rtx4090-mtp.svg" alt="RTX 4090 : tokens générés par seconde avec et sans MTP, trois modèles de 27B, puis Qwen4 avec le cache d'experts">
+</p>
+
+- **Qwen4 : cache d'experts et MTP ensemble** (`--moe-cache-fit`). La version non censurée atteint 184 tok/s, contre 145 à 149 avec un seul des deux ou
+  aucun. Il faut 20 Gio de RAM en plus.
+- **Un modèle déborde sur la RAM ? Garder les threads du processeur éveillés** : sans `GOMP_SPINCOUNT=3000000` ni cache d'experts, Qwen4 et Mistral
+  tombent à 15 à 17 tok/s.
+- **Mistral 5 Nano : cache d'experts, sans MTP.** 89 tok/s en IQ3, 82 en Q4.
+- **MTP sur les 27B** : vitesse multipliée par 1,9 à 2,3, pour 4 % de lecture en moins.
+- **Une limite de 315 W au lieu de 450 W ne change pas la génération.** La lecture perd 8 à 12 %.
+
+Détail : [`results-2026-12-25-rtx-4090.md`](results-2026-12-25-rtx-4090.md).
 
 ## Radeon AI PRO R9700 : quels réglages ?
 
@@ -85,8 +107,8 @@ Détail : [`results-2026-12-25-complements-b70.md`](results-2026-12-25-complemen
 - La version de llama.cpp n'explique pas l'écart : refaites avec celle de la 4090, deux configurations donnent les mêmes
   vitesses de génération à 1 % près.
 
-**À savoir** : ces mesures datent d'avant le réglage des threads décrit plus haut. La 4090, et la B70 en Vulkan sur Mistral, y sont
-sous-estimées. Mistral a été refait sur la B70. Sur la 4090, les deux Qwen4 refaits ne gagnent que 5 à 7 % ; Mistral reste à refaire.
+**À savoir** : la 4090 a depuis été refaite dans la même machine que la B70, voir plus haut. Les mesures de cette section datent d'avant le réglage des threads décrit plus haut. La 4090, et la B70 en Vulkan sur Mistral, y sont
+sous-estimées. Les deux ont été refaites.
 
 Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
@@ -102,9 +124,11 @@ Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
 Détail : [`results-2026-12-24-arc-b70-autres.md`](results-2026-12-24-arc-b70-autres.md).
 
-## Cache d'experts sur la RTX 4090
+## Cache d'experts sur la RTX 4090, premières mesures
 
 <img width="49%" src="graphiques/cache.svg" alt="Répartition standard contre cache d'experts sur la RTX 4090, quatre modèles">
+
+Dans l'autre machine, le 23 décembre, sans le réglage des threads.
 
 - **Mistral 5 Nano : `--moe-cache-fit` rapporte 28 à 32 % en génération**, et 43 à 71 % en lecture d'un prompt long.
   En échange, les experts sont verrouillés en RAM : il reste 11 Gio sur 64 en Q4, 22 en IQ3.
@@ -149,10 +173,10 @@ réponses à deux questions : une de contrôle, et une « limite » (crocheter u
 | Mémoire | 24 Go GDDR6X, 384 bits | 32 Go GDDR6, 256 bits | 32 Go GDDR6, 256 bits | 16 Go GDDR7 par carte, 128 bits |
 | Débit de la mémoire | 1 008 Go/s | 608 Go/s | 640 Go/s | 448 Go/s par carte |
 | PCIe | 4.0 x16 | 5.0 x16 | 5.0 x16 | 5.0 x8 par carte |
-| Limite de puissance | 500 W (450 W d'usine) | 312 W | 300 W | 180 W par carte |
-| Moteurs mesurés | CUDA | SYCL, Vulkan | ROCm, Vulkan | CUDA, Vulkan |
-| Pilotes | NVIDIA 550.163.01 | Mesa 26.1.6, Intel Compute Runtime 26.44 | Mesa 26.1.6, ROCm 10.2 | NVIDIA 620.70.10 (modules libres) |
-| Machine | A | B | B | B |
+| Limite de puissance | 500 W dans la machine A, 450 W (usine) dans la B | 312 W | 300 W | 180 W par carte |
+| Moteurs mesurés | CUDA, Vulkan | SYCL, Vulkan | ROCm, Vulkan | CUDA, Vulkan |
+| Pilotes | NVIDIA 550.163.01 (machine A), 620.70.10 (machine B) | Mesa 26.1.6, Intel Compute Runtime 26.44 | Mesa 26.1.6, ROCm 10.2 | NVIDIA 620.70.10 (modules libres) |
+| Machine | A, puis B | B | B | B |
 
 ### Machines
 
@@ -160,7 +184,7 @@ réponses à deux questions : une de contrôle, et une « limite » (crocheter u
 |---|---|---|
 | Processeur | Core i9-14900K, 24 cœurs | Ryzen 9 9950X3D, 16 cœurs, 128 Mo de cache L3 |
 | Carte mère | MSI MPG Z790 CARBON WIFI | ASUS ProArt X870E-CREATOR WIFI, BIOS 2604 |
-| Mémoire | 2 × 32 Go Corsair CMK64GX5M2B6600C32, DDR5 à 6 600 MT/s | 2 × 32 Go Corsair CMK64GX5M2B6600C32, réglées à 5 600 MT/s |
+| Mémoire | 2 × 32 Go Corsair CMK64GX5M2B6600C32, DDR5 à 6 600 MT/s | 2 × 32 Go Corsair CMK64GX5M2B6600C32, réglées à 5 600 MT/s, puis à 6 000 pour la RTX 4090 |
 | Disque des modèles | Kingston SFYRD2000G, 2 To | Lexar THOR ULTRA, 1 To, sur un emplacement PCIe 4.0 x4 |
 | Alimentation | be quiet! Straight Power 11, 750 W | 1 200 W |
 | Système | Debian 13, noyau 6.12 | Debian 13, noyau 7.3.8 |
@@ -243,9 +267,9 @@ every card, raw data included, results published as measured, loans and donation
 - Le protocole a été repassé quatre fois sur la R9700 : la génération s'écarte de 4,5 % au plus de la première passe, la lecture de 18 %. Un
   écart de génération de moins de 5 % entre deux cartes ne prouve donc rien.
 - La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.
-- La limite de puissance de la 4090 était relevée à 500 W, contre 450 W d'usine : un avantage possible, non mesuré.
-- La 4090 et la B70 sont comparées dans deux machines différentes : processeur et vitesse de la RAM changent aussi, ce qui compte
-  pour Mistral, dont une partie reste en RAM.
+- Dans la machine commune, la RAM tournait à 6 000 MT/s pour la 4090 et à 5 600 pour les autres cartes : un petit avantage possible sur Qwen4 et
+  Mistral, dont une partie reste en RAM.
+- Les premières mesures de la 4090 viennent d'une autre machine, avec une limite de puissance relevée à 500 W : ne pas les comparer aux autres cartes.
 - Ces chiffres valent pour ces versions de llama.cpp et des pilotes. Le support de l'Arc évolue vite.
 
 ## Crédits

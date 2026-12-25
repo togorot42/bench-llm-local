@@ -47,7 +47,7 @@ L'écart entre les deux cartes ne vient donc pas de la version de llama.cpp.
 ## Limites
 
 - **À refaire avec [`GOMP_SPINCOUNT`](results-2026-12-25-nuit-r9700.md).** Trouvé le 25 décembre : quand un modèle déborde sur la RAM, les threads du processeur s'endorment
-  entre deux calculs. La 4090, et Mistral en Vulkan sur la B70, sont sous-estimés ici. SYCL n'est pas touché.
+  entre deux calculs. La 4090, et Mistral en Vulkan sur la B70, sont sous-estimés ici. La 4090 a depuis été refaite dans la machine de la B70 : [résultats](results-2026-12-25-rtx-4090.md). SYCL n'est pas touché.
   [Refait le 25 décembre](results-2026-12-25-complements-b70.md), Mistral en Vulkan sur la B70 atteint 40,0 tok/s en IQ3 et 29,2 en Q4.
 - Chaque configuration n'a été mesurée qu'une fois.
 - Les deux cartes sont dans deux machines : processeur et RAM diffèrent, ce qui compte pour Mistral, en partie en RAM.

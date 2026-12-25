@@ -132,6 +132,8 @@ class Nuit:
 
     def bench_spec(self, sortie, lignes, ctx):
         """Lance bench-spec.sh sur ces configurations ; « fini » évite de les refaire à la reprise."""
+        if not lignes:  # toutes laissées de côté par --sans
+            return
         sortie.mkdir(exist_ok=True)
         (sortie / "liste.txt").write_text("\n".join(lignes) + "\n", encoding="utf-8")
         self.suivre(sortie / "journal.log", sortie / "liste.txt", sortie)

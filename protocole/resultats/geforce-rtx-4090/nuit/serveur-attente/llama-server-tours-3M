@@ -1,0 +1,2 @@
+#!/bin/sh
+GOMP_SPINCOUNT=3000000 exec /home/llm/llama.cpp/build/bin/llama-server "$@"

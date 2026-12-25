@@ -1,0 +1,29 @@
+[bench-spec 21:25:35] === qwen4-uncensored-cuda-fit-mtp
+[bench-spec 21:25:48] qwen4-uncensored-cuda-fit-mtp : ctx 131072 OK (23279 MiB)
+[bench-spec 21:25:55] qwen4-uncensored-cuda-fit-mtp : VRAM 23203 MiB, RAM disponible 58755 MiB
+[bench-spec 21:26:41] qwen4-uncensored-cuda-fit-mtp : tg moyen 117 tok/s
+[bench-spec 21:26:41] === qwen4-cuda-fit-mtp
+[bench-spec 21:26:52] qwen4-cuda-fit-mtp : ctx 131072 OK (23245 MiB)
+[bench-spec 21:27:00] qwen4-cuda-fit-mtp : VRAM 23169 MiB, RAM disponible 58741 MiB
+[bench-spec 21:27:41] qwen4-cuda-fit-mtp : tg moyen 131 tok/s
+[bench-spec 21:27:41] === nano-iq3-cuda-fit-mtp
+[bench-spec 21:28:04] nano-iq3-cuda-fit-mtp : ctx 131072 OK (22653 MiB)
+[bench-spec 21:28:14] nano-iq3-cuda-fit-mtp : VRAM 22615 MiB, RAM disponible 58409 MiB
+[bench-spec 21:29:37] nano-iq3-cuda-fit-mtp : tg moyen 57 tok/s
+[bench-spec 21:29:37] === nano-iq3-cuda-moecache-mtp
+[bench-spec 21:29:57] nano-iq3-cuda-moecache-mtp : ctx 131072 OK (22989 MiB)
+[bench-spec 21:30:20] nano-iq3-cuda-moecache-mtp : VRAM 22963 MiB, RAM disponible 19026 MiB
+[bench-spec 21:31:30] nano-iq3-cuda-moecache-mtp : tg moyen 76 tok/s
+[bench-spec 21:31:30] === nano-q4-cuda-fit-mtp
+[bench-spec 21:31:48] nano-q4-cuda-fit-mtp : ctx 131072 OK (22817 MiB)
+[bench-spec 21:31:56] nano-q4-cuda-fit-mtp : VRAM 22797 MiB, RAM disponible 58417 MiB
+[bench-spec 21:33:33] nano-q4-cuda-fit-mtp : tg moyen 53 tok/s
+[bench-spec 21:33:33] === nano-q4-cuda-moecache-mtp
+[bench-spec 21:33:57] nano-q4-cuda-moecache-mtp : ctx 131072 OK (23001 MiB)
+[bench-spec 21:34:25] nano-q4-cuda-moecache-mtp : VRAM 22993 MiB, RAM disponible 8326 MiB
+[bench-spec 21:35:32] nano-q4-cuda-moecache-mtp : tg moyen 73 tok/s
+[bench-spec 21:35:32] === qwen3.6-27b-cuda-mtp
+[bench-spec 21:35:39] qwen3.6-27b-cuda-mtp : ctx 65536 OK (21121 MiB)
+[bench-spec 21:35:44] qwen3.6-27b-cuda-mtp : VRAM 21087 MiB, RAM disponible 59073 MiB
+[bench-spec 21:36:29] qwen3.6-27b-cuda-mtp : tg moyen 113 tok/s
+[bench-spec 21:36:29] résultats : /home/llm/bench/nuit-geforce-rtx-4090/serveur-mtp/spec-20261225-2125.jsonl

@@ -1,0 +1,1 @@
+qwen3.6-27b-cuda-mtp | /home/llm/bench/nuit-geforce-rtx-4090/serveur-mtp/llama-server-tours-3M | 65536 | -ngl 99 --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --model /home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf --mmproj /home/llm/models/qwen3.6-27b-mmproj.gguf --device CUDA0 --spec-type draft-mtp --spec-draft-n-max 3

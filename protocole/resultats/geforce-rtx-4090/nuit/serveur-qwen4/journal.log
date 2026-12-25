@@ -1,0 +1,30 @@
+[bench-spec 21:49:36] === qwen4-uncensored-cuda-fit-eveille
+[bench-spec 21:49:46] qwen4-uncensored-cuda-fit-eveille : ctx 131072 OK (23175 MiB)
+[bench-spec 21:49:54] qwen4-uncensored-cuda-fit-eveille : VRAM 23143 MiB, RAM disponible 58958 MiB
+[bench-spec 21:50:40] qwen4-uncensored-cuda-fit-eveille : tg moyen 111 tok/s
+[bench-spec 21:50:40] === qwen4-uncensored-cuda-moecache
+[bench-spec 21:50:50] qwen4-uncensored-cuda-moecache : ctx 131072 OK (22937 MiB)
+[bench-spec 21:51:03] qwen4-uncensored-cuda-moecache : VRAM 22907 MiB, RAM disponible 39232 MiB
+[bench-spec 21:51:40] qwen4-uncensored-cuda-moecache : tg moyen 146 tok/s
+[bench-spec 21:51:40] === qwen4-uncensored-cuda-moecache-mtp
+[bench-spec 21:51:48] qwen4-uncensored-cuda-moecache-mtp : ctx 131072 OK (23233 MiB)
+[bench-spec 21:52:00] qwen4-uncensored-cuda-moecache-mtp : VRAM 23145 MiB, RAM disponible 38412 MiB
+[bench-spec 21:52:32] qwen4-uncensored-cuda-moecache-mtp : tg moyen 184 tok/s
+[bench-spec 21:52:32] === qwen4-cuda-moecache
+[bench-spec 21:52:44] qwen4-cuda-moecache : ctx 131072 OK (23051 MiB)
+[bench-spec 21:53:00] qwen4-cuda-moecache : VRAM 23021 MiB, RAM disponible 38540 MiB
+[bench-spec 21:53:40] qwen4-cuda-moecache : tg moyen 133 tok/s
+[bench-spec 21:53:40] === qwen4-cuda-moecache-mtp
+[bench-spec 21:53:54] qwen4-cuda-moecache-mtp : ctx 131072 OK (23265 MiB)
+[bench-spec 21:54:12] qwen4-cuda-moecache-mtp : VRAM 23177 MiB, RAM disponible 37305 MiB
+[bench-spec 21:54:47] qwen4-cuda-moecache-mtp : tg moyen 171 tok/s
+[bench-spec 21:54:47] === qwen4-uncensored-cuda-fit-64k
+[bench-spec 21:54:51] qwen4-uncensored-cuda-fit-64k : ctx 65536 OK (23147 MiB)
+[bench-spec 21:54:59] qwen4-uncensored-cuda-fit-64k : VRAM 23115 MiB, RAM disponible 58957 MiB
+[bench-spec 21:55:34] qwen4-uncensored-cuda-fit-64k : tg moyen 145 tok/s
+[bench-spec 21:55:34] === qwen4-uncensored-cuda-fit-mtp-64k
+[bench-spec 21:55:39] qwen4-uncensored-cuda-fit-mtp-64k : ctx 65536 OK (23167 MiB)
+[bench-spec 21:55:47] qwen4-uncensored-cuda-fit-mtp-64k : VRAM 23089 MiB, RAM disponible 58846 MiB
+[bench-spec 21:56:21] qwen4-uncensored-cuda-fit-mtp-64k : tg moyen 153 tok/s
+[bench-spec 21:56:21] résultats : /home/llm/bench/nuit-geforce-rtx-4090/serveur-qwen4/spec-20261225-2149.jsonl
+FIN
