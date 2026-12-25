@@ -1143,3 +1143,1182 @@
 [nuit 06:59:24] résultat | repos | tours-30M | tours-30M,60,22.0
 [nuit 06:59:24] étape | 11 | 11 | répétitions du protocole
 [nuit 06:59:24] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[nuit 06:59:39] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128 | 39.5 | 300
+[nuit 06:59:39] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096
+[nuit 06:59:51] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096 | 1498.6 | 299
+[nuit 06:59:51] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:00:17] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k | 33.4 | 300
+[nuit 07:00:17] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512
+[nuit 07:00:23] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512 | 5265.3 | 314
+[nuit 07:00:23] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128
+[nuit 07:00:28] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128 | 98.9 | 287
+[nuit 07:00:28] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096
+[nuit 07:00:33] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096 | 5454.3 | 300
+[nuit 07:00:33] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:00:43] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k | 88.5 | 289
+[nuit 07:00:43] début | Qwen3.5 27B Q4_K_M | rocm | pp512
+[nuit 07:00:50] résultat | Qwen3.5 27B Q4_K_M | rocm | pp512 | 1171.1 | 299
+[nuit 07:00:50] début | Qwen3.5 27B Q4_K_M | rocm | tg128
+[nuit 07:01:04] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128 | 31.7 | 299
+[nuit 07:01:04] début | Qwen3.5 27B Q4_K_M | rocm | pp4096
+[nuit 07:01:20] résultat | Qwen3.5 27B Q4_K_M | rocm | pp4096 | 1147.6 | 299
+[nuit 07:01:20] début | Qwen3.5 27B Q4_K_M | rocm | tg128@16k
+[nuit 07:01:50] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128@16k | 29.7 | 299
+[nuit 07:01:50] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512
+[nuit 07:01:57] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512 | 1238.6 | 299
+[nuit 07:01:57] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128
+[nuit 07:02:12] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128 | 31.6 | 300
+[nuit 07:02:12] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096
+[nuit 07:02:27] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096 | 1212.2 | 300
+[nuit 07:02:27] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:02:56] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k | 29.7 | 300
+[nuit 07:02:56] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512
+[nuit 07:03:03] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512 | 1228.4 | 299
+[nuit 07:03:03] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128
+[nuit 07:03:17] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128 | 31.6 | 300
+[nuit 07:03:17] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096
+[nuit 07:03:32] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096 | 1205.2 | 299
+[nuit 07:03:32] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:04:01] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k | 29.6 | 299
+[nuit 07:04:01] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512
+[nuit 07:04:06] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512 | 4741.7 | 296
+[nuit 07:04:06] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128
+[nuit 07:04:11] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128 | 104.4 | 263
+[nuit 07:04:11] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096
+[nuit 07:04:16] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096 | 6157.4 | 299
+[nuit 07:04:16] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k
+[nuit 07:04:25] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k | 98.3 | 278
+[nuit 07:04:25] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512
+[nuit 07:04:32] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512 | 4847.3 | 278
+[nuit 07:04:32] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128
+[nuit 07:04:37] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128 | 106.3 | 281
+[nuit 07:04:37] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096
+[nuit 07:04:42] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096 | 6119.7 | 299
+[nuit 07:04:42] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:04:51] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k | 99.5 | 286
+[nuit 07:04:51] début | Qwen3.8 27B Q4_K_M | rocm | pp512
+[nuit 07:04:59] résultat | Qwen3.8 27B Q4_K_M | rocm | pp512 | 1388.5 | 299
+[nuit 07:04:59] début | Qwen3.8 27B Q4_K_M | rocm | tg128
+[nuit 07:05:14] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128 | 29.1 | 299
+[nuit 07:05:14] début | Qwen3.8 27B Q4_K_M | rocm | pp4096
+[nuit 07:05:27] résultat | Qwen3.8 27B Q4_K_M | rocm | pp4096 | 1368.2 | 299
+[nuit 07:05:27] début | Qwen3.8 27B Q4_K_M | rocm | tg128@16k
+[nuit 07:05:56] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128@16k | 27.5 | 300
+[nuit 07:05:56] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512
+[nuit 07:06:02] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512 | 1382.2 | 300
+[nuit 07:06:02] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128
+[nuit 07:06:15] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128 | 33.9 | 299
+[nuit 07:06:15] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096
+[nuit 07:06:28] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096 | 1362.5 | 299
+[nuit 07:06:28] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:06:55] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k | 31.7 | 300
+[nuit 07:06:55] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512
+[nuit 07:07:02] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512 | 1194.6 | 299
+[nuit 07:07:02] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128
+[nuit 07:07:15] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128 | 33.4 | 300
+[nuit 07:07:15] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096
+[nuit 07:07:30] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096 | 1185.2 | 299
+[nuit 07:07:30] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k
+[nuit 07:07:59] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k | 31.3 | 299
+[nuit 07:07:59] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512
+[nuit 07:08:06] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512 | 1184.0 | 300
+[nuit 07:08:06] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128
+[nuit 07:08:20] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128 | 31.1 | 300
+[nuit 07:08:20] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096
+[nuit 07:08:35] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096 | 1184.6 | 299
+[nuit 07:08:35] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k
+[nuit 07:09:05] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k | 29.2 | 299
+[nuit 07:09:05] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512
+[nuit 07:09:12] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512 | 1052.1 | 300
+[nuit 07:09:12] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128
+[nuit 07:09:27] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128 | 28.5 | 299
+[nuit 07:09:27] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096
+[nuit 07:09:45] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096 | 1005.6 | 299
+[nuit 07:09:45] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k
+[nuit 07:10:24] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k | 22.6 | 300
+[nuit 07:10:24] début | Llama 2 7B Q4_0 | vulkan | pp512
+[nuit 07:10:27] résultat | Llama 2 7B Q4_0 | vulkan | pp512 | 4874.8 | 230
+[nuit 07:10:27] début | Llama 2 7B Q4_0 | vulkan | tg128
+[nuit 07:10:31] résultat | Llama 2 7B Q4_0 | vulkan | tg128 | 126.7 | 299
+[nuit 07:10:31] début | Llama 2 7B Q4_0 | vulkan | pp512-fa
+[nuit 07:10:32] résultat | Llama 2 7B Q4_0 | vulkan | pp512-fa | 3717.3 | 150
+[nuit 07:10:32] début | Llama 2 7B Q4_0 | vulkan | tg128-fa
+[nuit 07:10:36] résultat | Llama 2 7B Q4_0 | vulkan | tg128-fa | 131.5 | 299
+[nuit 07:10:36] début | Gemma 4 E4B Q4_K_M | vulkan | pp512
+[nuit 07:10:39] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp512 | 6770.7 | 136
+[nuit 07:10:39] début | Gemma 4 E4B Q4_K_M | vulkan | tg128
+[nuit 07:10:44] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128 | 136.3 | 264
+[nuit 07:10:44] début | Gemma 4 E4B Q4_K_M | vulkan | pp4096
+[nuit 07:10:47] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp4096 | 9662.4 | 240
+[nuit 07:10:47] début | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k
+[nuit 07:10:54] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k | 122.3 | 275
+[nuit 07:10:54] début | Qwen3.5 9B Q4_K_M | vulkan | pp512
+[nuit 07:10:57] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512 | 3373.0 | 206
+[nuit 07:10:57] début | Qwen3.5 9B Q4_K_M | vulkan | tg128
+[nuit 07:11:04] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128 | 94.1 | 299
+[nuit 07:11:04] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096
+[nuit 07:11:09] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096 | 3919.9 | 299
+[nuit 07:11:09] début | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k
+[nuit 07:11:21] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k | 87.3 | 299
+[nuit 07:11:21] début | Ornith 1.0 9B Q4_K_M | vulkan | pp512
+[nuit 07:11:24] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp512 | 3229.1 | 215
+[nuit 07:11:24] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128
+[nuit 07:11:31] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128 | 95.1 | 299
+[nuit 07:11:31] début | Ornith 1.0 9B Q4_K_M | vulkan | pp4096
+[nuit 07:11:37] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp4096 | 3479.2 | 299
+[nuit 07:11:37] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k
+[nuit 07:11:48] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k | 88.2 | 299
+[nuit 07:11:48] début | gpt-oss 20B MXFP4 | vulkan | pp512
+[nuit 07:11:53] résultat | gpt-oss 20B MXFP4 | vulkan | pp512 | 4985.8 | 172
+[nuit 07:11:53] début | gpt-oss 20B MXFP4 | vulkan | tg128
+[nuit 07:11:57] résultat | gpt-oss 20B MXFP4 | vulkan | tg128 | 181.2 | 299
+[nuit 07:11:57] début | gpt-oss 20B MXFP4 | vulkan | pp4096
+[nuit 07:12:02] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096 | 7141.4 | 299
+[nuit 07:12:02] début | gpt-oss 20B MXFP4 | vulkan | tg128@16k
+[nuit 07:12:10] résultat | gpt-oss 20B MXFP4 | vulkan | tg128@16k | 161.7 | 299
+[nuit 07:12:10] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512
+[nuit 07:12:16] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512 | 1296.1 | 299
+[nuit 07:12:16] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128
+[nuit 07:12:29] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128 | 39.3 | 299
+[nuit 07:12:29] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096
+[nuit 07:12:43] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096 | 1350.9 | 299
+[nuit 07:12:43] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 07:13:12] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k | 33.5 | 300
+[nuit 07:13:12] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512
+[nuit 07:13:19] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512 | 3841.0 | 194
+[nuit 07:13:19] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128
+[nuit 07:13:25] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128 | 120.4 | 284
+[nuit 07:13:25] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096
+[nuit 07:13:31] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096 | 5455.1 | 299
+[nuit 07:13:31] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 07:13:42] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k | 108.7 | 291
+[nuit 07:13:42] début | Qwen3.5 27B Q4_K_M | vulkan | pp512
+[nuit 07:13:50] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp512 | 1131.2 | 300
+[nuit 07:13:50] début | Qwen3.5 27B Q4_K_M | vulkan | tg128
+[nuit 07:14:06] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128 | 32.0 | 299
+[nuit 07:14:06] début | Qwen3.5 27B Q4_K_M | vulkan | pp4096
+[nuit 07:14:23] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp4096 | 1152.6 | 299
+[nuit 07:14:23] début | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k
+[nuit 07:14:56] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k | 30.4 | 300
+[nuit 07:14:56] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512
+[nuit 07:15:05] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512 | 1144.8 | 299
+[nuit 07:15:05] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128
+[nuit 07:15:21] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128 | 31.9 | 299
+[nuit 07:15:21] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096
+[nuit 07:15:38] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096 | 1181.9 | 299
+[nuit 07:15:38] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 07:16:11] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 299
+[nuit 07:16:11] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512
+[nuit 07:16:19] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512 | 1144.1 | 299
+[nuit 07:16:19] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128
+[nuit 07:16:35] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128 | 31.8 | 299
+[nuit 07:16:35] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096
+[nuit 07:16:52] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096 | 1180.0 | 299
+[nuit 07:16:52] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 07:17:24] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 300
+[nuit 07:17:24] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512
+[nuit 07:17:30] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512 | 3887.3 | 176
+[nuit 07:17:30] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128
+[nuit 07:17:36] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128 | 143.4 | 270
+[nuit 07:17:36] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096
+[nuit 07:17:42] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096 | 5510.0 | 299
+[nuit 07:17:42] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k
+[nuit 07:17:52] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k | 135.0 | 282
+[nuit 07:17:52] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512
+[nuit 07:18:00] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512 | 4116.8 | 218
+[nuit 07:18:00] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128
+[nuit 07:18:07] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128 | 137.8 | 255
+[nuit 07:18:07] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096
+[nuit 07:18:13] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096 | 5625.8 | 300
+[nuit 07:18:13] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 07:18:24] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k | 130.0 | 271
+[nuit 07:18:24] début | Qwen3.8 27B Q4_K_M | vulkan | pp512
+[nuit 07:18:33] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512 | 1190.9 | 299
+[nuit 07:18:33] début | Qwen3.8 27B Q4_K_M | vulkan | tg128
+[nuit 07:18:49] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128 | 29.2 | 300
+[nuit 07:18:49] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096
+[nuit 07:19:05] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096 | 1230.8 | 299
+[nuit 07:19:05] début | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k
+[nuit 07:19:38] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k | 27.8 | 299
+[nuit 07:19:38] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512
+[nuit 07:19:46] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512 | 1158.4 | 300
+[nuit 07:19:46] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128
+[nuit 07:20:02] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 07:20:02] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096
+[nuit 07:20:18] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096 | 1224.6 | 300
+[nuit 07:20:18] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k
+[nuit 07:20:50] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k | 31.8 | 299
+[nuit 07:20:50] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512
+[nuit 07:20:58] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512 | 1148.9 | 299
+[nuit 07:20:58] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128
+[nuit 07:21:13] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 07:21:13] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096
+[nuit 07:21:29] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096 | 1180.3 | 299
+[nuit 07:21:29] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k
+[nuit 07:22:01] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k | 31.8 | 299
+[nuit 07:22:01] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512
+[nuit 07:22:10] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512 | 1140.5 | 299
+[nuit 07:22:10] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128
+[nuit 07:22:25] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128 | 31.0 | 300
+[nuit 07:22:25] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096
+[nuit 07:22:42] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096 | 1178.3 | 299
+[nuit 07:22:42] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k
+[nuit 07:23:15] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k | 29.4 | 299
+[nuit 07:23:15] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512
+[nuit 07:23:24] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512 | 926.3 | 300
+[nuit 07:23:24] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128
+[nuit 07:23:40] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128 | 29.7 | 299
+[nuit 07:23:40] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096
+[nuit 07:24:00] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096 | 940.3 | 299
+[nuit 07:24:00] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k
+[nuit 07:24:41] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k | 24.7 | 300
+[nuit 07:24:41] début | Llama 2 7B Q4_0 | rocm | pp512
+[nuit 07:24:44] résultat | Llama 2 7B Q4_0 | rocm | pp512 | 5411.2 | 289
+[nuit 07:24:44] début | Llama 2 7B Q4_0 | rocm | tg128
+[nuit 07:24:48] résultat | Llama 2 7B Q4_0 | rocm | tg128 | 122.2 | 299
+[nuit 07:24:48] début | Llama 2 7B Q4_0 | rocm | pp512-fa
+[nuit 07:24:49] résultat | Llama 2 7B Q4_0 | rocm | pp512-fa | 5389.4 | 289
+[nuit 07:24:49] début | Llama 2 7B Q4_0 | rocm | tg128-fa
+[nuit 07:24:53] résultat | Llama 2 7B Q4_0 | rocm | tg128-fa | 128.0 | 300
+[nuit 07:24:53] début | Gemma 4 E4B Q4_K_M | rocm | pp512
+[nuit 07:24:55] résultat | Gemma 4 E4B Q4_K_M | rocm | pp512 | 8369.2 | 226
+[nuit 07:24:55] début | Gemma 4 E4B Q4_K_M | rocm | tg128
+[nuit 07:24:59] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128 | 114.6 | 299
+[nuit 07:24:59] début | Gemma 4 E4B Q4_K_M | rocm | pp4096
+[nuit 07:25:02] résultat | Gemma 4 E4B Q4_K_M | rocm | pp4096 | 9637.7 | 299
+[nuit 07:25:02] début | Gemma 4 E4B Q4_K_M | rocm | tg128@16k
+[nuit 07:25:09] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128@16k | 101.3 | 299
+[nuit 07:25:09] début | Qwen3.5 9B Q4_K_M | rocm | pp512
+[nuit 07:25:12] résultat | Qwen3.5 9B Q4_K_M | rocm | pp512 | 4024.9 | 298
+[nuit 07:25:12] début | Qwen3.5 9B Q4_K_M | rocm | tg128
+[nuit 07:25:17] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128 | 98.3 | 299
+[nuit 07:25:17] début | Qwen3.5 9B Q4_K_M | rocm | pp4096
+[nuit 07:25:22] résultat | Qwen3.5 9B Q4_K_M | rocm | pp4096 | 3991.1 | 299
+[nuit 07:25:22] début | Qwen3.5 9B Q4_K_M | rocm | tg128@16k
+[nuit 07:25:31] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128@16k | 90.5 | 299
+[nuit 07:25:31] début | Ornith 1.0 9B Q4_K_M | rocm | pp512
+[nuit 07:25:34] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp512 | 3913.9 | 298
+[nuit 07:25:34] début | Ornith 1.0 9B Q4_K_M | rocm | tg128
+[nuit 07:25:38] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128 | 99.3 | 299
+[nuit 07:25:38] début | Ornith 1.0 9B Q4_K_M | rocm | pp4096
+[nuit 07:25:44] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp4096 | 3878.1 | 299
+[nuit 07:25:44] début | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k
+[nuit 07:25:53] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k | 91.4 | 299
+[nuit 07:25:53] début | gpt-oss 20B MXFP4 | rocm | pp512
+[nuit 07:25:57] résultat | gpt-oss 20B MXFP4 | rocm | pp512 | 6499.5 | 295
+[nuit 07:25:57] début | gpt-oss 20B MXFP4 | rocm | tg128
+[nuit 07:26:01] résultat | gpt-oss 20B MXFP4 | rocm | tg128 | 153.8 | 286
+[nuit 07:26:01] début | gpt-oss 20B MXFP4 | rocm | pp4096
+[nuit 07:26:05] résultat | gpt-oss 20B MXFP4 | rocm | pp4096 | 7357.2 | 299
+[nuit 07:26:05] début | gpt-oss 20B MXFP4 | rocm | tg128@16k
+[nuit 07:26:12] résultat | gpt-oss 20B MXFP4 | rocm | tg128@16k | 136.4 | 286
+[nuit 07:26:12] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512
+[nuit 07:26:18] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512 | 1510.1 | 299
+[nuit 07:26:18] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[nuit 07:26:29] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128 | 39.4 | 300
+[nuit 07:26:29] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096
+[nuit 07:26:41] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096 | 1471.3 | 299
+[nuit 07:26:41] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:27:07] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k | 33.3 | 300
+[nuit 07:27:07] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512
+[nuit 07:27:13] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512 | 5200.5 | 296
+[nuit 07:27:13] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128
+[nuit 07:27:18] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128 | 98.5 | 297
+[nuit 07:27:18] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096
+[nuit 07:27:23] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096 | 5396.7 | 299
+[nuit 07:27:23] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:27:34] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k | 88.4 | 299
+[nuit 07:27:34] début | Qwen3.5 27B Q4_K_M | rocm | pp512
+[nuit 07:27:41] résultat | Qwen3.5 27B Q4_K_M | rocm | pp512 | 1160.6 | 299
+[nuit 07:27:41] début | Qwen3.5 27B Q4_K_M | rocm | tg128
+[nuit 07:27:54] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128 | 31.6 | 299
+[nuit 07:27:54] début | Qwen3.5 27B Q4_K_M | rocm | pp4096
+[nuit 07:28:10] résultat | Qwen3.5 27B Q4_K_M | rocm | pp4096 | 1137.5 | 299
+[nuit 07:28:10] début | Qwen3.5 27B Q4_K_M | rocm | tg128@16k
+[nuit 07:28:40] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128@16k | 29.7 | 299
+[nuit 07:28:40] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512
+[nuit 07:28:47] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512 | 1230.8 | 300
+[nuit 07:28:47] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128
+[nuit 07:29:01] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128 | 31.6 | 300
+[nuit 07:29:01] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096
+[nuit 07:29:16] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096 | 1208.6 | 299
+[nuit 07:29:16] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:29:45] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k | 29.7 | 299
+[nuit 07:29:45] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512
+[nuit 07:29:52] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512 | 1228.7 | 299
+[nuit 07:29:52] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128
+[nuit 07:30:06] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128 | 31.6 | 299
+[nuit 07:30:06] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096
+[nuit 07:30:21] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096 | 1204.8 | 299
+[nuit 07:30:21] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:30:50] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k | 29.6 | 299
+[nuit 07:30:50] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512
+[nuit 07:30:55] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512 | 4679.7 | 306
+[nuit 07:30:55] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128
+[nuit 07:31:01] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128 | 104.5 | 265
+[nuit 07:31:01] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096
+[nuit 07:31:05] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096 | 6146.5 | 299
+[nuit 07:31:05] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k
+[nuit 07:31:14] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k | 98.3 | 278
+[nuit 07:31:14] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512
+[nuit 07:31:21] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512 | 4860.2 | 288
+[nuit 07:31:21] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128
+[nuit 07:31:27] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128 | 106.2 | 281
+[nuit 07:31:27] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096
+[nuit 07:31:31] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096 | 6104.8 | 299
+[nuit 07:31:31] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:31:41] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k | 99.4 | 286
+[nuit 07:31:41] début | Qwen3.8 27B Q4_K_M | rocm | pp512
+[nuit 07:31:48] résultat | Qwen3.8 27B Q4_K_M | rocm | pp512 | 1388.5 | 299
+[nuit 07:31:48] début | Qwen3.8 27B Q4_K_M | rocm | tg128
+[nuit 07:32:03] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128 | 29.1 | 300
+[nuit 07:32:03] début | Qwen3.8 27B Q4_K_M | rocm | pp4096
+[nuit 07:32:16] résultat | Qwen3.8 27B Q4_K_M | rocm | pp4096 | 1367.4 | 299
+[nuit 07:32:16] début | Qwen3.8 27B Q4_K_M | rocm | tg128@16k
+[nuit 07:32:45] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128@16k | 27.5 | 300
+[nuit 07:32:45] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512
+[nuit 07:32:51] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512 | 1383.4 | 299
+[nuit 07:32:51] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128
+[nuit 07:33:04] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128 | 33.9 | 299
+[nuit 07:33:04] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096
+[nuit 07:33:17] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096 | 1361.9 | 299
+[nuit 07:33:17] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:33:44] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k | 31.7 | 299
+[nuit 07:33:44] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512
+[nuit 07:33:51] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512 | 1198.6 | 299
+[nuit 07:33:51] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128
+[nuit 07:34:04] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128 | 33.4 | 300
+[nuit 07:34:04] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096
+[nuit 07:34:19] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096 | 1185.3 | 299
+[nuit 07:34:19] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k
+[nuit 07:34:48] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k | 31.3 | 300
+[nuit 07:34:48] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512
+[nuit 07:34:55] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512 | 1191.9 | 299
+[nuit 07:34:55] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128
+[nuit 07:35:09] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128 | 31.1 | 300
+[nuit 07:35:09] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096
+[nuit 07:35:24] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096 | 1183.7 | 299
+[nuit 07:35:24] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k
+[nuit 07:35:54] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k | 29.2 | 299
+[nuit 07:35:54] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512
+[nuit 07:36:01] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512 | 1051.2 | 300
+[nuit 07:36:01] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128
+[nuit 07:36:16] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128 | 28.6 | 299
+[nuit 07:36:16] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096
+[nuit 07:36:34] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096 | 1005.4 | 299
+[nuit 07:36:34] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k
+[nuit 07:37:14] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k | 22.6 | 300
+[nuit 07:37:14] début | Llama 2 7B Q4_0 | vulkan | pp512
+[nuit 07:37:16] résultat | Llama 2 7B Q4_0 | vulkan | pp512 | 4869.0 | 206
+[nuit 07:37:16] début | Llama 2 7B Q4_0 | vulkan | tg128
+[nuit 07:37:20] résultat | Llama 2 7B Q4_0 | vulkan | tg128 | 126.6 | 298
+[nuit 07:37:20] début | Llama 2 7B Q4_0 | vulkan | pp512-fa
+[nuit 07:37:22] résultat | Llama 2 7B Q4_0 | vulkan | pp512-fa | 3723.6 | 151
+[nuit 07:37:22] début | Llama 2 7B Q4_0 | vulkan | tg128-fa
+[nuit 07:37:26] résultat | Llama 2 7B Q4_0 | vulkan | tg128-fa | 131.4 | 299
+[nuit 07:37:26] début | Gemma 4 E4B Q4_K_M | vulkan | pp512
+[nuit 07:37:28] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp512 | 6733.8 | 97
+[nuit 07:37:28] début | Gemma 4 E4B Q4_K_M | vulkan | tg128
+[nuit 07:37:33] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128 | 133.4 | 259
+[nuit 07:37:33] début | Gemma 4 E4B Q4_K_M | vulkan | pp4096
+[nuit 07:37:36] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp4096 | 9864.5 | 275
+[nuit 07:37:36] début | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k
+[nuit 07:37:43] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k | 122.2 | 270
+[nuit 07:37:43] début | Qwen3.5 9B Q4_K_M | vulkan | pp512
+[nuit 07:37:47] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512 | 3915.2 | 277
+[nuit 07:37:47] début | Qwen3.5 9B Q4_K_M | vulkan | tg128
+[nuit 07:37:53] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128 | 93.9 | 299
+[nuit 07:37:53] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096
+[nuit 07:37:59] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096 | 3917.9 | 299
+[nuit 07:37:59] début | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k
+[nuit 07:38:10] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k | 87.3 | 299
+[nuit 07:38:10] début | Ornith 1.0 9B Q4_K_M | vulkan | pp512
+[nuit 07:38:14] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp512 | 3352.1 | 205
+[nuit 07:38:14] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128
+[nuit 07:38:20] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128 | 95.1 | 299
+[nuit 07:38:20] début | Ornith 1.0 9B Q4_K_M | vulkan | pp4096
+[nuit 07:38:26] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp4096 | 3910.1 | 299
+[nuit 07:38:26] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k
+[nuit 07:38:37] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k | 88.1 | 299
+[nuit 07:38:37] début | gpt-oss 20B MXFP4 | vulkan | pp512
+[nuit 07:38:42] résultat | gpt-oss 20B MXFP4 | vulkan | pp512 | 4317.3 | 164
+[nuit 07:38:42] début | gpt-oss 20B MXFP4 | vulkan | tg128
+[nuit 07:38:46] résultat | gpt-oss 20B MXFP4 | vulkan | tg128 | 181.1 | 299
+[nuit 07:38:46] début | gpt-oss 20B MXFP4 | vulkan | pp4096
+[nuit 07:38:51] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096 | 7137.0 | 299
+[nuit 07:38:51] début | gpt-oss 20B MXFP4 | vulkan | tg128@16k
+[nuit 07:38:59] résultat | gpt-oss 20B MXFP4 | vulkan | tg128@16k | 161.3 | 299
+[nuit 07:38:59] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512
+[nuit 07:39:06] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512 | 1296.9 | 300
+[nuit 07:39:06] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128
+[nuit 07:39:18] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128 | 39.3 | 299
+[nuit 07:39:18] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096
+[nuit 07:39:32] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096 | 1350.5 | 299
+[nuit 07:39:32] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 07:40:02] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k | 33.6 | 300
+[nuit 07:40:02] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512
+[nuit 07:40:08] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512 | 4081.3 | 215
+[nuit 07:40:08] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128
+[nuit 07:40:14] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128 | 121.0 | 286
+[nuit 07:40:14] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096
+[nuit 07:40:20] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096 | 5459.0 | 299
+[nuit 07:40:20] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 07:40:31] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k | 108.7 | 292
+[nuit 07:40:31] début | Qwen3.5 27B Q4_K_M | vulkan | pp512
+[nuit 07:40:40] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp512 | 1130.6 | 300
+[nuit 07:40:40] début | Qwen3.5 27B Q4_K_M | vulkan | tg128
+[nuit 07:40:56] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128 | 32.0 | 299
+[nuit 07:40:56] début | Qwen3.5 27B Q4_K_M | vulkan | pp4096
+[nuit 07:41:13] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp4096 | 1152.3 | 300
+[nuit 07:41:13] début | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k
+[nuit 07:41:46] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k | 30.3 | 299
+[nuit 07:41:46] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512
+[nuit 07:41:55] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512 | 1143.0 | 299
+[nuit 07:41:55] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128
+[nuit 07:42:11] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128 | 31.9 | 299
+[nuit 07:42:11] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096
+[nuit 07:42:28] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096 | 1182.1 | 299
+[nuit 07:42:28] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 07:43:01] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 299
+[nuit 07:43:01] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512
+[nuit 07:43:10] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512 | 1146.2 | 299
+[nuit 07:43:10] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128
+[nuit 07:43:25] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128 | 31.8 | 299
+[nuit 07:43:25] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096
+[nuit 07:43:42] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096 | 1180.1 | 299
+[nuit 07:43:42] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 07:44:15] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 299
+[nuit 07:44:15] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512
+[nuit 07:44:22] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512 | 3874.1 | 182
+[nuit 07:44:22] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128
+[nuit 07:44:27] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128 | 143.4 | 270
+[nuit 07:44:27] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096
+[nuit 07:44:33] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096 | 5515.6 | 300
+[nuit 07:44:33] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k
+[nuit 07:44:43] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k | 134.9 | 278
+[nuit 07:44:43] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512
+[nuit 07:44:51] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512 | 3937.6 | 186
+[nuit 07:44:51] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128
+[nuit 07:44:58] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128 | 137.9 | 254
+[nuit 07:44:58] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096
+[nuit 07:45:04] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096 | 5630.3 | 300
+[nuit 07:45:04] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 07:45:15] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k | 130.0 | 270
+[nuit 07:45:15] début | Qwen3.8 27B Q4_K_M | vulkan | pp512
+[nuit 07:45:24] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512 | 1192.2 | 300
+[nuit 07:45:24] début | Qwen3.8 27B Q4_K_M | vulkan | tg128
+[nuit 07:45:40] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128 | 29.2 | 299
+[nuit 07:45:40] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096
+[nuit 07:45:56] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096 | 1231.4 | 299
+[nuit 07:45:56] début | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k
+[nuit 07:46:29] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k | 27.8 | 299
+[nuit 07:46:29] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512
+[nuit 07:46:38] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512 | 1156.6 | 300
+[nuit 07:46:38] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128
+[nuit 07:46:54] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128 | 33.7 | 299
+[nuit 07:46:54] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096
+[nuit 07:47:10] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096 | 1224.2 | 300
+[nuit 07:47:10] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k
+[nuit 07:47:42] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k | 31.8 | 299
+[nuit 07:47:42] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512
+[nuit 07:47:50] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512 | 1124.8 | 300
+[nuit 07:47:50] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128
+[nuit 07:48:05] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 07:48:05] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096
+[nuit 07:48:21] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096 | 1181.1 | 299
+[nuit 07:48:21] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k
+[nuit 07:48:53] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k | 31.8 | 299
+[nuit 07:48:53] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512
+[nuit 07:49:01] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512 | 1143.0 | 299
+[nuit 07:49:01] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128
+[nuit 07:49:17] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128 | 31.0 | 300
+[nuit 07:49:17] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096
+[nuit 07:49:34] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096 | 1178.6 | 300
+[nuit 07:49:34] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k
+[nuit 07:50:07] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k | 29.4 | 299
+[nuit 07:50:07] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512
+[nuit 07:50:16] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512 | 927.1 | 300
+[nuit 07:50:16] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128
+[nuit 07:50:32] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128 | 29.7 | 299
+[nuit 07:50:32] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096
+[nuit 07:50:52] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096 | 940.0 | 300
+[nuit 07:50:52] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k
+[nuit 07:51:33] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k | 24.7 | 300
+[nuit 07:51:33] début | Llama 2 7B Q4_0 | rocm | pp512
+[nuit 07:51:35] résultat | Llama 2 7B Q4_0 | rocm | pp512 | 5405.9 | 306
+[nuit 07:51:35] début | Llama 2 7B Q4_0 | rocm | tg128
+[nuit 07:51:39] résultat | Llama 2 7B Q4_0 | rocm | tg128 | 122.3 | 299
+[nuit 07:51:39] début | Llama 2 7B Q4_0 | rocm | pp512-fa
+[nuit 07:51:40] résultat | Llama 2 7B Q4_0 | rocm | pp512-fa | 5388.4 | 269
+[nuit 07:51:40] début | Llama 2 7B Q4_0 | rocm | tg128-fa
+[nuit 07:51:44] résultat | Llama 2 7B Q4_0 | rocm | tg128-fa | 128.1 | 299
+[nuit 07:51:44] début | Gemma 4 E4B Q4_K_M | rocm | pp512
+[nuit 07:51:46] résultat | Gemma 4 E4B Q4_K_M | rocm | pp512 | 8174.6 | 213
+[nuit 07:51:46] début | Gemma 4 E4B Q4_K_M | rocm | tg128
+[nuit 07:51:51] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128 | 114.7 | 298
+[nuit 07:51:51] début | Gemma 4 E4B Q4_K_M | rocm | pp4096
+[nuit 07:51:53] résultat | Gemma 4 E4B Q4_K_M | rocm | pp4096 | 9639.1 | 302
+[nuit 07:51:53] début | Gemma 4 E4B Q4_K_M | rocm | tg128@16k
+[nuit 07:52:01] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128@16k | 101.4 | 299
+[nuit 07:52:01] début | Qwen3.5 9B Q4_K_M | rocm | pp512
+[nuit 07:52:03] résultat | Qwen3.5 9B Q4_K_M | rocm | pp512 | 4036.3 | 296
+[nuit 07:52:03] début | Qwen3.5 9B Q4_K_M | rocm | tg128
+[nuit 07:52:08] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128 | 98.3 | 299
+[nuit 07:52:08] début | Qwen3.5 9B Q4_K_M | rocm | pp4096
+[nuit 07:52:13] résultat | Qwen3.5 9B Q4_K_M | rocm | pp4096 | 3988.4 | 299
+[nuit 07:52:13] début | Qwen3.5 9B Q4_K_M | rocm | tg128@16k
+[nuit 07:52:23] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128@16k | 90.5 | 299
+[nuit 07:52:23] début | Ornith 1.0 9B Q4_K_M | rocm | pp512
+[nuit 07:52:25] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp512 | 3915.2 | 297
+[nuit 07:52:25] début | Ornith 1.0 9B Q4_K_M | rocm | tg128
+[nuit 07:52:30] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128 | 99.3 | 299
+[nuit 07:52:30] début | Ornith 1.0 9B Q4_K_M | rocm | pp4096
+[nuit 07:52:35] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp4096 | 3878.6 | 299
+[nuit 07:52:35] début | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k
+[nuit 07:52:45] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k | 91.3 | 299
+[nuit 07:52:45] début | gpt-oss 20B MXFP4 | rocm | pp512
+[nuit 07:52:49] résultat | gpt-oss 20B MXFP4 | rocm | pp512 | 6098.1 | 303
+[nuit 07:52:49] début | gpt-oss 20B MXFP4 | rocm | tg128
+[nuit 07:52:53] résultat | gpt-oss 20B MXFP4 | rocm | tg128 | 153.9 | 286
+[nuit 07:52:53] début | gpt-oss 20B MXFP4 | rocm | pp4096
+[nuit 07:52:56] résultat | gpt-oss 20B MXFP4 | rocm | pp4096 | 7371.6 | 299
+[nuit 07:52:56] début | gpt-oss 20B MXFP4 | rocm | tg128@16k
+[nuit 07:53:03] résultat | gpt-oss 20B MXFP4 | rocm | tg128@16k | 136.2 | 295
+[nuit 07:53:03] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512
+[nuit 07:53:09] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512 | 1508.9 | 300
+[nuit 07:53:09] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[nuit 07:53:20] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128 | 39.4 | 299
+[nuit 07:53:20] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096
+[nuit 07:53:32] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096 | 1471.5 | 299
+[nuit 07:53:32] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:53:58] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k | 33.3 | 300
+[nuit 07:53:58] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512
+[nuit 07:54:04] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512 | 5021.9 | 296
+[nuit 07:54:04] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128
+[nuit 07:54:10] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128 | 98.6 | 298
+[nuit 07:54:10] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096
+[nuit 07:54:14] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096 | 5392.2 | 300
+[nuit 07:54:14] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:54:25] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k | 88.3 | 299
+[nuit 07:54:25] début | Qwen3.5 27B Q4_K_M | rocm | pp512
+[nuit 07:54:32] résultat | Qwen3.5 27B Q4_K_M | rocm | pp512 | 1161.0 | 300
+[nuit 07:54:32] début | Qwen3.5 27B Q4_K_M | rocm | tg128
+[nuit 07:54:46] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128 | 31.5 | 299
+[nuit 07:54:46] début | Qwen3.5 27B Q4_K_M | rocm | pp4096
+[nuit 07:55:02] résultat | Qwen3.5 27B Q4_K_M | rocm | pp4096 | 1137.3 | 300
+[nuit 07:55:02] début | Qwen3.5 27B Q4_K_M | rocm | tg128@16k
+[nuit 07:55:32] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128@16k | 29.7 | 299
+[nuit 07:55:32] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512
+[nuit 07:55:38] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512 | 1233.5 | 300
+[nuit 07:55:38] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128
+[nuit 07:55:52] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128 | 31.6 | 300
+[nuit 07:55:52] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096
+[nuit 07:56:07] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096 | 1208.8 | 299
+[nuit 07:56:07] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:56:36] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k | 29.7 | 299
+[nuit 07:56:36] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512
+[nuit 07:56:43] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512 | 1228.8 | 300
+[nuit 07:56:43] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128
+[nuit 07:56:57] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128 | 31.5 | 300
+[nuit 07:56:57] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096
+[nuit 07:57:12] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096 | 1204.8 | 299
+[nuit 07:57:12] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k
+[nuit 07:57:41] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k | 29.6 | 299
+[nuit 07:57:41] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512
+[nuit 07:57:47] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512 | 4752.7 | 295
+[nuit 07:57:47] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128
+[nuit 07:57:52] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128 | 104.4 | 265
+[nuit 07:57:52] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096
+[nuit 07:57:56] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096 | 6155.1 | 299
+[nuit 07:57:56] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k
+[nuit 07:58:06] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k | 98.3 | 277
+[nuit 07:58:06] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512
+[nuit 07:58:13] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512 | 4843.3 | 286
+[nuit 07:58:13] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128
+[nuit 07:58:18] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128 | 106.3 | 281
+[nuit 07:58:18] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096
+[nuit 07:58:23] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096 | 6117.7 | 299
+[nuit 07:58:23] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k
+[nuit 07:58:32] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k | 99.5 | 283
+[nuit 07:58:32] début | Qwen3.8 27B Q4_K_M | rocm | pp512
+[nuit 07:58:39] résultat | Qwen3.8 27B Q4_K_M | rocm | pp512 | 1388.2 | 300
+[nuit 07:58:39] début | Qwen3.8 27B Q4_K_M | rocm | tg128
+[nuit 07:58:54] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128 | 29.1 | 299
+[nuit 07:58:54] début | Qwen3.8 27B Q4_K_M | rocm | pp4096
+[nuit 07:59:07] résultat | Qwen3.8 27B Q4_K_M | rocm | pp4096 | 1367.4 | 300
+[nuit 07:59:07] début | Qwen3.8 27B Q4_K_M | rocm | tg128@16k
+[nuit 07:59:36] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128@16k | 27.5 | 299
+[nuit 07:59:36] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512
+[nuit 07:59:42] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512 | 1382.7 | 300
+[nuit 07:59:42] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128
+[nuit 07:59:55] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128 | 33.9 | 299
+[nuit 07:59:55] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096
+[nuit 08:00:08] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096 | 1362.2 | 299
+[nuit 08:00:08] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:00:35] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k | 31.7 | 300
+[nuit 08:00:35] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512
+[nuit 08:00:42] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512 | 1199.9 | 300
+[nuit 08:00:42] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128
+[nuit 08:00:55] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128 | 33.3 | 300
+[nuit 08:00:55] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096
+[nuit 08:01:10] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096 | 1185.0 | 299
+[nuit 08:01:10] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k
+[nuit 08:01:39] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k | 31.3 | 299
+[nuit 08:01:39] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512
+[nuit 08:01:46] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512 | 1195.8 | 299
+[nuit 08:01:46] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128
+[nuit 08:02:00] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128 | 31.1 | 300
+[nuit 08:02:00] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096
+[nuit 08:02:15] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096 | 1183.9 | 299
+[nuit 08:02:15] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k
+[nuit 08:02:45] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k | 29.2 | 299
+[nuit 08:02:45] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512
+[nuit 08:02:52] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512 | 1051.7 | 300
+[nuit 08:02:52] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128
+[nuit 08:03:07] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128 | 28.5 | 299
+[nuit 08:03:07] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096
+[nuit 08:03:25] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096 | 1005.1 | 299
+[nuit 08:03:25] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k
+[nuit 08:04:05] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k | 22.6 | 300
+[nuit 08:04:05] début | Llama 2 7B Q4_0 | vulkan | pp512
+[nuit 08:04:07] résultat | Llama 2 7B Q4_0 | vulkan | pp512 | 4838.4 | 244
+[nuit 08:04:07] début | Llama 2 7B Q4_0 | vulkan | tg128
+[nuit 08:04:11] résultat | Llama 2 7B Q4_0 | vulkan | tg128 | 126.6 | 299
+[nuit 08:04:11] début | Llama 2 7B Q4_0 | vulkan | pp512-fa
+[nuit 08:04:13] résultat | Llama 2 7B Q4_0 | vulkan | pp512-fa | 3755.2 | 151
+[nuit 08:04:13] début | Llama 2 7B Q4_0 | vulkan | tg128-fa
+[nuit 08:04:17] résultat | Llama 2 7B Q4_0 | vulkan | tg128-fa | 131.7 | 299
+[nuit 08:04:17] début | Gemma 4 E4B Q4_K_M | vulkan | pp512
+[nuit 08:04:20] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp512 | 6582.6 | 131
+[nuit 08:04:20] début | Gemma 4 E4B Q4_K_M | vulkan | tg128
+[nuit 08:04:24] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128 | 133.4 | 258
+[nuit 08:04:24] début | Gemma 4 E4B Q4_K_M | vulkan | pp4096
+[nuit 08:04:27] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp4096 | 9668.6 | 257
+[nuit 08:04:27] début | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k
+[nuit 08:04:34] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k | 122.2 | 274
+[nuit 08:04:34] début | Qwen3.5 9B Q4_K_M | vulkan | pp512
+[nuit 08:04:38] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512 | 3425.2 | 203
+[nuit 08:04:38] début | Qwen3.5 9B Q4_K_M | vulkan | tg128
+[nuit 08:04:44] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128 | 94.1 | 299
+[nuit 08:04:44] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096
+[nuit 08:04:50] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096 | 3926.9 | 299
+[nuit 08:04:50] début | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k
+[nuit 08:05:01] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k | 87.3 | 299
+[nuit 08:05:01] début | Ornith 1.0 9B Q4_K_M | vulkan | pp512
+[nuit 08:05:05] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp512 | 3482.6 | 220
+[nuit 08:05:05] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128
+[nuit 08:05:11] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128 | 95.0 | 299
+[nuit 08:05:11] début | Ornith 1.0 9B Q4_K_M | vulkan | pp4096
+[nuit 08:05:16] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp4096 | 3917.6 | 299
+[nuit 08:05:16] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k
+[nuit 08:05:28] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k | 88.2 | 300
+[nuit 08:05:28] début | gpt-oss 20B MXFP4 | vulkan | pp512
+[nuit 08:05:33] résultat | gpt-oss 20B MXFP4 | vulkan | pp512 | 4934.7 | 160
+[nuit 08:05:33] début | gpt-oss 20B MXFP4 | vulkan | tg128
+[nuit 08:05:37] résultat | gpt-oss 20B MXFP4 | vulkan | tg128 | 181.3 | 299
+[nuit 08:05:37] début | gpt-oss 20B MXFP4 | vulkan | pp4096
+[nuit 08:05:42] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096 | 7147.9 | 298
+[nuit 08:05:42] début | gpt-oss 20B MXFP4 | vulkan | tg128@16k
+[nuit 08:05:50] résultat | gpt-oss 20B MXFP4 | vulkan | tg128@16k | 161.6 | 299
+[nuit 08:05:50] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512
+[nuit 08:05:57] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512 | 1298.2 | 300
+[nuit 08:05:57] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128
+[nuit 08:06:09] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128 | 39.4 | 299
+[nuit 08:06:09] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096
+[nuit 08:06:23] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096 | 1351.0 | 299
+[nuit 08:06:23] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 08:06:52] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k | 33.5 | 300
+[nuit 08:06:52] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512
+[nuit 08:06:59] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512 | 4028.4 | 198
+[nuit 08:06:59] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128
+[nuit 08:07:05] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128 | 120.6 | 286
+[nuit 08:07:05] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096
+[nuit 08:07:11] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096 | 5465.8 | 299
+[nuit 08:07:11] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 08:07:22] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k | 108.8 | 292
+[nuit 08:07:22] début | Qwen3.5 27B Q4_K_M | vulkan | pp512
+[nuit 08:07:31] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp512 | 1131.5 | 300
+[nuit 08:07:31] début | Qwen3.5 27B Q4_K_M | vulkan | tg128
+[nuit 08:07:46] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128 | 32.0 | 299
+[nuit 08:07:46] début | Qwen3.5 27B Q4_K_M | vulkan | pp4096
+[nuit 08:08:03] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp4096 | 1153.0 | 300
+[nuit 08:08:03] début | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k
+[nuit 08:08:36] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k | 30.4 | 300
+[nuit 08:08:36] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512
+[nuit 08:08:45] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512 | 1144.2 | 300
+[nuit 08:08:45] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128
+[nuit 08:09:01] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128 | 31.9 | 299
+[nuit 08:09:01] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096
+[nuit 08:09:18] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096 | 1181.7 | 300
+[nuit 08:09:18] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 08:09:52] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 299
+[nuit 08:09:52] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512
+[nuit 08:10:00] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512 | 1144.3 | 299
+[nuit 08:10:00] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128
+[nuit 08:10:16] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128 | 31.9 | 299
+[nuit 08:10:16] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096
+[nuit 08:10:33] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096 | 1180.3 | 299
+[nuit 08:10:33] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 08:11:05] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 299
+[nuit 08:11:05] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512
+[nuit 08:11:12] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512 | 3856.5 | 184
+[nuit 08:11:12] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128
+[nuit 08:11:18] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128 | 143.5 | 274
+[nuit 08:11:18] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096
+[nuit 08:11:23] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096 | 5524.5 | 299
+[nuit 08:11:23] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k
+[nuit 08:11:34] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k | 134.9 | 280
+[nuit 08:11:34] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512
+[nuit 08:11:42] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512 | 3887.7 | 211
+[nuit 08:11:42] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128
+[nuit 08:11:49] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128 | 137.9 | 256
+[nuit 08:11:49] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096
+[nuit 08:11:55] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096 | 5625.9 | 299
+[nuit 08:11:55] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 08:12:06] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k | 126.6 | 260
+[nuit 08:12:06] début | Qwen3.8 27B Q4_K_M | vulkan | pp512
+[nuit 08:12:14] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512 | 1191.8 | 299
+[nuit 08:12:14] début | Qwen3.8 27B Q4_K_M | vulkan | tg128
+[nuit 08:12:31] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128 | 29.2 | 299
+[nuit 08:12:31] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096
+[nuit 08:12:47] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096 | 1231.2 | 299
+[nuit 08:12:47] début | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k
+[nuit 08:13:20] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k | 27.8 | 299
+[nuit 08:13:20] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512
+[nuit 08:13:29] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512 | 1157.5 | 300
+[nuit 08:13:29] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128
+[nuit 08:13:44] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 08:13:44] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096
+[nuit 08:14:00] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096 | 1225.6 | 300
+[nuit 08:14:00] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k
+[nuit 08:14:32] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k | 31.8 | 299
+[nuit 08:14:32] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512
+[nuit 08:14:41] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512 | 1147.8 | 299
+[nuit 08:14:41] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128
+[nuit 08:14:56] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 08:14:56] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096
+[nuit 08:15:12] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096 | 1180.4 | 299
+[nuit 08:15:12] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k
+[nuit 08:15:44] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k | 31.8 | 300
+[nuit 08:15:44] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512
+[nuit 08:15:52] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512 | 1143.2 | 299
+[nuit 08:15:52] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128
+[nuit 08:16:08] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128 | 31.0 | 300
+[nuit 08:16:08] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096
+[nuit 08:16:25] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096 | 1178.3 | 299
+[nuit 08:16:25] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k
+[nuit 08:16:58] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k | 29.4 | 299
+[nuit 08:16:58] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512
+[nuit 08:17:07] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512 | 928.5 | 299
+[nuit 08:17:07] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128
+[nuit 08:17:23] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128 | 29.7 | 299
+[nuit 08:17:23] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096
+[nuit 08:17:43] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096 | 940.0 | 300
+[nuit 08:17:43] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k
+[nuit 08:18:24] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k | 24.7 | 300
+[nuit 08:18:24] début | Llama 2 7B Q4_0 | rocm | pp512
+[nuit 08:18:27] résultat | Llama 2 7B Q4_0 | rocm | pp512 | 5397.1 | 303
+[nuit 08:18:27] début | Llama 2 7B Q4_0 | rocm | tg128
+[nuit 08:18:31] résultat | Llama 2 7B Q4_0 | rocm | tg128 | 122.1 | 300
+[nuit 08:18:31] début | Llama 2 7B Q4_0 | rocm | pp512-fa
+[nuit 08:18:32] résultat | Llama 2 7B Q4_0 | rocm | pp512-fa | 5393.5 | 268
+[nuit 08:18:32] début | Llama 2 7B Q4_0 | rocm | tg128-fa
+[nuit 08:18:35] résultat | Llama 2 7B Q4_0 | rocm | tg128-fa | 127.8 | 299
+[nuit 08:18:35] début | Gemma 4 E4B Q4_K_M | rocm | pp512
+[nuit 08:18:38] résultat | Gemma 4 E4B Q4_K_M | rocm | pp512 | 8343.3 | 226
+[nuit 08:18:38] début | Gemma 4 E4B Q4_K_M | rocm | tg128
+[nuit 08:18:42] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128 | 114.6 | 299
+[nuit 08:18:42] début | Gemma 4 E4B Q4_K_M | rocm | pp4096
+[nuit 08:18:45] résultat | Gemma 4 E4B Q4_K_M | rocm | pp4096 | 9662.7 | 296
+[nuit 08:18:45] début | Gemma 4 E4B Q4_K_M | rocm | tg128@16k
+[nuit 08:18:52] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128@16k | 101.4 | 299
+[nuit 08:18:52] début | Qwen3.5 9B Q4_K_M | rocm | pp512
+[nuit 08:18:55] résultat | Qwen3.5 9B Q4_K_M | rocm | pp512 | 4041.5 | 298
+[nuit 08:18:55] début | Qwen3.5 9B Q4_K_M | rocm | tg128
+[nuit 08:19:00] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128 | 98.3 | 299
+[nuit 08:19:00] début | Qwen3.5 9B Q4_K_M | rocm | pp4096
+[nuit 08:19:05] résultat | Qwen3.5 9B Q4_K_M | rocm | pp4096 | 3990.1 | 299
+[nuit 08:19:05] début | Qwen3.5 9B Q4_K_M | rocm | tg128@16k
+[nuit 08:19:14] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128@16k | 90.5 | 300
+[nuit 08:19:14] début | Ornith 1.0 9B Q4_K_M | rocm | pp512
+[nuit 08:19:17] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp512 | 3908.9 | 296
+[nuit 08:19:17] début | Ornith 1.0 9B Q4_K_M | rocm | tg128
+[nuit 08:19:22] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128 | 99.2 | 299
+[nuit 08:19:22] début | Ornith 1.0 9B Q4_K_M | rocm | pp4096
+[nuit 08:19:27] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp4096 | 3875.8 | 299
+[nuit 08:19:27] début | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k
+[nuit 08:19:36] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k | 91.4 | 299
+[nuit 08:19:36] début | gpt-oss 20B MXFP4 | rocm | pp512
+[nuit 08:19:40] résultat | gpt-oss 20B MXFP4 | rocm | pp512 | 6473.3 | 305
+[nuit 08:19:40] début | gpt-oss 20B MXFP4 | rocm | tg128
+[nuit 08:19:44] résultat | gpt-oss 20B MXFP4 | rocm | tg128 | 153.3 | 287
+[nuit 08:19:44] début | gpt-oss 20B MXFP4 | rocm | pp4096
+[nuit 08:19:48] résultat | gpt-oss 20B MXFP4 | rocm | pp4096 | 7381.3 | 298
+[nuit 08:19:48] début | gpt-oss 20B MXFP4 | rocm | tg128@16k
+[nuit 08:19:55] résultat | gpt-oss 20B MXFP4 | rocm | tg128@16k | 136.2 | 295
+[nuit 08:19:55] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512
+[nuit 08:20:01] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512 | 1511.0 | 299
+[nuit 08:20:01] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[nuit 08:20:12] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128 | 39.4 | 299
+[nuit 08:20:12] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096
+[nuit 08:20:24] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096 | 1471.2 | 299
+[nuit 08:20:24] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 08:20:50] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k | 33.3 | 300
+[nuit 08:20:50] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512
+[nuit 08:20:55] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512 | 5223.1 | 308
+[nuit 08:20:55] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128
+[nuit 08:21:01] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128 | 98.5 | 298
+[nuit 08:21:01] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096
+[nuit 08:21:05] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096 | 5390.9 | 299
+[nuit 08:21:05] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:21:16] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k | 88.4 | 299
+[nuit 08:21:16] début | Qwen3.5 27B Q4_K_M | rocm | pp512
+[nuit 08:21:23] résultat | Qwen3.5 27B Q4_K_M | rocm | pp512 | 1161.7 | 300
+[nuit 08:21:23] début | Qwen3.5 27B Q4_K_M | rocm | tg128
+[nuit 08:21:37] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128 | 31.6 | 300
+[nuit 08:21:37] début | Qwen3.5 27B Q4_K_M | rocm | pp4096
+[nuit 08:21:53] résultat | Qwen3.5 27B Q4_K_M | rocm | pp4096 | 1136.8 | 300
+[nuit 08:21:53] début | Qwen3.5 27B Q4_K_M | rocm | tg128@16k
+[nuit 08:22:23] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128@16k | 29.7 | 300
+[nuit 08:22:23] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512
+[nuit 08:22:29] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512 | 1232.4 | 299
+[nuit 08:22:29] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128
+[nuit 08:22:43] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128 | 31.6 | 300
+[nuit 08:22:43] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096
+[nuit 08:22:58] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096 | 1208.4 | 299
+[nuit 08:22:58] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 08:23:27] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k | 29.7 | 299
+[nuit 08:23:27] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512
+[nuit 08:23:34] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512 | 1228.4 | 300
+[nuit 08:23:34] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128
+[nuit 08:23:48] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128 | 31.6 | 299
+[nuit 08:23:48] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096
+[nuit 08:24:03] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096 | 1203.8 | 299
+[nuit 08:24:03] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k
+[nuit 08:24:32] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k | 29.6 | 300
+[nuit 08:24:32] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512
+[nuit 08:24:38] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512 | 4756.6 | 296
+[nuit 08:24:38] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128
+[nuit 08:24:43] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128 | 104.3 | 266
+[nuit 08:24:43] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096
+[nuit 08:24:47] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096 | 6147.6 | 299
+[nuit 08:24:47] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k
+[nuit 08:24:56] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k | 98.3 | 276
+[nuit 08:24:56] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512
+[nuit 08:25:03] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512 | 4848.3 | 280
+[nuit 08:25:03] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128
+[nuit 08:25:09] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128 | 106.3 | 280
+[nuit 08:25:09] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096
+[nuit 08:25:13] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096 | 6109.6 | 299
+[nuit 08:25:13] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:25:23] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k | 98.9 | 279
+[nuit 08:25:23] début | Qwen3.8 27B Q4_K_M | rocm | pp512
+[nuit 08:25:30] résultat | Qwen3.8 27B Q4_K_M | rocm | pp512 | 1371.9 | 300
+[nuit 08:25:30] début | Qwen3.8 27B Q4_K_M | rocm | tg128
+[nuit 08:25:44] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128 | 29.1 | 300
+[nuit 08:25:44] début | Qwen3.8 27B Q4_K_M | rocm | pp4096
+[nuit 08:25:58] résultat | Qwen3.8 27B Q4_K_M | rocm | pp4096 | 1366.6 | 299
+[nuit 08:25:58] début | Qwen3.8 27B Q4_K_M | rocm | tg128@16k
+[nuit 08:26:27] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128@16k | 27.5 | 300
+[nuit 08:26:27] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512
+[nuit 08:26:33] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512 | 1382.5 | 300
+[nuit 08:26:33] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128
+[nuit 08:26:46] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128 | 33.9 | 300
+[nuit 08:26:46] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096
+[nuit 08:26:59] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096 | 1362.1 | 299
+[nuit 08:26:59] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:27:26] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k | 31.7 | 299
+[nuit 08:27:26] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512
+[nuit 08:27:33] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512 | 1200.1 | 299
+[nuit 08:27:33] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128
+[nuit 08:27:46] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128 | 33.4 | 299
+[nuit 08:27:46] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096
+[nuit 08:28:01] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096 | 1184.8 | 299
+[nuit 08:28:01] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k
+[nuit 08:28:29] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k | 31.3 | 300
+[nuit 08:28:29] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512
+[nuit 08:28:37] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512 | 1189.4 | 299
+[nuit 08:28:37] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128
+[nuit 08:28:51] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128 | 31.1 | 300
+[nuit 08:28:51] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096
+[nuit 08:29:06] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096 | 1183.7 | 299
+[nuit 08:29:06] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k
+[nuit 08:29:36] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k | 29.2 | 299
+[nuit 08:29:36] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512
+[nuit 08:29:43] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512 | 1051.5 | 299
+[nuit 08:29:43] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128
+[nuit 08:29:58] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128 | 28.5 | 299
+[nuit 08:29:58] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096
+[nuit 08:30:16] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp4096 | 1004.7 | 299
+[nuit 08:30:16] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k
+[nuit 08:30:56] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128@16k | 22.6 | 300
+[nuit 08:30:56] début | Llama 2 7B Q4_0 | vulkan | pp512
+[nuit 08:30:59] résultat | Llama 2 7B Q4_0 | vulkan | pp512 | 4866.3 | 213
+[nuit 08:30:59] début | Llama 2 7B Q4_0 | vulkan | tg128
+[nuit 08:31:03] résultat | Llama 2 7B Q4_0 | vulkan | tg128 | 126.4 | 299
+[nuit 08:31:03] début | Llama 2 7B Q4_0 | vulkan | pp512-fa
+[nuit 08:31:04] résultat | Llama 2 7B Q4_0 | vulkan | pp512-fa | 3755.7 | 151
+[nuit 08:31:04] début | Llama 2 7B Q4_0 | vulkan | tg128-fa
+[nuit 08:31:08] résultat | Llama 2 7B Q4_0 | vulkan | tg128-fa | 131.4 | 299
+[nuit 08:31:08] début | Gemma 4 E4B Q4_K_M | vulkan | pp512
+[nuit 08:31:11] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp512 | 6726.4 | 90
+[nuit 08:31:11] début | Gemma 4 E4B Q4_K_M | vulkan | tg128
+[nuit 08:31:15] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128 | 133.3 | 260
+[nuit 08:31:15] début | Gemma 4 E4B Q4_K_M | vulkan | pp4096
+[nuit 08:31:19] résultat | Gemma 4 E4B Q4_K_M | vulkan | pp4096 | 9610.9 | 248
+[nuit 08:31:19] début | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k
+[nuit 08:31:26] résultat | Gemma 4 E4B Q4_K_M | vulkan | tg128@16k | 122.2 | 272
+[nuit 08:31:26] début | Qwen3.5 9B Q4_K_M | vulkan | pp512
+[nuit 08:31:29] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512 | 3313.0 | 201
+[nuit 08:31:29] début | Qwen3.5 9B Q4_K_M | vulkan | tg128
+[nuit 08:31:36] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128 | 94.1 | 299
+[nuit 08:31:36] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096
+[nuit 08:31:41] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096 | 3920.3 | 299
+[nuit 08:31:41] début | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k
+[nuit 08:31:52] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg128@16k | 87.4 | 300
+[nuit 08:31:52] début | Ornith 1.0 9B Q4_K_M | vulkan | pp512
+[nuit 08:31:56] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp512 | 3452.7 | 212
+[nuit 08:31:56] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128
+[nuit 08:32:02] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128 | 95.1 | 299
+[nuit 08:32:02] début | Ornith 1.0 9B Q4_K_M | vulkan | pp4096
+[nuit 08:32:07] résultat | Ornith 1.0 9B Q4_K_M | vulkan | pp4096 | 3911.8 | 299
+[nuit 08:32:07] début | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k
+[nuit 08:32:19] résultat | Ornith 1.0 9B Q4_K_M | vulkan | tg128@16k | 88.2 | 300
+[nuit 08:32:19] début | gpt-oss 20B MXFP4 | vulkan | pp512
+[nuit 08:32:24] résultat | gpt-oss 20B MXFP4 | vulkan | pp512 | 4962.3 | 174
+[nuit 08:32:24] début | gpt-oss 20B MXFP4 | vulkan | tg128
+[nuit 08:32:28] résultat | gpt-oss 20B MXFP4 | vulkan | tg128 | 181.1 | 299
+[nuit 08:32:28] début | gpt-oss 20B MXFP4 | vulkan | pp4096
+[nuit 08:32:33] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096 | 7135.9 | 299
+[nuit 08:32:33] début | gpt-oss 20B MXFP4 | vulkan | tg128@16k
+[nuit 08:32:41] résultat | gpt-oss 20B MXFP4 | vulkan | tg128@16k | 161.3 | 299
+[nuit 08:32:41] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512
+[nuit 08:32:47] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp512 | 1295.6 | 300
+[nuit 08:32:47] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128
+[nuit 08:33:00] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128 | 39.3 | 299
+[nuit 08:33:00] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096
+[nuit 08:33:14] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | pp4096 | 1350.5 | 299
+[nuit 08:33:14] début | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 08:33:43] résultat | Devstral Small 2 24B UD-Q4_K_XL | vulkan | tg128@16k | 33.5 | 300
+[nuit 08:33:43] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512
+[nuit 08:33:50] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp512 | 4056.9 | 223
+[nuit 08:33:50] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128
+[nuit 08:33:57] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128 | 121.1 | 284
+[nuit 08:33:57] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096
+[nuit 08:34:02] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096 | 5467.5 | 299
+[nuit 08:34:02] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 08:34:13] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@16k | 108.8 | 289
+[nuit 08:34:13] début | Qwen3.5 27B Q4_K_M | vulkan | pp512
+[nuit 08:34:22] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp512 | 1132.6 | 300
+[nuit 08:34:22] début | Qwen3.5 27B Q4_K_M | vulkan | tg128
+[nuit 08:34:37] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128 | 32.0 | 299
+[nuit 08:34:37] début | Qwen3.5 27B Q4_K_M | vulkan | pp4096
+[nuit 08:34:55] résultat | Qwen3.5 27B Q4_K_M | vulkan | pp4096 | 1153.3 | 299
+[nuit 08:34:55] début | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k
+[nuit 08:35:27] résultat | Qwen3.5 27B Q4_K_M | vulkan | tg128@16k | 30.3 | 299
+[nuit 08:35:27] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512
+[nuit 08:35:36] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp512 | 1144.0 | 299
+[nuit 08:35:36] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128
+[nuit 08:35:52] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128 | 31.9 | 299
+[nuit 08:35:52] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096
+[nuit 08:36:09] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | pp4096 | 1181.6 | 299
+[nuit 08:36:09] début | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 08:36:42] résultat | Qwen3.6 27B UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 300
+[nuit 08:36:42] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512
+[nuit 08:36:51] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp512 | 1145.6 | 299
+[nuit 08:36:51] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128
+[nuit 08:37:07] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128 | 31.8 | 299
+[nuit 08:37:07] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096
+[nuit 08:37:24] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | pp4096 | 1179.6 | 300
+[nuit 08:37:24] début | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k
+[nuit 08:37:56] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | vulkan | tg128@16k | 30.2 | 300
+[nuit 08:37:56] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512
+[nuit 08:38:03] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp512 | 3867.0 | 187
+[nuit 08:38:03] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128
+[nuit 08:38:09] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128 | 143.4 | 272
+[nuit 08:38:09] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096
+[nuit 08:38:14] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | pp4096 | 5521.7 | 299
+[nuit 08:38:14] début | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k
+[nuit 08:38:25] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | vulkan | tg128@16k | 135.0 | 280
+[nuit 08:38:25] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512
+[nuit 08:38:33] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp512 | 3920.7 | 200
+[nuit 08:38:33] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128
+[nuit 08:38:40] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128 | 138.0 | 256
+[nuit 08:38:40] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096
+[nuit 08:38:46] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096 | 5629.0 | 299
+[nuit 08:38:46] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k
+[nuit 08:38:57] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@16k | 129.9 | 270
+[nuit 08:38:57] début | Qwen3.8 27B Q4_K_M | vulkan | pp512
+[nuit 08:39:06] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512 | 1193.8 | 299
+[nuit 08:39:06] début | Qwen3.8 27B Q4_K_M | vulkan | tg128
+[nuit 08:39:22] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128 | 29.2 | 299
+[nuit 08:39:22] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096
+[nuit 08:39:38] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096 | 1230.8 | 299
+[nuit 08:39:38] début | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k
+[nuit 08:40:11] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128@16k | 27.8 | 300
+[nuit 08:40:11] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512
+[nuit 08:40:20] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp512 | 1157.8 | 300
+[nuit 08:40:20] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128
+[nuit 08:40:36] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 08:40:36] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096
+[nuit 08:40:52] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | pp4096 | 1225.1 | 300
+[nuit 08:40:52] début | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k
+[nuit 08:41:24] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | vulkan | tg128@16k | 31.8 | 299
+[nuit 08:41:24] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512
+[nuit 08:41:32] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp512 | 1147.6 | 300
+[nuit 08:41:32] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128
+[nuit 08:41:47] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128 | 33.6 | 299
+[nuit 08:41:47] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096
+[nuit 08:42:04] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | pp4096 | 1180.8 | 300
+[nuit 08:42:04] début | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k
+[nuit 08:42:35] résultat | Qwen3.8 27B Heretic Q4_K_M | vulkan | tg128@16k | 31.8 | 300
+[nuit 08:42:35] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512
+[nuit 08:42:45] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp512 | 1143.7 | 300
+[nuit 08:42:45] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128
+[nuit 08:43:01] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128 | 31.0 | 300
+[nuit 08:43:01] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096
+[nuit 08:43:18] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | pp4096 | 1179.2 | 299
+[nuit 08:43:18] début | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k
+[nuit 08:43:50] résultat | Qwen3.8 27B Turbo Q4_K_M | vulkan | tg128@16k | 29.4 | 300
+[nuit 08:43:50] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512
+[nuit 08:44:00] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp512 | 928.3 | 299
+[nuit 08:44:00] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128
+[nuit 08:44:16] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128 | 29.7 | 299
+[nuit 08:44:16] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096
+[nuit 08:44:36] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | pp4096 | 939.9 | 299
+[nuit 08:44:36] début | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k
+[nuit 08:45:17] résultat | Qwen2.5 Coder 32B Q4_K_M | vulkan | tg128@16k | 24.7 | 300
+[nuit 08:45:17] début | Llama 2 7B Q4_0 | rocm | pp512
+[nuit 08:45:19] résultat | Llama 2 7B Q4_0 | rocm | pp512 | 5420.4 | 288
+[nuit 08:45:19] début | Llama 2 7B Q4_0 | rocm | tg128
+[nuit 08:45:23] résultat | Llama 2 7B Q4_0 | rocm | tg128 | 122.2 | 300
+[nuit 08:45:23] début | Llama 2 7B Q4_0 | rocm | pp512-fa
+[nuit 08:45:24] résultat | Llama 2 7B Q4_0 | rocm | pp512-fa | 5395.1 | 260
+[nuit 08:45:24] début | Llama 2 7B Q4_0 | rocm | tg128-fa
+[nuit 08:45:28] résultat | Llama 2 7B Q4_0 | rocm | tg128-fa | 128.2 | 299
+[nuit 08:45:28] début | Gemma 4 E4B Q4_K_M | rocm | pp512
+[nuit 08:45:30] résultat | Gemma 4 E4B Q4_K_M | rocm | pp512 | 8029.8 | 223
+[nuit 08:45:30] début | Gemma 4 E4B Q4_K_M | rocm | tg128
+[nuit 08:45:34] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128 | 114.7 | 299
+[nuit 08:45:34] début | Gemma 4 E4B Q4_K_M | rocm | pp4096
+[nuit 08:45:37] résultat | Gemma 4 E4B Q4_K_M | rocm | pp4096 | 9482.6 | 298
+[nuit 08:45:37] début | Gemma 4 E4B Q4_K_M | rocm | tg128@16k
+[nuit 08:45:45] résultat | Gemma 4 E4B Q4_K_M | rocm | tg128@16k | 101.4 | 299
+[nuit 08:45:45] début | Qwen3.5 9B Q4_K_M | rocm | pp512
+[nuit 08:45:47] résultat | Qwen3.5 9B Q4_K_M | rocm | pp512 | 4030.2 | 289
+[nuit 08:45:47] début | Qwen3.5 9B Q4_K_M | rocm | tg128
+[nuit 08:45:52] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128 | 98.2 | 299
+[nuit 08:45:52] début | Qwen3.5 9B Q4_K_M | rocm | pp4096
+[nuit 08:45:57] résultat | Qwen3.5 9B Q4_K_M | rocm | pp4096 | 3990.2 | 299
+[nuit 08:45:57] début | Qwen3.5 9B Q4_K_M | rocm | tg128@16k
+[nuit 08:46:07] résultat | Qwen3.5 9B Q4_K_M | rocm | tg128@16k | 90.5 | 299
+[nuit 08:46:07] début | Ornith 1.0 9B Q4_K_M | rocm | pp512
+[nuit 08:46:09] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp512 | 3910.8 | 297
+[nuit 08:46:09] début | Ornith 1.0 9B Q4_K_M | rocm | tg128
+[nuit 08:46:14] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128 | 99.3 | 299
+[nuit 08:46:14] début | Ornith 1.0 9B Q4_K_M | rocm | pp4096
+[nuit 08:46:19] résultat | Ornith 1.0 9B Q4_K_M | rocm | pp4096 | 3876.7 | 300
+[nuit 08:46:19] début | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k
+[nuit 08:46:29] résultat | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k | 91.4 | 299
+[nuit 08:46:29] début | gpt-oss 20B MXFP4 | rocm | pp512
+[nuit 08:46:33] résultat | gpt-oss 20B MXFP4 | rocm | pp512 | 6510.2 | 310
+[nuit 08:46:33] début | gpt-oss 20B MXFP4 | rocm | tg128
+[nuit 08:46:37] résultat | gpt-oss 20B MXFP4 | rocm | tg128 | 153.2 | 280
+[nuit 08:46:37] début | gpt-oss 20B MXFP4 | rocm | pp4096
+[nuit 08:46:40] résultat | gpt-oss 20B MXFP4 | rocm | pp4096 | 7372.3 | 299
+[nuit 08:46:40] début | gpt-oss 20B MXFP4 | rocm | tg128@16k
+[nuit 08:46:48] résultat | gpt-oss 20B MXFP4 | rocm | tg128@16k | 136.4 | 291
+[nuit 08:46:48] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512
+[nuit 08:46:53] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512 | 1501.0 | 300
+[nuit 08:46:53] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[nuit 08:47:04] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128 | 39.3 | 299
+[nuit 08:47:04] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096
+[nuit 08:47:16] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp4096 | 1468.2 | 299
+[nuit 08:47:16] début | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 08:47:42] résultat | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128@16k | 33.4 | 300
+[nuit 08:47:42] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512
+[nuit 08:47:48] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp512 | 5224.5 | 302
+[nuit 08:47:48] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128
+[nuit 08:47:53] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128 | 98.6 | 297
+[nuit 08:47:53] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096
+[nuit 08:47:58] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096 | 5394.8 | 299
+[nuit 08:47:58] début | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:48:09] résultat | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@16k | 88.3 | 298
+[nuit 08:48:09] début | Qwen3.5 27B Q4_K_M | rocm | pp512
+[nuit 08:48:16] résultat | Qwen3.5 27B Q4_K_M | rocm | pp512 | 1153.6 | 299
+[nuit 08:48:16] début | Qwen3.5 27B Q4_K_M | rocm | tg128
+[nuit 08:48:30] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128 | 31.6 | 300
+[nuit 08:48:30] début | Qwen3.5 27B Q4_K_M | rocm | pp4096
+[nuit 08:48:46] résultat | Qwen3.5 27B Q4_K_M | rocm | pp4096 | 1137.4 | 299
+[nuit 08:48:46] début | Qwen3.5 27B Q4_K_M | rocm | tg128@16k
+[nuit 08:49:16] résultat | Qwen3.5 27B Q4_K_M | rocm | tg128@16k | 29.7 | 299
+[nuit 08:49:16] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512
+[nuit 08:49:23] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp512 | 1233.4 | 299
+[nuit 08:49:23] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128
+[nuit 08:49:37] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128 | 31.6 | 300
+[nuit 08:49:37] début | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096
+[nuit 08:49:52] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | pp4096 | 1208.6 | 299
+[nuit 08:49:52] début | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k
+[nuit 08:50:21] résultat | Qwen3.6 27B UD-Q4_K_XL | rocm | tg128@16k | 29.7 | 300
+[nuit 08:50:21] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512
+[nuit 08:50:28] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp512 | 1225.5 | 300
+[nuit 08:50:28] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128
+[nuit 08:50:42] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128 | 31.5 | 299
+[nuit 08:50:42] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096
+[nuit 08:50:57] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | pp4096 | 1203.8 | 300
+[nuit 08:50:57] début | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k
+[nuit 08:51:26] résultat | Qwen3.6 27B MTP UD-Q4_K_XL | rocm | tg128@16k | 29.6 | 299
+[nuit 08:51:26] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512
+[nuit 08:51:31] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp512 | 4541.5 | 273
+[nuit 08:51:31] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128
+[nuit 08:51:36] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128 | 104.5 | 264
+[nuit 08:51:36] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096
+[nuit 08:51:40] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | pp4096 | 6147.5 | 299
+[nuit 08:51:40] début | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k
+[nuit 08:51:50] résultat | Qwen3.6 35B-A3B UD-Q3_K_M | rocm | tg128@16k | 98.3 | 276
+[nuit 08:51:50] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512
+[nuit 08:51:57] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp512 | 4682.6 | 280
+[nuit 08:51:57] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128
+[nuit 08:52:02] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128 | 106.0 | 277
+[nuit 08:52:02] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096
+[nuit 08:52:06] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096 | 6115.4 | 299
+[nuit 08:52:06] début | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:52:16] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@16k | 99.4 | 285
+[nuit 08:52:16] début | Qwen3.8 27B Q4_K_M | rocm | pp512
+[nuit 08:52:23] résultat | Qwen3.8 27B Q4_K_M | rocm | pp512 | 1386.3 | 299
+[nuit 08:52:23] début | Qwen3.8 27B Q4_K_M | rocm | tg128
+[nuit 08:52:38] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128 | 29.1 | 299
+[nuit 08:52:38] début | Qwen3.8 27B Q4_K_M | rocm | pp4096
+[nuit 08:52:51] résultat | Qwen3.8 27B Q4_K_M | rocm | pp4096 | 1365.9 | 299
+[nuit 08:52:51] début | Qwen3.8 27B Q4_K_M | rocm | tg128@16k
+[nuit 08:53:20] résultat | Qwen3.8 27B Q4_K_M | rocm | tg128@16k | 27.5 | 299
+[nuit 08:53:20] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512
+[nuit 08:53:26] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp512 | 1382.8 | 299
+[nuit 08:53:26] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128
+[nuit 08:53:39] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128 | 33.9 | 299
+[nuit 08:53:39] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096
+[nuit 08:53:53] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | pp4096 | 1362.1 | 300
+[nuit 08:53:53] début | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k
+[nuit 08:54:19] résultat | Qwen3.8 27B Unsloth UD-Q4_K_M | rocm | tg128@16k | 31.7 | 300
+[nuit 08:54:19] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512
+[nuit 08:54:26] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp512 | 1199.2 | 300
+[nuit 08:54:26] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128
+[nuit 08:54:39] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128 | 33.4 | 299
+[nuit 08:54:39] début | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096
+[nuit 08:54:54] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | pp4096 | 1185.0 | 299
+[nuit 08:54:54] début | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k
+[nuit 08:55:23] résultat | Qwen3.8 27B Heretic Q4_K_M | rocm | tg128@16k | 31.3 | 300
+[nuit 08:55:23] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512
+[nuit 08:55:30] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp512 | 1187.9 | 299
+[nuit 08:55:30] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128
+[nuit 08:55:44] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128 | 31.1 | 300
+[nuit 08:55:44] début | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096
+[nuit 08:55:59] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | pp4096 | 1183.4 | 299
+[nuit 08:55:59] début | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k
+[nuit 08:56:29] résultat | Qwen3.8 27B Turbo Q4_K_M | rocm | tg128@16k | 29.2 | 299
+[nuit 08:56:29] début | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512
+[nuit 08:56:37] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | pp512 | 1051.4 | 300
+[nuit 08:56:37] début | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128
+[nuit 08:56:52] résultat | Qwen2.5 Coder 32B Q4_K_M | rocm | tg128 | 28.6 | 299
+[nuit 08:56:52] terminé après 2.2 h, 1092 tests
+FIN

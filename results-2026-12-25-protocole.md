@@ -34,7 +34,9 @@ génération de 128 tokens, contexte vide puis avec 16 384 tokens. Llama 2 7B su
 
 ## Limites
 
-- Une seule passe par carte. Sur la B70, 35 tests refaits en SYCL donnent un écart médian de 0,09 %, 1,3 % au plus.
+- Les chiffres viennent de la première passe de chaque carte. Sur la B70, 35 tests refaits en SYCL donnent un écart médian de 0,09 %,
+  1,3 % au plus. Sur la R9700, quatre passes de plus s'en écartent de 4,5 % au plus en génération et de 18 % en lecture, sans changer les
+  conclusions ([détail](results-2026-12-25-nuit-r9700.md)).
 - La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.
 - Le pilote Mesa 26.1.6 n'est pas le plus récent.
 

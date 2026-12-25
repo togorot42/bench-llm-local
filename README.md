@@ -180,6 +180,8 @@ every card, raw data included, results published as measured, loans and donation
 ## Limites
 
 - Chaque série n'a été exécutée qu'une fois ; dans le protocole commun, chaque test compte trois mesures.
+- Le protocole a été repassé quatre fois sur la R9700 : la génération s'écarte de 4,5 % au plus de la première passe, la lecture de 18 %. Un
+  écart de génération de moins de 5 % entre deux cartes ne prouve donc rien.
 - La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.
 - La limite de puissance de la 4090 était relevée à 500 W, contre 450 W d'usine : un avantage possible, non mesuré.
 - La 4090 et la B70 sont comparées dans deux machines différentes : processeur et vitesse de la RAM changent aussi, ce qui compte
