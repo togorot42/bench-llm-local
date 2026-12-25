@@ -1,0 +1,18 @@
+0.00.439.128 I srv  llama_server: initializing ...
+0.00.439.137 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.439.770 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.441.513 I srv    load_model: loading model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+0.00.441.611 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.01.921.379 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.01.975.007 I cmn          init: llama threadpool init, n_threads = 16
+0.02.061.629 I common_speculative_init_result: loading draft model '/home/llm/models/mtp-Qwen3.8-27B-Q4_0.gguf'
+0.02.213.291 W NCCL not compiled in; falling back to internal AllReduce.  Recompile with -DGGML_CUDA_NCCL=ON for best multi-GPU performance.
+0.02.238.815 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.238.858 W set_sampler: backend sampling not supported with SPLIT_MODE_TENSOR; using CPU
+0.02.238.860 W spec common_specu: backend offload failed for seq_id=0; using CPU sampler
+0.02.239.002 W h_nextn_dev_alloc: the device has no events, extracting the h_nextn rows to host memory
+0.02.246.601 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.246.616 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.02.248.531 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.02.248.572 I srv  server_run_i: model loaded
+0.02.248.747 I srv  server_on_li: listening on http://localhost:18124

@@ -1,0 +1,25 @@
+[bench-spec 18:01:21] === qwen4-uncensored-cuda-fit
+[bench-spec 18:01:30] qwen4-uncensored-cuda-fit : ctx 131072 OK (27179 MiB)
+[bench-spec 18:01:36] qwen4-uncensored-cuda-fit : VRAM 26975 MiB, RAM disponible 58286 MiB
+[bench-spec 18:02:23] qwen4-uncensored-cuda-fit : tg moyen 105 tok/s
+[bench-spec 18:02:23] === qwen4-cuda-fit
+[bench-spec 18:02:32] qwen4-cuda-fit : ctx 131072 OK (28209 MiB)
+[bench-spec 18:02:39] qwen4-cuda-fit : VRAM 28005 MiB, RAM disponible 58263 MiB
+[bench-spec 18:03:31] qwen4-cuda-fit : tg moyen 94 tok/s
+[bench-spec 18:03:31] === nano-iq3-cuda-fit
+[bench-spec 18:03:53] nano-iq3-cuda-fit : ctx 131072 OK (29341 MiB)
+[bench-spec 18:04:05] nano-iq3-cuda-fit : VRAM 29137 MiB, RAM disponible 58212 MiB
+[bench-spec 18:15:33] nano-iq3-cuda-fit : tg moyen 6 tok/s
+[bench-spec 18:15:33] === nano-iq3-cuda-moecache
+[bench-spec 18:15:51] nano-iq3-cuda-moecache : ctx 131072 OK (29705 MiB)
+[bench-spec 18:16:13] nano-iq3-cuda-moecache : VRAM 29499 MiB, RAM disponible 20907 MiB
+[bench-spec 18:17:35] nano-iq3-cuda-moecache : tg moyen 60 tok/s
+[bench-spec 18:17:35] === nano-q4-cuda-fit
+[bench-spec 18:17:53] nano-q4-cuda-fit : ctx 131072 OK (29477 MiB)
+[bench-spec 18:18:04] nano-q4-cuda-fit : VRAM 29465 MiB, RAM disponible 58341 MiB
+[bench-spec 18:27:42] nano-q4-cuda-fit : tg moyen 6 tok/s
+[bench-spec 18:27:42] === nano-q4-cuda-moecache
+[bench-spec 18:28:04] nano-q4-cuda-moecache : ctx 131072 OK (29483 MiB)
+[bench-spec 18:28:31] nano-q4-cuda-moecache : VRAM 29467 MiB, RAM disponible 10212 MiB
+[bench-spec 18:30:01] nano-q4-cuda-moecache : tg moyen 54 tok/s
+[bench-spec 18:30:01] résultats : /home/llm/bench/nuit-2-x-geforce-rtx-5060-ti/serveur-moe/spec-20261225-1801.jsonl

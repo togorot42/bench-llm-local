@@ -1,5 +1,5 @@
-# Machine « inference », une seule RTX 5060 Ti 16 Go (la deuxième est masquée) — llama.cpp b13665.
-# llama-server-carte0 : CUDA_VISIBLE_DEVICES=0 GOMP_SPINCOUNT=3000000. Les configurations « fit » débordent sur la RAM.
+# Une seule RTX 5060 Ti 16 Go (la deuxième est masquée) — llama.cpp b13665.
+# llama-server-carte0 : CUDA_VISIBLE_DEVICES=0 GGML_VK_VISIBLE_DEVICES= GOMP_SPINCOUNT=3000000 (sans la variable vide, Vulkan ajoute la deuxième carte). Les configurations « fit » débordent sur la RAM.
 gpt-oss-20b-cuda-std | /home/llm/bench/enrobages/llama-server-carte0 | 65536 | -ngl 99 --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --model /home/llm/models/gpt-oss-20b-fresh.gguf
 qwen3.5-9b-cuda-std | /home/llm/bench/enrobages/llama-server-carte0 | 65536 | -ngl 99 --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --model /home/llm/models/qwen3.5-9b-fresh.gguf
 devstral-24b-cuda-std | /home/llm/bench/enrobages/llama-server-carte0 | 16384,24576,32768 | -ngl 99 --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --model /home/llm/models/devstral-small-2-24b.gguf

@@ -1,0 +1,15 @@
+[nuit 19:06:32] programme | deux-modeles | 1798221992 | 1798222292
+[nuit 19:06:32] étape | 1 | 1 | deux modèles en même temps, un par carte
+[nuit 19:06:43] début | gpt-oss 20B | cuda | premier seul
+[nuit 19:07:09] résultat | gpt-oss 20B | cuda | tg, premier seul | 130.6 | 153
+[nuit 19:07:09] résultat | gpt-oss 20B | cuda | pp, premier seul | 5938.1 | 153
+[nuit 19:07:09] début | Qwen3.8 27B Q3, MTP | cuda | second seul
+[nuit 19:08:09] résultat | Qwen3.8 27B Q3, MTP | cuda | tg, second seul | 65.5 | 176
+[nuit 19:08:09] résultat | Qwen3.8 27B Q3, MTP | cuda | pp, second seul | 1088.8 | 176
+[nuit 19:08:09] début | gpt-oss 20B | cuda | ensemble
+[nuit 19:08:09] début | Qwen3.8 27B Q3, MTP | cuda | ensemble
+[nuit 19:09:14] résultat | gpt-oss 20B | cuda | tg, ensemble | 130.4 | 158
+[nuit 19:09:14] résultat | gpt-oss 20B | cuda | pp, ensemble | 6034.5 | 158
+[nuit 19:09:14] résultat | Qwen3.8 27B Q3, MTP | cuda | tg, ensemble | 65.3 | 167
+[nuit 19:09:14] résultat | Qwen3.8 27B Q3, MTP | cuda | pp, ensemble | 1087.8 | 167
+FIN

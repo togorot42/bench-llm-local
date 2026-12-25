@@ -1,0 +1,367 @@
+[suite 16:36:17] GeForce RTX 5060 Ti (0000:01:00.0)
+[suite 16:36:18] cuda, référence
+[protocole 16:36:22] empreinte de llama-2-7b.Q4_0.gguf
+[protocole 16:36:24] empreinte de gemma4-e4b-fresh.gguf
+[protocole 16:36:26] empreinte de qwen3.5-9b-fresh.gguf
+[protocole 16:36:28] empreinte de ornith-1.0-9b-q4km.gguf
+[protocole 16:36:31] empreinte de gpt-oss-20b-fresh.gguf
+[protocole 16:36:38] empreinte de devstral-small-2-24b.gguf
+[protocole 16:36:45] empreinte de gemma4-26b-fresh.gguf
+[protocole 16:36:54] empreinte de qwen3.5-27b-fresh.gguf
+[protocole 16:37:04] empreinte de qwen3.6-27b.gguf
+[protocole 16:37:13] empreinte de qwen3.6-27b-mtp-udq4kxl.gguf
+[protocole 16:37:23] empreinte de qwen3.6-35b-a3b-q3km.gguf
+[protocole 16:37:31] empreinte de qwen3.6-35b-a3b-q4km.gguf
+[protocole 16:37:43] empreinte de qwen3.8-27b-q4km.gguf
+[protocole 16:37:50] empreinte de qwen3.8-27b-unsloth-udq4km.gguf
+[protocole 16:37:59] empreinte de qwen3.8-27b-heretic-rvn.gguf
+[protocole 16:38:08] empreinte de qwen38-turbo-davidau-mtp-q4km.gguf
+[protocole 16:38:17] empreinte de qwen2.5-coder-32b-instruct.gguf
+[protocole 16:38:38] campagne cuda b13704
+[protocole 16:38:38] début | Llama 2 7B Q4_0 | pp512 | passe 1 sur 1
+[protocole 16:38:41] passe 1 Llama 2 7B Q4_0 pp512 : 4128.5 ± 47.5 tok/s, 177 W, 57.91 °C
+[protocole 16:38:41] début | Llama 2 7B Q4_0 | tg128 | passe 1 sur 1
+[protocole 16:38:46] passe 1 Llama 2 7B Q4_0 tg128 : 99.5 ± 0.0 tok/s, 144 W, 53.96 °C
+[protocole 16:38:46] début | Llama 2 7B Q4_0 | pp512-fa | passe 1 sur 1
+[protocole 16:38:47] passe 1 Llama 2 7B Q4_0 pp512-fa : 4670.8 ± 46.9 tok/s, 173 W, 57.64 °C
+[protocole 16:38:47] début | Llama 2 7B Q4_0 | tg128-fa | passe 1 sur 1
+[protocole 16:38:52] passe 1 Llama 2 7B Q4_0 tg128-fa : 102.8 ± 0.1 tok/s, 144 W, 55.05 °C
+[protocole 16:38:52] début | Gemma 4 E4B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:38:54] passe 1 Gemma 4 E4B Q4_K_M pp512 : 9482.5 ± 150.4 tok/s, 166 W, 54.84 °C
+[protocole 16:38:54] début | Gemma 4 E4B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:38:59] passe 1 Gemma 4 E4B Q4_K_M tg128 : 109.5 ± 0.1 tok/s, 143 W, 56.51 °C
+[protocole 16:38:59] début | Gemma 4 E4B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:39:02] passe 1 Gemma 4 E4B Q4_K_M pp4096 : 9258.8 ± 6.8 tok/s, 172 W, 63.65 °C
+[protocole 16:39:02] début | Gemma 4 E4B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:39:09] passe 1 Gemma 4 E4B Q4_K_M tg128@16k : 96.4 ± 0.3 tok/s, 140 W, 61.38 °C
+[protocole 16:39:09] début | Qwen3.5 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:39:11] passe 1 Qwen3.5 9B Q4_K_M pp512 : 3851.7 ± 25.3 tok/s, 180 W, 63.52 °C
+[protocole 16:39:11] début | Qwen3.5 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:39:17] passe 1 Qwen3.5 9B Q4_K_M tg128 : 76.8 ± 0.0 tok/s, 162 W, 60.66 °C
+[protocole 16:39:17] début | Qwen3.5 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:39:22] passe 1 Qwen3.5 9B Q4_K_M pp4096 : 3777.7 ± 1.7 tok/s, 178 W, 68.27 °C
+[protocole 16:39:22] début | Qwen3.5 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:39:34] passe 1 Qwen3.5 9B Q4_K_M tg128@16k : 69.8 ± 0.0 tok/s, 165 W, 69.2 °C
+[protocole 16:39:34] début | Ornith 1.0 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:39:37] passe 1 Ornith 1.0 9B Q4_K_M pp512 : 3832.5 ± 23.7 tok/s, 184 W, 65.27 °C
+[protocole 16:39:37] début | Ornith 1.0 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:39:43] passe 1 Ornith 1.0 9B Q4_K_M tg128 : 77.8 ± 0.0 tok/s, 163 W, 61.92 °C
+[protocole 16:39:43] début | Ornith 1.0 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:39:49] passe 1 Ornith 1.0 9B Q4_K_M pp4096 : 3749.9 ± 4.3 tok/s, 178 W, 68.98 °C
+[protocole 16:39:49] début | Ornith 1.0 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:40:00] passe 1 Ornith 1.0 9B Q4_K_M tg128@16k : 70.7 ± 0.0 tok/s, 167 W, 68.43 °C
+[protocole 16:40:00] début | gpt-oss 20B MXFP4 | pp512 | passe 1 sur 1
+[protocole 16:40:04] passe 1 gpt-oss 20B MXFP4 pp512 : 6526.0 ± 90.1 tok/s, 159 W, 59.81 °C
+[protocole 16:40:04] début | gpt-oss 20B MXFP4 | tg128 | passe 1 sur 1
+[protocole 16:40:08] passe 1 gpt-oss 20B MXFP4 tg128 : 138.8 ± 0.0 tok/s, 157 W, 61.18 °C
+[protocole 16:40:08] début | gpt-oss 20B MXFP4 | pp4096 | passe 1 sur 1
+[protocole 16:40:12] passe 1 gpt-oss 20B MXFP4 pp4096 : 7256.5 ± 12.1 tok/s, 152 W, 61.79 °C
+[protocole 16:40:12] début | gpt-oss 20B MXFP4 | tg128@16k | passe 1 sur 1
+[protocole 16:40:20] passe 1 gpt-oss 20B MXFP4 tg128@16k : 121.2 ± 1.3 tok/s, 151 W, 66.4 °C
+[protocole 16:40:20] début | Devstral Small 2 24B UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 16:40:26] passe 1 Devstral Small 2 24B UD-Q4_K_XL pp512 : 1378.6 ± 1.3 tok/s, 182 W, 66.26 °C
+[protocole 16:40:26] début | Devstral Small 2 24B UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 16:40:42] passe 1 Devstral Small 2 24B UD-Q4_K_XL tg128 : 28.6 ± 0.0 tok/s, 163 W, 62.94 °C
+[protocole 16:40:42] début | Devstral Small 2 24B UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 16:40:55] passe 1 Devstral Small 2 24B UD-Q4_K_XL pp4096 : 1351.7 ± 0.7 tok/s, 181 W, 71.84 °C
+[protocole 16:40:55] début | Devstral Small 2 24B UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 16:40:57] passe 1 Devstral Small 2 24B UD-Q4_K_XL tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache / llama_bench: error: failed to create context with model '/home/llm/models/devstral-small-2-24b.gguf'
+[protocole 16:40:57] début | Gemma 4 26B-A4B UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:41:01] passe 1 Gemma 4 26B-A4B UD-Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:41:01] début | Gemma 4 26B-A4B UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:41:02] passe 1 Gemma 4 26B-A4B UD-Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:41:02] début | Gemma 4 26B-A4B UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:41:03] passe 1 Gemma 4 26B-A4B UD-Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:41:03] début | Gemma 4 26B-A4B UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:41:05] passe 1 Gemma 4 26B-A4B UD-Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:41:05] début | Qwen3.5 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:41:09] passe 1 Qwen3.5 27B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:41:09] début | Qwen3.5 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:41:10] passe 1 Qwen3.5 27B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:41:10] début | Qwen3.5 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:41:11] passe 1 Qwen3.5 27B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:41:11] début | Qwen3.5 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:41:12] passe 1 Qwen3.5 27B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:41:12] début | Qwen3.6 27B UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 16:41:17] passe 1 Qwen3.6 27B UD-Q4_K_XL pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:41:17] début | Qwen3.6 27B UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 16:41:18] passe 1 Qwen3.6 27B UD-Q4_K_XL tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:41:18] début | Qwen3.6 27B UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 16:41:19] passe 1 Qwen3.6 27B UD-Q4_K_XL pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:41:19] début | Qwen3.6 27B UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 16:41:20] passe 1 Qwen3.6 27B UD-Q4_K_XL tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:41:20] début | Qwen3.6 27B MTP UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 16:41:24] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:41:24] début | Qwen3.6 27B MTP UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 16:41:25] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:41:25] début | Qwen3.6 27B MTP UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 16:41:27] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:41:27] début | Qwen3.6 27B MTP UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 16:41:28] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:41:28] début | Qwen3.6 35B-A3B UD-Q3_K_M | pp512 | passe 1 sur 1
+[protocole 16:41:33] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M pp512 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q3km.gguf'
+[protocole 16:41:33] début | Qwen3.6 35B-A3B UD-Q3_K_M | tg128 | passe 1 sur 1
+[protocole 16:41:38] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M tg128 : 123.0 ± 0.0 tok/s, 133 W, 54.09 °C
+[protocole 16:41:38] début | Qwen3.6 35B-A3B UD-Q3_K_M | pp4096 | passe 1 sur 1
+[protocole 16:41:40] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M pp4096 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q3km.gguf'
+[protocole 16:41:40] début | Qwen3.6 35B-A3B UD-Q3_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:41:41] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q3km.gguf'
+[protocole 16:41:41] début | Qwen3.6 35B-A3B UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:41:47] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:41:47] début | Qwen3.6 35B-A3B UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:41:48] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:41:48] début | Qwen3.6 35B-A3B UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:41:49] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:41:49] début | Qwen3.6 35B-A3B UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:41:50] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:41:50] début | Qwen3.8 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:41:55] passe 1 Qwen3.8 27B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:41:55] début | Qwen3.8 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:41:56] passe 1 Qwen3.8 27B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:41:56] début | Qwen3.8 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:41:57] passe 1 Qwen3.8 27B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:41:57] début | Qwen3.8 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:41:58] passe 1 Qwen3.8 27B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:41:58] début | Qwen3.8 27B Unsloth UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:42:05] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M pp512 : 1197.3 ± 7.5 tok/s, 182 W, 62.03 °C
+[protocole 16:42:05] début | Qwen3.8 27B Unsloth UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:42:22] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M tg128 : 25.6 ± 0.0 tok/s, 162 W, 61.07 °C
+[protocole 16:42:22] début | Qwen3.8 27B Unsloth UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:42:24] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M pp4096 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-unsloth-udq4km.gguf'
+[protocole 16:42:24] début | Qwen3.8 27B Unsloth UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:42:25] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-unsloth-udq4km.gguf'
+[protocole 16:42:25] début | Qwen3.8 27B Heretic Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:42:31] passe 1 Qwen3.8 27B Heretic Q4_K_M pp512 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-heretic-rvn.gguf'
+[protocole 16:42:31] début | Qwen3.8 27B Heretic Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:42:48] passe 1 Qwen3.8 27B Heretic Q4_K_M tg128 : 25.1 ± 0.0 tok/s, 163 W, 62.39 °C
+[protocole 16:42:48] début | Qwen3.8 27B Heretic Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:42:50] passe 1 Qwen3.8 27B Heretic Q4_K_M pp4096 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-heretic-rvn.gguf'
+[protocole 16:42:50] début | Qwen3.8 27B Heretic Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:42:52] passe 1 Qwen3.8 27B Heretic Q4_K_M tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-heretic-rvn.gguf'
+[protocole 16:42:52] début | Qwen3.8 27B Turbo Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:42:57] passe 1 Qwen3.8 27B Turbo Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:42:57] début | Qwen3.8 27B Turbo Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:42:59] passe 1 Qwen3.8 27B Turbo Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:42:59] début | Qwen3.8 27B Turbo Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:43:00] passe 1 Qwen3.8 27B Turbo Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:43:00] début | Qwen3.8 27B Turbo Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:43:01] passe 1 Qwen3.8 27B Turbo Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:43:01] début | Qwen2.5 Coder 32B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:43:06] passe 1 Qwen2.5 Coder 32B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:43:06] début | Qwen2.5 Coder 32B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:43:07] passe 1 Qwen2.5 Coder 32B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:43:07] début | Qwen2.5 Coder 32B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:43:08] passe 1 Qwen2.5 Coder 32B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:43:08] début | Qwen2.5 Coder 32B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:43:09] passe 1 Qwen2.5 Coder 32B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:43:09] terminé : carte-geforce-rtx-5060-ti-cuda-b13704-20261225-1636.jsonl
+[suite 16:43:10] vulkan, référence
+[protocole 16:43:24] campagne vulkan b13704
+[protocole 16:43:24] début | Llama 2 7B Q4_0 | pp512 | passe 1 sur 1
+[protocole 16:43:30] passe 1 Llama 2 7B Q4_0 pp512 : 3896.7 ± 7.8 tok/s, 139 W, 50.83 °C
+[protocole 16:43:30] début | Llama 2 7B Q4_0 | tg128 | passe 1 sur 1
+[protocole 16:43:36] passe 1 Llama 2 7B Q4_0 tg128 : 98.4 ± 0.1 tok/s, 166 W, 58.24 °C
+[protocole 16:43:36] début | Llama 2 7B Q4_0 | pp512-fa | passe 1 sur 1
+[protocole 16:43:38] passe 1 Llama 2 7B Q4_0 pp512-fa : 4406.4 ± 3.3 tok/s, 175 W, 61.76 °C
+[protocole 16:43:38] début | Llama 2 7B Q4_0 | tg128-fa | passe 1 sur 1
+[protocole 16:43:43] passe 1 Llama 2 7B Q4_0 tg128-fa : 102.9 ± 0.1 tok/s, 178 W, 60.71 °C
+[protocole 16:43:43] début | Gemma 4 E4B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:43:56] passe 1 Gemma 4 E4B Q4_K_M pp512 : 8929.6 ± 38.2 tok/s, 101 W, 48.27 °C
+[protocole 16:43:56] début | Gemma 4 E4B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:44:01] passe 1 Gemma 4 E4B Q4_K_M tg128 : 113.8 ± 0.0 tok/s, 148 W, 56.43 °C
+[protocole 16:44:01] début | Gemma 4 E4B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:44:06] passe 1 Gemma 4 E4B Q4_K_M pp4096 : 8784.9 ± 49.2 tok/s, 164 W, 62.77 °C
+[protocole 16:44:06] début | Gemma 4 E4B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:44:14] passe 1 Gemma 4 E4B Q4_K_M tg128@16k : 98.9 ± 0.6 tok/s, 145 W, 60.33 °C
+[protocole 16:44:14] début | Qwen3.5 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:44:19] passe 1 Qwen3.5 9B Q4_K_M pp512 : 3672.5 ± 68.3 tok/s, 173 W, 63.13 °C
+[protocole 16:44:19] début | Qwen3.5 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:44:26] passe 1 Qwen3.5 9B Q4_K_M tg128 : 74.1 ± 0.1 tok/s, 168 W, 60.74 °C
+[protocole 16:44:26] début | Qwen3.5 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:44:34] passe 1 Qwen3.5 9B Q4_K_M pp4096 : 3586.0 ± 1.3 tok/s, 175 W, 67.39 °C
+[protocole 16:44:34] début | Qwen3.5 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:44:47] passe 1 Qwen3.5 9B Q4_K_M tg128@16k : 67.5 ± 0.0 tok/s, 166 W, 62.69 °C
+[protocole 16:44:47] début | Ornith 1.0 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:44:50] passe 1 Ornith 1.0 9B Q4_K_M pp512 : 3706.5 ± 3.6 tok/s, 143 W, 65.11 °C
+[protocole 16:44:50] début | Ornith 1.0 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:44:57] passe 1 Ornith 1.0 9B Q4_K_M tg128 : 74.3 ± 0.1 tok/s, 167 W, 62.14 °C
+[protocole 16:44:57] début | Ornith 1.0 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:45:05] passe 1 Ornith 1.0 9B Q4_K_M pp4096 : 3558.2 ± 2.7 tok/s, 176 W, 68.54 °C
+[protocole 16:45:05] début | Ornith 1.0 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:45:17] passe 1 Ornith 1.0 9B Q4_K_M tg128@16k : 67.7 ± 0.1 tok/s, 164 W, 63.11 °C
+[protocole 16:45:17] début | gpt-oss 20B MXFP4 | pp512 | passe 1 sur 1
+[protocole 16:45:27] passe 1 gpt-oss 20B MXFP4 pp512 : 4815.5 ± 31.8 tok/s, 177 W, 61.54 °C
+[protocole 16:45:27] début | gpt-oss 20B MXFP4 | tg128 | passe 1 sur 1
+[protocole 16:45:32] passe 1 gpt-oss 20B MXFP4 tg128 : 139.7 ± 0.2 tok/s, 170 W, 61.04 °C
+[protocole 16:45:32] début | gpt-oss 20B MXFP4 | pp4096 | passe 1 sur 1
+[protocole 16:45:39] passe 1 gpt-oss 20B MXFP4 pp4096 : 5569.8 ± 11.1 tok/s, 175 W, 65.3 °C
+[protocole 16:45:39] début | gpt-oss 20B MXFP4 | tg128@16k | passe 1 sur 1
+[protocole 16:45:49] passe 1 gpt-oss 20B MXFP4 tg128@16k : 113.4 ± 2.0 tok/s, 161 W, 61.84 °C
+[protocole 16:45:49] début | Devstral Small 2 24B UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 16:45:59] passe 1 Devstral Small 2 24B UD-Q4_K_XL pp512 : 1320.6 ± 2.7 tok/s, 185 W, 66.4 °C
+[protocole 16:45:59] début | Devstral Small 2 24B UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 16:46:15] passe 1 Devstral Small 2 24B UD-Q4_K_XL tg128 : 28.0 ± 0.0 tok/s, 172 W, 64.07 °C
+[protocole 16:46:15] début | Devstral Small 2 24B UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 16:46:18] passe 1 Devstral Small 2 24B UD-Q4_K_XL pp4096 : ÉCHEC terminate called after throwing an instance of 'vk::SystemError' /   what():  vk::Device::allocateMemory: ErrorOutOfDeviceMemory
+[protocole 16:46:18] début | Devstral Small 2 24B UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 16:46:21] passe 1 Devstral Small 2 24B UD-Q4_K_XL tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache / llama_bench: error: failed to create context with model '/home/llm/models/devstral-small-2-24b.gguf'
+[protocole 16:46:21] début | Gemma 4 26B-A4B UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:46:26] passe 1 Gemma 4 26B-A4B UD-Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:46:26] début | Gemma 4 26B-A4B UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:46:27] passe 1 Gemma 4 26B-A4B UD-Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:46:27] début | Gemma 4 26B-A4B UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:46:28] passe 1 Gemma 4 26B-A4B UD-Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:46:28] début | Gemma 4 26B-A4B UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:46:30] passe 1 Gemma 4 26B-A4B UD-Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[protocole 16:46:30] début | Qwen3.5 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:46:35] passe 1 Qwen3.5 27B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:46:35] début | Qwen3.5 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:46:37] passe 1 Qwen3.5 27B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:46:37] début | Qwen3.5 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:46:38] passe 1 Qwen3.5 27B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:46:38] début | Qwen3.5 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:46:39] passe 1 Qwen3.5 27B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-27b-fresh.gguf'
+[protocole 16:46:39] début | Qwen3.6 27B UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 16:46:44] passe 1 Qwen3.6 27B UD-Q4_K_XL pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:46:44] début | Qwen3.6 27B UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 16:46:45] passe 1 Qwen3.6 27B UD-Q4_K_XL tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:46:45] début | Qwen3.6 27B UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 16:46:47] passe 1 Qwen3.6 27B UD-Q4_K_XL pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:46:47] début | Qwen3.6 27B UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 16:46:48] passe 1 Qwen3.6 27B UD-Q4_K_XL tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b.gguf'
+[protocole 16:46:48] début | Qwen3.6 27B MTP UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 16:46:53] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:46:53] début | Qwen3.6 27B MTP UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 16:46:55] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:46:55] début | Qwen3.6 27B MTP UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 16:46:56] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:46:56] début | Qwen3.6 27B MTP UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 16:46:58] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-27b-mtp-udq4kxl.gguf'
+[protocole 16:46:58] début | Qwen3.6 35B-A3B UD-Q3_K_M | pp512 | passe 1 sur 1
+[protocole 16:47:03] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M pp512 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q3km.gguf'
+[protocole 16:47:03] début | Qwen3.6 35B-A3B UD-Q3_K_M | tg128 | passe 1 sur 1
+[protocole 16:47:10] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M tg128 : 100.2 ± 0.1 tok/s, 136 W, 54.26 °C
+[protocole 16:47:10] début | Qwen3.6 35B-A3B UD-Q3_K_M | pp4096 | passe 1 sur 1
+[protocole 16:47:13] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M pp4096 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q3km.gguf'
+[protocole 16:47:13] début | Qwen3.6 35B-A3B UD-Q3_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:47:15] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.6-35b-a3b-q3km.gguf'
+[protocole 16:47:15] début | Qwen3.6 35B-A3B UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:47:22] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:47:22] début | Qwen3.6 35B-A3B UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:47:23] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:47:23] début | Qwen3.6 35B-A3B UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:47:24] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:47:24] début | Qwen3.6 35B-A3B UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:47:26] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[protocole 16:47:26] début | Qwen3.8 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:47:31] passe 1 Qwen3.8 27B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:47:31] début | Qwen3.8 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:47:33] passe 1 Qwen3.8 27B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:47:33] début | Qwen3.8 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:47:34] passe 1 Qwen3.8 27B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:47:34] début | Qwen3.8 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:47:35] passe 1 Qwen3.8 27B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:47:35] début | Qwen3.8 27B Unsloth UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:47:49] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M pp512 : 1066.1 ± 1.0 tok/s, 174 W, 60.91 °C
+[protocole 16:47:49] début | Qwen3.8 27B Unsloth UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:48:10] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M tg128 : 24.8 ± 0.2 tok/s, 176 W, 62.14 °C
+[protocole 16:48:10] début | Qwen3.8 27B Unsloth UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:48:12] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M pp4096 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-unsloth-udq4km.gguf'
+[protocole 16:48:12] début | Qwen3.8 27B Unsloth UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:48:14] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for rs cache / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-unsloth-udq4km.gguf'
+[protocole 16:48:14] début | Qwen3.8 27B Heretic Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:48:22] passe 1 Qwen3.8 27B Heretic Q4_K_M pp512 : 1095.2 ± 0.7 tok/s, 174 W, 64.04 °C
+[protocole 16:48:22] début | Qwen3.8 27B Heretic Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:48:41] passe 1 Qwen3.8 27B Heretic Q4_K_M tg128 : 24.7 ± 0.2 tok/s, 171 W, 63.02 °C
+[protocole 16:48:41] début | Qwen3.8 27B Heretic Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:48:43] passe 1 Qwen3.8 27B Heretic Q4_K_M pp4096 : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-heretic-rvn.gguf'
+[protocole 16:48:43] début | Qwen3.8 27B Heretic Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:48:46] passe 1 Qwen3.8 27B Heretic Q4_K_M tg128@16k : ÉCHEC llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache / llama_bench: error: failed to create context with model '/home/llm/models/qwen3.8-27b-heretic-rvn.gguf'
+[protocole 16:48:46] début | Qwen3.8 27B Turbo Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:48:51] passe 1 Qwen3.8 27B Turbo Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:48:51] début | Qwen3.8 27B Turbo Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:48:52] passe 1 Qwen3.8 27B Turbo Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:48:52] début | Qwen3.8 27B Turbo Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:48:54] passe 1 Qwen3.8 27B Turbo Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:48:54] début | Qwen3.8 27B Turbo Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:48:55] passe 1 Qwen3.8 27B Turbo Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+[protocole 16:48:55] début | Qwen2.5 Coder 32B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:49:00] passe 1 Qwen2.5 Coder 32B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:49:00] début | Qwen2.5 Coder 32B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:49:02] passe 1 Qwen2.5 Coder 32B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:49:02] début | Qwen2.5 Coder 32B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:49:03] passe 1 Qwen2.5 Coder 32B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:49:03] début | Qwen2.5 Coder 32B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:49:04] passe 1 Qwen2.5 Coder 32B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen2.5-coder-32b-instruct.gguf'
+[protocole 16:49:04] terminé : carte-geforce-rtx-5060-ti-vulkan-b13704-20261225-1643.jsonl
+[suite 16:49:05] cuda, témoin
+[protocole 16:49:19] campagne cuda b13665 témoin
+[protocole 16:49:19] début | Llama 2 7B Q4_0 | pp512 | passe 1 sur 1
+[protocole 16:49:21] passe 1 Llama 2 7B Q4_0 pp512 : 4126.2 ± 46.6 tok/s, 155 W, 58.6 °C
+[protocole 16:49:21] début | Llama 2 7B Q4_0 | tg128 | passe 1 sur 1
+[protocole 16:49:26] passe 1 Llama 2 7B Q4_0 tg128 : 99.4 ± 0.1 tok/s, 145 W, 54.7 °C
+[protocole 16:49:26] début | Llama 2 7B Q4_0 | pp512-fa | passe 1 sur 1
+[protocole 16:49:28] passe 1 Llama 2 7B Q4_0 pp512-fa : 4661.2 ± 48.1 tok/s, 171 W, 61.21 °C
+[protocole 16:49:28] début | Llama 2 7B Q4_0 | tg128-fa | passe 1 sur 1
+[protocole 16:49:32] passe 1 Llama 2 7B Q4_0 tg128-fa : 102.9 ± 0.1 tok/s, 145 W, 55.61 °C
+[protocole 16:49:32] début | Qwen3.5 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:49:35] passe 1 Qwen3.5 9B Q4_K_M pp512 : 3857.9 ± 22.4 tok/s, 179 W, 62.23 °C
+[protocole 16:49:35] début | Qwen3.5 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:49:41] passe 1 Qwen3.5 9B Q4_K_M tg128 : 76.8 ± 0.0 tok/s, 162 W, 59.59 °C
+[protocole 16:49:41] début | Qwen3.5 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:49:47] passe 1 Qwen3.5 9B Q4_K_M pp4096 : 3777.9 ± 0.5 tok/s, 176 W, 67.3 °C
+[protocole 16:49:47] début | Qwen3.5 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:49:58] passe 1 Qwen3.5 9B Q4_K_M tg128@16k : 69.9 ± 0.0 tok/s, 166 W, 66.54 °C
+[protocole 16:49:58] début | gpt-oss 20B MXFP4 | pp512 | passe 1 sur 1
+[protocole 16:50:03] passe 1 gpt-oss 20B MXFP4 pp512 : 6497.2 ± 91.0 tok/s, 119 W, 51.46 °C
+[protocole 16:50:03] début | gpt-oss 20B MXFP4 | tg128 | passe 1 sur 1
+[protocole 16:50:08] passe 1 gpt-oss 20B MXFP4 tg128 : 138.7 ± 0.0 tok/s, 157 W, 60.05 °C
+[protocole 16:50:08] début | gpt-oss 20B MXFP4 | pp4096 | passe 1 sur 1
+[protocole 16:50:12] passe 1 gpt-oss 20B MXFP4 pp4096 : 7259.2 ± 15.9 tok/s, 152 W, 62.64 °C
+[protocole 16:50:12] début | gpt-oss 20B MXFP4 | tg128@16k | passe 1 sur 1
+[protocole 16:50:20] passe 1 gpt-oss 20B MXFP4 tg128@16k : 121.2 ± 1.3 tok/s, 151 W, 65.63 °C
+[protocole 16:50:20] début | Qwen3.8 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:50:25] passe 1 Qwen3.8 27B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:50:25] début | Qwen3.8 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:50:26] passe 1 Qwen3.8 27B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:50:26] début | Qwen3.8 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:50:27] passe 1 Qwen3.8 27B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:50:27] début | Qwen3.8 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:50:28] passe 1 Qwen3.8 27B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:50:28] terminé : carte-geforce-rtx-5060-ti-cuda-b13665-temoin-20261225-1649.jsonl
+[suite 16:50:28] vulkan, témoin
+[protocole 16:50:42] campagne vulkan b13665 témoin
+[protocole 16:50:42] début | Llama 2 7B Q4_0 | pp512 | passe 1 sur 1
+[protocole 16:50:44] passe 1 Llama 2 7B Q4_0 pp512 : 3896.7 ± 2.1 tok/s, 171 W, 59.37 °C
+[protocole 16:50:44] début | Llama 2 7B Q4_0 | tg128 | passe 1 sur 1
+[protocole 16:50:49] passe 1 Llama 2 7B Q4_0 tg128 : 98.5 ± 0.0 tok/s, 167 W, 59.2 °C
+[protocole 16:50:49] début | Llama 2 7B Q4_0 | pp512-fa | passe 1 sur 1
+[protocole 16:50:51] passe 1 Llama 2 7B Q4_0 pp512-fa : 4405.4 ± 1.2 tok/s, 27 W, 61.95 °C
+[protocole 16:50:51] début | Llama 2 7B Q4_0 | tg128-fa | passe 1 sur 1
+[protocole 16:50:56] passe 1 Llama 2 7B Q4_0 tg128-fa : 102.8 ± 0.0 tok/s, 179 W, 61.84 °C
+[protocole 16:50:56] début | Qwen3.5 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:50:58] passe 1 Qwen3.5 9B Q4_K_M pp512 : 3709.9 ± 4.6 tok/s, 175 W, 63.3 °C
+[protocole 16:50:58] début | Qwen3.5 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:51:05] passe 1 Qwen3.5 9B Q4_K_M tg128 : 74.3 ± 0.1 tok/s, 169 W, 61.57 °C
+[protocole 16:51:05] début | Qwen3.5 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:51:11] passe 1 Qwen3.5 9B Q4_K_M pp4096 : 3580.5 ± 1.7 tok/s, 175 W, 67.88 °C
+[protocole 16:51:11] début | Qwen3.5 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:51:23] passe 1 Qwen3.5 9B Q4_K_M tg128@16k : 67.5 ± 0.1 tok/s, 166 W, 68.18 °C
+[protocole 16:51:23] début | gpt-oss 20B MXFP4 | pp512 | passe 1 sur 1
+[protocole 16:51:26] passe 1 gpt-oss 20B MXFP4 pp512 : 4787.6 ± 46.7 tok/s, 178 W, 64.72 °C
+[protocole 16:51:26] début | gpt-oss 20B MXFP4 | tg128 | passe 1 sur 1
+[protocole 16:51:31] passe 1 gpt-oss 20B MXFP4 tg128 : 139.3 ± 0.1 tok/s, 170 W, 62.88 °C
+[protocole 16:51:31] début | gpt-oss 20B MXFP4 | pp4096 | passe 1 sur 1
+[protocole 16:51:36] passe 1 gpt-oss 20B MXFP4 pp4096 : 5585.0 ± 29.7 tok/s, 178 W, 66.81 °C
+[protocole 16:51:36] début | gpt-oss 20B MXFP4 | tg128@16k | passe 1 sur 1
+[protocole 16:51:46] passe 1 gpt-oss 20B MXFP4 tg128@16k : 113.6 ± 1.9 tok/s, 161 W, 62.77 °C
+[protocole 16:51:46] début | Qwen3.8 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 16:51:48] passe 1 Qwen3.8 27B Q4_K_M pp512 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:51:48] début | Qwen3.8 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 16:51:49] passe 1 Qwen3.8 27B Q4_K_M tg128 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:51:49] début | Qwen3.8 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 16:51:50] passe 1 Qwen3.8 27B Q4_K_M pp4096 : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:51:50] début | Qwen3.8 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 16:51:52] passe 1 Qwen3.8 27B Q4_K_M tg128@16k : ÉCHEC llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[protocole 16:51:52] terminé : carte-geforce-rtx-5060-ti-vulkan-b13665-temoin-20261225-1650.jsonl
+FIN 16:51:52

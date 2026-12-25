@@ -53,7 +53,8 @@ ESSAI=; [ "${1:-}" = --essai ] && ESSAI=1
 SORTIE=$B/protocole-$CARTE
 if [ -z "$ESSAI" ]; then
   mkdir -p "$SORTIE"; exec > >(tee -a "$SORTIE/journal.log") 2>&1
-  sed "s/-sycl-/-$MOTEUR-/" $B/liste-protocole.txt >"$SORTIE/liste.txt"
+  garder=${MOTEURS:-.*}               # le tableau de bord n'annonce que les moteurs mesurés
+  sed "s/-sycl-/-$MOTEUR-/" $B/liste-protocole.txt | grep -E -- "-(${garder// /|})-" >"$SORTIE/liste.txt"
   printf '%s\n' "$SORTIE/journal.log" "$SORTIE/liste.txt" "$SORTIE" >$B/courante
 fi
 dit "$NOM ($PCI)"

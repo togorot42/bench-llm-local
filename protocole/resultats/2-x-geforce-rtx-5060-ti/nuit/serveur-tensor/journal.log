@@ -1,0 +1,27 @@
+[bench-spec 18:59:42] === qwen3.8-27b-cuda-tensormtp
+[bench-spec 18:59:50] qwen3.8-27b-cuda-tensormtp : ctx 65536 OK (22859 MiB)
+[bench-spec 18:59:56] qwen3.8-27b-cuda-tensormtp : VRAM 22811 MiB, RAM disponible 58518 MiB
+[bench-spec 19:00:58] qwen3.8-27b-cuda-tensormtp : tg moyen 88 tok/s
+[bench-spec 19:00:58] === qwen3.8-27b-cuda-tensor
+[bench-spec 19:01:01] qwen3.8-27b-cuda-tensor : ctx 65536 OK (21451 MiB)
+[bench-spec 19:01:07] qwen3.8-27b-cuda-tensor : VRAM 21407 MiB, RAM disponible 58807 MiB
+[bench-spec 19:03:06] qwen3.8-27b-cuda-tensor : tg moyen 39 tok/s
+[bench-spec 19:03:06] === qwen3.6-27b-cuda-tensormtp
+[bench-spec 19:03:09] qwen3.6-27b-cuda-tensormtp : ctx 65536 OK (22041 MiB)
+[bench-spec 19:03:16] qwen3.6-27b-cuda-tensormtp : VRAM 21813 MiB, RAM disponible 58395 MiB
+[bench-spec 19:04:09] qwen3.6-27b-cuda-tensormtp : tg moyen 98 tok/s
+[bench-spec 19:04:09] === qwen4-uncensored-cuda-tensormtp
+[bench-spec 19:04:30] qwen4-uncensored-cuda-tensormtp : ctx 131072 OK (30623 MiB)
+[bench-spec 19:04:44] qwen4-uncensored-cuda-tensormtp : VRAM 30189 MiB, RAM disponible 58143 MiB
+jq: error (at <unknown>): null (null) and number (0) cannot be divided
+[bench-spec 19:04:50] qwen4-uncensored-cuda-tensormtp : tg moyen 98 tok/s
+[bench-spec 19:04:50] === qwen4-uncensored-cuda-tensor
+[bench-spec 19:05:01] qwen4-uncensored-cuda-tensor : ctx 131072 OK (27347 MiB)
+[bench-spec 19:05:15] qwen4-uncensored-cuda-tensor : VRAM 27117 MiB, RAM disponible 58432 MiB
+[bench-spec 19:05:58] qwen4-uncensored-cuda-tensor : tg moyen 121 tok/s
+[bench-spec 19:05:58] === gpt-oss-20b-cuda-tensor
+[bench-spec 19:06:03] gpt-oss-20b-cuda-tensor : ctx 65536 OK (12951 MiB)
+[bench-spec 19:06:09] gpt-oss-20b-cuda-tensor : VRAM 12735 MiB, RAM disponible 58892 MiB
+[bench-spec 19:06:32] gpt-oss-20b-cuda-tensor : tg moyen 207 tok/s
+[bench-spec 19:06:32] résultats : /home/llm/bench/nuit-2-x-geforce-rtx-5060-ti/serveur-tensor/spec-20261225-1859.jsonl
+FIN

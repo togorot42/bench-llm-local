@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="294" viewBox="0 0 420 294" role="img" aria-labelledby="t d">
+<title id="t">Deux RTX 5060 Ti : tok/s générés</title><desc id="d">Qwen3.8 27B : layer 21, layer + MTP 53, tensor 39, tensor + MTP 88 ; Qwen3.6 27B : layer 24, layer + MTP 59, tensor + MTP 99 ; Qwen4 non censuré : layer 106, layer + MTP 122, tensor 121, tensor + MTP 149 ; gpt-oss 20B : layer 132, tensor 208</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888} .e{fill:#9887ef}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="293" rx="8"/>
+<text class="t" x="16" y="26">Deux RTX 5060 Ti : tok/s générés</text>
+<rect class="a" x="16" y="38" width="10" height="10" rx="2"/><text class="l" x="31" y="47">layer</text>
+<rect class="c" x="84" y="38" width="10" height="10" rx="2"/><text class="l" x="99" y="47">layer + MTP</text>
+<rect class="b" x="193" y="38" width="10" height="10" rx="2"/><text class="l" x="208" y="47">tensor</text>
+<rect class="d" x="268" y="38" width="10" height="10" rx="2"/><text class="l" x="283" y="47">tensor + MTP</text>
+<text class="n" x="140" y="97" text-anchor="end">Qwen3.8 27B</text>
+<path class="a" d="M150 66h18.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-18.2z"/><text class="v" x="177.2" y="76">21</text>
+<path class="c" d="M150 80h48.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-48.9z"/><text class="v" x="207.9" y="90">53</text>
+<path class="b" d="M150 94h35.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-35.8z"/><text class="v" x="194.8" y="104">39</text>
+<path class="d" d="M150 108h84.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-84.3z"/><text class="v" x="243.3" y="118">88</text>
+<text class="n" x="140" y="156" text-anchor="end">Qwen3.6 27B</text>
+<path class="a" d="M150 132h20.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-20.2z"/><text class="v" x="179.2" y="142">24</text>
+<path class="c" d="M150 146h54.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-54.8z"/><text class="v" x="213.8" y="156">59</text>
+<path class="d" d="M150 160h94.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-94.4z"/><text class="v" x="253.4" y="170">99</text>
+<text class="n" x="140" y="215" text-anchor="end">Qwen4 non censuré</text>
+<path class="a" d="M150 184h101.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-101.4z"/><text class="v" x="260.4" y="194">106</text>
+<path class="c" d="M150 198h117.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-117.3z"/><text class="v" x="276.3" y="208">122</text>
+<path class="b" d="M150 212h116.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-116.6z"/><text class="v" x="275.6" y="222">121</text>
+<path class="d" d="M150 226h143.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-143.9z"/><text class="v" x="302.9" y="236">149</text>
+<text class="n" x="140" y="267" text-anchor="end">gpt-oss 20B</text>
+<path class="a" d="M150 250h127.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-127.2z"/><text class="v" x="286.2" y="260">132</text>
+<path class="b" d="M150 264h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="274">208</text>
+</svg>

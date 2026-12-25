@@ -311,6 +311,85 @@ def mtp_carte(q):
             + tableau(["Modèle", "Moteur", "Sans MTP (tok/s)", "Avec MTP (tok/s)", "Écart", "Écart après un prompt long", "Écart en lecture", "Tokens acceptés"], lignes, 2) + "</details>")
 
 
+def meilleur(q):
+    """Chaque carte avec le réglage qui génère le plus vite : moteur, MTP, cache d'experts, partage."""
+    d = {c["id"]: {k: v for f in c["fichiers"] for k, v in lire_jsonl(f).items()} for c in q["cartes"]}
+    series = [(c["id"], c["nom"], c["classe"]) for c in q["cartes"]]
+
+    def reglage(nom):
+        mots = nom.split("-")
+        return ", ".join([MOTEURS[next(m for m in mots if m in MOTEURS)], *(t for m, t in q["reglages"].items() if m in mots)])
+
+    groupes, lignes = [], []
+    for debut, nom in q["modeles"].items():
+        vals = {}
+        for c, _, _ in series:
+            k = max((k for k in d[c] if re.match(debut, k)), key=lambda k: d[c][k]["tg_mean"])
+            x = d[c][k]
+            vals[c] = (x["tg_mean"], [[reglage(k), "réglage"], [f"{nombre(x['long']['pp'])} tok/s", "lecture du prompt long"], [f"{nombre(x['run_ctx'])} tokens", "contexte"]])
+        groupes.append((nom, vals))
+        lignes.append([nom, *(f"{nombre(v, 1)} ({det[0][0]})" for v, det in vals.values())])
+    return ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes, series, "tok/s")
+            + "<details><summary>Le réglage retenu pour chaque carte</summary>" + tableau(["Modèle", *(n for _, n, _ in series)], lignes, 9) + "</details>")
+
+
+def deux_cartes(q):
+    """Un modèle réparti sur deux cartes identiques : partage, llama-server avec et sans MTP, requêtes simultanées, deux modèles à la fois."""
+    d = [x for x in map(json.loads, filter(None, (ICI / q["nuit"]).read_text(encoding="utf-8").splitlines())) if x["ok"]]
+    m = {(x["etape"], x["modele"], x["test"]): x for x in d}
+    out = {}
+
+    # partage : chaque carte ses couches, ou les deux cartes sur chaque couche
+    series = [("layer", "layer (par défaut)", "s-ref"), ("tensor", "tensor", "s-1")]
+    corps, lignes = "", []
+    for i, (t, titre) in enumerate((("tg128", "Tokens générés par seconde, contexte vide"), ("pp4096", "Tokens lus par seconde, prompt de 4 096 tokens"))):
+        groupes = [(nom, {k: (x["moyenne"], [[f"{nombre(x['watts'])} W", "les deux cartes"], [f"{nombre(x['moyenne'] / x['watts'], 2 if i == 0 else 0)} tok/J", "rendement"]])
+                          for k, _, _ in series if (x := m.get(("partage", modele, f"{t}, {k}")))}) for modele, nom in q["modeles"].items()]
+        corps += f'<p class="titre-g{" suite" if i else ""}">{titre}</p>' + barres(groupes, series, "tok/s")
+    for modele, nom in q["modeles"].items():
+        a, b, la, lb = (m["partage", modele, f"{t}, {k}"] for t in ("tg128", "pp4096") for k in ("layer", "tensor"))
+        lignes.append([nom, nombre(a["moyenne"], 1), nombre(b["moyenne"], 1), pourcent((b["moyenne"] / a["moyenne"] - 1) * 100), f"{nombre(a['watts'])} → {nombre(b['watts'])}",
+                       pourcent((b["moyenne"] / b["watts"] / (a["moyenne"] / a["watts"]) - 1) * 100), pourcent((lb["moyenne"] / la["moyenne"] - 1) * 100)])
+    out["partage"] = (corps + "<details><summary>Toutes les mesures</summary>"
+                      + tableau(["Modèle", "layer (tok/s)", "tensor (tok/s)", "Génération", "Puissance (W)", "Tokens par joule", "Lecture"], lignes) + "</details>")
+
+    # llama-server : partage et MTP
+    dd = {k: v for f in q["serveur"] for k, v in lire_jsonl(f).items()}
+    une = {k: v for f in q["une_carte"] for k, v in lire_jsonl(f).items()}
+    series = [("std", "layer", "s-ref"), ("mtp", "layer et MTP", "s-2"), ("tensor", "tensor", "s-1"), ("tensormtp", "tensor et MTP", "s-3")]
+    groupes = [(nom, {k: (dd[cle]["tg_mean"], [[f"{nombre(dd[cle]['long']['pp'])} tok/s", "lecture du prompt long"], [f"{nombre(dd[cle]['run_ctx'])} tokens", "contexte"]])
+                      for (k, _, _), cle in zip(series, cles, strict=True) if cle}) for nom, cles in q["graphe_serveur"].items()]
+    lignes = [[nom, cartes, nombre(x["run_ctx"]), nombre(x["tg_mean"], 1), nombre(x["long"]["pp"]) if x["long"] else "—", nombre(int(x["vram_mib_at_max"]))]
+              for source, cartes, noms in ((une, "une", q["noms_une"]), (dd, "deux", q["noms_deux"])) for cle, nom in noms.items() for x in [source[cle]]]
+    out["serveur"] = ('<p class="titre-g">Tokens générés par seconde, moyenne de six réponses courtes</p>' + barres(groupes, series, "tok/s")
+                      + "<details><summary>Toutes les mesures, une ou deux cartes</summary>"
+                      + tableau(["Configuration", "Cartes", "Contexte", "Génération (tok/s)", "Lecture (tok/s)", "Mémoire (Mio)"], lignes, 2) + "</details>")
+
+    # requêtes simultanées, puis deux modèles à la fois
+    test, copie = q["simultanees"], q["copie"]
+    clients = [p["pl"] for p in m["simultanees", next(iter(q["modeles"])), test]["points"]]
+    lignes = [[f"{nom}, réparti", *(nombre(p["speed_tg"]) for p in m["simultanees", modele, test]["points"])] for modele, nom in q["modeles"].items()]
+    par_carte = m["partage", copie, q["test_copie"]]["points"]
+    total = {2 * p[0]["pl"]: sum(x["speed_tg"] for x in p) for p in zip(*par_carte, strict=True)}
+    lignes.insert(1, [f"{q['modeles'][copie]}, une copie par carte", *(nombre(total[c]) if c in total else "—" for c in clients)])
+    corps = ('<p class="titre-g">Tokens générés par seconde au total, selon le nombre de requêtes en même temps</p>' + tableau(["Modèle", *map(str, clients)], lignes))
+    x = json.loads((ICI / q["deux_modeles"]).read_text(encoding="utf-8"))["series"]
+
+    def vitesse(serie, nom, cle):
+        par = {}
+        for y in x[serie]["reponses"][nom]:
+            if cle == "generation" or y["lus"] > 1000:
+                par.setdefault(y["question"], []).append(y[cle])
+        return statistics.mean(statistics.mean(v) for v in par.values())
+
+    noms = [next(iter(x[k]["reponses"])) for k in ("premier seul", "second seul")]
+    lignes = [[nom, *(nombre(vitesse(s, nom, cle), 1 if cle == "generation" else 0) for cle in ("generation", "lecture") for s in (seul, "ensemble"))]
+              for nom, seul in zip(noms, ("premier seul", "second seul"), strict=True)]
+    out["simultanees"] = (corps + '<p class="titre-g suite">Deux modèles différents, un par carte (tok/s)</p>'
+                          + tableau(["Modèle", "Génération, seul", "Génération, à deux", "Lecture, seul", "Lecture, à deux"], lignes))
+    return out
+
+
 def nuit(q):
     """Les mesures longues d'une seule carte : puissance, contexte, requêtes simultanées, quantifications, réglages."""
     d = [x for x in map(json.loads, filter(None, (ICI / q["fichier"]).read_text(encoding="utf-8").splitlines())) if x["ok"]]
@@ -518,6 +597,11 @@ def main():
     if c.get("mtp_carte"):
         corps.insert(3, section("mtp-r9700", c["mtp_carte"]["titre"], textes["mtp-r9700"], mtp_carte(c["mtp_carte"])))
 
+    if c.get("cartes_5060"):
+        n = deux_cartes(c["cartes_5060"])
+        corps[1:1] = [section("meilleur", c["meilleur"]["titre"], textes["meilleur"], meilleur(c["meilleur"])),
+                      *(section(f"rtx5060ti-{k}", titre, textes[f"rtx5060ti-{k}"], n[k]) for k, titre in c["cartes_5060"]["titres"].items())]
+
     ajout = []
     if c.get("nuit"):
         n = nuit(c["nuit"])
@@ -527,7 +611,8 @@ def main():
     if c.get("nuit_b70"):
         n = nuit(c["nuit_b70"])
         ajout += [section(f"b70-{k}", titre, textes[f"b70-{k}"], n[k]) for k, titre in c["nuit_b70"]["titres"].items()]
-    corps[4:4] = ajout
+    place = 8 if c.get("cartes_5060") else 4
+    corps[place:place] = ajout
 
     if c.get("cartes"):
         graphes, table = cartes(c["cartes"], ref)
@@ -564,6 +649,8 @@ def main():
     # Reproductibilité
     fiche = tableau(["Élément", "Valeur"], c["fiche"], 2)
     commandes = "".join(f"<h3>{e(b['titre'])}</h3><pre><code>{html.escape(chr(10).join(b['lignes']))}</code></pre>" for b in c["refaire"])
+    t = c["tables_materiel"]
+    corps.append(section("materiel", "Matériel", textes["materiel"], "".join(f"<h3>{titre}</h3>" + tableau(t[k][0], t[k][1:], 9) for k, titre in (("cartes", "Cartes"), ("machines", "Machines")))))
     corps.append(section("refaire", "Refaire la mesure", textes["refaire"], fiche + commandes))
 
     if c.get("historique"):

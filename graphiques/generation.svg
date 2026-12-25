@@ -2,8 +2,8 @@
 <title id="t">Tokens générés par seconde</title><desc id="d">Qwen4 non censuré : RTX 4090 138, B70, SYCL 70, B70, Vulkan 74 ; Qwen4 : RTX 4090 120, B70, SYCL 83, B70, Vulkan 50 ; Mistral 5 Nano IQ3 : RTX 4090 64, B70, SYCL 56, B70, Vulkan 23 ; Mistral 5 Nano Q4 : RTX 4090 57, B70, SYCL 45, B70, Vulkan 19</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
-.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894}
-@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888}}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888} .e{fill:#9887ef}}
 </style>
 <rect class="f" x=".5" y=".5" width="419" height="279" rx="8"/>
 <text class="t" x="16" y="26">Tokens générés par seconde</text>

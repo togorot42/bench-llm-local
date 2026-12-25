@@ -1,0 +1,2 @@
+#!/bin/sh
+OMP_WAIT_POLICY=active exec /home/llm/llama.cpp/build/bin/llama-server "$@"

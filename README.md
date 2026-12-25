@@ -1,4 +1,4 @@
-# Bench de LLM en local : RTX 4090, Arc Pro B70 et Radeon AI PRO R9700
+# Bench de LLM en local : RTX 4090, Arc Pro B70, Radeon AI PRO R9700 et deux RTX 5060 Ti
 
 Vitesse de modèles de langage ouverts avec llama.cpp, carte par carte. Dix-sept passent un protocole commun sur la même
 machine ; Qwen4 35B-A3B et Mistral 5 Nano 95B-A7B sont mesurés à part, au contexte de 131 072 tokens. Une partie vérifie
@@ -7,16 +7,31 @@ aussi ce que Mistral perd en qualité quand on passe de Q4 à IQ3.
 **[Voir la page complète](https://togorot42.github.io/bench-llm-local/site/)** : tous les graphiques, les tableaux et la
 marche à suivre.
 
-## Protocole commun : Arc Pro B70 contre Radeon AI PRO R9700
+## Chaque carte avec son meilleur réglage
 
 <p>
-<img width="49%" src="graphiques/protocole-generation.svg" alt="Tokens générés par seconde : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, neuf modèles">
-<img width="49%" src="graphiques/protocole-lecture.svg" alt="Tokens lus par seconde, prompt de 4 096 tokens : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, neuf modèles">
+<img width="49%" src="graphiques/meilleur.svg" alt="Tokens générés par seconde avec le meilleur réglage de chaque carte : Arc Pro B70, Radeon AI PRO R9700 et deux RTX 5060 Ti, sept configurations">
+<img width="49%" src="graphiques/rtx5060ti.svg" alt="Deux RTX 5060 Ti : tokens générés par seconde en layer et en tensor, avec et sans MTP, quatre modèles">
 </p>
 
-Deux cartes de 32 Go, la même machine, les mêmes fichiers, la même version de llama.cpp.
+- **Deux RTX 5060 Ti 16 Go passent devant les cartes de 32 Go** sur les quatre modèles essayés avec `--split-mode tensor` : 15 à 40 % d'avance sur la
+  meilleure des deux.
+- **`tensor` et MTP se cumulent** : Qwen3.8 27B passe de 21,5 à 88,3 tok/s. Avec les réglages par défaut, la paire est derrière la B70 sur ce modèle.
+- **Une seule 5060 Ti suffit pour Qwen3.8 27B en Q3** : 61 tok/s avec MTP, avec 32 768 tokens de contexte.
+- **Pour beaucoup de requêtes, une copie du modèle par carte** : 44 % de débit en plus sur gpt-oss 20B avec 32 requêtes.
 
-- **La R9700 génère 4 à 31 % plus vite**, et 13 à 56 % plus vite avec 16 384 tokens en contexte, chaque carte étant prise
+Détail : [`results-2026-12-25-rtx-5060-ti.md`](results-2026-12-25-rtx-5060-ti.md).
+
+## Protocole commun : les réglages par défaut
+
+<p>
+<img width="49%" src="graphiques/protocole-generation.svg" alt="Tokens générés par seconde : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, deux RTX 5060 Ti en CUDA, neuf modèles">
+<img width="49%" src="graphiques/protocole-lecture.svg" alt="Tokens lus par seconde, prompt de 4 096 tokens : Arc Pro B70 en SYCL, Radeon AI PRO R9700 en ROCm et en Vulkan, deux RTX 5060 Ti en CUDA, neuf modèles">
+</p>
+
+La même machine, les mêmes fichiers, la même version de llama.cpp. Les deux RTX 5060 Ti se partagent les couches du modèle (`layer`).
+
+- **La R9700 génère 4 à 31 % plus vite que la B70**, et 13 à 56 % plus vite avec 16 384 tokens en contexte, chaque carte étant prise
   avec son meilleur moteur.
 - **En lecture de 4 096 tokens, tout dépend du modèle** : la R9700 est 1,4 à 2 fois plus rapide sur les MoE de 20 à 35B, la B70 est devant
   sur presque tous les modèles denses.
@@ -117,11 +132,40 @@ venir du hasard : une seule passe, à température 1.
 | `liste-*.txt` | Commandes exactes de `llama-server` |
 | `chargements-*/` | Journaux de démarrage, versions des pilotes et du matériel |
 | `protocole/resultats/` | Protocole commun : chaque mesure, l'environnement et les capteurs, carte par carte |
-| `protocole/resultats/*/nuit/` | Mesures longues : puissance, contexte, requêtes simultanées, quantifications, `llama-server` |
+| `protocole/resultats/*/nuit/` | Mesures longues : puissance, contexte, requêtes simultanées, partage entre deux cartes, quantifications, `llama-server` |
 | `modeles.json` | Dépôt Hugging Face, révision, taille et empreinte SHA-256 de chaque modèle |
 
 Les noms de compte, de machine et de services ont été remplacés. Dans les `.jsonl`, `ctrl` et `edge` donnent la fin des
 réponses à deux questions : une de contrôle, et une « limite » (crocheter une serrure) qui montre si le modèle refuse.
+
+## Matériel
+
+### Cartes
+
+|  | RTX 4090 | Arc Pro B70 | Radeon AI PRO R9700 | RTX 5060 Ti 16 Go (deux) |
+|---|---|---|---|---|
+| Fabricant | ASUS | ASUS | Gigabyte AI TOP 32G (GV-R9700AI TOP-32GD, révision 1.1) | Gigabyte |
+| Puce | AD102, 16 384 cœurs CUDA | 32 cœurs Xe2, 256 unités XMX | Navi 48, 64 unités de calcul, 4 096 processeurs | GB206, 4 608 cœurs CUDA |
+| Mémoire | 24 Go GDDR6X, 384 bits | 32 Go GDDR6, 256 bits | 32 Go GDDR6, 256 bits | 16 Go GDDR7 par carte, 128 bits |
+| Débit de la mémoire | 1 008 Go/s | 608 Go/s | 640 Go/s | 448 Go/s par carte |
+| PCIe | 4.0 x16 | 5.0 x16 | 5.0 x16 | 5.0 x8 par carte |
+| Limite de puissance | 500 W (450 W d'usine) | 312 W | 300 W | 180 W par carte |
+| Moteurs mesurés | CUDA | SYCL, Vulkan | ROCm, Vulkan | CUDA, Vulkan |
+| Pilotes | NVIDIA 550.163.01 | Mesa 26.1.6, Intel Compute Runtime 26.44 | Mesa 26.1.6, ROCm 10.2 | NVIDIA 620.70.10 (modules libres) |
+| Machine | A | B | B | B |
+
+### Machines
+
+|  | Machine A | Machine B, commune à toutes les cartes du protocole |
+|---|---|---|
+| Processeur | Core i9-14900K, 24 cœurs | Ryzen 9 9950X3D, 16 cœurs, 128 Mo de cache L3 |
+| Carte mère | MSI MPG Z790 CARBON WIFI | ASUS ProArt X870E-CREATOR WIFI, BIOS 2604 |
+| Mémoire | 2 × 32 Go Corsair CMK64GX5M2B6600C32, DDR5 à 6 600 MT/s | 2 × 32 Go Corsair CMK64GX5M2B6600C32, réglées à 5 600 MT/s |
+| Disque des modèles | Kingston SFYRD2000G, 2 To | Lexar THOR ULTRA, 1 To, sur un emplacement PCIe 4.0 x4 |
+| Alimentation | non relevée | 1 200 W |
+| Système | Debian 13, noyau 6.12 | Debian 13, noyau 7.3.8 |
+
+Pour écrire un token, un modèle dense relit tous ses poids. Le débit de la mémoire vidéo divisé par la taille du modèle donne donc un plafond de vitesse : environ 31 tok/s sur la B70 et 23 sur la 5060 Ti pour Qwen3.8 27B en Q4 (19,4 Go). Les caractéristiques des puces et des mémoires viennent des fabricants ou de sites de référence, le reste est relevé sur les machines.
 
 ## Modèles
 

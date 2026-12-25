@@ -1,0 +1,20 @@
+[bench-spec 17:07:05] === gpt-oss-20b-cuda-std
+[bench-spec 17:07:10] gpt-oss-20b-cuda-std : ctx 65536 OK (12317 MiB)
+[bench-spec 17:07:15] gpt-oss-20b-cuda-std : VRAM 12219 MiB, RAM disponible 59016 MiB
+[bench-spec 17:07:47] gpt-oss-20b-cuda-std : tg moyen 132 tok/s
+[bench-spec 17:07:47] === qwen3.8-27b-q3-cuda-mtp
+[bench-spec 17:07:52] qwen3.8-27b-q3-cuda-mtp : ctx 16384 OK (13965 MiB)
+[bench-spec 17:07:58] qwen3.8-27b-q3-cuda-mtp : ctx 24576 OK (14309 MiB)
+[bench-spec 17:08:04] qwen3.8-27b-q3-cuda-mtp : ctx 32768 OK (14653 MiB)
+[bench-spec 17:08:09] qwen3.8-27b-q3-cuda-mtp : VRAM 14641 MiB, RAM disponible 58873 MiB
+[bench-spec 17:09:40] qwen3.8-27b-q3-cuda-mtp : tg moyen 60 tok/s
+[bench-spec 17:09:40] === gemma4-26b-cuda-fit
+[bench-spec 17:09:48] gemma4-26b-cuda-fit : ctx 65536 OK (14735 MiB)
+[bench-spec 17:09:55] gemma4-26b-cuda-fit : VRAM 14729 MiB, RAM disponible 58799 MiB
+[bench-spec 17:11:02] gemma4-26b-cuda-fit : tg moyen 77 tok/s
+[bench-spec 17:11:02] === qwen3.6-35b-q4-cuda-fit
+[bench-spec 17:11:09] qwen3.6-35b-q4-cuda-fit : ctx 65536 OK (14889 MiB)
+[bench-spec 17:11:16] qwen3.6-35b-q4-cuda-fit : VRAM 14791 MiB, RAM disponible 58779 MiB
+[bench-spec 17:12:06] qwen3.6-35b-q4-cuda-fit : tg moyen 89 tok/s
+[bench-spec 17:12:06] résultats : /home/llm/bench/nuit-geforce-rtx-5060-ti/serveur-une-carte-reprise/spec-20261225-1707.jsonl
+FIN

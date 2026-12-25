@@ -3,6 +3,7 @@
 
 import html
 import json
+import re
 from pathlib import Path
 
 from build import lire_protocole
@@ -12,8 +13,8 @@ NOMS = {"Qwen4 35B-A3B non censuré, Q4_K_M": "Qwen4 non censuré", "Qwen4 35B-A
         "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS": "Mistral 5 Nano IQ3", "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL": "Mistral 5 Nano Q4"}
 STYLE = """
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
-.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894}
-@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888}}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888} .e{fill:#9887ef}}
 """
 
 
@@ -32,17 +33,16 @@ def vignette(nom, titre, series, lignes, unite="", maxi=None):
     corps, x = [], 16
     for classe, legende in series:
         corps.append(f'<rect class="{classe}" x="{x}" y="38" width="10" height="10" rx="2"/><text class="l" x="{x + 15}" y="47">{html.escape(legende)}</text>')
-        x += 30 + round(len(legende) * 7.2)
+        x += 34 + round(len(legende) * 6.8)
     y = 66
     for etiquette, vals in lignes:
-        corps.append(f'<text class="n" x="{x0 - 10}" y="{y + len(vals) * pas / 2 + 3:.0f}" text-anchor="end">{html.escape(etiquette)}</text>')
-        for i, ((classe, _), v) in enumerate(zip(series, vals, strict=True)):
-            if v is None:
-                continue
+        corps.append(f'<text class="n" x="{x0 - 10}" y="{y + sum(v is not None for v in vals) * pas / 2 + 3:.0f}" text-anchor="end">{html.escape(etiquette)}</text>')
+        presents = [(classe, v) for (classe, _), v in zip(series, vals, strict=True) if v is not None]
+        for i, (classe, v) in enumerate(presents):
             w, yy = max(4, v / maxi * plein), y + i * pas
             corps.append(f'<path class="{classe}" d="M{x0} {yy}h{w - 3:.1f}a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-{w - 3:.1f}z"/>'
                          f'<text class="v" x="{x0 + w + 6:.1f}" y="{yy + 10}">{nombre(v)}{unite}</text>')
-        y += len(vals) * pas + 10
+        y += len(presents) * pas + 10
     haut = y + 6
     resume = " ; ".join(f"{e} : " + ", ".join(f"{leg} {nombre(v)}{unite}" for (_, leg), v in zip(series, vals, strict=True) if v is not None) for e, vals in lignes)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{larg}" height="{haut}" viewBox="0 0 {larg} {haut}" role="img" aria-labelledby="t d">\n'
@@ -78,10 +78,18 @@ def main():
     vignette("autres-lecture", "Arc Pro B70 : tokens lus par seconde", trio[1:], [(nom, [lecture(autres[cle.replace("*", k)]) for k in ("sycl", "vulkan")]) for nom, cle in lignes])
     q = c["protocole"]
     mesures = [lire_protocole(x["carte"])[x["moteur"], False] for x in q["series"]]
-    legendes = [("b", "B70, SYCL"), ("d", "R9700, ROCm"), ("c", "R9700, Vulkan")]
+    legendes = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
     courts = {cle: nom.split(",")[0].replace("Small 2 ", "") for cle, nom in q["graphes"].items()}
     for nom, test, titre in (("protocole-generation", "tg128", "Tokens générés par seconde"), ("protocole-lecture", "pp4096", "Tokens lus par seconde, prompt de 4 096")):
         vignette(nom, titre, legendes, [(court, [m[cle][test]["moyenne"] for m in mesures]) for cle, court in courts.items()])
+    q = c["meilleur"]
+    d = [{k: x["tg_mean"] for f in x["fichiers"] for k, x in lire(f).items()} for x in q["cartes"]]
+    vignette("meilleur", "Meilleur réglage : tok/s générés", [("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
+             [(NOMS.get(nom, nom.split(",")[0]), [max(v for k, v in m.items() if re.match(debut, k)) for m in d]) for debut, nom in q["modeles"].items()])
+    q = c["cartes_5060"]
+    d = {k: x["tg_mean"] for f in q["serveur"] for k, x in lire(f).items()}
+    vignette("rtx5060ti", "Deux RTX 5060 Ti : tok/s générés", [("a", "layer"), ("c", "layer + MTP"), ("b", "tensor"), ("d", "tensor + MTP")],
+             [(NOMS.get(nom, nom.split(",")[0]), [d.get(k) for k in cles]) for nom, cles in list(q["graphe_serveur"].items())[:4]])
     q = c["attente"]
     d = {k: x for f in q["fichiers"] for k, x in lire(f).items()}
     vignette("nuit-attente", "R9700, Mistral 5 Nano : tok/s générés", [("a", "Par défaut"), ("b", "Threads éveillés")],

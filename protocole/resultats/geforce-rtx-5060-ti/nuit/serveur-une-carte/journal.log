@@ -1,0 +1,26 @@
+[bench-spec 16:51:52] === gpt-oss-20b-cuda-std
+[bench-spec 16:51:54] gpt-oss-20b-cuda-std : ctx 65536 ÉCHEC 0.02.098.072 E srv    send_error: task id = 0, error: Compute error. 0.02.098.535 E srv  update_slots: decode() failed: Compute error. 
+[bench-spec 16:51:57] === qwen3.5-9b-cuda-std
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:51:58] qwen3.5-9b-cuda-std : ctx 65536 OK (6555 MiB)
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:52:03] qwen3.5-9b-cuda-std : VRAM 6555 MiB, RAM disponible 58937 MiB
+[bench-spec 16:53:06] qwen3.5-9b-cuda-std : tg moyen 75 tok/s
+[bench-spec 16:53:06] === devstral-24b-cuda-std
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:53:12] devstral-24b-cuda-std : ctx 16384 OK (15269 MiB)
+[bench-spec 16:53:17] devstral-24b-cuda-std : ctx 24576 ÉCHEC 0.01.280.372 E srv    load_model: failed to create_context with model '/home/llm/models/devstral-small-2-24b.gguf' 0.01.280.972 E srv  server_run_i: exiting due to model loading error 
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:53:22] devstral-24b-cuda-std : VRAM 15247 MiB, RAM disponible 59151 MiB
+[bench-spec 16:55:55] devstral-24b-cuda-std : tg moyen 27 tok/s
+[bench-spec 16:55:55] === qwen3.8-27b-q3-cuda-std
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:56:01] qwen3.8-27b-q3-cuda-std : ctx 16384 OK (12727 MiB)
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:56:06] qwen3.8-27b-q3-cuda-std : ctx 24576 OK (13039 MiB)
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:56:12] qwen3.8-27b-q3-cuda-std : ctx 32768 OK (13351 MiB)
+Unable to determine the device handle for GPU1: 0000:02:00.0: Unknown Error
+[bench-spec 16:56:17] qwen3.8-27b-q3-cuda-std : VRAM 13345 MiB, RAM disponible 59084 MiB
+[bench-spec 16:59:02] qwen3.8-27b-q3-cuda-std : tg moyen 30 tok/s
+[bench-spec 16:59:02] === qwen3.8-27b-q3-cuda-mtp

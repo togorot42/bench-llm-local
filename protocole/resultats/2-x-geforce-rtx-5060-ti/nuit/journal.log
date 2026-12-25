@@ -1,0 +1,82 @@
+[nuit 17:12:09] programme | 2-x-geforce-rtx-5060-ti | 1798215127 | 1798220887
+[nuit 17:12:09] étape | 1 | 7 | protocole commun
+[nuit 17:30:27] étape | 2 | 7 | partage entre deux cartes
+[nuit 17:30:27] début | gpt-oss 20B MXFP4 | cuda | tg128, layer
+[nuit 17:30:32] résultat | gpt-oss 20B MXFP4 | cuda | tg128, layer | 138.1 | 179
+[nuit 17:30:32] début | gpt-oss 20B MXFP4 | cuda | pp4096, layer
+[nuit 17:30:35] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, layer | 9201.2 | 157
+[nuit 17:30:35] début | gpt-oss 20B MXFP4 | cuda | tg128, row
+[nuit 17:30:36] résultat | gpt-oss 20B MXFP4 | cuda | tg128, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gpt-oss-20b-fresh.gguf'
+[nuit 17:30:36] début | gpt-oss 20B MXFP4 | cuda | pp4096, row
+[nuit 17:30:37] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gpt-oss-20b-fresh.gguf'
+[nuit 17:30:37] début | gpt-oss 20B MXFP4 | cuda | tg128, tensor
+[nuit 17:30:41] résultat | gpt-oss 20B MXFP4 | cuda | tg128, tensor | 222.2 | 263
+[nuit 17:30:41] début | gpt-oss 20B MXFP4 | cuda | pp4096, tensor
+[nuit 17:30:46] résultat | gpt-oss 20B MXFP4 | cuda | pp4096, tensor | 9217.0 | 244
+[nuit 17:30:46] début | Qwen3.5 9B Q4_K_M | cuda | tg128, layer
+[nuit 17:30:52] résultat | Qwen3.5 9B Q4_K_M | cuda | tg128, layer | 76.7 | 189
+[nuit 17:30:52] début | Qwen3.5 9B Q4_K_M | cuda | pp4096, layer
+[nuit 17:30:57] résultat | Qwen3.5 9B Q4_K_M | cuda | pp4096, layer | 4888.0 | 248
+[nuit 17:30:57] début | Qwen3.5 9B Q4_K_M | cuda | tg128, row
+[nuit 17:30:58] résultat | Qwen3.5 9B Q4_K_M | cuda | tg128, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-9b-fresh.gguf'
+[nuit 17:30:58] début | Qwen3.5 9B Q4_K_M | cuda | pp4096, row
+[nuit 17:30:58] résultat | Qwen3.5 9B Q4_K_M | cuda | pp4096, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.5-9b-fresh.gguf'
+[nuit 17:30:58] début | Qwen3.5 9B Q4_K_M | cuda | tg128, tensor
+[nuit 17:31:03] résultat | Qwen3.5 9B Q4_K_M | cuda | tg128, tensor | 132.9 | 297
+[nuit 17:31:03] début | Qwen3.5 9B Q4_K_M | cuda | pp4096, tensor
+[nuit 17:31:07] résultat | Qwen3.5 9B Q4_K_M | cuda | pp4096, tensor | 4871.2 | 287
+[nuit 17:31:07] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, layer
+[nuit 17:31:17] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, layer | 100.5 | 163
+[nuit 17:31:17] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, layer
+[nuit 17:31:22] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, layer | 5830.2 | 278
+[nuit 17:31:22] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, row
+[nuit 17:31:23] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[nuit 17:31:23] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, row
+[nuit 17:31:23] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/gemma4-26b-fresh.gguf'
+[nuit 17:31:23] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, tensor
+[nuit 17:31:32] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | tg128, tensor | 127.5 | 234
+[nuit 17:31:32] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, tensor
+[nuit 17:31:40] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | pp4096, tensor | 5219.2 | 258
+[nuit 17:31:40] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, layer
+[nuit 17:31:50] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, layer | 125.3 | 158
+[nuit 17:31:50] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, layer
+[nuit 17:31:54] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, layer | 7428.0 | 233
+[nuit 17:31:54] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, row
+[nuit 17:31:55] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[nuit 17:31:55] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, row
+[nuit 17:31:56] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.6-35b-a3b-q4km.gguf'
+[nuit 17:31:56] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, tensor
+[nuit 17:32:08] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | tg128, tensor | 166.3 | 224
+[nuit 17:32:08] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, tensor
+[nuit 17:32:21] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | pp4096, tensor | 6662.8 | 288
+[nuit 17:32:21] début | Qwen3.8 27B Q4_K_M | cuda | tg128, layer
+[nuit 17:32:42] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, layer | 21.6 | 176
+[nuit 17:32:42] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, layer
+[nuit 17:32:56] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, layer | 1540.5 | 211
+[nuit 17:32:56] début | Qwen3.8 27B Q4_K_M | cuda | tg128, row
+[nuit 17:32:56] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[nuit 17:32:56] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, row
+[nuit 17:32:57] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, row | échec : llama_model_load_from_file_impl: failed to load model / llama_bench: error: failed to load model '/home/llm/models/qwen3.8-27b-q4km.gguf'
+[nuit 17:32:57] début | Qwen3.8 27B Q4_K_M | cuda | tg128, tensor
+[nuit 17:33:09] résultat | Qwen3.8 27B Q4_K_M | cuda | tg128, tensor | 39.6 | 288
+[nuit 17:33:09] début | Qwen3.8 27B Q4_K_M | cuda | pp4096, tensor
+[nuit 17:33:21] résultat | Qwen3.8 27B Q4_K_M | cuda | pp4096, tensor | 1652.4 | 309
+[nuit 17:33:21] début | gpt-oss 20B MXFP4 | cuda | une copie par carte, simultanées 1 à 16, à chaud
+[nuit 17:33:50] résultat | gpt-oss 20B MXFP4 | cuda | une copie par carte, simultanées 1 à 16, à chaud | 1637.2 | 0
+[nuit 17:33:50] étape | 3 | 7 | requêtes simultanées
+[nuit 17:33:50] début | gpt-oss 20B MXFP4 | cuda | simultanées 1 à 32, à chaud
+[nuit 17:34:22] résultat | gpt-oss 20B MXFP4 | cuda | simultanées 1 à 32, à chaud | 1139.3 | 0
+[nuit 17:34:22] début | Qwen3.5 9B Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 17:35:02] résultat | Qwen3.5 9B Q4_K_M | cuda | simultanées 1 à 32, à chaud | 1040.3 | 0
+[nuit 17:35:02] début | Gemma 4 26B-A4B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 17:35:46] résultat | Gemma 4 26B-A4B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud | 792.3 | 0
+[nuit 17:35:46] début | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 17:36:30] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | cuda | simultanées 1 à 32, à chaud | 808.9 | 0
+[nuit 17:36:30] début | Qwen3.8 27B Q4_K_M | cuda | simultanées 1 à 32, à chaud
+[nuit 17:38:36] résultat | Qwen3.8 27B Q4_K_M | cuda | simultanées 1 à 32, à chaud | 355.9 | 0
+[nuit 17:38:36] étape | 4 | 7 | llama-server
+[nuit 18:30:01] étape | 5 | 7 | modèle plus gros que la carte
+[nuit 18:41:42] étape | 6 | 7 | tokens proposés d'avance
+[nuit 18:55:14] étape | 7 | 7 | contexte long
+[nuit 18:55:14] terminé après 1.7 h, 36 tests
+FIN

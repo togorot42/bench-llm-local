@@ -1,0 +1,193 @@
+[suite 17:12:09] 2 x GeForce RTX 5060 Ti (0000:01:00.0,0000:02:00.0)
+[suite 17:12:09] cuda, référence
+[protocole 17:12:13] empreinte de llama-2-7b.Q4_0.gguf
+[protocole 17:12:15] empreinte de gemma4-e4b-fresh.gguf
+[protocole 17:12:18] empreinte de qwen3.5-9b-fresh.gguf
+[protocole 17:12:21] empreinte de ornith-1.0-9b-q4km.gguf
+[protocole 17:12:24] empreinte de gpt-oss-20b-fresh.gguf
+[protocole 17:12:29] empreinte de devstral-small-2-24b.gguf
+[protocole 17:12:36] empreinte de gemma4-26b-fresh.gguf
+[protocole 17:12:43] empreinte de qwen3.5-27b-fresh.gguf
+[protocole 17:12:52] empreinte de qwen3.6-27b.gguf
+[protocole 17:13:01] empreinte de qwen3.6-27b-mtp-udq4kxl.gguf
+[protocole 17:13:11] empreinte de qwen3.6-35b-a3b-q3km.gguf
+[protocole 17:13:20] empreinte de qwen3.6-35b-a3b-q4km.gguf
+[protocole 17:13:28] empreinte de qwen3.8-27b-q4km.gguf
+[protocole 17:13:38] empreinte de qwen3.8-27b-unsloth-udq4km.gguf
+[protocole 17:13:47] empreinte de qwen3.8-27b-heretic-rvn.gguf
+[protocole 17:13:56] empreinte de qwen38-turbo-davidau-mtp-q4km.gguf
+[protocole 17:14:06] empreinte de qwen2.5-coder-32b-instruct.gguf
+[protocole 17:14:26] campagne cuda b13704
+[protocole 17:14:26] début | Llama 2 7B Q4_0 | pp512 | passe 1 sur 1
+[protocole 17:14:30] passe 1 Llama 2 7B Q4_0 pp512 : 4135.4 ± 39.6 tok/s, 172 W, 48.41 °C
+[protocole 17:14:30] début | Llama 2 7B Q4_0 | tg128 | passe 1 sur 1
+[protocole 17:14:35] passe 1 Llama 2 7B Q4_0 tg128 : 99.3 ± 0.0 tok/s, 166 W, 48.41 °C
+[protocole 17:14:35] début | Llama 2 7B Q4_0 | pp512-fa | passe 1 sur 1
+[protocole 17:14:36] passe 1 Llama 2 7B Q4_0 pp512-fa : 4674.6 ± 51.0 tok/s, 195 W, 52.17 °C
+[protocole 17:14:36] début | Llama 2 7B Q4_0 | tg128-fa | passe 1 sur 1
+[protocole 17:14:41] passe 1 Llama 2 7B Q4_0 tg128-fa : 102.7 ± 0.0 tok/s, 166 W, 49.84 °C
+[protocole 17:14:41] début | Gemma 4 E4B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:14:43] passe 1 Gemma 4 E4B Q4_K_M pp512 : 6940.8 ± 106.4 tok/s, 114 W, 45.94 °C
+[protocole 17:14:43] début | Gemma 4 E4B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:14:48] passe 1 Gemma 4 E4B Q4_K_M tg128 : 105.8 ± 0.0 tok/s, 158 W, 50.83 °C
+[protocole 17:14:48] début | Gemma 4 E4B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:14:52] passe 1 Gemma 4 E4B Q4_K_M pp4096 : 7256.6 ± 6.8 tok/s, 198 W, 62.96 °C
+[protocole 17:14:52] début | Gemma 4 E4B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:14:59] passe 1 Gemma 4 E4B Q4_K_M tg128@16k : 93.6 ± 0.2 tok/s, 160 W, 62.45 °C
+[protocole 17:14:59] début | Qwen3.5 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:15:02] passe 1 Qwen3.5 9B Q4_K_M pp512 : 3868.0 ± 26.5 tok/s, 196 W, 55.44 °C
+[protocole 17:15:02] début | Qwen3.5 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:15:08] passe 1 Qwen3.5 9B Q4_K_M tg128 : 76.7 ± 0.0 tok/s, 186 W, 53.27 °C
+[protocole 17:15:08] début | Qwen3.5 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:15:13] passe 1 Qwen3.5 9B Q4_K_M pp4096 : 4890.7 ± 1.7 tok/s, 209 W, 64.59 °C
+[protocole 17:15:13] début | Qwen3.5 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:15:22] passe 1 Qwen3.5 9B Q4_K_M tg128@16k : 69.7 ± 0.0 tok/s, 190 W, 66.15 °C
+[protocole 17:15:22] début | Ornith 1.0 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:15:25] passe 1 Ornith 1.0 9B Q4_K_M pp512 : 3849.1 ± 24.0 tok/s, 181 W, 56.93 °C
+[protocole 17:15:25] début | Ornith 1.0 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:15:32] passe 1 Ornith 1.0 9B Q4_K_M tg128 : 77.6 ± 0.0 tok/s, 187 W, 53.88 °C
+[protocole 17:15:32] début | Ornith 1.0 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:15:36] passe 1 Ornith 1.0 9B Q4_K_M pp4096 : 4861.5 ± 4.2 tok/s, 264 W, 66.07 °C
+[protocole 17:15:36] début | Ornith 1.0 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:15:46] passe 1 Ornith 1.0 9B Q4_K_M tg128@16k : 70.5 ± 0.1 tok/s, 191 W, 67.53 °C
+[protocole 17:15:46] début | gpt-oss 20B MXFP4 | pp512 | passe 1 sur 1
+[protocole 17:15:49] passe 1 gpt-oss 20B MXFP4 pp512 : 6513.1 ± 94.1 tok/s, 124 W, 50.66 °C
+[protocole 17:15:49] début | gpt-oss 20B MXFP4 | tg128 | passe 1 sur 1
+[protocole 17:15:54] passe 1 gpt-oss 20B MXFP4 tg128 : 138.2 ± 0.1 tok/s, 179 W, 53.21 °C
+[protocole 17:15:54] début | gpt-oss 20B MXFP4 | pp4096 | passe 1 sur 1
+[protocole 17:15:57] passe 1 gpt-oss 20B MXFP4 pp4096 : 9203.7 ± 16.4 tok/s, 184 W, 59.34 °C
+[protocole 17:15:57] début | gpt-oss 20B MXFP4 | tg128@16k | passe 1 sur 1
+[protocole 17:16:04] passe 1 gpt-oss 20B MXFP4 tg128@16k : 120.7 ± 1.2 tok/s, 173 W, 65.71 °C
+[protocole 17:16:04] début | Devstral Small 2 24B UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 17:16:09] passe 1 Devstral Small 2 24B UD-Q4_K_XL pp512 : 1398.8 ± 0.5 tok/s, 310 W, 63.35 °C
+[protocole 17:16:09] début | Devstral Small 2 24B UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 17:16:24] passe 1 Devstral Small 2 24B UD-Q4_K_XL tg128 : 28.6 ± 0.0 tok/s, 185 W, 56.68 °C
+[protocole 17:16:24] début | Devstral Small 2 24B UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 17:16:36] passe 1 Devstral Small 2 24B UD-Q4_K_XL pp4096 : 1766.3 ± 1.2 tok/s, 214 W, 69.61 °C
+[protocole 17:16:36] début | Devstral Small 2 24B UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 17:17:02] passe 1 Devstral Small 2 24B UD-Q4_K_XL tg128@16k : 24.1 ± 0.0 tok/s, 200 W, 59.64 °C
+[protocole 17:17:02] début | Gemma 4 26B-A4B UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:17:08] passe 1 Gemma 4 26B-A4B UD-Q4_K_M pp512 : 4190.3 ± 24.8 tok/s, 142 W, 53.57 °C
+[protocole 17:17:08] début | Gemma 4 26B-A4B UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:17:13] passe 1 Gemma 4 26B-A4B UD-Q4_K_M tg128 : 100.5 ± 0.0 tok/s, 161 W, 53.19 °C
+[protocole 17:17:13] début | Gemma 4 26B-A4B UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:17:19] passe 1 Gemma 4 26B-A4B UD-Q4_K_M pp4096 : 5776.8 ± 57.9 tok/s, 199 W, 63.98 °C
+[protocole 17:17:19] début | Gemma 4 26B-A4B UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:17:28] passe 1 Gemma 4 26B-A4B UD-Q4_K_M tg128@16k : 87.9 ± 0.7 tok/s, 161 W, 59.42 °C
+[protocole 17:17:28] début | Qwen3.5 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:17:35] passe 1 Qwen3.5 27B Q4_K_M pp512 : 1115.6 ± 2.6 tok/s, 201 W, 64.67 °C
+[protocole 17:17:35] début | Qwen3.5 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:17:54] passe 1 Qwen3.5 27B Q4_K_M tg128 : 23.7 ± 0.0 tok/s, 185 W, 57.06 °C
+[protocole 17:17:54] début | Qwen3.5 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:18:19] passe 1 Qwen3.5 27B Q4_K_M pp4096 : 1438.0 ± 1.2 tok/s, 210 W, 69.29 °C
+[protocole 17:18:19] début | Qwen3.5 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:18:48] passe 1 Qwen3.5 27B Q4_K_M tg128@16k : 22.4 ± 0.0 tok/s, 184 W, 58.77 °C
+[protocole 17:18:48] début | Qwen3.6 27B UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 17:19:05] passe 1 Qwen3.6 27B UD-Q4_K_XL pp512 : 1128.1 ± 3.2 tok/s, 161 W, 64.26 °C
+[protocole 17:19:05] début | Qwen3.6 27B UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 17:19:29] passe 1 Qwen3.6 27B UD-Q4_K_XL tg128 : 23.7 ± 0.0 tok/s, 186 W, 56.35 °C
+[protocole 17:19:29] début | Qwen3.6 27B UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 17:19:43] passe 1 Qwen3.6 27B UD-Q4_K_XL pp4096 : 1469.5 ± 0.7 tok/s, 209 W, 69.7 °C
+[protocole 17:19:43] début | Qwen3.6 27B UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 17:20:11] passe 1 Qwen3.6 27B UD-Q4_K_XL tg128@16k : 22.3 ± 0.0 tok/s, 183 W, 59.62 °C
+[protocole 17:20:11] début | Qwen3.6 27B MTP UD-Q4_K_XL | pp512 | passe 1 sur 1
+[protocole 17:20:18] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL pp512 : 1136.0 ± 1.8 tok/s, 152 W, 65.85 °C
+[protocole 17:20:18] début | Qwen3.6 27B MTP UD-Q4_K_XL | tg128 | passe 1 sur 1
+[protocole 17:20:36] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL tg128 : 23.7 ± 0.0 tok/s, 186 W, 57.83 °C
+[protocole 17:20:36] début | Qwen3.6 27B MTP UD-Q4_K_XL | pp4096 | passe 1 sur 1
+[protocole 17:20:50] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL pp4096 : 1460.6 ± 0.4 tok/s, 213 W, 71.15 °C
+[protocole 17:20:50] début | Qwen3.6 27B MTP UD-Q4_K_XL | tg128@16k | passe 1 sur 1
+[protocole 17:21:18] passe 1 Qwen3.6 27B MTP UD-Q4_K_XL tg128@16k : 22.3 ± 0.0 tok/s, 186 W, 66.12 °C
+[protocole 17:21:18] début | Qwen3.6 35B-A3B UD-Q3_K_M | pp512 | passe 1 sur 1
+[protocole 17:21:24] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M pp512 : 3961.9 ± 19.1 tok/s, 192 W, 57.39 °C
+[protocole 17:21:24] début | Qwen3.6 35B-A3B UD-Q3_K_M | tg128 | passe 1 sur 1
+[protocole 17:21:29] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M tg128 : 122.5 ± 0.0 tok/s, 159 W, 54.04 °C
+[protocole 17:21:29] début | Qwen3.6 35B-A3B UD-Q3_K_M | pp4096 | passe 1 sur 1
+[protocole 17:21:33] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M pp4096 : 7097.7 ± 6.2 tok/s, 203 W, 63.96 °C
+[protocole 17:21:33] début | Qwen3.6 35B-A3B UD-Q3_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:21:41] passe 1 Qwen3.6 35B-A3B UD-Q3_K_M tg128@16k : 111.4 ± 0.2 tok/s, 157 W, 65.57 °C
+[protocole 17:21:41] début | Qwen3.6 35B-A3B UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:21:48] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M pp512 : 4537.6 ± 184.7 tok/s, 192 W, 51.79 °C
+[protocole 17:21:48] début | Qwen3.6 35B-A3B UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:21:53] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M tg128 : 125.4 ± 0.0 tok/s, 158 W, 52.72 °C
+[protocole 17:21:53] début | Qwen3.6 35B-A3B UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:21:58] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M pp4096 : 7424.5 ± 2.5 tok/s, 269 W, 61.73 °C
+[protocole 17:21:58] début | Qwen3.6 35B-A3B UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:22:06] passe 1 Qwen3.6 35B-A3B UD-Q4_K_M tg128@16k : 113.8 ± 0.1 tok/s, 157 W, 65.46 °C
+[protocole 17:22:06] début | Qwen3.8 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:22:13] passe 1 Qwen3.8 27B Q4_K_M pp512 : 1200.6 ± 2.1 tok/s, 199 W, 65.3 °C
+[protocole 17:22:13] début | Qwen3.8 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:22:33] passe 1 Qwen3.8 27B Q4_K_M tg128 : 21.6 ± 0.0 tok/s, 177 W, 56.48 °C
+[protocole 17:22:33] début | Qwen3.8 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:22:46] passe 1 Qwen3.8 27B Q4_K_M pp4096 : 1539.6 ± 1.5 tok/s, 211 W, 70.88 °C
+[protocole 17:22:46] début | Qwen3.8 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:23:16] passe 1 Qwen3.8 27B Q4_K_M tg128@16k : 20.5 ± 0.0 tok/s, 177 W, 59.23 °C
+[protocole 17:23:16] début | Qwen3.8 27B Unsloth UD-Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:23:22] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M pp512 : 1203.0 ± 2.3 tok/s, 310 W, 65.99 °C
+[protocole 17:23:22] début | Qwen3.8 27B Unsloth UD-Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:23:39] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M tg128 : 25.6 ± 0.0 tok/s, 187 W, 58.27 °C
+[protocole 17:23:39] début | Qwen3.8 27B Unsloth UD-Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:23:53] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M pp4096 : 1514.8 ± 0.4 tok/s, 216 W, 71.79 °C
+[protocole 17:23:53] début | Qwen3.8 27B Unsloth UD-Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:24:19] passe 1 Qwen3.8 27B Unsloth UD-Q4_K_M tg128@16k : 24.0 ± 0.0 tok/s, 186 W, 59.64 °C
+[protocole 17:24:19] début | Qwen3.8 27B Heretic Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:24:26] passe 1 Qwen3.8 27B Heretic Q4_K_M pp512 : 1130.8 ± 1.9 tok/s, 184 W, 66.12 °C
+[protocole 17:24:26] début | Qwen3.8 27B Heretic Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:24:43] passe 1 Qwen3.8 27B Heretic Q4_K_M tg128 : 25.1 ± 0.0 tok/s, 189 W, 58.74 °C
+[protocole 17:24:43] début | Qwen3.8 27B Heretic Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:24:57] passe 1 Qwen3.8 27B Heretic Q4_K_M pp4096 : 1444.9 ± 0.8 tok/s, 211 W, 72.09 °C
+[protocole 17:24:57] début | Qwen3.8 27B Heretic Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:25:25] passe 1 Qwen3.8 27B Heretic Q4_K_M tg128@16k : 23.6 ± 0.0 tok/s, 186 W, 61.1 °C
+[protocole 17:25:25] début | Qwen3.8 27B Turbo Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:25:32] passe 1 Qwen3.8 27B Turbo Q4_K_M pp512 : 1121.9 ± 2.4 tok/s, 75 W, 66.84 °C
+[protocole 17:25:32] début | Qwen3.8 27B Turbo Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:25:50] passe 1 Qwen3.8 27B Turbo Q4_K_M tg128 : 23.1 ± 0.0 tok/s, 184 W, 58.32 °C
+[protocole 17:25:50] début | Qwen3.8 27B Turbo Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:26:04] passe 1 Qwen3.8 27B Turbo Q4_K_M pp4096 : 1442.9 ± 0.9 tok/s, 210 W, 71.75 °C
+[protocole 17:26:04] début | Qwen3.8 27B Turbo Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:26:33] passe 1 Qwen3.8 27B Turbo Q4_K_M tg128@16k : 21.8 ± 0.0 tok/s, 184 W, 60.69 °C
+[protocole 17:26:33] début | Qwen2.5 Coder 32B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:26:41] passe 1 Qwen2.5 Coder 32B Q4_K_M pp512 : 956.9 ± 5.2 tok/s, 221 W, 68.1 °C
+[protocole 17:26:41] début | Qwen2.5 Coder 32B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:27:01] passe 1 Qwen2.5 Coder 32B Q4_K_M tg128 : 20.8 ± 0.0 tok/s, 190 W, 59.26 °C
+[protocole 17:27:01] début | Qwen2.5 Coder 32B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:27:18] passe 1 Qwen2.5 Coder 32B Q4_K_M pp4096 : 1159.8 ± 0.4 tok/s, 212 W, 72.22 °C
+[protocole 17:27:18] début | Qwen2.5 Coder 32B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:27:57] passe 1 Qwen2.5 Coder 32B Q4_K_M tg128@16k : 17.1 ± 0.0 tok/s, 180 W, 59.92 °C
+[protocole 17:27:57] terminé : carte-2-x-geforce-rtx-5060-ti-cuda-b13704-20261225-1712.jsonl
+[suite 17:27:57] cuda, témoin
+[protocole 17:28:11] campagne cuda b13665 témoin
+[protocole 17:28:11] début | Llama 2 7B Q4_0 | pp512 | passe 1 sur 1
+[protocole 17:28:14] passe 1 Llama 2 7B Q4_0 pp512 : 4116.9 ± 40.0 tok/s, 194 W, 58.74 °C
+[protocole 17:28:14] début | Llama 2 7B Q4_0 | tg128 | passe 1 sur 1
+[protocole 17:28:18] passe 1 Llama 2 7B Q4_0 tg128 : 99.3 ± 0.0 tok/s, 172 W, 54.23 °C
+[protocole 17:28:18] début | Llama 2 7B Q4_0 | pp512-fa | passe 1 sur 1
+[protocole 17:28:20] passe 1 Llama 2 7B Q4_0 pp512-fa : 4661.8 ± 39.2 tok/s, 201 W, 58.24 °C
+[protocole 17:28:20] début | Llama 2 7B Q4_0 | tg128-fa | passe 1 sur 1
+[protocole 17:28:25] passe 1 Llama 2 7B Q4_0 tg128-fa : 102.7 ± 0.0 tok/s, 171 W, 54.48 °C
+[protocole 17:28:25] début | Qwen3.5 9B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:28:28] passe 1 Qwen3.5 9B Q4_K_M pp512 : 3863.6 ± 23.5 tok/s, 202 W, 61.35 °C
+[protocole 17:28:28] début | Qwen3.5 9B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:28:34] passe 1 Qwen3.5 9B Q4_K_M tg128 : 76.7 ± 0.0 tok/s, 187 W, 55.0 °C
+[protocole 17:28:34] début | Qwen3.5 9B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:28:38] passe 1 Qwen3.5 9B Q4_K_M pp4096 : 4887.0 ± 2.4 tok/s, 203 W, 68.49 °C
+[protocole 17:28:38] début | Qwen3.5 9B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:28:48] passe 1 Qwen3.5 9B Q4_K_M tg128@16k : 69.7 ± 0.1 tok/s, 192 W, 68.73 °C
+[protocole 17:28:48] début | gpt-oss 20B MXFP4 | pp512 | passe 1 sur 1
+[protocole 17:28:53] passe 1 gpt-oss 20B MXFP4 pp512 : 6495.2 ± 82.5 tok/s, 165 W, 55.66 °C
+[protocole 17:28:53] début | gpt-oss 20B MXFP4 | tg128 | passe 1 sur 1
+[protocole 17:28:57] passe 1 gpt-oss 20B MXFP4 tg128 : 138.1 ± 0.1 tok/s, 182 W, 54.73 °C
+[protocole 17:28:57] début | gpt-oss 20B MXFP4 | pp4096 | passe 1 sur 1
+[protocole 17:29:00] passe 1 gpt-oss 20B MXFP4 pp4096 : 9195.1 ± 10.9 tok/s, 212 W, 61.12 °C
+[protocole 17:29:00] début | gpt-oss 20B MXFP4 | tg128@16k | passe 1 sur 1
+[protocole 17:29:07] passe 1 gpt-oss 20B MXFP4 tg128@16k : 120.7 ± 1.3 tok/s, 174 W, 65.03 °C
+[protocole 17:29:07] début | Qwen3.8 27B Q4_K_M | pp512 | passe 1 sur 1
+[protocole 17:29:15] passe 1 Qwen3.8 27B Q4_K_M pp512 : 1199.7 ± 2.2 tok/s, 168 W, 64.29 °C
+[protocole 17:29:15] début | Qwen3.8 27B Q4_K_M | tg128 | passe 1 sur 1
+[protocole 17:29:34] passe 1 Qwen3.8 27B Q4_K_M tg128 : 21.6 ± 0.0 tok/s, 177 W, 56.65 °C
+[protocole 17:29:34] début | Qwen3.8 27B Q4_K_M | pp4096 | passe 1 sur 1
+[protocole 17:29:48] passe 1 Qwen3.8 27B Q4_K_M pp4096 : 1540.1 ± 1.1 tok/s, 223 W, 70.03 °C
+[protocole 17:29:48] début | Qwen3.8 27B Q4_K_M | tg128@16k | passe 1 sur 1
+[protocole 17:30:17] passe 1 Qwen3.8 27B Q4_K_M tg128@16k : 20.5 ± 0.0 tok/s, 177 W, 59.56 °C
+[protocole 17:30:17] terminé : carte-2-x-geforce-rtx-5060-ti-cuda-b13665-temoin-20261225-1727.jsonl
+FIN 17:30:17

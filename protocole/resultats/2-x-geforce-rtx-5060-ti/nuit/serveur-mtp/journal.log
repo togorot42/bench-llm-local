@@ -1,0 +1,29 @@
+[bench-spec 18:41:42] === qwen4-uncensored-cuda-fit-mtp
+[bench-spec 18:41:54] qwen4-uncensored-cuda-fit-mtp : ctx 131072 OK (30201 MiB)
+[bench-spec 18:42:03] qwen4-uncensored-cuda-fit-mtp : VRAM 29891 MiB, RAM disponible 57193 MiB
+[bench-spec 18:42:47] qwen4-uncensored-cuda-fit-mtp : tg moyen 121 tok/s
+[bench-spec 18:42:47] === qwen4-cuda-fit-mtp
+[bench-spec 18:42:59] qwen4-cuda-fit-mtp : ctx 131072 OK (29991 MiB)
+[bench-spec 18:43:09] qwen4-cuda-fit-mtp : VRAM 29679 MiB, RAM disponible 57797 MiB
+[bench-spec 18:43:59] qwen4-cuda-fit-mtp : tg moyen 106 tok/s
+[bench-spec 18:43:59] === nano-iq3-cuda-fit-mtp
+[bench-spec 18:44:19] nano-iq3-cuda-fit-mtp : ctx 131072 OK (29521 MiB)
+[bench-spec 18:44:31] nano-iq3-cuda-fit-mtp : VRAM 29309 MiB, RAM disponible 55988 MiB
+[bench-spec 18:46:22] nano-iq3-cuda-fit-mtp : tg moyen 49 tok/s
+[bench-spec 18:46:22] === nano-iq3-cuda-moecache-mtp
+[bench-spec 18:46:43] nano-iq3-cuda-moecache-mtp : ctx 131072 OK (26215 MiB)
+[bench-spec 18:47:08] nano-iq3-cuda-moecache-mtp : VRAM 26003 MiB, RAM disponible 18975 MiB
+[bench-spec 18:48:41] nano-iq3-cuda-moecache-mtp : tg moyen 58 tok/s
+[bench-spec 18:48:41] === nano-q4-cuda-fit-mtp
+[bench-spec 18:49:01] nano-q4-cuda-fit-mtp : ctx 131072 OK (29063 MiB)
+[bench-spec 18:49:13] nano-q4-cuda-fit-mtp : VRAM 29045 MiB, RAM disponible 55839 MiB
+[bench-spec 18:51:13] nano-q4-cuda-fit-mtp : tg moyen 41 tok/s
+[bench-spec 18:51:13] === nano-q4-cuda-moecache-mtp
+[bench-spec 18:51:37] nano-q4-cuda-moecache-mtp : ctx 131072 OK (25819 MiB)
+[bench-spec 18:52:07] nano-q4-cuda-moecache-mtp : VRAM 25801 MiB, RAM disponible 8670 MiB
+[bench-spec 18:53:42] nano-q4-cuda-moecache-mtp : tg moyen 53 tok/s
+[bench-spec 18:53:42] === qwen3.6-27b-cuda-mtp
+[bench-spec 18:53:48] qwen3.6-27b-cuda-mtp : ctx 65536 OK (22501 MiB)
+[bench-spec 18:53:54] qwen3.6-27b-cuda-mtp : VRAM 22295 MiB, RAM disponible 58065 MiB
+[bench-spec 18:55:14] qwen3.6-27b-cuda-mtp : tg moyen 58 tok/s
+[bench-spec 18:55:14] résultats : /home/llm/bench/nuit-2-x-geforce-rtx-5060-ti/serveur-mtp/spec-20261225-1841.jsonl

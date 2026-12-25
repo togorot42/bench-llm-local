@@ -1,4 +1,4 @@
-# Machine « inference » : Arc Pro B70 32 Go, Ryzen 9 9950X3D, 64 Go de DDR5 à 5 600 MT/s — llama.cpp b13665.
+# Arc Pro B70 32 Go, Ryzen 9 9950X3D, 64 Go de DDR5 à 5 600 MT/s — llama.cpp b13665.
 # Mêmes réglages que liste-2026-12-23-sans-ecc.txt, avec les moteurs Vulkan et SYCL.
 # Vulkan0 est la puce graphique du processeur : --device Vulkan1 vise la carte.
 qwen4-uncensored-vulkan-fit | /home/llm/llama.cpp/build/bin/llama-server | 131072 | --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 -t 16 --cpu-range 0-15 --device Vulkan1 -b 2048 -ub 2048 --model /home/llm/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf --mmproj /home/llm/models/qwen4-35b-a3b/mmproj-F16.gguf

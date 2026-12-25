@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="436" viewBox="0 0 420 436" role="img" aria-labelledby="t d">
+<title id="t">Meilleur réglage : tok/s générés</title><desc id="d">Qwen3.8 27B : B70 63, R9700 62, 2 × 5060 Ti 88 ; Qwen3.6 27B : B70 70, R9700 74, 2 × 5060 Ti 99 ; Qwen4 non censuré : B70 97, R9700 129, 2 × 5060 Ti 149 ; gpt-oss 20B : B70 130, R9700 170, 2 × 5060 Ti 208 ; Qwen4 : B70 96, R9700 127, 2 × 5060 Ti 107 ; Mistral 5 Nano IQ3 : B70 56, R9700 63, 2 × 5060 Ti 60 ; Mistral 5 Nano Q4 : B70 45, R9700 61, 2 × 5060 Ti 55</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888} .e{fill:#9887ef}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="435" rx="8"/>
+<text class="t" x="16" y="26">Meilleur réglage : tok/s générés</text>
+<rect class="b" x="16" y="38" width="10" height="10" rx="2"/><text class="l" x="31" y="47">B70</text>
+<rect class="d" x="70" y="38" width="10" height="10" rx="2"/><text class="l" x="85" y="47">R9700</text>
+<rect class="e" x="138" y="38" width="10" height="10" rx="2"/><text class="l" x="153" y="47">2 × 5060 Ti</text>
+<text class="n" x="140" y="90" text-anchor="end">Qwen3.8 27B</text>
+<path class="b" d="M150 66h59.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-59.3z"/><text class="v" x="218.3" y="76">63</text>
+<path class="d" d="M150 80h58.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-58.3z"/><text class="v" x="217.3" y="90">62</text>
+<path class="e" d="M150 94h84.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-84.3z"/><text class="v" x="243.3" y="104">88</text>
+<text class="n" x="140" y="142" text-anchor="end">Qwen3.6 27B</text>
+<path class="b" d="M150 118h66.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-66.2z"/><text class="v" x="225.2" y="128">70</text>
+<path class="d" d="M150 132h69.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-69.6z"/><text class="v" x="228.6" y="142">74</text>
+<path class="e" d="M150 146h94.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-94.4z"/><text class="v" x="253.4" y="156">99</text>
+<text class="n" x="140" y="194" text-anchor="end">Qwen4 non censuré</text>
+<path class="b" d="M150 170h93.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-93.1z"/><text class="v" x="252.1" y="180">97</text>
+<path class="d" d="M150 184h124.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-124.5z"/><text class="v" x="283.5" y="194">129</text>
+<path class="e" d="M150 198h143.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-143.9z"/><text class="v" x="302.9" y="208">149</text>
+<text class="n" x="140" y="246" text-anchor="end">gpt-oss 20B</text>
+<path class="b" d="M150 222h125.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-125.4z"/><text class="v" x="284.4" y="232">130</text>
+<path class="d" d="M150 236h165.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-165.1z"/><text class="v" x="324.1" y="246">170</text>
+<path class="e" d="M150 250h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="260">208</text>
+<text class="n" x="140" y="298" text-anchor="end">Qwen4</text>
+<path class="b" d="M150 274h91.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-91.5z"/><text class="v" x="250.5" y="284">96</text>
+<path class="d" d="M150 288h122.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-122.5z"/><text class="v" x="281.5" y="298">127</text>
+<path class="e" d="M150 302h102.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-102.6z"/><text class="v" x="261.6" y="312">107</text>
+<text class="n" x="140" y="350" text-anchor="end">Mistral 5 Nano IQ3</text>
+<path class="b" d="M150 326h52.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-52.2z"/><text class="v" x="211.2" y="336">56</text>
+<path class="d" d="M150 340h58.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-58.7z"/><text class="v" x="217.7" y="350">63</text>
+<path class="e" d="M150 354h56.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-56.3z"/><text class="v" x="215.3" y="364">60</text>
+<text class="n" x="140" y="402" text-anchor="end">Mistral 5 Nano Q4</text>
+<path class="b" d="M150 378h41.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-41.1z"/><text class="v" x="200.1" y="388">45</text>
+<path class="d" d="M150 392h57.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-57.4z"/><text class="v" x="216.4" y="402">61</text>
+<path class="e" d="M150 406h50.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-50.9z"/><text class="v" x="209.9" y="416">55</text>
+</svg>

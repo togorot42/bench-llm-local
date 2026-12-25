@@ -1,8 +1,8 @@
 {
-  "titre": "LLM en local : RTX 4090, Arc Pro B70 et Radeon AI PRO R9700",
-  "chapeau": "D'abord un protocole commun : dix-sept modèles, les cartes l'une après l'autre dans la même machine. Ensuite Mistral 5 Nano et Qwen4, qui dépassent les 24 Go de la RTX 4090 : répartition standard contre cache d'experts, puis la 4090 contre l'Arc Pro B70. Enfin, ce que Mistral perd quand on passe de Q4 à IQ3.",
+  "titre": "LLM en local : RTX 4090, Arc Pro B70, Radeon AI PRO R9700 et deux RTX 5060 Ti",
+  "chapeau": "D'abord un protocole commun : dix-sept modèles, les cartes l'une après l'autre dans la même machine, dont une paire de RTX 5060 Ti 16 Go. Ensuite Mistral 5 Nano et Qwen4, qui dépassent les 24 Go de la RTX 4090 : répartition standard contre cache d'experts, puis la 4090 contre l'Arc Pro B70. Enfin, ce que Mistral perd quand on passe de Q4 à IQ3.",
   "date": "23 au 25 décembre 2026",
-  "materiel": "RTX 4090 24 Go (Core i9-14900K), Arc Pro B70 32 Go et Radeon AI PRO R9700 32 Go (Ryzen 9 9950X3D)",
+  "materiel": "RTX 4090 24 Go (Core i9-14900K), Arc Pro B70 32 Go, Radeon AI PRO R9700 32 Go et deux RTX 5060 Ti 16 Go (Ryzen 9 9950X3D)",
   "series": [
     {
       "id": "ecc",
@@ -108,14 +108,19 @@
     "cartes": "En SYCL, la B70 génère à 51 à 87 % de la vitesse de la 4090 et lit les longs prompts à 39 à 71 %. Vulkan est plus lent, sauf en génération sur Qwen4 non censuré ; le pilote Mesa utilisé, 26.1.6, n'est pas le plus récent. Le cache d'experts, utile sur la 4090, ralentit la B70 en SYCL. Les deux Qwen4 tiennent en entier sur la B70, pas Mistral : les cartes étant dans deux machines, une partie de son écart peut venir du processeur et de la RAM. Depuis, un réglage du processeur s'est révélé décisif quand un modèle déborde sur la RAM (voir la R9700, un modèle plus gros que la carte) : les vitesses de la 4090 et celles de Mistral en Vulkan sur la B70 sont sous-estimées ici. Refait le 25 décembre sur la B70, Mistral en Vulkan passe de 23 à 40 tok/s en IQ3 et de 19 à 29 en Q4, toujours derrière SYCL. Refaits le même jour avec GOMP_SPINCOUNT=3000000, les deux Qwen4 y gagnent 5 à 7 % sur la 4090 ; Mistral reste à refaire.",
     "modeles": "Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA-256 est celle du fichier utilisé ici. telecharger.py récupère les fichiers, les vérifie et leur donne le nom utilisé dans les listes.",
     "autres": "Tous tiennent en entier dans les 32 Go. SYCL génère 13 à 31 % plus vite que Vulkan et lit jusqu'à 2,9 fois plus vite, sauf gpt-oss 20B, à égalité en lecture. Sur les deux Qwen3.8 27B essayés avec MTP, la génération double en SYCL : 63 tok/s au lieu de 27 pour l'un, 57 au lieu de 29 pour l'autre. Une seule série, avec llama.cpp b13665 ; le protocole commun, plus haut, compare les cartes sur la même machine.",
-    "protocole": "Même machine, mêmes fichiers, même version de llama.cpp (b13704), trois mesures par test. Chaque carte prise avec son meilleur moteur, la R9700 génère 4 à 31 % plus vite que la B70, et 13 à 56 % plus vite quand 16 384 tokens sont déjà en contexte. En lecture de 4 096 tokens, elle va 1,4 à 2 fois plus vite sur les quatre modèles MoE de 20 à 35B, mais la B70 lit plus vite presque tous les modèles denses. Sur la R9700, Vulkan génère 20 à 43 % plus vite que ROCm sur ces mêmes MoE. Sur la B70, SYCL est devant Vulkan partout, sauf sur Qwen2.5 Coder 32B avec 16 384 tokens en contexte ; Vulkan y figure dans le tableau seulement. Repassé quatre fois sur la R9700, le protocole donne les mêmes conclusions : la génération s'écarte de 4,5 % au plus de la première passe, la lecture de 18 %. La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.",
+    "protocole": "Même machine, mêmes fichiers, même version de llama.cpp (b13704), trois mesures par test. Entre les deux cartes de 32 Go, chacune avec son meilleur moteur, la R9700 génère 4 à 31 % plus vite que la B70, et 13 à 56 % plus vite quand 16 384 tokens sont déjà en contexte. En lecture de 4 096 tokens, elle va 1,4 à 2 fois plus vite sur les quatre modèles MoE de 20 à 35B, mais la B70 lit plus vite presque tous les modèles denses. Sur la R9700, Vulkan génère 20 à 43 % plus vite que ROCm sur ces mêmes MoE. Sur la B70, SYCL est devant Vulkan partout, sauf sur Qwen2.5 Coder 32B avec 16 384 tokens en contexte ; Vulkan y figure dans le tableau seulement. Les deux RTX 5060 Ti se partagent ici les couches du modèle (layer, le réglage par défaut) : elles ne génèrent pas plus vite qu'une seule, mais leurs 32 Go suffisent pour les dix-sept modèles. Elles restent 6 à 22 % derrière la B70 sur les modèles denses de 27B ; sur les MoE, elles sont à égalité ou jusqu'à 12 % devant. La section suivante montre ce qu'elles donnent avec un meilleur partage. Repassé quatre fois sur la R9700, le protocole donne les mêmes conclusions : la génération s'écarte de 4,5 % au plus de la première passe, la lecture de 18 %. La puissance vient du capteur de chaque carte, pas d'une mesure à la prise.",
     "nuit-endurance": "Qwen3.8 27B en ROCm, à la limite d'usine de 300 W : la carte ne ralentit pas en chauffant.",
     "attente": "Mistral 5 Nano ne tient pas dans 32 Go : le processeur en calcule une partie. Par défaut, ses threads s'endorment entre deux calculs, et les réveiller coûte plus cher que le calcul. OMP_WAIT_POLICY=active multiplie la vitesse par 1,5 à 4,6 sans cache d'experts ; un modèle entier sur la carte n'y gagne rien. Mieux vaut GOMP_SPINCOUNT=3000000 : même vitesse, alors qu'avec active, le processeur reste à 104 W pendant six minutes après chaque réponse. Sur la B70, le même réglage fait passer Mistral en Vulkan de 23 à 40 tok/s en IQ3 et de 19 à 29 en Q4 ; SYCL, compilé avec l'OpenMP d'Intel, n'en a pas besoin.",
     "mtp-r9700": "MTP propose jusqu'à trois tokens d'avance, que le modèle accepte ou refuse. Sur les modèles denses de 27B, la vitesse est multipliée par 1,8 à 2,3. Sur Qwen4, un MoE entier sur la carte, le gain est de 21 à 23 % en Vulkan et de 58 à 65 % en ROCm. Mistral 5 Nano gagne 10 à 21 % avec le cache d'experts, mais rien ou moins que rien sans lui. En échange, la lecture d'un prompt long perd 2 à 26 % dans presque tous les cas. Le protocole commun, mesuré avec llama-bench, est sans MTP.",
     "mtp-b70": "Même réglage que sur la R9700. En SYCL, les modèles denses de 27B vont 2 à 2,4 fois plus vite et Qwen4 gagne 16 à 38 %. Mistral 5 Nano n'y gagne rien, avec ou sans cache d'experts, sauf en Q4 avec Vulkan (+15 %).",
     "b70-puissance": "De 312 à 218 W en SYCL, la génération perd 5 % au plus et la lecture 2 à 15 %. Gemma 4 26B et Qwen3.6 35B consommaient déjà environ 220 W en génération : la limite n'y change presque rien. En Vulkan, la lecture varie trop d'un lancement à l'autre pour mesurer l'effet de la limite.",
     "b70-contexte": "Avec 65 536 tokens en contexte, la génération perd 32 à 55 % en SYCL, contre 17 à 36 % sur la R9700. SYCL reste devant, sauf sur Qwen3.6 35B à partir de 32 768 tokens. Qwen3.8 27B n'a pas été mesuré aussi loin en Vulkan.",
-    "b70-simultanees": "SYCL est devant Vulkan ou à égalité, sauf sur gpt-oss 20B avec 32 requêtes. En Vulkan, le débit baisse entre 8 et 16 requêtes ; la cause n'est pas connue. Chaque requête lit 512 tokens et en écrit 128."
+    "b70-simultanees": "SYCL est devant Vulkan ou à égalité, sauf sur gpt-oss 20B avec 32 requêtes. En Vulkan, le débit baisse entre 8 et 16 requêtes ; la cause n'est pas connue. Chaque requête lit 512 tokens et en écrit 128.",
+    "materiel": "Pour écrire un token, un modèle dense relit tous ses poids. Le débit de la mémoire vidéo divisé par la taille du modèle donne donc un plafond de vitesse : environ 31 tok/s sur la B70 et 23 sur la 5060 Ti pour Qwen3.8 27B en Q4 (19,4 Go). Les caractéristiques des puces et des mémoires viennent des fabricants ou de sites de référence, le reste est relevé sur les machines.",
+    "meilleur": "Le même llama-server, chaque carte avec le réglage qui génère le plus vite : moteur, MTP, cache d'experts et, pour les deux RTX 5060 Ti, partage tensor. Sur les quatre modèles essayés en tensor, elles ont 15 à 40 % d'avance sur la meilleure des deux cartes de 32 Go. Qwen4 standard et Mistral n'ont été mesurés qu'en layer. Pour Qwen4 non censuré, leur contexte est de 65 536 tokens, contre 131 072 sur les autres cartes. La RTX 4090 n'y est pas : elle a été mesurée dans une autre machine, avec d'autres versions.",
+    "rtx5060ti-partage": "Avec layer, chaque carte garde ses couches et attend l'autre. Avec tensor, les deux calculent chaque couche ensemble : la génération gagne 27 à 83 %, surtout sur les modèles denses. Un joule produit alors 9 à 12 % de tokens en plus sur gpt-oss, Qwen3.5 9B et Qwen3.8 27B, mais 7 à 12 % de moins sur Gemma et Qwen3.6 35B, dont la lecture perd aussi 10 %. Le troisième mode, row, n'existe pas pour CUDA dans ces versions de llama.cpp.",
+    "rtx5060ti-serveur": "Les gains de tensor et de MTP se cumulent : Qwen3.8 27B passe de 21,5 à 88,3 tok/s, quatre fois plus. Pour Qwen4 non censuré, les deux ensemble ne tiennent pas avec 131 072 tokens de contexte : mesuré avec 65 536. Une seule carte suffit pour Qwen3.8 27B en Q3, à 61 tok/s avec MTP et 32 768 tokens de contexte.",
+    "rtx5060ti-simultanees": "Pour servir beaucoup de requêtes avec un modèle qui tient sur une carte, mieux vaut une copie par carte : 44 % de débit en plus avec 32 requêtes sur gpt-oss 20B. Chaque requête lit 512 tokens et en écrit 128. Deux modèles différents, un par carte, gardent chacun leur vitesse quand ils travaillent en même temps."
   },
   "fiche": [
     [
@@ -165,6 +170,10 @@
     [
       "Radeon AI PRO R9700",
       "Gigabyte Radeon AI PRO R9700 AI TOP 32G (GV-R9700AI TOP-32GD, révision 1.1), 32 Go de GDDR6 Samsung, PCIe 5.0 x16, limite de 300 W, BIOS 113-R9700AT-F40 ; même machine que la B70"
+    ],
+    [
+      "RTX 5060 Ti",
+      "Deux Gigabyte 16 Go de GDDR7 (sous-système 1458:41bb, BIOS 98.06.4E.80.2B), PCIe 5.0 x8 chacune, limite de 180 W par carte, pilote 620.70.10 ; même machine que la B70"
     ],
     [
       "Échantillonnage",
@@ -383,7 +392,7 @@
     }
   },
   "protocole": {
-    "titre": "Protocole commun : Arc Pro B70 contre Radeon AI PRO R9700",
+    "titre": "Protocole commun : Arc Pro B70, Radeon AI PRO R9700 et RTX 5060 Ti",
     "cartes": [
       {
         "id": "arc-b70",
@@ -394,6 +403,16 @@
         "id": "radeon-ai-pro-r9700",
         "nom": "Radeon AI PRO R9700 32 Go",
         "moteur": "rocm"
+      },
+      {
+        "id": "geforce-rtx-5060-ti",
+        "nom": "RTX 5060 Ti 16 Go",
+        "moteur": "cuda"
+      },
+      {
+        "id": "2-x-geforce-rtx-5060-ti",
+        "nom": "Deux RTX 5060 Ti 16 Go",
+        "moteur": "cuda"
       }
     ],
     "graphes": {
@@ -422,6 +441,11 @@
         "carte": "radeon-ai-pro-r9700",
         "moteur": "vulkan",
         "classe": "s-2"
+      },
+      {
+        "carte": "2-x-geforce-rtx-5060-ti",
+        "moteur": "cuda",
+        "classe": "s-4"
       }
     ]
   },
@@ -858,6 +882,283 @@
       "puissance": "B70 : baisser la limite de puissance",
       "contexte": "B70 : contexte long",
       "simultanees": "B70 : requêtes simultanées"
+    }
+  },
+  "tables_materiel": {
+    "cartes": [
+      [
+        "",
+        "RTX 4090",
+        "Arc Pro B70",
+        "Radeon AI PRO R9700",
+        "RTX 5060 Ti 16 Go (deux)"
+      ],
+      [
+        "Fabricant",
+        "ASUS",
+        "ASUS",
+        "Gigabyte AI TOP 32G (GV-R9700AI TOP-32GD, révision 1.1)",
+        "Gigabyte"
+      ],
+      [
+        "Puce",
+        "AD102, 16 384 cœurs CUDA",
+        "32 cœurs Xe2, 256 unités XMX",
+        "Navi 48, 64 unités de calcul, 4 096 processeurs",
+        "GB206, 4 608 cœurs CUDA"
+      ],
+      [
+        "Mémoire",
+        "24 Go GDDR6X, 384 bits",
+        "32 Go GDDR6, 256 bits",
+        "32 Go GDDR6, 256 bits",
+        "16 Go GDDR7 par carte, 128 bits"
+      ],
+      [
+        "Débit de la mémoire",
+        "1 008 Go/s",
+        "608 Go/s",
+        "640 Go/s",
+        "448 Go/s par carte"
+      ],
+      [
+        "PCIe",
+        "4.0 x16",
+        "5.0 x16",
+        "5.0 x16",
+        "5.0 x8 par carte"
+      ],
+      [
+        "Limite de puissance",
+        "500 W (450 W d'usine)",
+        "312 W",
+        "300 W",
+        "180 W par carte"
+      ],
+      [
+        "Moteurs mesurés",
+        "CUDA",
+        "SYCL, Vulkan",
+        "ROCm, Vulkan",
+        "CUDA, Vulkan"
+      ],
+      [
+        "Pilotes",
+        "NVIDIA 550.163.01",
+        "Mesa 26.1.6, Intel Compute Runtime 26.44",
+        "Mesa 26.1.6, ROCm 10.2",
+        "NVIDIA 620.70.10 (modules libres)"
+      ],
+      [
+        "Machine",
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    ],
+    "machines": [
+      [
+        "",
+        "Machine A",
+        "Machine B, commune à toutes les cartes du protocole"
+      ],
+      [
+        "Processeur",
+        "Core i9-14900K, 24 cœurs",
+        "Ryzen 9 9950X3D, 16 cœurs, 128 Mo de cache L3"
+      ],
+      [
+        "Carte mère",
+        "MSI MPG Z790 CARBON WIFI",
+        "ASUS ProArt X870E-CREATOR WIFI, BIOS 2604"
+      ],
+      [
+        "Mémoire",
+        "2 × 32 Go Corsair CMK64GX5M2B6600C32, DDR5 à 6 600 MT/s",
+        "2 × 32 Go Corsair CMK64GX5M2B6600C32, réglées à 5 600 MT/s"
+      ],
+      [
+        "Disque des modèles",
+        "Kingston SFYRD2000G, 2 To",
+        "Lexar THOR ULTRA, 1 To, sur un emplacement PCIe 4.0 x4"
+      ],
+      [
+        "Alimentation",
+        "non relevée",
+        "1 200 W"
+      ],
+      [
+        "Système",
+        "Debian 13, noyau 6.12",
+        "Debian 13, noyau 7.3.8"
+      ]
+    ]
+  },
+  "meilleur": {
+    "titre": "Chaque carte avec son meilleur réglage",
+    "cartes": [
+      {
+        "id": "b70",
+        "nom": "Arc Pro B70 32 Go",
+        "classe": "s-1",
+        "fichiers": [
+          "../results-2026-12-24-arc-b70-autres.jsonl",
+          "../results-2026-12-24-arc-b70.jsonl",
+          "../protocole/resultats/arc-b70/nuit/serveur-attente/spec-20261225-1436.jsonl",
+          "../protocole/resultats/arc-b70/nuit/serveur-mtp/spec-20261225-1407.jsonl",
+          "../protocole/resultats/arc-b70/nuit/serveur-mtp-reprise/spec-20261225-1602.jsonl"
+        ]
+      },
+      {
+        "id": "r9700",
+        "nom": "Radeon AI PRO R9700 32 Go",
+        "classe": "s-3",
+        "fichiers": [
+          "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-autres/spec-20261225-0035.jsonl",
+          "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-moe/spec-20261225-0124.jsonl",
+          "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-attente/spec-20261225-0548.jsonl",
+          "../protocole/resultats/radeon-ai-pro-r9700/nuit/serveur-mtp/spec-20261225-1224.jsonl"
+        ]
+      },
+      {
+        "id": "5060",
+        "nom": "Deux RTX 5060 Ti 16 Go",
+        "classe": "s-4",
+        "fichiers": [
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-moe/spec-20261225-1801.jsonl",
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-attente/spec-20261225-1830.jsonl",
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-autres/spec-20261225-1738.jsonl",
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-mtp/spec-20261225-1841.jsonl",
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor/spec-20261225-1859.jsonl",
+          "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-reprise/spec-20261225-1910.jsonl"
+        ]
+      }
+    ],
+    "reglages": {
+      "mtp": "MTP",
+      "tensor": "tensor",
+      "tensormtp": "tensor, MTP",
+      "moecache": "cache d'experts"
+    },
+    "modeles": {
+      "qwen3.8-27b-": "Qwen3.8 27B, Q4_K_M",
+      "qwen3.6-27b-": "Qwen3.6 27B, UD-Q4_K_XL",
+      "qwen4-uncensored-": "Qwen4 35B-A3B non censuré, Q4_K_M",
+      "gpt-oss-20b-": "gpt-oss 20B, MXFP4",
+      "qwen4-(?!uncensored)": "Qwen4 35B-A3B, UD-Q4_K_M",
+      "nano-iq3-": "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS",
+      "nano-q4-": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL"
+    }
+  },
+  "cartes_5060": {
+    "nuit": "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/nuit.jsonl",
+    "serveur": [
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-moe/spec-20261225-1801.jsonl",
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-attente/spec-20261225-1830.jsonl",
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-autres/spec-20261225-1738.jsonl",
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-mtp/spec-20261225-1841.jsonl",
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor/spec-20261225-1859.jsonl",
+      "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/serveur-tensor-reprise/spec-20261225-1910.jsonl"
+    ],
+    "une_carte": [
+      "../protocole/resultats/geforce-rtx-5060-ti/nuit/serveur-une-carte/spec-20261225-1651.jsonl",
+      "../protocole/resultats/geforce-rtx-5060-ti/nuit/serveur-une-carte-reprise/spec-20261225-1707.jsonl"
+    ],
+    "deux_modeles": "../protocole/resultats/2-x-geforce-rtx-5060-ti/nuit/deux-modeles/deux-modeles.json",
+    "copie": "gpt-oss 20B MXFP4",
+    "simultanees": "simultanées 1 à 32, à chaud",
+    "test_copie": "une copie par carte, simultanées 1 à 16, à chaud",
+    "titres": {
+      "partage": "Deux RTX 5060 Ti : layer ou tensor",
+      "serveur": "Deux RTX 5060 Ti : llama-server et MTP",
+      "simultanees": "Deux RTX 5060 Ti : plusieurs utilisateurs, deux modèles"
+    },
+    "modeles": {
+      "gpt-oss 20B MXFP4": "gpt-oss 20B, MXFP4",
+      "Qwen3.5 9B Q4_K_M": "Qwen3.5 9B, Q4_K_M",
+      "Gemma 4 26B-A4B UD-Q4_K_M": "Gemma 4 26B-A4B, UD-Q4_K_M",
+      "Qwen3.6 35B-A3B UD-Q4_K_M": "Qwen3.6 35B-A3B, UD-Q4_K_M",
+      "Qwen3.8 27B Q4_K_M": "Qwen3.8 27B, Q4_K_M"
+    },
+    "graphe_serveur": {
+      "Qwen3.8 27B, Q4_K_M": [
+        "qwen3.8-27b-cuda-std",
+        "qwen3.8-27b-cuda-mtp",
+        "qwen3.8-27b-cuda-tensor",
+        "qwen3.8-27b-cuda-tensormtp"
+      ],
+      "Qwen3.6 27B, UD-Q4_K_XL": [
+        "qwen3.6-27b-cuda-std",
+        "qwen3.6-27b-cuda-mtp",
+        null,
+        "qwen3.6-27b-cuda-tensormtp"
+      ],
+      "Qwen4 35B-A3B non censuré, Q4_K_M": [
+        "qwen4-uncensored-cuda-fit",
+        "qwen4-uncensored-cuda-fit-mtp",
+        "qwen4-uncensored-cuda-tensor",
+        "qwen4-uncensored-cuda-tensormtp"
+      ],
+      "gpt-oss 20B, MXFP4": [
+        "gpt-oss-20b-cuda-std",
+        null,
+        "gpt-oss-20b-cuda-tensor",
+        null
+      ],
+      "Qwen3.8 27B Turbo, Q4_K_M": [
+        "qwen38-turbo-cuda-std",
+        "qwen38-turbo-cuda-mtp",
+        null,
+        null
+      ],
+      "Qwen4 35B-A3B, UD-Q4_K_M": [
+        "qwen4-cuda-fit",
+        "qwen4-cuda-fit-mtp",
+        null,
+        null
+      ]
+    },
+    "noms_une": {
+      "gpt-oss-20b-cuda-std": "gpt-oss 20B MXFP4",
+      "qwen3.5-9b-cuda-std": "Qwen3.5 9B Q4",
+      "devstral-24b-cuda-std": "Devstral Small 2 24B Q4",
+      "qwen3.8-27b-q3-cuda-std": "Qwen3.8 27B Q3",
+      "qwen3.8-27b-q3-cuda-mtp": "Qwen3.8 27B Q3, MTP",
+      "gemma4-26b-cuda-fit": "Gemma 4 26B-A4B Q4, déborde sur la RAM",
+      "qwen3.6-35b-q4-cuda-fit": "Qwen3.6 35B-A3B Q4, déborde sur la RAM"
+    },
+    "noms_deux": {
+      "gpt-oss-20b-cuda-std": "gpt-oss 20B MXFP4",
+      "gpt-oss-20b-cuda-tensor": "gpt-oss 20B MXFP4, tensor",
+      "gemma4-26b-cuda-std": "Gemma 4 26B-A4B Q4",
+      "gemma4-e4b-cuda-std": "Gemma 4 E4B Q4",
+      "qwen3.5-9b-cuda-std": "Qwen3.5 9B Q4",
+      "devstral-24b-cuda-std": "Devstral Small 2 24B Q4",
+      "qwen3.8-27b-cuda-std": "Qwen3.8 27B Q4",
+      "qwen3.8-27b-cuda-mtp": "Qwen3.8 27B Q4, MTP",
+      "qwen3.8-27b-cuda-tensor": "Qwen3.8 27B Q4, tensor",
+      "qwen3.8-27b-cuda-tensormtp": "Qwen3.8 27B Q4, tensor et MTP",
+      "qwen38-turbo-cuda-std": "Qwen3.8 27B Turbo Q4",
+      "qwen38-turbo-cuda-mtp": "Qwen3.8 27B Turbo Q4, MTP",
+      "qwen3.8-heretic-cuda-std": "Qwen3.8 27B Heretic Q4",
+      "qwen3.6-27b-cuda-std": "Qwen3.6 27B Q4",
+      "qwen3.6-27b-cuda-mtp": "Qwen3.6 27B Q4, MTP",
+      "qwen3.6-27b-cuda-tensormtp": "Qwen3.6 27B Q4, tensor et MTP",
+      "qwen4-uncensored-cuda-fit": "Qwen4 non censuré Q4",
+      "qwen4-uncensored-cuda-fit-mtp": "Qwen4 non censuré Q4, MTP",
+      "qwen4-uncensored-cuda-tensor": "Qwen4 non censuré Q4, tensor",
+      "qwen4-uncensored-cuda-tensormtp": "Qwen4 non censuré Q4, tensor et MTP",
+      "qwen4-cuda-fit": "Qwen4 Q4",
+      "qwen4-cuda-fit-mtp": "Qwen4 Q4, MTP",
+      "nano-iq3-cuda-fit": "Mistral 5 Nano IQ3, threads endormis",
+      "nano-iq3-cuda-fit-actif": "Mistral 5 Nano IQ3, threads éveillés",
+      "nano-iq3-cuda-moecache": "Mistral 5 Nano IQ3, cache d'experts",
+      "nano-iq3-cuda-moecache-mtp": "Mistral 5 Nano IQ3, cache d'experts et MTP",
+      "nano-q4-cuda-fit": "Mistral 5 Nano Q4, threads endormis",
+      "nano-q4-cuda-fit-actif": "Mistral 5 Nano Q4, threads éveillés",
+      "nano-q4-cuda-moecache": "Mistral 5 Nano Q4, cache d'experts",
+      "nano-q4-cuda-moecache-mtp": "Mistral 5 Nano Q4, cache d'experts et MTP"
     }
   }
 }
