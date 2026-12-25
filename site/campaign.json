@@ -7,7 +7,7 @@
  "sections": {
   "best": [
    "Each card with its best setting",
-   "The same llama-server, each card with the setting that generates fastest: backend, MTP, expert cache and, for the two RTX 5060 Ti, the tensor split. On the four models tried in tensor mode, they are 15 to 40% ahead of the better of the two 32 GB cards. Standard Qwen4 and Mistral were only measured in layer mode. For uncensored Qwen4, their context is 65,536 tokens, against 131,072 on the other cards."
+   "The same llama-server, each card with the setting that generates fastest: backend, MTP, expert cache and, for the two RTX 5060 Ti, the tensor split. On the first four models, measured in tensor mode, they are 15 to 40% ahead of the better of the two 32 GB cards. Standard Qwen4 and Mistral were only measured in layer mode. For uncensored Qwen4, their context is 65,536 tokens, against 131,072 on the other cards."
   ],
   "protocol": [
    "Common protocol: Arc Pro B70, Radeon AI PRO R9700 and RTX 5060 Ti",
@@ -133,7 +133,8 @@
      "2-x-geforce-rtx-5060-ti/extended/server-others/spec-20261225-1738.jsonl",
      "2-x-geforce-rtx-5060-ti/extended/server-mtp/spec-20261225-1841.jsonl",
      "2-x-geforce-rtx-5060-ti/extended/server-tensor/spec-20261225-1859.jsonl",
-     "2-x-geforce-rtx-5060-ti/extended/server-tensor-rerun/spec-20261225-1910.jsonl"
+     "2-x-geforce-rtx-5060-ti/extended/server-tensor-rerun/spec-20261225-1910.jsonl",
+     "2-x-geforce-rtx-5060-ti/extended/server-tensor-heretic/spec-20261225-1918.jsonl"
     ]
    }
   ],
@@ -280,7 +281,8 @@
    "2-x-geforce-rtx-5060-ti/extended/server-others/spec-20261225-1738.jsonl",
    "2-x-geforce-rtx-5060-ti/extended/server-mtp/spec-20261225-1841.jsonl",
    "2-x-geforce-rtx-5060-ti/extended/server-tensor/spec-20261225-1859.jsonl",
-   "2-x-geforce-rtx-5060-ti/extended/server-tensor-rerun/spec-20261225-1910.jsonl"
+   "2-x-geforce-rtx-5060-ti/extended/server-tensor-rerun/spec-20261225-1910.jsonl",
+   "2-x-geforce-rtx-5060-ti/extended/server-tensor-heretic/spec-20261225-1918.jsonl"
   ],
   "one_card": [
    "geforce-rtx-5060-ti/extended/server-one-card/spec-20261225-1651.jsonl",
@@ -309,6 +311,12 @@
     "qwen3.6-27b-cuda-mtp",
     null,
     "qwen3.6-27b-cuda-tensormtp"
+   ],
+   "Qwen3.8 27B Heretic (uncensored), Q4_K_M": [
+    "qwen3.8-heretic-cuda-std",
+    null,
+    "qwen3.8-heretic-cuda-tensor",
+    "qwen3.8-heretic-cuda-tensormtp"
    ],
    "Qwen4 35B-A3B uncensored, Q4_K_M": [
     "qwen4-uncensored-cuda-fit",
@@ -358,6 +366,8 @@
    "qwen38-turbo-cuda-std": "Qwen3.8 27B Turbo Q4",
    "qwen38-turbo-cuda-mtp": "Qwen3.8 27B Turbo Q4, MTP",
    "qwen3.8-heretic-cuda-std": "Qwen3.8 27B Heretic Q4",
+   "qwen3.8-heretic-cuda-tensor": "Qwen3.8 27B Heretic Q4, tensor",
+   "qwen3.8-heretic-cuda-tensormtp": "Qwen3.8 27B Heretic Q4, tensor and MTP",
    "qwen3.6-27b-cuda-std": "Qwen3.6 27B Q4",
    "qwen3.6-27b-cuda-mtp": "Qwen3.6 27B Q4, MTP",
    "qwen3.6-27b-cuda-tensormtp": "Qwen3.6 27B Q4, tensor and MTP",

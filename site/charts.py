@@ -68,7 +68,7 @@ def main():
     q = c["rtx5060ti"]
     d = generation(q["server"])
     chart("rtx5060ti", "Two RTX 5060 Ti: tok/s generated", [("a", "layer"), ("c", "layer + MTP"), ("b", "tensor"), ("d", "tensor + MTP")],
-          [(NAMES.get(name, name.split(",")[0]), [d.get(k) for k in keys]) for name, keys in list(q["server_chart"].items())[:4]])
+          [(NAMES.get(name, name.split(",")[0].split(" (")[0].replace("27B Heretic", "Heretic")), [d.get(k) for k in keys]) for name, keys in list(q["server_chart"].items())[:5]])
 
     q = c["r9700"]["spin"]
     d = generation(q["files"])

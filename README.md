@@ -10,10 +10,10 @@ Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 
 
 <p>
 <img width="49%" src="charts/best.svg" alt="Tokens generated per second with the best setting of each card: Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven configurations">
-<img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, four models">
+<img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, five models">
 </p>
 
-- **Two 16 GB RTX 5060 Ti beat the 32 GB cards** on the four models tried with `--split-mode tensor`: 15 to 40% ahead of the better of
+- **Two 16 GB RTX 5060 Ti beat the 32 GB cards** on the four models compared with `--split-mode tensor`: 15 to 40% ahead of the better of
   the two.
 - **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s. With the default settings, the pair is behind the B70 on this model.
 - **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.

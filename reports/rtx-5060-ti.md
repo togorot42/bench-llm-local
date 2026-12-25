@@ -7,7 +7,8 @@ One card alone, then both together, in the same machine and with the same files 
 
 - **With two cards, choose `--split-mode tensor`.** It generates 27 to 83% faster than `layer`, the default.
 - **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s, Qwen3.6 27B from 23.5 to 98.6.
-- **With these settings, the pair is 15 to 40% ahead** of the better of the two 32 GB cards, B70 or R9700, on the four models tried.
+- **With these settings, the pair is 15 to 40% ahead** of the better of the two 32 GB cards, B70 or R9700, on the four models that can be
+  compared.
 - **Without them, it is behind** on the dense 27B models: 6 to 22% slower than the B70.
 - **A single card is enough for Qwen3.8 27B in Q3**: 30 tok/s, 61 with MTP, with a context of 32,768 tokens.
 - **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
@@ -45,6 +46,7 @@ Tokens generated per second, mean of six answers. Context of 65,536 tokens, 131,
 |---|---:|---:|---:|---:|
 | Qwen3.8 27B | 21.5 | 52.6 | 39.3 | **88.3** |
 | Qwen3.6 27B | 23.5 | 58.5 | not measured | **98.6** |
+| Qwen3.8 27B Heretic (uncensored) | 25.0 | not measured | 45.1 | **101.9** |
 | Qwen3.8 27B Turbo | 23.0 | 45.1 | not measured | not measured |
 | Qwen4 uncensored | 105.7 | 121.8 | 121.1 | **148.8** |
 | Qwen4 | 94.1 | 106.9 | not measured | not measured |
@@ -97,7 +99,7 @@ works, Qwen3.8 27B in Q3 with MTP 65.5 and 65.3. Prompt processing does not slow
 
 - A single pass, whereas the R9700 had four more. Three measurements in each test.
 - Long context, beyond 16,384 tokens, was not measured.
-- `tensor` was only tried on the models of the first two tables.
+- `tensor` was only tried on the models of the first two tables. Heretic was not measured with MTP on the other cards.
 - When first installed, one of the two cards dropped off the PCIe bus three times. Since the two cards were swapped, there has been no error:
   probably a bad contact. The single-card measurements made before the swap used the other card, which stayed stable. Those of the pair were
   all made after it.
