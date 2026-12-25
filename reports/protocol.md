@@ -33,7 +33,9 @@ Same machine, same files, same llama.cpp version. 168 tests per card, no failure
 
 ## Limits
 
-- A single pass per card. On the B70, 35 tests repeated with SYCL give a median difference of 0.09%, 1.3% at most.
+- The figures come from the first pass of each card. On the B70, 35 tests repeated with SYCL give a median difference of 0.09%, 1.3% at most.
+  On the R9700, four more passes stay within 4.5% of the first one in generation and 18% in prompt processing, without changing the
+  conclusions ([details](radeon-r9700.md)).
 - Power comes from the sensor of each card, not from a measurement at the wall.
 - The Mesa 26.1.6 driver is not the most recent one.
 

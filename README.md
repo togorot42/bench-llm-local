@@ -156,6 +156,8 @@ the others. Results are published as measured, with the raw data, and loans and 
 ## Limits
 
 - Each series ran only once; in the common protocol, each test is three measurements.
+- The protocol ran four more times on the R9700: generation is within 4.5% of the first pass, prompt processing within 18%. A difference of
+  less than 5% in generation between two cards therefore proves nothing.
 - Power comes from the sensor of each card, not from a measurement at the wall.
 - These figures hold for these versions of llama.cpp and of the drivers. Support for the Arc cards changes quickly.
 

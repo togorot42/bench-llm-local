@@ -7,7 +7,7 @@
  "sections": {
   "protocol": [
    "Common protocol: Arc Pro B70 against Radeon AI PRO R9700",
-   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. Each card with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens already in context. With a prompt of 4,096 tokens, it is 1.4 to 2 times faster on the four 20 to 35B MoE models, but the B70 processes prompts faster on almost all the dense ones. On the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models. On the B70, SYCL is ahead of Vulkan everywhere, except on Qwen2.5 Coder 32B with 16,384 tokens in context; Vulkan only appears in the table. Power comes from the sensor of each card, not from a measurement at the wall."
+   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. Each card with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens already in context. With a prompt of 4,096 tokens, it is 1.4 to 2 times faster on the four 20 to 35B MoE models, but the B70 processes prompts faster on almost all the dense ones. On the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models. On the B70, SYCL is ahead of Vulkan everywhere, except on Qwen2.5 Coder 32B with 16,384 tokens in context; Vulkan only appears in the table. Run four more times on the R9700, the protocol leads to the same conclusions: generation stays within 4.5% of the first pass, prompt processing within 18%. Power comes from the sensor of each card, not from a measurement at the wall."
   ],
   "server": [
    "llama-server: B70 against R9700",

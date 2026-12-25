@@ -38,9 +38,26 @@ Tokens generated per second, mean of six answers.
   answer. With `OMP_WAIT_POLICY=active`, it stays at 104 W for six minutes.
 - **Consequence for the measurements already published**: Mistral with Vulkan on the B70 is probably underestimated. It will be repeated.
 
+## Repeats: are the figures stable?
+
+The common protocol ran four more times in full, and a fifth time by half: 610 tests, no failure. Difference between each test and the first
+pass, in the worst case:
+
+| | Median difference | Largest difference |
+|---|---:|---:|
+| Generation | 1.0% | 4.5% |
+| Prompt processing | 0.8% | 17.8% |
+
+- **The conclusions of the protocol hold.** With the median of all the passes, the R9700 generates 5 to 32% faster than the B70, instead of 4
+  to 31%. The lead of Vulkan over ROCm on the 20 to 35B MoE models is 18 to 37%, instead of 20 to 43%.
+- **The 512-token prompt is the least reliable test.** On the fast models, it lasts less than 0.2 seconds: a single pass can be off by 18%.
+- **With ROCm, every generation is 0.7 to 4.4% faster than in the first pass.** The machine was restarted in between; the cause is not known.
+  These passes then differ very little from one another: 0.2% in median.
+- **To remember**: between two cards or two backends, a difference of less than 5% in generation proves nothing.
+
 ## Limits
 
-- A single run per test; each `llama-bench` value is the mean of three measurements.
+- Outside the common protocol, a single run per test; each `llama-bench` value is the mean of three measurements.
 - Mistral Q4 with the expert cache does not start with Vulkan (the context cannot be created), as on the B70.
 - At 6:17 a.m., the display of the AMD driver froze and the memory clock no longer rose normally. No published measurement dates from that
   period; the machine was restarted before going on.
