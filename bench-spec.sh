@@ -88,9 +88,9 @@ stop_srv() {
   [[ -n "$SRV_PID" ]] && kill $SRV_PID 2>/dev/null && wait $SRV_PID 2>/dev/null
   pkill -f "port $PORT" 2>/dev/null; SRV_PID=""; sleep 3
 }
-# NVIDIA : mémoire occupée sur la carte. Sinon (Intel, AMD) : mémoire du serveur, lue dans fdinfo, en MiB.
+# NVIDIA : mémoire occupée, toutes cartes additionnées. Sinon (Intel, AMD) : mémoire du serveur, lue dans fdinfo, en MiB.
 vram() {
-  if ((NVIDIA)); then nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1; return; fi
+  if ((NVIDIA)); then nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | awk '{t+=$1} END{print t}'; return; fi
   local amd; amd=$(cat /sys/bus/pci/devices/*/mem_info_vram_used 2>/dev/null | sort -n | tail -1)  # ROCm n'apparaît pas dans fdinfo
   if [[ -n "$AMD_DEDIEE" ]]; then echo $((amd / 1048576)); return; fi
   cat /proc/"$SRV_PID"/fdinfo/* 2>/dev/null | awk '/^drm-client-id/{c=$2} /^drm-total-vram/{if(!(c in v)||$2>v[c])v[c]=$2} END{for(c in v)t+=v[c]; printf "%d\n", t/1024}'

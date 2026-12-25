@@ -58,17 +58,20 @@ class Puissance(threading.Thread):
 
     def __init__(self, pci):
         super().__init__(daemon=True)
-        self.releves, self.pci = [], pci
-        self.nvidia = lire(f"/sys/bus/pci/devices/{pci}/vendor") == "0x10de"
+        self.releves, self.pci, self.cartes = [], pci, len(pci.split(","))  # plusieurs cartes : puissance totale, température la plus haute
+        self.nvidia = lire(f"/sys/bus/pci/devices/{pci.split(',')[0]}/vendor") == "0x10de"
         self.hwmon = next(Path(f"/sys/bus/pci/devices/{pci}/hwmon").glob("hwmon*"), None) if not self.nvidia else None
 
     def run(self):
         if self.nvidia:
             with subprocess.Popen(["nvidia-smi", "-i", self.pci, "--query-gpu=power.draw.instant,temperature.gpu",
                                    "--format=csv,noheader,nounits", "-lms", "100"], stdout=subprocess.PIPE, text=True) as p:
-                for li in p.stdout:
-                    w, t = li.split(",")
-                    self.releves.append((time.time(), float(w), float(t)))
+                lot = []
+                for li in p.stdout:  # une ligne par carte à chaque relevé
+                    lot.append([float(x) for x in li.split(",")])
+                    if len(lot) == self.cartes:
+                        self.releves.append((time.time(), sum(x[0] for x in lot), max(x[1] for x in lot)))
+                        lot = []
             return
         avant = None
         while self.hwmon:
@@ -104,19 +107,21 @@ def llama_cpp(a):
 
 
 def environnement(a):
-    d = Path(f"/sys/bus/pci/devices/{a.pci}")
-    liens = [f"{lire(p / 'current_link_speed')} x{lire(p / 'current_link_width')}" for p in (d, *[Path(x) for x in Path(os.path.realpath(d)).parents][:3])
+    pci = a.pci.split(",")
+    d = Path(f"/sys/bus/pci/devices/{pci[0]}")
+    dossiers = [Path(f"/sys/bus/pci/devices/{q}").resolve() for q in pci]
+    liens = [f"{lire(p / 'current_link_speed')} x{lire(p / 'current_link_width')}" for r in dossiers for p in (r, *list(r.parents)[:3])
              if lire(p / "current_link_width")]
     return {
         "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "carte": a.carte, "moteur": a.moteur, "device": a.device,
-        "pci": cmd("lspci", "-nn", "-s", a.pci), "fabricant": next(iter(re.findall(r"Subsystem: (.+)", cmd("lspci", "-nnv", "-s", a.pci))), ""),
+        "pci": "\n".join(cmd("lspci", "-nn", "-s", q) for q in pci), "fabricant": " / ".join(re.findall(r"Subsystem: (.+)", "\n".join(cmd("lspci", "-nnv", "-s", q) for q in pci))),
         "vbios": lire(d / "vbios_version"), "marque_memoire": lire(d / "mem_info_vram_vendor"), "liens_pcie": liens, "noyau": os.uname().release,
         "processeur": next((li.split(":")[1].strip() for li in lire("/proc/cpuinfo").split("\n") if li.startswith("model name")), ""),
         "memoire": re.findall(r"^\s(?:Size|Part Number|Configured Memory Speed): (?!No Module|Unknown)(.+)$", cmd("dmidecode", "-t", "memory"), re.MULTILINE),
-        "rebar": re.findall(r"BAR \d: current size: \S+", cmd("lspci", "-vv", "-s", a.pci)),
+        "rebar": re.findall(r"BAR \d: current size: \S+", "\n".join(cmd("lspci", "-vv", "-s", q) for q in pci)),
         "pilotes": cmd("dpkg-query", "-W", "-f", "${Package} ${Version}\n", "mesa-vulkan-drivers", "intel-opencl-icd", "libze-intel-gpu1", "libze1",
                        "firmware-amd-graphics", "amdrocm-core10.2-gfx1201", "nvidia-driver").split("\n"),
-        "nvidia": cmd("nvidia-smi", "-i", a.pci, "--query-gpu=name,driver_version,vbios_version,ecc.mode.current,power.limit", "--format=csv,noheader")
+        "nvidia": cmd("nvidia-smi", "-i", a.pci, "--query-gpu=name,driver_version,vbios_version,ecc.mode.current,power.limit,memory.total", "--format=csv,noheader")
         if lire(d / "vendor") == "0x10de" else "",
         "limite_w": [int(lire(f)) / 1e6 for f in d.glob("hwmon/hwmon*/power1_cap") if lire(f).isdigit()],
         "llama_cpp": a.llama, "llama_bench": a.bin,

@@ -44,6 +44,18 @@ Détail : [`results-2026-12-25-protocole.md`](results-2026-12-25-protocole.md). 
 
 Détail : [`results-2026-12-25-nuit-r9700.md`](results-2026-12-25-nuit-r9700.md).
 
+## Arc Pro B70 : quels réglages ?
+
+- **Activer MTP sur les 27B et sur Qwen4** : en SYCL, vitesse multipliée par 2 à 2,4 sur les premiers, +16 à +38 % sur Qwen4. Mistral 5 Nano n'y
+  gagne rien, sauf en Q4 avec Vulkan.
+- **Préférer SYCL à Vulkan** dans presque tous les cas, pour un utilisateur comme pour plusieurs. Exceptions : gpt-oss 20B avec 32 requêtes à la
+  fois, Qwen3.6 35B en contexte long, et Qwen4 non censuré sans MTP.
+- **Mistral 5 Nano en Vulkan : garder les threads du processeur éveillés**, comme sur la R9700. L'IQ3 passe de 23 à 40 tok/s, le Q4 de 19 à 29.
+- **Une limite de 218 W au lieu de 312 W** coûte 5 % de génération au plus, mais jusqu'à 15 % de lecture.
+- **Le contexte long lui coûte plus qu'à la R9700** : avec 65 536 tokens, la génération perd 32 à 55 %, contre 17 à 36 %.
+
+Détail : [`results-2026-12-25-complements-b70.md`](results-2026-12-25-complements-b70.md).
+
 ## Arc Pro B70 contre RTX 4090, deux machines différentes
 
 <p>
@@ -58,8 +70,8 @@ Détail : [`results-2026-12-25-nuit-r9700.md`](results-2026-12-25-nuit-r9700.md)
 - La version de llama.cpp n'explique pas l'écart : refaites avec celle de la 4090, deux configurations donnent les mêmes
   vitesses de génération à 1 % près.
 
-**À refaire** : ces mesures datent d'avant le réglage des threads décrit plus haut. La 4090, et la B70 en Vulkan sur Mistral, y sont
-probablement sous-estimées. Refaits sur la 4090, les deux Qwen4 ne gagnent que 5 à 7 % ; Mistral reste à refaire.
+**À savoir** : ces mesures datent d'avant le réglage des threads décrit plus haut. La 4090, et la B70 en Vulkan sur Mistral, y sont
+sous-estimées. Mistral a été refait sur la B70. Sur la 4090, les deux Qwen4 refaits ne gagnent que 5 à 7 % ; Mistral reste à refaire.
 
 Détail : [`results-2026-12-24-arc-b70.md`](results-2026-12-24-arc-b70.md).
 
@@ -135,6 +147,7 @@ Chaque lien ouvre le fichier exact, à la révision mesurée : son empreinte SHA
 | Qwen3.6 35B-A3B | UD-Q4_K_M | [unsloth/Qwen3.6-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | [Qwen3.6-35B-A3B-UD-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/blob/d1cb0861c117275a7ce8a91c61b567394107f69a/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf) | 22,1 Go |
 | Qwen3.8 27B | Q4_K_M | [ggml-org/Qwen3.8-27B-GGUF](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF)<br>[unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-Q4_K_M.gguf](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/c1869413dece09109e55b7dcc2c77ef382b0d0bd/Qwen3.8-27B-Q4_K_M.gguf)<br>[mtp-Qwen3.8-27B-Q4_0.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/MTP/mtp-Qwen3.8-27B-Q4_0.gguf) | 20,8 Go |
 | Qwen3.8 27B Unsloth | UD-Q4_K_M | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-UD-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q4_K_M.gguf) | 16,6 Go |
+| Qwen3.8 27B Unsloth | UD-Q3_K_XL | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | [Qwen3.8-27B-UD-Q3_K_XL.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q3_K_XL.gguf) | 13,1 Go |
 | Qwen3.8 27B Heretic | Q4_K_M | [0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) | [RVN-Q4_K_M.gguf](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/ab8d7bd81d03117501e4da60cccdff4c80f0eea0/RVN-Q4_K_M.gguf)<br>[mmproj-Qwen3.8-27B-Q8_0.gguf](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF/blob/ab8d7bd81d03117501e4da60cccdff4c80f0eea0/mmproj-Qwen3.8-27B-Q8_0.gguf) | 17,2 Go |
 | Qwen3.8 27B Turbo | Q4_K_M | [DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF) | [Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/blob/656cb7ad4d195117c79944ff077a534cd4714819/Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf)<br>[mmproj-BF16.gguf](https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/blob/656cb7ad4d195117c79944ff077a534cd4714819/mmproj-BF16.gguf) | 19,4 Go |
 | Qwen2.5 Coder 32B | Q4_K_M | [bartowski/Qwen2.5-Coder-32B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-Coder-32B-Instruct-GGUF) | [Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf](https://huggingface.co/bartowski/Qwen2.5-Coder-32B-Instruct-GGUF/blob/f8f85375712bb28af26e45399f2a0b540a2a42b7/Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf) | 19,9 Go |
@@ -164,7 +177,7 @@ Toutes les cartes passent dans la même machine. [`protocole/mesurer.sh`](protoc
 - **Trois mesures par test**, avec leur dispersion et la consommation de la carte.
 - **Le test `llama-2-7b.Q4_0` des tableaux publics** de llama.cpp ([CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013),
   [Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021)).
-- **Au moins huit heures de mesures en plus** avec [`protocole/nuit.py`](protocole/nuit.py) : limite de puissance, contexte long, requêtes
+- **Des mesures en plus, jusqu'à huit heures par carte,** avec [`protocole/nuit.py`](protocole/nuit.py) : limite de puissance, contexte long, requêtes
   simultanées, quantifications, une heure d'endurance, `llama-server` avec et sans MTP.
 - **Les cinq modèles de [gguf-bench.com](https://gguf-bench.com)**, qui mesure leur qualité selon la quantification : la
   vitesse d'un côté, la qualité de l'autre.

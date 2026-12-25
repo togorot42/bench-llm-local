@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Programme long sur la carte montée : au moins huit heures de mesures, sans intervention.
 
-sudo ./nuit.py [--heures 8.5]
+sudo ./nuit.py [--heures 8.5] [--etapes mtp,attente,vulkan] [--cartes 2] [--moteurs cuda]
 
 Enchaîne le protocole commun s'il manque pour cette carte, puis : réglages du moteur Vulkan, llama-server, contexte
 long, requêtes simultanées, réglages, limite de puissance, quantifications de gguf-bench.com, endurance, modèle plus
 gros que la carte. Le temps restant sert à répéter le protocole. Une étape en échec n'arrête pas les suivantes ;
-relancé, le programme reprend où il en était. Résultats : une ligne JSON par test dans nuit-<carte>.jsonl.
+relancé, le programme reprend où il en était.
+Avec --etapes, seules ces étapes sont faites, dans cet ordre, et plus aucun test ne commence après la durée prévue. Résultats : une ligne JSON par test dans nuit-<carte>.jsonl.
 """
 
 import argparse
@@ -42,7 +43,8 @@ VARIES = ["gpt-oss 20B MXFP4", "Qwen3.5 9B Q4_K_M", "Gemma 4 26B-A4B UD-Q4_K_M",
 
 
 class Nuit:
-    def __init__(self, heures):
+    def __init__(self, heures, choix=(), sans=""):
+        self.choix, self.sans = choix, sans
         self.debut, self.fin = time.time(), time.time() + heures * 3600
         lignes = subprocess.run([str(ICI / "mesurer.sh"), "--essai"], capture_output=True, text=True, check=True).stdout.split("\n")
         self.moteurs = []
@@ -80,7 +82,7 @@ class Nuit:
 
     def test(self, a, modele, nom, options, passe=1, prefixe="", repetitions=3, delai=900):
         """Un lancement de llama-bench, sauté s'il est déjà fait ou si le moteur ne répond plus."""
-        if (self.etape, a.moteur, modele["nom"], nom, passe) in self.faits or self.pannes.get(a.moteur, 0) >= 4:
+        if (self.etape, a.moteur, modele["nom"], nom, passe) in self.faits or self.pannes.get(a.moteur, 0) >= 4 or (self.choix and time.time() >= self.fin):
             return None
         self.dire(f"début | {modele['nom']} | {a.moteur} | {nom}")
         b = SimpleNamespace(**{**vars(a), "bin": prefixe + a.bin, "repetitions": repetitions})
@@ -94,7 +96,7 @@ class Nuit:
 
     def protocole(self):
         """Protocole commun, avec son propre journal et son tableau de bord."""
-        termine = [f for f in BANC.glob("protocole-*/carte-*vulkan-b13665-temoin*.jsonl") if f.name.startswith(f"carte-{self.carte}-")]
+        termine = list(BANC.glob(f"protocole-{self.carte}/carte-{self.carte}-{self.moteurs[-1].moteur}-*-temoin-*.jsonl"))  # le dernier fichier écrit
         if termine or (self.carte == "arc-pro-b70"):
             return
         subprocess.run([str(ICI / "mesurer.sh")], check=False)
@@ -120,11 +122,11 @@ class Nuit:
                     continue
                 nom, binaire, *reste = (x.strip() for x in li.split(" | "))
                 a = vk if "-vulkan-" in nom else self.principal
-                if a is None:
+                if a is None or (self.sans and re.search(self.sans, nom)):
                     continue
                 if a.moteur != "sycl":
                     binaire = "/home/llm/llama.cpp/build/bin/llama-server"
-                reste[1] = re.sub(r"--device \S+ ?", "", reste[1]) + (f" --device {a.device}" if a.device else "")
+                reste[1] = re.sub(r"--device \S+ ?", "", reste[1]) + (f" --device {a.device.replace('/', ',')}" if a.device else "")
                 lignes.append(" | ".join([nom.replace("-sycl-", f"-{a.moteur}-"), binaire, *reste]))
             self.bench_spec(sortie, lignes, ctx)
 
@@ -153,11 +155,11 @@ class Nuit:
         for nom in VARIES:
             for a in self.moteurs:
                 m, test = CATALOGUE[nom], "simultanées 1 à 32, à chaud"
-                if (self.etape, a.moteur, nom, test, 1) in self.faits:
+                if (self.etape, a.moteur, nom, test, 1) in self.faits or (self.choix and time.time() >= self.fin):
                     continue
                 self.dire(f"début | {nom} | {a.moteur} | {test}")
                 c = [*shlex.split(a.bin.replace("llama-bench", "llama-batched-bench")), "-m", str(MODELES / m["fichier"]), "-ngl", "99", "-c", "20480", "-b", "2048", "-ub", "512",
-                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32,1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device] if a.device else [])]
+                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32,1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device.replace("/", ",")] if a.device else [])]  # llama-bench sépare les cartes par /, les autres programmes par une virgule
                 try:
                     r = subprocess.run(c, capture_output=True, text=True, check=False, timeout=1200)
                     points = [json.loads(li) for li in r.stdout.split("\n") if li.startswith("{")][6:]  # premier tour : Vulkan compile ses programmes
@@ -167,6 +169,26 @@ class Nuit:
                 self.ecrire({"etape": self.etape, "carte": self.carte, "moteur": a.moteur, "llama_cpp": f"b{a.llama['build']}", "modele": nom, "fichier": m["fichier"], "test": test, "passe": 1,
                              "ok": bool(points), "points": points, "erreur": erreur})
                 self.dire(f"résultat | {nom} | {a.moteur} | {test} | " + (f"{max(x['speed_tg'] for x in points):.1f} | 0" if points else "échec"))
+
+    def partage(self):
+        """Deux cartes : couches réparties l'une après l'autre (layer), ou chaque calcul partagé entre les deux (row, tensor)."""
+        for a in (m for m in self.moteurs if m.device and "/" in m.device):
+            for nom in VARIES:
+                for sm in ("layer", "row", "tensor"):
+                    self.test(a, CATALOGUE[nom], f"tg128, {sm}", f"-p 0 -n 128 -fa 1 -sm {sm}")
+                    self.test(a, CATALOGUE[nom], f"pp4096, {sm}", f"-p 4096 -n 0 -fa 1 -ub 2048 -sm {sm}")
+            nom, test = "gpt-oss 20B MXFP4", "une copie par carte, simultanées 1 à 16, à chaud"
+            if (self.etape, a.moteur, nom, test, 1) in self.faits:
+                continue
+            self.dire(f"début | {nom} | {a.moteur} | {test}")
+            npl, m = "1,2,4,8,16", CATALOGUE[nom]
+            copies = [subprocess.Popen([*shlex.split(a.bin.replace("llama-bench", "llama-batched-bench")), "-m", str(MODELES / m["fichier"]), "-ngl", "99", "-c", "10240", "-b", "2048", "-ub", "512", "-fa", "on",
+                                        "-npp", "512", "-ntg", "128", "-npl", f"{npl},{npl}", "--output-format", "jsonl", "-dev", d], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) for d in a.device.split("/")]
+            points = [[json.loads(li) for li in p.communicate()[0].split("\n") if li.startswith("{")][5:] for p in copies]
+            ok = all(points)
+            self.ecrire({"etape": self.etape, "carte": self.carte, "moteur": a.moteur, "llama_cpp": f"b{a.llama['build']}", "modele": nom, "fichier": m["fichier"], "test": test, "passe": 1,
+                         "ok": ok, "points": points, "erreur": "" if ok else "une des copies a échoué"})
+            self.dire(f"résultat | {nom} | {a.moteur} | {test} | " + (f"{sum(max(x['speed_tg'] for x in p) for p in points):.1f} | 0" if ok else "échec"))
 
     def reglages(self):
         """Taille de lot en lecture, précision du cache de contexte en génération."""
@@ -178,9 +200,9 @@ class Nuit:
                     self.test(a, CATALOGUE[nom], f"tg128@4096, cache {kv}", f"-p 0 -n 128 -fa 1 -d 4096 -ctk {kv} -ctv {kv}")
 
     def plafonds(self):
-        """(valeurs à essayer en W, fonction de réglage), de la limite d'usine vers le bas ; jamais au-dessus."""
+        """(valeurs à essayer en W, fonction de réglage), de la limite d'usine jusqu'à 200 W ; jamais au-dessus, et rien d'utile en dessous pour ces cartes."""
         if self.puissance.nvidia:
-            v = [float(x) for x in bc.cmd("nvidia-smi", "-i", self.pci, "--query-gpu=power.default_limit,power.min_limit", "--format=csv,noheader,nounits").split(",")]
+            v = [float(x) for x in bc.cmd("nvidia-smi", "-i", self.pci, "--query-gpu=power.default_limit,power.min_limit", "--format=csv,noheader,nounits").split("\n")[0].split(",")]
 
             def regler(w):
                 return subprocess.run(["nvidia-smi", "-i", self.pci, "-pl", str(int(w))], capture_output=True, check=False).returncode == 0
@@ -195,7 +217,7 @@ class Nuit:
                     return False
                 time.sleep(1)
                 return abs(int(bc.lire(f)) / 1e6 - w) < 3
-        return sorted({max(round(v[0] * k), int(v[1])) for k in (1, 0.9, 0.8, 0.7, 0.6, 0.5)}, reverse=True), regler
+        return sorted({w for k in (1, 0.9, 0.8, 0.7, 0.6, 0.5) if (w := max(round(v[0] * k), int(v[1]))) >= 200 or k == 1}, reverse=True), regler
 
     def consommation(self):
         """Vitesse selon la limite de puissance de la carte, remise ensuite à sa valeur d'usine."""
@@ -259,7 +281,9 @@ class Nuit:
         """Mistral 5 Nano déborde sur la RAM : les mêmes configurations, avec des threads du processeur qui restent éveillés entre deux calculs.
 
         libgomp, la bibliothèque OpenMP de GCC, les endort trop tôt ; llama.cpp ne règle que celle d'Intel (KMP_BLOCKTIME).
+        Le détail est donc mesuré sur un moteur compilé avec GCC : Vulkan pour une carte Intel, où SYCL utilise celle d'Intel.
         """
+        moteur = next((m.moteur for m in self.moteurs if m.moteur != "sycl"), self.principal.moteur)
         sortie, moe = self.sortie / "serveur-attente", self.sortie / "serveur-moe"
         if not (moe / "liste.txt").exists():
             return
@@ -272,19 +296,24 @@ class Nuit:
             return str(f)
 
         attentes = {"actif": "OMP_WAIT_POLICY=active", "tours-3M": "GOMP_SPINCOUNT=3000000", "tours-30M": "GOMP_SPINCOUNT=30000000"}
+        connu = any(f.parent.parent != self.sortie for f in BANC.glob("nuit-*/serveur-attente/repos.csv"))  # processeur déjà mesuré avec une autre carte
+        if connu:
+            del attentes["tours-30M"]
         faites = {d["name"] for f in moe.glob("spec-*.jsonl") for d in map(json.loads, filter(None, bc.lire(f).split("\n"))) if d["ok"]}
         base = {li.split(" | ")[0]: li.split(" | ")[1:] for li in (moe / "liste.txt").read_text(encoding="utf-8").split("\n") if li.split(" | ")[0] in faites}
-        reference, lignes = f"nano-iq3-{self.principal.moteur}-fit", []
+        reference, lignes = f"nano-iq3-{moteur}-fit", []
         for nom, (binaire, *reste) in base.items():
-            if nom.startswith("nano-") or nom == f"qwen4-{self.principal.moteur}-fit":  # Qwen4, entier dans 32 Go, sert de témoin
+            if "-sycl-" in nom:
+                continue
+            if nom.startswith("nano-") or nom == f"qwen4-{moteur}-fit":  # Qwen4, entier dans 32 Go, sert de témoin
                 lignes += [" | ".join([f"{nom}-{k}", enrober(k, v, binaire), *reste]) for k, v in attentes.items() if k == "actif" or nom == reference]
-        if reference in base:
+        if reference in base and not connu:
             binaire, ctx, options, tirage = base[reference]
             seul = re.sub(r"--device \S+ ?", "", options) + " --device none -fit off -ngl 0"
             lignes.append(" | ".join(["nano-iq3-processeur-actif", enrober("actif", attentes["actif"], binaire), ctx, seul, tirage]))
         if not (sortie / "fini").exists():
             self.bench_spec(sortie, lignes, 131072)
-        if reference in base:
+        if reference in base and not connu:
             self.repos(sortie, {"par défaut": binaire, **{k: enrober(k, v, binaire) for k, v in attentes.items()}}, ctx, options)
 
     def mtp(self):
@@ -367,10 +396,13 @@ class Nuit:
 
     def derouler(self):
         etapes = [(self.protocole, "protocole commun"), (self.vulkan, "réglages de Vulkan"), (self.serveur, "llama-server"), (self.contexte, "contexte long"),
-                  (self.simultanees, "requêtes simultanées"), (self.reglages, "taille de lot et cache"), (self.consommation, "limite de puissance"),
+                  (self.simultanees, "requêtes simultanées"), (self.partage, "partage entre deux cartes"),
+                  (self.reglages, "taille de lot et cache"), (self.consommation, "limite de puissance"),
                   (self.quantifications, "quantifications"), (self.endurance, "endurance"), (self.attente, "modèle plus gros que la carte"),
                   (self.mtp, "tokens proposés d'avance"),
                   (self.repetitions, "répétitions du protocole")]
+        if self.choix:
+            etapes = etapes[:1] + [next(e for e in etapes if e[0].__name__ == c) for c in self.choix]
         gouverneurs = {f: bc.lire(f) for f in bc.CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
         self.dire(f"programme | {self.carte} | {self.debut:.0f} | {self.fin:.0f}")
         self.puissance = bc.Puissance(self.pci)
@@ -404,7 +436,12 @@ class Nuit:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--heures", type=float, default=8.5)
+    p.add_argument("--etapes", default="", help="étapes à faire, séparées par des virgules : vulkan, serveur, contexte, simultanees, reglages, consommation, quantifications, endurance, attente, mtp, partage, repetitions")
+    p.add_argument("--sans", default="", help="expression régulière : configurations de llama-server à laisser de côté")
+    p.add_argument("--cartes", default="1", help="nombre de cartes identiques sur lesquelles répartir chaque modèle")
+    p.add_argument("--moteurs", default="", help="moteurs à mesurer, séparés par des virgules ; tous par défaut")
     o = p.parse_args()
     if os.geteuid() != 0:
         sys.exit("à lancer en root : gouverneur du processeur, capteurs et limite de puissance")
-    Nuit(o.heures).derouler()
+    os.environ.update(CARTES=o.cartes, CUDA_DEVICE_ORDER="PCI_BUS_ID", **({"MOTEURS": o.moteurs.replace(",", " ")} if o.moteurs else {}))  # lus par mesurer.sh
+    Nuit(o.heures, [x for x in o.etapes.split(",") if x], o.sans).derouler()

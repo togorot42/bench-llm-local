@@ -365,7 +365,7 @@ def nuit(q):
                        + barres(paires("contexte", f"tg64@{prof[-1]}", lambda x: x["moyenne"], lambda x: [[f"{nombre(x['watts'])} W", "puissance de la carte"]]), series, "tok/s")
                        + "<details><summary>Toutes les tailles de contexte, en tok/s</summary>"
                        + tableau(["Modèle", "Moteur", "Test", *(nombre(p) for p in prof)],
-                                 [[nom, MOTEURS[k], titre, *(nombre(m[("contexte", modele, k, f"{t}@{p}")]["moyenne"], 1 if t == "tg64" else 0) for p in prof)]
+                                 [[nom, MOTEURS[k], titre, *(nombre(x["moyenne"], 1 if t == "tg64" else 0) if (x := m.get(("contexte", modele, k, f"{t}@{p}"))) else "—" for p in prof)]
                                   for modele, nom in modeles.items() for k, _, _ in series for t, titre in (("tg64", "génération"), ("pp2048", "lecture"))], 3) + "</details>")
 
     # requêtes simultanées
@@ -377,6 +377,9 @@ def nuit(q):
                           + "<details><summary>De une à trente-deux requêtes, en tok/s au total</summary>"
                           + tableau(["Modèle", "Moteur", *map(str, clients)], [[nom, MOTEURS[k], *(nombre(p["speed_tg"]) for p in m[("simultanees", modele, k, test)]["points"])]
                                                                               for modele, nom in modeles.items() for k, _, _ in series], 2) + "</details>")
+
+    if "quantifications" not in q["titres"]:  # carte mesurée sans ces deux étapes
+        return out
 
     # quantifications
     noms = list(dict.fromkeys(x["modele"] for x in d if x["etape"] == "quantifications"))
@@ -515,9 +518,16 @@ def main():
     if c.get("mtp_carte"):
         corps.insert(3, section("mtp-r9700", c["mtp_carte"]["titre"], textes["mtp-r9700"], mtp_carte(c["mtp_carte"])))
 
+    ajout = []
     if c.get("nuit"):
         n = nuit(c["nuit"])
-        corps[4:4] = [section(f"nuit-{k}", titre, textes[f"nuit-{k}"], n[k]) for k, titre in c["nuit"]["titres"].items() if k in n]
+        ajout += [section(f"nuit-{k}", titre, textes[f"nuit-{k}"], n[k]) for k, titre in c["nuit"]["titres"].items() if k in n]
+    if c.get("mtp_b70"):
+        ajout.append(section("mtp-b70", c["mtp_b70"]["titre"], textes["mtp-b70"], mtp_carte(c["mtp_b70"])))
+    if c.get("nuit_b70"):
+        n = nuit(c["nuit_b70"])
+        ajout += [section(f"b70-{k}", titre, textes[f"b70-{k}"], n[k]) for k, titre in c["nuit_b70"]["titres"].items()]
+    corps[4:4] = ajout
 
     if c.get("cartes"):
         graphes, table = cartes(c["cartes"], ref)

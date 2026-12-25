@@ -1,0 +1,6 @@
+[bench-spec 16:02:04] === nano-q4-sycl-moecache-mtp
+[bench-spec 16:02:33] nano-q4-sycl-moecache-mtp : ctx 131072 OK (31693 MiB)
+[bench-spec 16:02:57] nano-q4-sycl-moecache-mtp : VRAM 31586 MiB, RAM disponible 58572 MiB
+[bench-spec 16:06:10] nano-q4-sycl-moecache-mtp : tg moyen 27 tok/s
+[bench-spec 16:06:10] résultats : /home/llm/bench/nuit-arc-pro-b70/serveur-mtp-reprise/spec-20261225-1602.jsonl
+FIN

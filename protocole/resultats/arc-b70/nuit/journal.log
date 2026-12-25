@@ -1,0 +1,436 @@
+[nuit 14:07:29] programme | arc-pro-b70 | 1798204047 | 1798210887
+[nuit 14:07:29] étape | 1 | 7 | protocole commun
+[nuit 14:07:39] étape | 2 | 7 | tokens proposés d'avance
+[nuit 14:36:16] étape | 3 | 7 | modèle plus gros que la carte
+[nuit 14:49:14] étape | 4 | 7 | réglages de Vulkan
+[nuit 14:49:14] début | Llama 2 7B Q4_0 | vulkan | pp4096, sans les deux
+[nuit 14:49:56] résultat | Llama 2 7B Q4_0 | vulkan | pp4096, sans les deux | 411.3 | 293
+[nuit 14:49:56] début | Qwen3.5 9B Q4_K_M | vulkan | pp512, par défaut
+[nuit 14:50:01] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512, par défaut | 854.3 | 226
+[nuit 14:50:01] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096, par défaut
+[nuit 14:50:15] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096, par défaut | 1408.0 | 286
+[nuit 14:50:15] début | Qwen3.5 9B Q4_K_M | vulkan | pp512, sans coopmat
+[nuit 14:50:19] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512, sans coopmat | 1229.3 | 308
+[nuit 14:50:19] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096, sans coopmat
+[nuit 14:50:35] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096, sans coopmat | 1196.3 | 310
+[nuit 14:50:35] début | Qwen3.5 9B Q4_K_M | vulkan | pp512, sans produit entier
+[nuit 14:50:39] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512, sans produit entier | 853.6 | 229
+[nuit 14:50:39] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096, sans produit entier
+[nuit 14:50:56] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096, sans produit entier | 1041.7 | 268
+[nuit 14:50:56] début | Qwen3.5 9B Q4_K_M | vulkan | pp512, sans les deux
+[nuit 14:51:03] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp512, sans les deux | 439.8 | 307
+[nuit 14:51:03] début | Qwen3.5 9B Q4_K_M | vulkan | pp4096, sans les deux
+[nuit 14:51:43] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp4096, sans les deux | 435.4 | 311
+[nuit 14:51:43] début | gpt-oss 20B MXFP4 | vulkan | pp512, par défaut
+[nuit 14:51:48] résultat | gpt-oss 20B MXFP4 | vulkan | pp512, par défaut | 2377.5 | 235
+[nuit 14:51:48] début | gpt-oss 20B MXFP4 | vulkan | pp4096, par défaut
+[nuit 14:51:56] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, par défaut | 2760.8 | 258
+[nuit 14:51:56] début | gpt-oss 20B MXFP4 | vulkan | pp512, sans coopmat
+[nuit 14:52:00] résultat | gpt-oss 20B MXFP4 | vulkan | pp512, sans coopmat | 1854.9 | 293
+[nuit 14:52:00] début | gpt-oss 20B MXFP4 | vulkan | pp4096, sans coopmat
+[nuit 14:52:12] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, sans coopmat | 1725.0 | 285
+[nuit 14:52:12] début | gpt-oss 20B MXFP4 | vulkan | pp512, sans produit entier
+[nuit 14:52:15] résultat | gpt-oss 20B MXFP4 | vulkan | pp512, sans produit entier | 2890.7 | 242
+[nuit 14:52:15] début | gpt-oss 20B MXFP4 | vulkan | pp4096, sans produit entier
+[nuit 14:52:21] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, sans produit entier | 3639.7 | 281
+[nuit 14:52:21] début | gpt-oss 20B MXFP4 | vulkan | pp512, sans les deux
+[nuit 14:52:27] résultat | gpt-oss 20B MXFP4 | vulkan | pp512, sans les deux | 715.4 | 280
+[nuit 14:52:27] début | gpt-oss 20B MXFP4 | vulkan | pp4096, sans les deux
+[nuit 14:52:49] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, sans les deux | 829.1 | 297
+[nuit 14:52:49] début | Qwen3.8 27B Q4_K_M | vulkan | pp512, par défaut
+[nuit 14:53:01] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512, par défaut | 377.8 | 268
+[nuit 14:53:01] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, par défaut
+[nuit 14:53:44] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, par défaut | 420.1 | 301
+[nuit 14:53:44] début | Qwen3.8 27B Q4_K_M | vulkan | pp512, sans coopmat
+[nuit 14:53:52] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512, sans coopmat | 400.6 | 312
+[nuit 14:53:52] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, sans coopmat
+[nuit 14:54:40] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, sans coopmat | 367.5 | 310
+[nuit 14:54:40] début | Qwen3.8 27B Q4_K_M | vulkan | pp512, sans produit entier
+[nuit 14:54:49] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512, sans produit entier | 376.9 | 269
+[nuit 14:54:49] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, sans produit entier
+[nuit 14:55:43] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, sans produit entier | 321.4 | 285
+[nuit 14:55:43] début | Qwen3.8 27B Q4_K_M | vulkan | pp512, sans les deux
+[nuit 14:56:03] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp512, sans les deux | 128.4 | 310
+[nuit 14:56:03] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, sans les deux
+[nuit 14:58:13] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, sans les deux | 129.5 | 312
+[nuit 14:58:13] étape | 5 | 7 | requêtes simultanées
+[nuit 14:58:13] début | gpt-oss 20B MXFP4 | sycl | simultanées 1 à 32, à chaud
+[nuit 14:59:17] résultat | gpt-oss 20B MXFP4 | sycl | simultanées 1 à 32, à chaud | 447.9 | 0
+[nuit 14:59:17] début | gpt-oss 20B MXFP4 | vulkan | simultanées 1 à 32, à chaud
+[nuit 15:00:49] résultat | gpt-oss 20B MXFP4 | vulkan | simultanées 1 à 32, à chaud | 634.7 | 0
+[nuit 15:00:49] début | Qwen3.5 9B Q4_K_M | sycl | simultanées 1 à 32, à chaud
+[nuit 15:01:34] résultat | Qwen3.5 9B Q4_K_M | sycl | simultanées 1 à 32, à chaud | 1056.4 | 0
+[nuit 15:01:34] début | Qwen3.5 9B Q4_K_M | vulkan | simultanées 1 à 32, à chaud
+[nuit 15:03:55] résultat | Qwen3.5 9B Q4_K_M | vulkan | simultanées 1 à 32, à chaud | 393.7 | 0
+[nuit 15:03:55] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | simultanées 1 à 32, à chaud
+[nuit 15:04:58] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | simultanées 1 à 32, à chaud | 710.3 | 0
+[nuit 15:04:58] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | simultanées 1 à 32, à chaud
+[nuit 15:06:46] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | simultanées 1 à 32, à chaud | 365.9 | 0
+[nuit 15:06:46] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | simultanées 1 à 32, à chaud
+[nuit 15:07:59] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | simultanées 1 à 32, à chaud | 495.2 | 0
+[nuit 15:07:59] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | simultanées 1 à 32, à chaud
+[nuit 15:09:25] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | simultanées 1 à 32, à chaud | 398.1 | 0
+[nuit 15:09:25] début | Qwen3.8 27B Q4_K_M | sycl | simultanées 1 à 32, à chaud
+[nuit 15:11:46] résultat | Qwen3.8 27B Q4_K_M | sycl | simultanées 1 à 32, à chaud | 357.0 | 0
+[nuit 15:11:46] début | Qwen3.8 27B Q4_K_M | vulkan | simultanées 1 à 32, à chaud
+[nuit 15:18:16] résultat | Qwen3.8 27B Q4_K_M | vulkan | simultanées 1 à 32, à chaud | 177.4 | 0
+[nuit 15:18:16] étape | 6 | 7 | limite de puissance
+[nuit 15:18:17] début | gpt-oss 20B MXFP4 | sycl | tg128, limite 312 W
+[nuit 15:18:25] résultat | gpt-oss 20B MXFP4 | sycl | tg128, limite 312 W | 137.1 | 255
+[nuit 15:18:25] début | gpt-oss 20B MXFP4 | sycl | pp4096, limite 312 W
+[nuit 15:18:32] résultat | gpt-oss 20B MXFP4 | sycl | pp4096, limite 312 W | 3776.8 | 262
+[nuit 15:18:32] début | gpt-oss 20B MXFP4 | vulkan | tg128, limite 312 W
+[nuit 15:18:38] résultat | gpt-oss 20B MXFP4 | vulkan | tg128, limite 312 W | 106.4 | 204
+[nuit 15:18:38] début | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 312 W
+[nuit 15:18:46] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 312 W | 3330.2 | 277
+[nuit 15:18:46] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 312 W
+[nuit 15:18:58] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 312 W | 99.0 | 220
+[nuit 15:18:58] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 312 W
+[nuit 15:19:07] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 312 W | 3417.4 | 236
+[nuit 15:19:07] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 312 W
+[nuit 15:19:14] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 312 W | 89.8 | 194
+[nuit 15:19:14] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 312 W
+[nuit 15:19:27] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 312 W | 1650.6 | 236
+[nuit 15:19:27] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 312 W
+[nuit 15:19:35] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 312 W | 111.5 | 215
+[nuit 15:19:35] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 312 W
+[nuit 15:19:44] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 312 W | 4348.2 | 260
+[nuit 15:19:44] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 312 W
+[nuit 15:19:52] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 312 W | 98.0 | 189
+[nuit 15:19:52] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 312 W
+[nuit 15:20:02] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 312 W | 2427.9 | 254
+[nuit 15:20:02] début | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 312 W
+[nuit 15:20:20] résultat | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 312 W | 27.7 | 268
+[nuit 15:20:20] début | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 312 W
+[nuit 15:20:35] résultat | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 312 W | 1544.6 | 307
+[nuit 15:20:35] début | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 312 W
+[nuit 15:20:54] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 312 W | 24.8 | 251
+[nuit 15:20:54] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 312 W
+[nuit 15:21:48] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 312 W | 321.3 | 285
+[nuit 15:21:49] début | gpt-oss 20B MXFP4 | sycl | tg128, limite 281 W
+[nuit 15:21:57] résultat | gpt-oss 20B MXFP4 | sycl | tg128, limite 281 W | 136.9 | 253
+[nuit 15:21:57] début | gpt-oss 20B MXFP4 | sycl | pp4096, limite 281 W
+[nuit 15:22:05] résultat | gpt-oss 20B MXFP4 | sycl | pp4096, limite 281 W | 3785.7 | 266
+[nuit 15:22:05] début | gpt-oss 20B MXFP4 | vulkan | tg128, limite 281 W
+[nuit 15:22:11] résultat | gpt-oss 20B MXFP4 | vulkan | tg128, limite 281 W | 106.4 | 204
+[nuit 15:22:11] début | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 281 W
+[nuit 15:22:18] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 281 W | 3323.1 | 275
+[nuit 15:22:18] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 281 W
+[nuit 15:22:27] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 281 W | 98.8 | 220
+[nuit 15:22:27] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 281 W
+[nuit 15:22:36] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 281 W | 3422.2 | 238
+[nuit 15:22:36] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 281 W
+[nuit 15:22:43] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 281 W | 89.7 | 195
+[nuit 15:22:43] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 281 W
+[nuit 15:22:55] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 281 W | 1963.4 | 247
+[nuit 15:22:55] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 281 W
+[nuit 15:23:04] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 281 W | 111.5 | 215
+[nuit 15:23:04] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 281 W
+[nuit 15:23:13] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 281 W | 4346.2 | 260
+[nuit 15:23:13] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 281 W
+[nuit 15:23:21] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 281 W | 98.1 | 189
+[nuit 15:23:21] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 281 W
+[nuit 15:23:32] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 281 W | 2088.6 | 247
+[nuit 15:23:32] début | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 281 W
+[nuit 15:23:51] résultat | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 281 W | 27.5 | 266
+[nuit 15:23:51] début | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 281 W
+[nuit 15:24:05] résultat | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 281 W | 1509.7 | 282
+[nuit 15:24:05] début | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 281 W
+[nuit 15:24:25] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 281 W | 24.8 | 251
+[nuit 15:24:25] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 281 W
+[nuit 15:25:08] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 281 W | 410.7 | 282
+[nuit 15:25:09] début | gpt-oss 20B MXFP4 | sycl | tg128, limite 250 W
+[nuit 15:25:17] résultat | gpt-oss 20B MXFP4 | sycl | tg128, limite 250 W | 136.3 | 249
+[nuit 15:25:17] début | gpt-oss 20B MXFP4 | sycl | pp4096, limite 250 W
+[nuit 15:25:25] résultat | gpt-oss 20B MXFP4 | sycl | pp4096, limite 250 W | 3727.2 | 250
+[nuit 15:25:25] début | gpt-oss 20B MXFP4 | vulkan | tg128, limite 250 W
+[nuit 15:25:31] résultat | gpt-oss 20B MXFP4 | vulkan | tg128, limite 250 W | 106.4 | 203
+[nuit 15:25:31] début | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 250 W
+[nuit 15:25:38] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 250 W | 3213.3 | 251
+[nuit 15:25:38] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 250 W
+[nuit 15:25:51] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 250 W | 99.0 | 218
+[nuit 15:25:51] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 250 W
+[nuit 15:26:00] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 250 W | 3421.8 | 236
+[nuit 15:26:00] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 250 W
+[nuit 15:26:07] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 250 W | 90.5 | 194
+[nuit 15:26:07] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 250 W
+[nuit 15:26:20] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 250 W | 1644.0 | 236
+[nuit 15:26:20] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 250 W
+[nuit 15:26:34] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 250 W | 109.7 | 212
+[nuit 15:26:34] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 250 W
+[nuit 15:26:44] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 250 W | 4331.3 | 251
+[nuit 15:26:44] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 250 W
+[nuit 15:26:52] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 250 W | 98.0 | 188
+[nuit 15:26:52] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 250 W
+[nuit 15:27:03] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 250 W | 2079.5 | 244
+[nuit 15:27:03] début | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 250 W
+[nuit 15:27:22] résultat | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 250 W | 27.5 | 249
+[nuit 15:27:22] début | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 250 W
+[nuit 15:27:37] résultat | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 250 W | 1427.6 | 251
+[nuit 15:27:37] début | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 250 W
+[nuit 15:27:56] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 250 W | 24.8 | 249
+[nuit 15:27:56] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 250 W
+[nuit 15:28:41] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 250 W | 393.5 | 252
+[nuit 15:28:42] début | gpt-oss 20B MXFP4 | sycl | tg128, limite 218 W
+[nuit 15:28:48] résultat | gpt-oss 20B MXFP4 | sycl | tg128, limite 218 W | 130.6 | 217
+[nuit 15:28:48] début | gpt-oss 20B MXFP4 | sycl | pp4096, limite 218 W
+[nuit 15:28:56] résultat | gpt-oss 20B MXFP4 | sycl | pp4096, limite 218 W | 3558.8 | 220
+[nuit 15:28:56] début | gpt-oss 20B MXFP4 | vulkan | tg128, limite 218 W
+[nuit 15:29:02] résultat | gpt-oss 20B MXFP4 | vulkan | tg128, limite 218 W | 106.4 | 204
+[nuit 15:29:02] début | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 218 W
+[nuit 15:29:10] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 218 W | 3052.4 | 219
+[nuit 15:29:10] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 218 W
+[nuit 15:29:19] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 218 W | 98.3 | 217
+[nuit 15:29:19] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 218 W
+[nuit 15:29:29] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 218 W | 3353.6 | 220
+[nuit 15:29:29] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 218 W
+[nuit 15:29:36] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 218 W | 89.8 | 194
+[nuit 15:29:36] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 218 W
+[nuit 15:29:49] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 218 W | 1602.3 | 220
+[nuit 15:29:49] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 218 W
+[nuit 15:29:57] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 218 W | 111.6 | 215
+[nuit 15:29:57] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 218 W
+[nuit 15:30:06] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 218 W | 4129.9 | 219
+[nuit 15:30:06] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 218 W
+[nuit 15:30:14] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 218 W | 98.1 | 188
+[nuit 15:30:14] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 218 W
+[nuit 15:30:26] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 218 W | 1994.1 | 218
+[nuit 15:30:26] début | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 218 W
+[nuit 15:30:46] résultat | Qwen3.8 27B Q4_K_M | sycl | tg128, limite 218 W | 27.2 | 218
+[nuit 15:30:46] début | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 218 W
+[nuit 15:31:02] résultat | Qwen3.8 27B Q4_K_M | sycl | pp4096, limite 218 W | 1312.3 | 219
+[nuit 15:31:02] début | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 218 W
+[nuit 15:31:21] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg128, limite 218 W | 24.5 | 219
+[nuit 15:31:21] début | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 218 W
+[nuit 15:32:21] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limite 218 W | 291.6 | 219
+[nuit 15:32:22] début | gpt-oss 20B MXFP4 | sycl | tg128, limite 187 W
+[nuit 15:32:28] résultat | gpt-oss 20B MXFP4 | sycl | tg128, limite 187 W | 122.6 | 187
+[nuit 15:32:28] début | gpt-oss 20B MXFP4 | sycl | pp4096, limite 187 W
+[nuit 15:32:36] résultat | gpt-oss 20B MXFP4 | sycl | pp4096, limite 187 W | 3236.9 | 189
+[nuit 15:32:36] début | gpt-oss 20B MXFP4 | vulkan | tg128, limite 187 W
+[nuit 15:32:42] résultat | gpt-oss 20B MXFP4 | vulkan | tg128, limite 187 W | 103.4 | 186
+[nuit 15:32:42] début | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 187 W
+[nuit 15:32:50] résultat | gpt-oss 20B MXFP4 | vulkan | pp4096, limite 187 W | 2816.2 | 188
+[nuit 15:32:50] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 187 W
+[nuit 15:32:58] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg128, limite 187 W | 94.7 | 187
+[nuit 15:32:58] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 187 W
+[nuit 15:33:07] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp4096, limite 187 W | 3118.8 | 190
+[nuit 15:33:07] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 187 W
+[nuit 15:33:15] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limite 187 W | 89.5 | 187
+[nuit 15:33:15] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 187 W
+[nuit 15:33:27] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limite 187 W | 1767.6 | 188
+[nuit 15:33:27] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 187 W
+[nuit 15:33:41] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg128, limite 187 W | 106.1 | 187
+[nuit 15:33:41] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 187 W
+[nuit 15:33:52] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp4096, limite 187 W | 3780.0 | 189
+[nuit 15:33:52] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 187 W
+[nuit 15:33:59] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limite 187 W | 97.5 | 187
+[nuit 15:33:59] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limite 187 W
+[nuit 15:34:16] programme | arc-pro-b70 | 1798209254 | 1798210889
+[nuit 15:34:16] étape | 1 | 2 | protocole commun
+[nuit 15:34:26] étape | 2 | 2 | contexte long
+[nuit 15:34:26] début | gpt-oss 20B MXFP4 | sycl | tg64@0
+[nuit 15:34:30] résultat | gpt-oss 20B MXFP4 | sycl | tg64@0 | 136.8 | 248
+[nuit 15:34:30] début | gpt-oss 20B MXFP4 | sycl | pp2048@0
+[nuit 15:34:36] résultat | gpt-oss 20B MXFP4 | sycl | pp2048@0 | 4107.1 | 255
+[nuit 15:34:36] début | gpt-oss 20B MXFP4 | sycl | tg64@4096
+[nuit 15:34:42] résultat | gpt-oss 20B MXFP4 | sycl | tg64@4096 | 129.4 | 257
+[nuit 15:34:42] début | gpt-oss 20B MXFP4 | sycl | pp2048@4096
+[nuit 15:34:49] résultat | gpt-oss 20B MXFP4 | sycl | pp2048@4096 | 2954.8 | 286
+[nuit 15:34:49] début | gpt-oss 20B MXFP4 | sycl | tg64@8192
+[nuit 15:34:56] résultat | gpt-oss 20B MXFP4 | sycl | tg64@8192 | 123.8 | 256
+[nuit 15:34:56] début | gpt-oss 20B MXFP4 | sycl | pp2048@8192
+[nuit 15:35:05] résultat | gpt-oss 20B MXFP4 | sycl | pp2048@8192 | 2312.5 | 294
+[nuit 15:35:05] début | gpt-oss 20B MXFP4 | sycl | tg64@32768
+[nuit 15:35:31] résultat | gpt-oss 20B MXFP4 | sycl | tg64@32768 | 96.8 | 253
+[nuit 15:35:31] début | gpt-oss 20B MXFP4 | sycl | pp2048@32768
+[nuit 15:36:02] résultat | gpt-oss 20B MXFP4 | sycl | pp2048@32768 | 913.3 | 310
+[nuit 15:36:02] début | gpt-oss 20B MXFP4 | sycl | tg64@65536
+[nuit 15:37:18] résultat | gpt-oss 20B MXFP4 | sycl | tg64@65536 | 77.3 | 249
+[nuit 15:37:18] début | gpt-oss 20B MXFP4 | sycl | pp2048@65536
+[nuit 15:38:43] résultat | gpt-oss 20B MXFP4 | sycl | pp2048@65536 | 511.3 | 310
+[nuit 15:38:43] début | gpt-oss 20B MXFP4 | vulkan | tg64@0
+[nuit 15:38:47] résultat | gpt-oss 20B MXFP4 | vulkan | tg64@0 | 106.0 | 205
+[nuit 15:38:47] début | gpt-oss 20B MXFP4 | vulkan | pp2048@0
+[nuit 15:38:52] résultat | gpt-oss 20B MXFP4 | vulkan | pp2048@0 | 3439.6 | 279
+[nuit 15:38:52] début | gpt-oss 20B MXFP4 | vulkan | tg64@4096
+[nuit 15:38:58] résultat | gpt-oss 20B MXFP4 | vulkan | tg64@4096 | 100.5 | 204
+[nuit 15:38:58] début | gpt-oss 20B MXFP4 | vulkan | pp2048@4096
+[nuit 15:39:05] résultat | gpt-oss 20B MXFP4 | vulkan | pp2048@4096 | 2462.2 | 257
+[nuit 15:39:05] début | gpt-oss 20B MXFP4 | vulkan | tg64@8192
+[nuit 15:39:13] résultat | gpt-oss 20B MXFP4 | vulkan | tg64@8192 | 95.0 | 202
+[nuit 15:39:13] début | gpt-oss 20B MXFP4 | vulkan | pp2048@8192
+[nuit 15:39:20] résultat | gpt-oss 20B MXFP4 | vulkan | pp2048@8192 | 2626.2 | 276
+[nuit 15:39:20] début | gpt-oss 20B MXFP4 | vulkan | tg64@32768
+[nuit 15:39:41] résultat | gpt-oss 20B MXFP4 | vulkan | tg64@32768 | 75.8 | 202
+[nuit 15:39:41] début | gpt-oss 20B MXFP4 | vulkan | pp2048@32768
+[nuit 15:40:07] résultat | gpt-oss 20B MXFP4 | vulkan | pp2048@32768 | 1292.6 | 253
+[nuit 15:40:07] début | gpt-oss 20B MXFP4 | vulkan | tg64@65536
+[nuit 15:40:55] résultat | gpt-oss 20B MXFP4 | vulkan | tg64@65536 | 59.6 | 201
+[nuit 15:40:55] début | gpt-oss 20B MXFP4 | vulkan | pp2048@65536
+[nuit 15:41:56] résultat | gpt-oss 20B MXFP4 | vulkan | pp2048@65536 | 828.6 | 248
+[nuit 15:41:56] début | Qwen3.5 9B Q4_K_M | sycl | tg64@0
+[nuit 15:42:01] résultat | Qwen3.5 9B Q4_K_M | sycl | tg64@0 | 92.4 | 285
+[nuit 15:42:01] début | Qwen3.5 9B Q4_K_M | sycl | pp2048@0
+[nuit 15:42:05] résultat | Qwen3.5 9B Q4_K_M | sycl | pp2048@0 | 4873.9 | 289
+[nuit 15:42:05] début | Qwen3.5 9B Q4_K_M | sycl | tg64@4096
+[nuit 15:42:11] résultat | Qwen3.5 9B Q4_K_M | sycl | tg64@4096 | 88.0 | 284
+[nuit 15:42:11] début | Qwen3.5 9B Q4_K_M | sycl | pp2048@4096
+[nuit 15:42:16] résultat | Qwen3.5 9B Q4_K_M | sycl | pp2048@4096 | 4730.2 | 290
+[nuit 15:42:16] début | Qwen3.5 9B Q4_K_M | sycl | tg64@8192
+[nuit 15:42:22] résultat | Qwen3.5 9B Q4_K_M | sycl | tg64@8192 | 84.2 | 280
+[nuit 15:42:22] début | Qwen3.5 9B Q4_K_M | sycl | pp2048@8192
+[nuit 15:42:28] résultat | Qwen3.5 9B Q4_K_M | sycl | pp2048@8192 | 4488.1 | 292
+[nuit 15:42:28] début | Qwen3.5 9B Q4_K_M | sycl | tg64@32768
+[nuit 15:42:42] résultat | Qwen3.5 9B Q4_K_M | sycl | tg64@32768 | 66.4 | 266
+[nuit 15:42:42] début | Qwen3.5 9B Q4_K_M | sycl | pp2048@32768
+[nuit 15:42:54] résultat | Qwen3.5 9B Q4_K_M | sycl | pp2048@32768 | 3506.5 | 290
+[nuit 15:42:54] début | Qwen3.5 9B Q4_K_M | sycl | tg64@65536
+[nuit 15:43:19] résultat | Qwen3.5 9B Q4_K_M | sycl | tg64@65536 | 51.9 | 254
+[nuit 15:43:19] début | Qwen3.5 9B Q4_K_M | sycl | pp2048@65536
+[nuit 15:43:45] résultat | Qwen3.5 9B Q4_K_M | sycl | pp2048@65536 | 1590.1 | 293
+[nuit 15:43:45] début | Qwen3.5 9B Q4_K_M | vulkan | tg64@0
+[nuit 15:43:50] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg64@0 | 76.2 | 249
+[nuit 15:43:50] début | Qwen3.5 9B Q4_K_M | vulkan | pp2048@0
+[nuit 15:43:57] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp2048@0 | 1441.1 | 288
+[nuit 15:43:57] début | Qwen3.5 9B Q4_K_M | vulkan | tg64@4096
+[nuit 15:44:06] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg64@4096 | 73.2 | 249
+[nuit 15:44:06] début | Qwen3.5 9B Q4_K_M | vulkan | pp2048@4096
+[nuit 15:44:20] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp2048@4096 | 985.3 | 267
+[nuit 15:44:20] début | Qwen3.5 9B Q4_K_M | vulkan | tg64@8192
+[nuit 15:44:31] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg64@8192 | 70.9 | 247
+[nuit 15:44:31] début | Qwen3.5 9B Q4_K_M | vulkan | pp2048@8192
+[nuit 15:44:46] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp2048@8192 | 1203.9 | 286
+[nuit 15:44:46] début | Qwen3.5 9B Q4_K_M | vulkan | tg64@32768
+[nuit 15:45:23] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg64@32768 | 57.9 | 235
+[nuit 15:45:23] début | Qwen3.5 9B Q4_K_M | vulkan | pp2048@32768
+[nuit 15:46:06] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp2048@32768 | 811.2 | 285
+[nuit 15:46:06] début | Qwen3.5 9B Q4_K_M | vulkan | tg64@65536
+[nuit 15:47:51] résultat | Qwen3.5 9B Q4_K_M | vulkan | tg64@65536 | 45.1 | 224
+[nuit 15:47:51] début | Qwen3.5 9B Q4_K_M | vulkan | pp2048@65536
+[nuit 15:49:46] résultat | Qwen3.5 9B Q4_K_M | vulkan | pp2048@65536 | 473.6 | 267
+[nuit 15:49:46] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@0
+[nuit 15:49:54] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@0 | 99.1 | 218
+[nuit 15:49:54] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@0
+[nuit 15:50:00] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@0 | 3452.1 | 235
+[nuit 15:50:00] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@4096
+[nuit 15:50:08] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@4096 | 88.5 | 221
+[nuit 15:50:08] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@4096
+[nuit 15:50:16] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@4096 | 3255.6 | 241
+[nuit 15:50:16] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@8192
+[nuit 15:50:25] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@8192 | 86.0 | 221
+[nuit 15:50:25] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@8192
+[nuit 15:50:34] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@8192 | 3159.3 | 240
+[nuit 15:50:34] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@32768
+[nuit 15:50:51] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@32768 | 73.1 | 226
+[nuit 15:50:51] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@32768
+[nuit 15:51:09] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@32768 | 2672.5 | 262
+[nuit 15:51:09] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@65536
+[nuit 15:51:41] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | tg64@65536 | 61.0 | 229
+[nuit 15:51:41] début | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@65536
+[nuit 15:52:14] résultat | Gemma 4 26B-A4B UD-Q4_K_M | sycl | pp2048@65536 | 1513.4 | 288
+[nuit 15:52:14] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@0
+[nuit 15:52:20] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@0 | 90.2 | 194
+[nuit 15:52:20] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@0
+[nuit 15:52:26] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@0 | 2140.3 | 251
+[nuit 15:52:26] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@4096
+[nuit 15:52:35] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@4096 | 73.9 | 188
+[nuit 15:52:35] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@4096
+[nuit 15:52:45] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@4096 | 1660.4 | 246
+[nuit 15:52:45] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@8192
+[nuit 15:52:56] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@8192 | 73.0 | 189
+[nuit 15:52:56] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@8192
+[nuit 15:53:09] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@8192 | 1468.8 | 246
+[nuit 15:53:09] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@32768
+[nuit 15:53:48] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@32768 | 59.8 | 185
+[nuit 15:53:48] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@32768
+[nuit 15:54:26] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@32768 | 878.3 | 242
+[nuit 15:54:26] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@65536
+[nuit 15:56:02] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@65536 | 48.7 | 180
+[nuit 15:56:02] début | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@65536
+[nuit 15:57:31] résultat | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@65536 | 559.6 | 238
+[nuit 15:57:31] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@0
+[nuit 15:57:38] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@0 | 111.6 | 215
+[nuit 15:57:38] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@0
+[nuit 15:57:45] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@0 | 4358.1 | 258
+[nuit 15:57:45] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@4096
+[nuit 15:57:53] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@4096 | 103.3 | 213
+[nuit 15:57:53] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@4096
+[nuit 15:58:01] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@4096 | 4204.7 | 261
+[nuit 15:58:01] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@8192
+[nuit 15:58:10] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@8192 | 96.6 | 213
+[nuit 15:58:10] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@8192
+[nuit 15:58:19] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@8192 | 4019.1 | 261
+[nuit 15:58:19] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@32768
+[nuit 15:58:36] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@32768 | 69.3 | 205
+[nuit 15:58:36] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@32768
+[nuit 15:58:52] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@32768 | 3105.3 | 264
+[nuit 15:58:52] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@65536
+[nuit 15:59:22] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | tg64@65536 | 50.6 | 201
+[nuit 15:59:22] début | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@65536
+[nuit 15:59:53] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | sycl | pp2048@65536 | 1308.7 | 282
+[nuit 15:59:53] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@0
+[nuit 15:59:59] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@0 | 97.4 | 187
+[nuit 15:59:59] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@0
+[nuit 16:00:06] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@0 | 2543.5 | 256
+[nuit 16:00:06] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@4096
+[nuit 16:00:14] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@4096 | 92.8 | 187
+[nuit 16:00:14] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@4096
+[nuit 16:00:24] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@4096 | 1824.5 | 244
+[nuit 16:00:24] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@8192
+[nuit 16:00:34] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@8192 | 90.2 | 187
+[nuit 16:00:34] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@8192
+[nuit 16:00:46] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@8192 | 1784.6 | 247
+[nuit 16:00:46] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@32768
+[nuit 16:01:19] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@32768 | 71.7 | 181
+[nuit 16:01:19] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@32768
+[nuit 16:01:57] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@32768 | 853.8 | 235
+[nuit 16:01:57] terminé après 0.5 h, 195 tests
+FIN
+[nuit 16:07:56] programme | arc-pro-b70 | 1798211275 | 1798212715
+[nuit 16:07:56] étape | 1 | 2 | protocole commun
+[nuit 16:08:06] étape | 2 | 2 | contexte long
+[nuit 16:08:06] début | Qwen3.8 27B Q4_K_M | sycl | tg64@0
+[nuit 16:08:20] résultat | Qwen3.8 27B Q4_K_M | sycl | tg64@0 | 27.7 | 258
+[nuit 16:08:20] début | Qwen3.8 27B Q4_K_M | sycl | pp2048@0
+[nuit 16:08:29] résultat | Qwen3.8 27B Q4_K_M | sycl | pp2048@0 | 1561.2 | 303
+[nuit 16:08:29] début | Qwen3.8 27B Q4_K_M | sycl | tg64@4096
+[nuit 16:08:43] résultat | Qwen3.8 27B Q4_K_M | sycl | tg64@4096 | 26.8 | 260
+[nuit 16:08:43] début | Qwen3.8 27B Q4_K_M | sycl | pp2048@4096
+[nuit 16:08:54] résultat | Qwen3.8 27B Q4_K_M | sycl | pp2048@4096 | 1501.0 | 307
+[nuit 16:08:54] début | Qwen3.8 27B Q4_K_M | sycl | tg64@8192
+[nuit 16:09:11] résultat | Qwen3.8 27B Q4_K_M | sycl | tg64@8192 | 26.1 | 265
+[nuit 16:09:11] début | Qwen3.8 27B Q4_K_M | sycl | pp2048@8192
+[nuit 16:09:25] résultat | Qwen3.8 27B Q4_K_M | sycl | pp2048@8192 | 1445.7 | 307
+[nuit 16:09:25] début | Qwen3.8 27B Q4_K_M | sycl | tg64@32768
+[nuit 16:10:02] résultat | Qwen3.8 27B Q4_K_M | sycl | tg64@32768 | 22.3 | 263
+[nuit 16:10:02] début | Qwen3.8 27B Q4_K_M | sycl | pp2048@32768
+[nuit 16:10:37] résultat | Qwen3.8 27B Q4_K_M | sycl | pp2048@32768 | 1155.2 | 310
+[nuit 16:10:37] début | Qwen3.8 27B Q4_K_M | sycl | tg64@65536
+[nuit 16:11:47] résultat | Qwen3.8 27B Q4_K_M | sycl | tg64@65536 | 18.7 | 260
+[nuit 16:11:47] début | Qwen3.8 27B Q4_K_M | sycl | pp2048@65536
+[nuit 16:13:00] résultat | Qwen3.8 27B Q4_K_M | sycl | pp2048@65536 | 544.0 | 312
+[nuit 16:13:00] terminé après 0.1 h, 205 tests
+FIN
+[nuit 16:13:04] programme | arc-pro-b70 | 1798211581 | 1798214101
+[nuit 16:13:04] étape | 1 | 2 | protocole commun
+[nuit 16:13:14] étape | 2 | 2 | contexte long
+[nuit 16:13:14] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@65536
+[nuit 16:14:42] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@65536 | 56.8 | 179
+[nuit 16:14:42] début | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@65536
+[nuit 16:16:14] résultat | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@65536 | 529.0 | 230
+[nuit 16:16:14] début | Qwen3.8 27B Q4_K_M | vulkan | tg64@0
+[nuit 16:16:26] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg64@0 | 24.7 | 250
+[nuit 16:16:26] début | Qwen3.8 27B Q4_K_M | vulkan | pp2048@0
+[nuit 16:16:48] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp2048@0 | 429.0 | 300
+[nuit 16:16:48] début | Qwen3.8 27B Q4_K_M | vulkan | tg64@4096
+[nuit 16:17:09] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg64@4096 | 24.1 | 252
+[nuit 16:17:09] début | Qwen3.8 27B Q4_K_M | vulkan | pp2048@4096
+[nuit 16:17:52] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp2048@4096 | 305.7 | 283
+[nuit 16:17:52] début | Qwen3.8 27B Q4_K_M | vulkan | tg64@8192
+[nuit 16:18:30] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg64@8192 | 23.3 | 247
+[nuit 16:18:30] début | Qwen3.8 27B Q4_K_M | vulkan | pp2048@8192
+[nuit 16:19:28] résultat | Qwen3.8 27B Q4_K_M | vulkan | pp2048@8192 | 287.6 | 284
+[nuit 16:19:28] début | Qwen3.8 27B Q4_K_M | vulkan | tg64@32768
+[nuit 16:21:22] résultat | Qwen3.8 27B Q4_K_M | vulkan | tg64@32768 | 20.3 | 241
+[nuit 16:21:22] début | Qwen3.8 27B Q4_K_M | vulkan | pp2048@32768
