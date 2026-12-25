@@ -1,0 +1,35 @@
+0.00.073.226 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.290.909 I srv  llama_server: initializing ...
+0.00.290.919 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.291.463 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.293.360 I srv    load_model: loading model '/home/llm/models/qwen38-turbo-davidau-mtp-q4km.gguf'
+0.00.562.834 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.562.839 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.562.852 W model has unused tensor blk.64.attn_q.weight (size = 66846720 bytes) -- ignoring
+0.00.562.861 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.562.871 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.562.883 W model has unused tensor blk.64.attn_output.weight (size = 33423360 bytes) -- ignoring
+0.00.562.894 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.562.896 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.562.897 W model has unused tensor blk.64.ffn_gate.weight (size = 94699520 bytes) -- ignoring
+0.00.562.907 W model has unused tensor blk.64.ffn_down.weight (size = 94699520 bytes) -- ignoring
+0.00.562.917 W model has unused tensor blk.64.ffn_up.weight (size = 94699520 bytes) -- ignoring
+0.00.562.928 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 55705600 bytes) -- ignoring
+0.00.562.938 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.562.940 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.562.953 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.01.300.682 I cmn          init: llama threadpool init, n_threads = 16
+0.01.407.303 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.01.407.305 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.01.407.305 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.01.407.307 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.01.407.307 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.01.486.165 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen38-turbo-davidau-mmproj-bf16.gguf'
+0.01.534.255 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.01.534.268 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.534.281 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.536.177 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.01.536.223 I srv  server_run_i: model loaded
+0.01.536.336 I srv  server_on_li: listening on http://localhost:18124

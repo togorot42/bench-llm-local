@@ -1,0 +1,1145 @@
+[extended 23:57:06] program | radeon-ai-pro-r9700 | 1798153023 | 1798185423
+[extended 23:57:06] stage | 1 | 10 | common protocol
+[extended 00:31:04] stage | 2 | 10 | Vulkan settings
+[extended 00:31:04] start | Llama 2 7B Q4_0 | vulkan | pp512, default
+[extended 00:31:05] result | Llama 2 7B Q4_0 | vulkan | pp512, default | 5189.2 | 207
+[extended 00:31:05] start | Llama 2 7B Q4_0 | vulkan | pp4096, default
+[extended 00:31:10] result | Llama 2 7B Q4_0 | vulkan | pp4096, default | 5033.8 | 299
+[extended 00:31:10] start | Llama 2 7B Q4_0 | vulkan | pp512, no coopmat
+[extended 00:31:12] result | Llama 2 7B Q4_0 | vulkan | pp512, no coopmat | 2325.0 | 174
+[extended 00:31:12] start | Llama 2 7B Q4_0 | vulkan | pp4096, no coopmat
+[extended 00:31:20] result | Llama 2 7B Q4_0 | vulkan | pp4096, no coopmat | 2416.7 | 300
+[extended 00:31:20] start | Llama 2 7B Q4_0 | vulkan | pp512, no integer dot product
+[extended 00:31:21] result | Llama 2 7B Q4_0 | vulkan | pp512, no integer dot product | 3645.2 | 154
+[extended 00:31:21] start | Llama 2 7B Q4_0 | vulkan | pp4096, no integer dot product
+[extended 00:31:26] result | Llama 2 7B Q4_0 | vulkan | pp4096, no integer dot product | 5004.1 | 299
+[extended 00:31:26] start | Llama 2 7B Q4_0 | vulkan | pp512, neither
+[extended 00:31:28] result | Llama 2 7B Q4_0 | vulkan | pp512, neither | 1898.1 | 262
+[extended 00:31:28] start | Llama 2 7B Q4_0 | vulkan | pp4096, neither
+[extended 00:31:37] result | Llama 2 7B Q4_0 | vulkan | pp4096, neither | 1909.7 | 299
+[extended 00:31:37] start | Qwen3.5 9B Q4_K_M | vulkan | pp512, default
+[extended 00:31:45] program | radeon-ai-pro-r9700 | 1798155103 | 1798185415
+[extended 00:31:45] stage | 1 | 10 | common protocol
+[extended 00:31:55] stage | 2 | 10 | Vulkan settings
+[extended 00:31:55] start | Qwen3.5 9B Q4_K_M | vulkan | pp512, default
+[extended 00:31:57] result | Qwen3.5 9B Q4_K_M | vulkan | pp512, default | 3243.3 | 220
+[extended 00:31:57] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, default
+[extended 00:32:02] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, default | 3874.2 | 299
+[extended 00:32:02] start | Qwen3.5 9B Q4_K_M | vulkan | pp512, no coopmat
+[extended 00:32:05] result | Qwen3.5 9B Q4_K_M | vulkan | pp512, no coopmat | 1922.5 | 298
+[extended 00:32:05] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, no coopmat
+[extended 00:32:15] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, no coopmat | 1956.0 | 299
+[extended 00:32:15] start | Qwen3.5 9B Q4_K_M | vulkan | pp512, no integer dot product
+[extended 00:32:18] result | Qwen3.5 9B Q4_K_M | vulkan | pp512, no integer dot product | 3273.6 | 214
+[extended 00:32:18] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, no integer dot product
+[extended 00:32:23] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, no integer dot product | 3898.0 | 299
+[extended 00:32:23] start | Qwen3.5 9B Q4_K_M | vulkan | pp512, neither
+[extended 00:32:26] result | Qwen3.5 9B Q4_K_M | vulkan | pp512, neither | 1647.6 | 299
+[extended 00:32:26] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, neither
+[extended 00:32:38] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, neither | 1654.9 | 299
+[extended 00:32:38] start | gpt-oss 20B MXFP4 | vulkan | pp512, default
+[extended 00:32:40] result | gpt-oss 20B MXFP4 | vulkan | pp512, default | 4979.2 | 173
+[extended 00:32:40] start | gpt-oss 20B MXFP4 | vulkan | pp4096, default
+[extended 00:32:44] result | gpt-oss 20B MXFP4 | vulkan | pp4096, default | 6996.4 | 296
+[extended 00:32:44] start | gpt-oss 20B MXFP4 | vulkan | pp512, no coopmat
+[extended 00:32:51] program | radeon-ai-pro-r9700 | 1798155169 | 1798185409
+[extended 00:32:51] stage | 1 | 10 | common protocol
+[extended 00:33:01] stage | 2 | 10 | Vulkan settings
+[extended 00:33:01] start | gpt-oss 20B MXFP4 | vulkan | pp512, no coopmat
+[extended 00:33:04] result | gpt-oss 20B MXFP4 | vulkan | pp512, no coopmat | 3352.9 | 288
+[extended 00:33:04] start | gpt-oss 20B MXFP4 | vulkan | pp4096, no coopmat
+[extended 00:33:10] result | gpt-oss 20B MXFP4 | vulkan | pp4096, no coopmat | 4029.7 | 298
+[extended 00:33:10] start | gpt-oss 20B MXFP4 | vulkan | pp512, no integer dot product
+[extended 00:33:12] result | gpt-oss 20B MXFP4 | vulkan | pp512, no integer dot product | 4480.7 | 204
+[extended 00:33:12] start | gpt-oss 20B MXFP4 | vulkan | pp4096, no integer dot product
+[extended 00:33:17] result | gpt-oss 20B MXFP4 | vulkan | pp4096, no integer dot product | 5801.8 | 298
+[extended 00:33:17] start | gpt-oss 20B MXFP4 | vulkan | pp512, neither
+[extended 00:33:20] result | gpt-oss 20B MXFP4 | vulkan | pp512, neither | 2844.7 | 297
+[extended 00:33:20] start | gpt-oss 20B MXFP4 | vulkan | pp4096, neither
+[extended 00:33:27] result | gpt-oss 20B MXFP4 | vulkan | pp4096, neither | 3334.6 | 299
+[extended 00:33:27] start | Qwen3.8 27B Q4_K_M | vulkan | pp512, default
+[extended 00:33:32] result | Qwen3.8 27B Q4_K_M | vulkan | pp512, default | 1198.0 | 299
+[extended 00:33:32] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, default
+[extended 00:33:48] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, default | 1237.6 | 299
+[extended 00:33:48] start | Qwen3.8 27B Q4_K_M | vulkan | pp512, no coopmat
+[extended 00:33:54] result | Qwen3.8 27B Q4_K_M | vulkan | pp512, no coopmat | 588.8 | 299
+[extended 00:33:54] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, no coopmat
+[extended 00:34:24] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, no coopmat | 603.1 | 299
+[extended 00:34:24] start | Qwen3.8 27B Q4_K_M | vulkan | pp512, no integer dot product
+[extended 00:34:29] result | Qwen3.8 27B Q4_K_M | vulkan | pp512, no integer dot product | 1188.4 | 299
+[extended 00:34:29] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, no integer dot product
+[extended 00:34:46] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, no integer dot product | 1235.6 | 299
+[extended 00:34:46] start | Qwen3.8 27B Q4_K_M | vulkan | pp512, neither
+[extended 00:34:53] result | Qwen3.8 27B Q4_K_M | vulkan | pp512, neither | 493.6 | 300
+[extended 00:34:53] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, neither
+[extended 00:35:28] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, neither | 499.8 | 300
+[extended 00:35:28] stage | 3 | 10 | llama-server
+[extended 01:54:18] stage | 4 | 10 | long context
+[extended 01:54:18] start | gpt-oss 20B MXFP4 | rocm | tg64@0
+[extended 01:54:23] result | gpt-oss 20B MXFP4 | rocm | tg64@0 | 149.1 | 287
+[extended 01:54:23] start | gpt-oss 20B MXFP4 | rocm | pp2048@0
+[extended 01:54:26] result | gpt-oss 20B MXFP4 | rocm | pp2048@0 | 7504.4 | 297
+[extended 01:54:26] start | gpt-oss 20B MXFP4 | rocm | tg64@4096
+[extended 01:54:29] result | gpt-oss 20B MXFP4 | rocm | tg64@4096 | 143.2 | 270
+[extended 01:54:29] start | gpt-oss 20B MXFP4 | rocm | pp2048@4096
+[extended 01:54:32] result | gpt-oss 20B MXFP4 | rocm | pp2048@4096 | 6633.7 | 300
+[extended 01:54:32] start | gpt-oss 20B MXFP4 | rocm | tg64@8192
+[extended 01:54:36] result | gpt-oss 20B MXFP4 | rocm | tg64@8192 | 136.2 | 264
+[extended 01:54:36] start | gpt-oss 20B MXFP4 | rocm | pp2048@8192
+[extended 01:54:40] result | gpt-oss 20B MXFP4 | rocm | pp2048@8192 | 5917.5 | 299
+[extended 01:54:40] start | gpt-oss 20B MXFP4 | rocm | tg64@32768
+[extended 01:54:49] result | gpt-oss 20B MXFP4 | rocm | tg64@32768 | 119.3 | 274
+[extended 01:54:49] start | gpt-oss 20B MXFP4 | rocm | pp2048@32768
+[extended 01:54:59] result | gpt-oss 20B MXFP4 | rocm | pp2048@32768 | 3520.2 | 300
+[extended 01:54:59] start | gpt-oss 20B MXFP4 | rocm | tg64@65536
+[extended 01:55:21] result | gpt-oss 20B MXFP4 | rocm | tg64@65536 | 95.4 | 269
+[extended 01:55:21] start | gpt-oss 20B MXFP4 | rocm | pp2048@65536
+[extended 01:55:44] result | gpt-oss 20B MXFP4 | rocm | pp2048@65536 | 2285.3 | 304
+[extended 01:55:44] start | gpt-oss 20B MXFP4 | vulkan | tg64@0
+[extended 01:55:47] result | gpt-oss 20B MXFP4 | vulkan | tg64@0 | 178.1 | 173
+[extended 01:55:47] start | gpt-oss 20B MXFP4 | vulkan | pp2048@0
+[extended 01:55:50] result | gpt-oss 20B MXFP4 | vulkan | pp2048@0 | 7194.9 | 298
+[extended 01:55:50] start | gpt-oss 20B MXFP4 | vulkan | tg64@4096
+[extended 01:55:54] result | gpt-oss 20B MXFP4 | vulkan | tg64@4096 | 175.8 | 299
+[extended 01:55:54] start | gpt-oss 20B MXFP4 | vulkan | pp2048@4096
+[extended 01:55:58] result | gpt-oss 20B MXFP4 | vulkan | pp2048@4096 | 6534.2 | 302
+[extended 01:55:58] start | gpt-oss 20B MXFP4 | vulkan | tg64@8192
+[extended 01:56:03] result | gpt-oss 20B MXFP4 | vulkan | tg64@8192 | 170.3 | 296
+[extended 01:56:03] start | gpt-oss 20B MXFP4 | vulkan | pp2048@8192
+[extended 01:56:08] result | gpt-oss 20B MXFP4 | vulkan | pp2048@8192 | 6001.2 | 299
+[extended 01:56:08] start | gpt-oss 20B MXFP4 | vulkan | tg64@32768
+[extended 01:56:18] program | radeon-ai-pro-r9700 | 1798160175 | 1798185411
+[extended 01:56:18] stage | 1 | 11 | common protocol
+[extended 01:56:28] stage | 2 | 11 | Vulkan settings
+[extended 01:56:28] stage | 3 | 11 | llama-server
+[extended 01:56:28] stage | 4 | 11 | long context
+[extended 01:56:28] start | gpt-oss 20B MXFP4 | vulkan | tg64@32768
+[extended 01:56:38] result | gpt-oss 20B MXFP4 | vulkan | tg64@32768 | 145.1 | 245
+[extended 01:56:38] start | gpt-oss 20B MXFP4 | vulkan | pp2048@32768
+[extended 01:56:49] result | gpt-oss 20B MXFP4 | vulkan | pp2048@32768 | 3865.8 | 298
+[extended 01:56:49] start | gpt-oss 20B MXFP4 | vulkan | tg64@65536
+[extended 01:57:11] result | gpt-oss 20B MXFP4 | vulkan | tg64@65536 | 121.3 | 291
+[extended 01:57:11] start | gpt-oss 20B MXFP4 | vulkan | pp2048@65536
+[extended 01:57:35] result | gpt-oss 20B MXFP4 | vulkan | pp2048@65536 | 2335.9 | 301
+[extended 01:57:35] start | Qwen3.5 9B Q4_K_M | rocm | tg64@0
+[extended 01:57:39] result | Qwen3.5 9B Q4_K_M | rocm | tg64@0 | 96.2 | 299
+[extended 01:57:39] start | Qwen3.5 9B Q4_K_M | rocm | pp2048@0
+[extended 01:57:42] result | Qwen3.5 9B Q4_K_M | rocm | pp2048@0 | 3995.5 | 299
+[extended 01:57:42] start | Qwen3.5 9B Q4_K_M | rocm | tg64@4096
+[extended 01:57:46] result | Qwen3.5 9B Q4_K_M | rocm | tg64@4096 | 92.7 | 299
+[extended 01:57:46] start | Qwen3.5 9B Q4_K_M | rocm | pp2048@4096
+[extended 01:57:50] result | Qwen3.5 9B Q4_K_M | rocm | pp2048@4096 | 3850.1 | 299
+[extended 01:57:50] start | Qwen3.5 9B Q4_K_M | rocm | tg64@8192
+[extended 01:57:55] result | Qwen3.5 9B Q4_K_M | rocm | tg64@8192 | 92.6 | 299
+[extended 01:57:55] start | Qwen3.5 9B Q4_K_M | rocm | pp2048@8192
+[extended 01:58:00] result | Qwen3.5 9B Q4_K_M | rocm | pp2048@8192 | 3695.4 | 299
+[extended 01:58:00] start | Qwen3.5 9B Q4_K_M | rocm | tg64@32768
+[extended 01:58:13] result | Qwen3.5 9B Q4_K_M | rocm | tg64@32768 | 82.7 | 299
+[extended 01:58:13] start | Qwen3.5 9B Q4_K_M | rocm | pp2048@32768
+[extended 01:58:26] result | Qwen3.5 9B Q4_K_M | rocm | pp2048@32768 | 2964.3 | 300
+[extended 01:58:26] start | Qwen3.5 9B Q4_K_M | rocm | tg64@65536
+[extended 01:58:52] result | Qwen3.5 9B Q4_K_M | rocm | tg64@65536 | 72.6 | 300
+[extended 01:58:52] start | Qwen3.5 9B Q4_K_M | rocm | pp2048@65536
+[extended 01:59:18] result | Qwen3.5 9B Q4_K_M | rocm | pp2048@65536 | 2326.4 | 299
+[extended 01:59:18] start | Qwen3.5 9B Q4_K_M | vulkan | tg64@0
+[extended 01:59:22] result | Qwen3.5 9B Q4_K_M | vulkan | tg64@0 | 93.2 | 290
+[extended 01:59:22] start | Qwen3.5 9B Q4_K_M | vulkan | pp2048@0
+[extended 01:59:26] result | Qwen3.5 9B Q4_K_M | vulkan | pp2048@0 | 3926.3 | 300
+[extended 01:59:26] start | Qwen3.5 9B Q4_K_M | vulkan | tg64@4096
+[extended 01:59:31] result | Qwen3.5 9B Q4_K_M | vulkan | tg64@4096 | 92.4 | 299
+[extended 01:59:31] start | Qwen3.5 9B Q4_K_M | vulkan | pp2048@4096
+[extended 01:59:36] result | Qwen3.5 9B Q4_K_M | vulkan | pp2048@4096 | 3746.4 | 299
+[extended 01:59:36] start | Qwen3.5 9B Q4_K_M | vulkan | tg64@8192
+[extended 01:59:43] result | Qwen3.5 9B Q4_K_M | vulkan | tg64@8192 | 90.6 | 297
+[extended 01:59:43] start | Qwen3.5 9B Q4_K_M | vulkan | pp2048@8192
+[extended 01:59:49] result | Qwen3.5 9B Q4_K_M | vulkan | pp2048@8192 | 3654.2 | 299
+[extended 01:59:49] start | Qwen3.5 9B Q4_K_M | vulkan | tg64@32768
+[extended 02:00:04] result | Qwen3.5 9B Q4_K_M | vulkan | tg64@32768 | 80.7 | 286
+[extended 02:00:04] start | Qwen3.5 9B Q4_K_M | vulkan | pp2048@32768
+[extended 02:00:18] result | Qwen3.5 9B Q4_K_M | vulkan | pp2048@32768 | 2940.6 | 300
+[extended 02:00:18] start | Qwen3.5 9B Q4_K_M | vulkan | tg64@65536
+[extended 02:00:46] result | Qwen3.5 9B Q4_K_M | vulkan | tg64@65536 | 70.8 | 292
+[extended 02:00:46] start | Qwen3.5 9B Q4_K_M | vulkan | pp2048@65536
+[extended 02:01:13] result | Qwen3.5 9B Q4_K_M | vulkan | pp2048@65536 | 2310.2 | 299
+[extended 02:01:13] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@0
+[extended 02:01:20] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@0 | 94.3 | 262
+[extended 02:01:20] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@0
+[extended 02:01:23] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@0 | 5899.6 | 298
+[extended 02:01:23] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@4096
+[extended 02:01:28] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@4096 | 87.2 | 264
+[extended 02:01:28] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@4096
+[extended 02:01:32] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@4096 | 4405.3 | 300
+[extended 02:01:32] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@8192
+[extended 02:01:38] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@8192 | 85.2 | 266
+[extended 02:01:38] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@8192
+[extended 02:01:43] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@8192 | 3621.3 | 299
+[extended 02:01:43] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@32768
+[extended 02:01:59] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@32768 | 78.2 | 270
+[extended 02:01:59] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@32768
+[extended 02:02:17] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@32768 | 1728.1 | 300
+[extended 02:02:17] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@65536
+[extended 02:02:57] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg64@65536 | 72.8 | 276
+[extended 02:02:57] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@65536
+[extended 02:03:41] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp2048@65536 | 1053.8 | 300
+[extended 02:03:41] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@0
+[extended 02:03:45] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@0 | 118.6 | 185
+[extended 02:03:45] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@0
+[extended 02:03:49] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@0 | 5586.6 | 298
+[extended 02:03:49] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@4096
+[extended 02:03:55] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@4096 | 113.5 | 275
+[extended 02:03:55] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@4096
+[extended 02:04:00] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@4096 | 4981.4 | 297
+[extended 02:04:00] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@8192
+[extended 02:04:07] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@8192 | 110.5 | 266
+[extended 02:04:07] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@8192
+[extended 02:04:13] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@8192 | 4567.1 | 298
+[extended 02:04:13] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@32768
+[extended 02:04:27] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@32768 | 101.9 | 265
+[extended 02:04:27] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@32768
+[extended 02:04:41] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@32768 | 3011.5 | 299
+[extended 02:04:41] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@65536
+[extended 02:05:08] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg64@65536 | 91.5 | 271
+[extended 02:05:08] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@65536
+[extended 02:05:37] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp2048@65536 | 2030.7 | 300
+[extended 02:05:37] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@0
+[extended 02:05:45] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@0 | 99.8 | 239
+[extended 02:05:45] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@0
+[extended 02:05:48] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@0 | 6067.2 | 299
+[extended 02:05:48] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@4096
+[extended 02:05:52] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@4096 | 98.9 | 250
+[extended 02:05:52] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@4096
+[extended 02:05:56] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@4096 | 5752.0 | 299
+[extended 02:05:56] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@8192
+[extended 02:06:01] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@8192 | 97.6 | 250
+[extended 02:06:01] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@8192
+[extended 02:06:06] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@8192 | 5371.0 | 300
+[extended 02:06:06] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@32768
+[extended 02:06:17] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@32768 | 90.2 | 257
+[extended 02:06:17] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@32768
+[extended 02:06:28] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@32768 | 3685.5 | 299
+[extended 02:06:28] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@65536
+[extended 02:06:49] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg64@65536 | 82.1 | 267
+[extended 02:06:49] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@65536
+[extended 02:07:11] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp2048@65536 | 2513.8 | 299
+[extended 02:07:11] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@0
+[extended 02:07:16] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@0 | 134.4 | 173
+[extended 02:07:16] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@0
+[extended 02:07:21] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@0 | 5679.9 | 298
+[extended 02:07:21] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@4096
+[extended 02:07:27] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@4096 | 136.0 | 252
+[extended 02:07:27] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@4096
+[extended 02:07:32] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@4096 | 5339.0 | 299
+[extended 02:07:32] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@8192
+[extended 02:07:39] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@8192 | 133.4 | 250
+[extended 02:07:39] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@8192
+[extended 02:07:46] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@8192 | 4941.2 | 298
+[extended 02:07:46] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@32768
+[extended 02:07:59] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@32768 | 119.4 | 225
+[extended 02:07:59] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@32768
+[extended 02:08:11] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@32768 | 3815.6 | 302
+[extended 02:08:11] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@65536
+[extended 02:08:35] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg64@65536 | 105.9 | 254
+[extended 02:08:35] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@65536
+[extended 02:08:59] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp2048@65536 | 2660.0 | 301
+[extended 02:08:59] start | Qwen3.8 27B Q4_K_M | rocm | tg64@0
+[extended 02:09:11] result | Qwen3.8 27B Q4_K_M | rocm | tg64@0 | 28.8 | 299
+[extended 02:09:11] start | Qwen3.8 27B Q4_K_M | rocm | pp2048@0
+[extended 02:09:18] result | Qwen3.8 27B Q4_K_M | rocm | pp2048@0 | 1376.9 | 300
+[extended 02:09:18] start | Qwen3.8 27B Q4_K_M | rocm | tg64@4096
+[extended 02:09:30] result | Qwen3.8 27B Q4_K_M | rocm | tg64@4096 | 28.3 | 299
+[extended 02:09:30] start | Qwen3.8 27B Q4_K_M | rocm | pp2048@4096
+[extended 02:09:40] result | Qwen3.8 27B Q4_K_M | rocm | pp2048@4096 | 1316.5 | 300
+[extended 02:09:40] start | Qwen3.8 27B Q4_K_M | rocm | tg64@8192
+[extended 02:09:55] result | Qwen3.8 27B Q4_K_M | rocm | tg64@8192 | 27.9 | 300
+[extended 02:09:55] start | Qwen3.8 27B Q4_K_M | rocm | pp2048@8192
+[extended 02:10:09] result | Qwen3.8 27B Q4_K_M | rocm | pp2048@8192 | 1265.7 | 299
+[extended 02:10:09] start | Qwen3.8 27B Q4_K_M | rocm | tg64@32768
+[extended 02:10:46] result | Qwen3.8 27B Q4_K_M | rocm | tg64@32768 | 25.5 | 299
+[extended 02:10:46] start | Qwen3.8 27B Q4_K_M | rocm | pp2048@32768
+[extended 02:11:24] result | Qwen3.8 27B Q4_K_M | rocm | pp2048@32768 | 983.0 | 299
+[extended 02:11:24] start | Qwen3.8 27B Q4_K_M | rocm | tg64@65536
+[extended 02:12:40] result | Qwen3.8 27B Q4_K_M | rocm | tg64@65536 | 22.9 | 300
+[extended 02:12:40] start | Qwen3.8 27B Q4_K_M | rocm | pp2048@65536
+[extended 02:13:58] result | Qwen3.8 27B Q4_K_M | rocm | pp2048@65536 | 773.7 | 300
+[extended 02:13:58] start | Qwen3.8 27B Q4_K_M | vulkan | tg64@0
+[extended 02:14:08] result | Qwen3.8 27B Q4_K_M | vulkan | tg64@0 | 29.1 | 299
+[extended 02:14:08] start | Qwen3.8 27B Q4_K_M | vulkan | pp2048@0
+[extended 02:14:17] result | Qwen3.8 27B Q4_K_M | vulkan | pp2048@0 | 1244.1 | 300
+[extended 02:14:17] start | Qwen3.8 27B Q4_K_M | vulkan | tg64@4096
+[extended 02:14:30] result | Qwen3.8 27B Q4_K_M | vulkan | tg64@4096 | 28.8 | 299
+[extended 02:14:30] start | Qwen3.8 27B Q4_K_M | vulkan | pp2048@4096
+[extended 02:14:44] result | Qwen3.8 27B Q4_K_M | vulkan | pp2048@4096 | 1207.8 | 300
+[extended 02:14:44] start | Qwen3.8 27B Q4_K_M | vulkan | tg64@8192
+[extended 02:15:01] result | Qwen3.8 27B Q4_K_M | vulkan | tg64@8192 | 28.5 | 300
+[extended 02:15:01] start | Qwen3.8 27B Q4_K_M | vulkan | pp2048@8192
+[extended 02:15:18] result | Qwen3.8 27B Q4_K_M | vulkan | pp2048@8192 | 1166.5 | 299
+[extended 02:15:18] start | Qwen3.8 27B Q4_K_M | vulkan | tg64@32768
+[extended 02:15:59] result | Qwen3.8 27B Q4_K_M | vulkan | tg64@32768 | 26.4 | 299
+[extended 02:15:59] start | Qwen3.8 27B Q4_K_M | vulkan | pp2048@32768
+[extended 02:16:41] result | Qwen3.8 27B Q4_K_M | vulkan | pp2048@32768 | 957.8 | 300
+[extended 02:16:41] start | Qwen3.8 27B Q4_K_M | vulkan | tg64@65536
+[extended 02:18:01] result | Qwen3.8 27B Q4_K_M | vulkan | tg64@65536 | 24.2 | 299
+[extended 02:18:01] start | Qwen3.8 27B Q4_K_M | vulkan | pp2048@65536
+[extended 02:19:23] result | Qwen3.8 27B Q4_K_M | vulkan | pp2048@65536 | 786.0 | 300
+[extended 02:19:23] stage | 5 | 11 | concurrent requests
+[extended 02:19:23] start | gpt-oss 20B MXFP4 | rocm | concurrent 1 to 32
+[extended 02:19:41] result | gpt-oss 20B MXFP4 | rocm | concurrent 1 to 32 | 1406.1 | 0
+[extended 02:19:41] start | gpt-oss 20B MXFP4 | vulkan | concurrent 1 to 32
+[extended 02:20:03] result | gpt-oss 20B MXFP4 | vulkan | concurrent 1 to 32 | 1175.8 | 0
+[extended 02:20:03] start | Qwen3.5 9B Q4_K_M | rocm | concurrent 1 to 32
+[extended 02:20:26] result | Qwen3.5 9B Q4_K_M | rocm | concurrent 1 to 32 | 1095.5 | 0
+[extended 02:20:26] start | Qwen3.5 9B Q4_K_M | vulkan | concurrent 1 to 32
+[extended 02:20:53] result | Qwen3.5 9B Q4_K_M | vulkan | concurrent 1 to 32 | 831.4 | 0
+[extended 02:20:53] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | concurrent 1 to 32
+[extended 02:21:19] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | concurrent 1 to 32 | 916.6 | 0
+[extended 02:21:19] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | concurrent 1 to 32
+[extended 02:21:46] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | concurrent 1 to 32 | 679.6 | 0
+[extended 02:21:46] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | concurrent 1 to 32
+[extended 02:22:14] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | concurrent 1 to 32 | 909.9 | 0
+[extended 02:22:14] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | concurrent 1 to 32
+[extended 02:22:42] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | concurrent 1 to 32 | 663.8 | 0
+[extended 02:22:42] start | Qwen3.8 27B Q4_K_M | rocm | concurrent 1 to 32
+[extended 02:23:45] result | Qwen3.8 27B Q4_K_M | rocm | concurrent 1 to 32 | 426.7 | 0
+[extended 02:23:45] start | Qwen3.8 27B Q4_K_M | vulkan | concurrent 1 to 32
+[extended 02:25:01] result | Qwen3.8 27B Q4_K_M | vulkan | concurrent 1 to 32 | 289.9 | 0
+[extended 02:25:01] stage | 6 | 11 | batch size and cache
+[extended 02:25:01] start | gpt-oss 20B MXFP4 | rocm | pp4096, ub 512
+[extended 02:25:08] result | gpt-oss 20B MXFP4 | rocm | pp4096, ub 512 | 6211.8 | 299
+[extended 02:25:08] start | gpt-oss 20B MXFP4 | rocm | pp4096, ub 1024
+[extended 02:25:11] result | gpt-oss 20B MXFP4 | rocm | pp4096, ub 1024 | 6857.1 | 300
+[extended 02:25:11] start | gpt-oss 20B MXFP4 | rocm | pp4096, ub 2048
+[extended 02:25:15] result | gpt-oss 20B MXFP4 | rocm | pp4096, ub 2048 | 7337.1 | 300
+[extended 02:25:15] start | gpt-oss 20B MXFP4 | rocm | pp4096, ub 4096
+[extended 02:25:19] result | gpt-oss 20B MXFP4 | rocm | pp4096, ub 4096 | 6910.4 | 300
+[extended 02:25:19] start | gpt-oss 20B MXFP4 | rocm | tg128@4096, cache f16
+[extended 02:25:23] result | gpt-oss 20B MXFP4 | rocm | tg128@4096, cache f16 | 144.0 | 289
+[extended 02:25:23] start | gpt-oss 20B MXFP4 | rocm | tg128@4096, cache q8_0
+[extended 02:25:28] result | gpt-oss 20B MXFP4 | rocm | tg128@4096, cache q8_0 | 137.3 | 286
+[extended 02:25:28] start | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 512
+[extended 02:25:33] result | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 512 | 6147.5 | 299
+[extended 02:25:33] start | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 1024
+[extended 02:25:38] result | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 1024 | 6522.6 | 299
+[extended 02:25:38] start | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 2048
+[extended 02:25:42] result | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 2048 | 7112.2 | 298
+[extended 02:25:42] start | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 4096
+[extended 02:25:46] result | gpt-oss 20B MXFP4 | vulkan | pp4096, ub 4096 | 6806.0 | 298
+[extended 02:25:46] start | gpt-oss 20B MXFP4 | vulkan | tg128@4096, cache f16
+[extended 02:25:52] result | gpt-oss 20B MXFP4 | vulkan | tg128@4096, cache f16 | 176.2 | 299
+[extended 02:25:52] start | gpt-oss 20B MXFP4 | vulkan | tg128@4096, cache q8_0
+[extended 02:25:57] result | gpt-oss 20B MXFP4 | vulkan | tg128@4096, cache q8_0 | 169.3 | 299
+[extended 02:25:57] start | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 512
+[extended 02:26:03] result | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 512 | 4039.4 | 300
+[extended 02:26:03] start | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 1024
+[extended 02:26:08] result | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 1024 | 4073.0 | 299
+[extended 02:26:08] start | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 2048
+[extended 02:26:12] result | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 2048 | 3971.4 | 300
+[extended 02:26:12] start | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 4096
+[extended 02:26:18] result | Qwen3.5 9B Q4_K_M | rocm | pp4096, ub 4096 | 3829.3 | 299
+[extended 02:26:18] start | Qwen3.5 9B Q4_K_M | rocm | tg128@4096, cache f16
+[extended 02:26:24] result | Qwen3.5 9B Q4_K_M | rocm | tg128@4096, cache f16 | 94.3 | 300
+[extended 02:26:24] start | Qwen3.5 9B Q4_K_M | rocm | tg128@4096, cache q8_0
+[extended 02:26:30] result | Qwen3.5 9B Q4_K_M | rocm | tg128@4096, cache q8_0 | 93.7 | 300
+[extended 02:26:30] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 512
+[extended 02:26:36] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 512 | 3942.5 | 299
+[extended 02:26:36] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 1024
+[extended 02:26:42] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 1024 | 3956.4 | 299
+[extended 02:26:42] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 2048
+[extended 02:26:47] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 2048 | 3898.3 | 299
+[extended 02:26:47] start | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 4096
+[extended 02:26:53] result | Qwen3.5 9B Q4_K_M | vulkan | pp4096, ub 4096 | 3848.2 | 299
+[extended 02:26:53] start | Qwen3.5 9B Q4_K_M | vulkan | tg128@4096, cache f16
+[extended 02:27:01] result | Qwen3.5 9B Q4_K_M | vulkan | tg128@4096, cache f16 | 92.3 | 300
+[extended 02:27:01] start | Qwen3.5 9B Q4_K_M | vulkan | tg128@4096, cache q8_0
+[extended 02:27:09] result | Qwen3.5 9B Q4_K_M | vulkan | tg128@4096, cache q8_0 | 91.4 | 299
+[extended 02:27:09] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 512
+[extended 02:27:17] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 512 | 4542.0 | 300
+[extended 02:27:17] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 1024
+[extended 02:27:22] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 1024 | 5235.6 | 299
+[extended 02:27:22] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 2048
+[extended 02:27:27] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 2048 | 5370.6 | 300
+[extended 02:27:27] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 4096
+[extended 02:27:31] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, ub 4096 | 5478.3 | 300
+[extended 02:27:31] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@4096, cache f16
+[extended 02:27:38] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@4096, cache f16 | 88.7 | 295
+[extended 02:27:38] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@4096, cache q8_0
+[extended 02:27:45] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128@4096, cache q8_0 | 88.5 | 296
+[extended 02:27:45] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 512
+[extended 02:27:52] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 512 | 4258.8 | 299
+[extended 02:27:52] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 1024
+[extended 02:27:58] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 1024 | 5167.8 | 299
+[extended 02:27:58] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 2048
+[extended 02:28:04] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 2048 | 5426.7 | 300
+[extended 02:28:04] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 4096
+[extended 02:28:09] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, ub 4096 | 5380.8 | 299
+[extended 02:28:09] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@4096, cache f16
+[extended 02:28:17] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@4096, cache f16 | 114.0 | 293
+[extended 02:28:17] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@4096, cache q8_0
+[extended 02:28:25] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128@4096, cache q8_0 | 106.5 | 294
+[extended 02:28:25] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 512
+[extended 02:28:34] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 512 | 4702.9 | 300
+[extended 02:28:34] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 1024
+[extended 02:28:39] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 1024 | 5801.1 | 300
+[extended 02:28:39] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 2048
+[extended 02:28:44] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 2048 | 6042.6 | 299
+[extended 02:28:44] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 4096
+[extended 02:28:48] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, ub 4096 | 5784.8 | 298
+[extended 02:28:48] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@4096, cache f16
+[extended 02:28:55] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@4096, cache f16 | 99.4 | 280
+[extended 02:28:55] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@4096, cache q8_0
+[extended 02:29:01] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128@4096, cache q8_0 | 98.4 | 286
+[extended 02:29:01] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 512
+[extended 02:29:09] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 512 | 4335.0 | 300
+[extended 02:29:09] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 1024
+[extended 02:29:15] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 1024 | 5244.6 | 300
+[extended 02:29:15] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 2048
+[extended 02:29:21] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 2048 | 5614.1 | 300
+[extended 02:29:21] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 4096
+[extended 02:29:27] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, ub 4096 | 5875.7 | 299
+[extended 02:29:27] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@4096, cache f16
+[extended 02:29:35] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@4096, cache f16 | 137.0 | 276
+[extended 02:29:35] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@4096, cache q8_0
+[extended 02:29:42] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128@4096, cache q8_0 | 134.1 | 280
+[extended 02:29:42] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 512
+[extended 02:29:59] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 512 | 1364.3 | 300
+[extended 02:29:59] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 1024
+[extended 02:30:13] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 1024 | 1370.5 | 300
+[extended 02:30:13] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 2048
+[extended 02:30:26] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 2048 | 1360.9 | 299
+[extended 02:30:26] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 4096
+[extended 02:30:40] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, ub 4096 | 1326.8 | 300
+[extended 02:30:40] start | Qwen3.8 27B Q4_K_M | rocm | tg128@4096, cache f16
+[extended 02:30:58] result | Qwen3.8 27B Q4_K_M | rocm | tg128@4096, cache f16 | 28.3 | 299
+[extended 02:30:58] start | Qwen3.8 27B Q4_K_M | rocm | tg128@4096, cache q8_0
+[extended 02:31:16] result | Qwen3.8 27B Q4_K_M | rocm | tg128@4096, cache q8_0 | 28.2 | 299
+[extended 02:31:16] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 512
+[extended 02:31:33] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 512 | 1167.5 | 299
+[extended 02:31:33] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 1024
+[extended 02:31:50] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 1024 | 1220.2 | 299
+[extended 02:31:50] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 2048
+[extended 02:32:06] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 2048 | 1231.4 | 300
+[extended 02:32:06] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 4096
+[extended 02:32:22] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, ub 4096 | 1228.0 | 299
+[extended 02:32:22] start | Qwen3.8 27B Q4_K_M | vulkan | tg128@4096, cache f16
+[extended 02:32:43] result | Qwen3.8 27B Q4_K_M | vulkan | tg128@4096, cache f16 | 28.8 | 299
+[extended 02:32:43] start | Qwen3.8 27B Q4_K_M | vulkan | tg128@4096, cache q8_0
+[extended 02:33:04] result | Qwen3.8 27B Q4_K_M | vulkan | tg128@4096, cache q8_0 | 28.6 | 300
+[extended 02:33:04] stage | 7 | 11 | power limit
+[extended 02:33:05] start | gpt-oss 20B MXFP4 | rocm | tg128, limit 300 W
+[extended 02:33:11] result | gpt-oss 20B MXFP4 | rocm | tg128, limit 300 W | 149.4 | 276
+[extended 02:33:11] start | gpt-oss 20B MXFP4 | rocm | pp4096, limit 300 W
+[extended 02:33:15] result | gpt-oss 20B MXFP4 | rocm | pp4096, limit 300 W | 7352.2 | 300
+[extended 02:33:15] start | gpt-oss 20B MXFP4 | vulkan | tg128, limit 300 W
+[extended 02:33:19] result | gpt-oss 20B MXFP4 | vulkan | tg128, limit 300 W | 180.7 | 299
+[extended 02:33:19] start | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 300 W
+[extended 02:33:23] result | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 300 W | 6977.7 | 297
+[extended 02:33:23] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 300 W
+[extended 02:33:32] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 300 W | 94.7 | 289
+[extended 02:33:32] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 300 W
+[extended 02:33:37] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 300 W | 5374.7 | 299
+[extended 02:33:37] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 300 W
+[extended 02:33:43] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 300 W | 120.9 | 281
+[extended 02:33:43] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 300 W
+[extended 02:33:49] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 300 W | 5353.6 | 298
+[extended 02:33:49] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 300 W
+[extended 02:33:58] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 300 W | 101.6 | 280
+[extended 02:33:58] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 300 W
+[extended 02:34:02] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 300 W | 6080.0 | 299
+[extended 02:34:02] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 300 W
+[extended 02:34:09] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 300 W | 137.6 | 256
+[extended 02:34:09] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 300 W
+[extended 02:34:15] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 300 W | 5544.8 | 300
+[extended 02:34:15] start | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 300 W
+[extended 02:34:25] program | radeon-ai-pro-r9700 | 1798162463 | 1798185431
+[extended 02:34:25] stage | 1 | 11 | common protocol
+[extended 02:34:35] stage | 2 | 11 | Vulkan settings
+[extended 02:34:35] stage | 3 | 11 | llama-server
+[extended 02:34:35] stage | 4 | 11 | long context
+[extended 02:34:35] stage | 5 | 11 | concurrent requests
+[extended 02:34:35] start | gpt-oss 20B MXFP4 | rocm | concurrent 1 to 32, warm
+[extended 02:35:08] result | gpt-oss 20B MXFP4 | rocm | concurrent 1 to 32, warm | 1400.3 | 0
+[extended 02:35:08] start | gpt-oss 20B MXFP4 | vulkan | concurrent 1 to 32, warm
+[extended 02:35:46] result | gpt-oss 20B MXFP4 | vulkan | concurrent 1 to 32, warm | 1184.4 | 0
+[extended 02:35:46] start | Qwen3.5 9B Q4_K_M | rocm | concurrent 1 to 32, warm
+[extended 02:36:29] result | Qwen3.5 9B Q4_K_M | rocm | concurrent 1 to 32, warm | 1095.4 | 0
+[extended 02:36:29] start | Qwen3.5 9B Q4_K_M | vulkan | concurrent 1 to 32, warm
+[extended 02:37:19] result | Qwen3.5 9B Q4_K_M | vulkan | concurrent 1 to 32, warm | 835.9 | 0
+[extended 02:37:19] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | concurrent 1 to 32, warm
+[extended 02:38:03] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | concurrent 1 to 32, warm | 917.8 | 0
+[extended 02:38:03] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | concurrent 1 to 32, warm
+[extended 02:38:52] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | concurrent 1 to 32, warm | 683.9 | 0
+[extended 02:38:52] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | concurrent 1 to 32, warm
+[extended 02:39:37] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | concurrent 1 to 32, warm | 911.1 | 0
+[extended 02:39:37] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | concurrent 1 to 32, warm
+[extended 02:40:27] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | concurrent 1 to 32, warm | 666.4 | 0
+[extended 02:40:27] start | Qwen3.8 27B Q4_K_M | rocm | concurrent 1 to 32, warm
+[extended 02:42:34] result | Qwen3.8 27B Q4_K_M | rocm | concurrent 1 to 32, warm | 426.8 | 0
+[extended 02:42:34] start | Qwen3.8 27B Q4_K_M | vulkan | concurrent 1 to 32, warm
+[extended 02:45:02] result | Qwen3.8 27B Q4_K_M | vulkan | concurrent 1 to 32, warm | 290.4 | 0
+[extended 02:45:02] stage | 6 | 11 | batch size and cache
+[extended 02:45:02] stage | 7 | 11 | power limit
+[extended 02:45:03] start | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 300 W
+[extended 02:45:18] result | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 300 W | 28.7 | 299
+[extended 02:45:18] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 300 W
+[extended 02:45:31] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 300 W | 1360.9 | 300
+[extended 02:45:31] start | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 300 W
+[extended 02:45:48] result | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 300 W | 29.2 | 300
+[extended 02:45:48] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 300 W
+[extended 02:46:04] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 300 W | 1230.3 | 299
+[extended 02:46:05] start | gpt-oss 20B MXFP4 | rocm | tg128, limit 270 W
+[extended 02:46:09] result | gpt-oss 20B MXFP4 | rocm | tg128, limit 270 W | 148.7 | 269
+[extended 02:46:09] start | gpt-oss 20B MXFP4 | rocm | pp4096, limit 270 W
+[extended 02:46:12] result | gpt-oss 20B MXFP4 | rocm | pp4096, limit 270 W | 7130.7 | 269
+[extended 02:46:12] start | gpt-oss 20B MXFP4 | vulkan | tg128, limit 270 W
+[extended 02:46:17] result | gpt-oss 20B MXFP4 | vulkan | tg128, limit 270 W | 179.2 | 269
+[extended 02:46:17] start | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 270 W
+[extended 02:46:21] result | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 270 W | 6723.8 | 269
+[extended 02:46:21] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 270 W
+[extended 02:46:30] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 270 W | 94.1 | 269
+[extended 02:46:30] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 270 W
+[extended 02:46:35] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 270 W | 5228.2 | 270
+[extended 02:46:35] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 270 W
+[extended 02:46:41] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 270 W | 120.4 | 269
+[extended 02:46:41] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 270 W
+[extended 02:46:47] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 270 W | 5211.7 | 269
+[extended 02:46:47] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 270 W
+[extended 02:46:56] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 270 W | 100.9 | 265
+[extended 02:46:56] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 270 W
+[extended 02:47:01] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 270 W | 5930.1 | 269
+[extended 02:47:01] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 270 W
+[extended 02:47:07] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 270 W | 137.3 | 258
+[extended 02:47:07] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 270 W
+[extended 02:47:13] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 270 W | 5385.6 | 269
+[extended 02:47:13] start | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 270 W
+[extended 02:47:28] result | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 270 W | 28.6 | 269
+[extended 02:47:28] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 270 W
+[extended 02:47:42] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 270 W | 1316.2 | 269
+[extended 02:47:42] start | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 270 W
+[extended 02:47:58] result | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 270 W | 29.1 | 269
+[extended 02:47:58] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 270 W
+[extended 02:48:15] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 270 W | 1189.0 | 270
+[extended 02:48:16] start | gpt-oss 20B MXFP4 | rocm | tg128, limit 240 W
+[extended 02:48:28] result | gpt-oss 20B MXFP4 | rocm | tg128, limit 240 W | 146.5 | 240
+[extended 02:48:28] start | gpt-oss 20B MXFP4 | rocm | pp4096, limit 240 W
+[extended 02:48:31] result | gpt-oss 20B MXFP4 | rocm | pp4096, limit 240 W | 6871.7 | 239
+[extended 02:48:31] start | gpt-oss 20B MXFP4 | vulkan | tg128, limit 240 W
+[extended 02:48:36] result | gpt-oss 20B MXFP4 | vulkan | tg128, limit 240 W | 177.5 | 239
+[extended 02:48:36] start | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 240 W
+[extended 02:48:40] result | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 240 W | 6492.0 | 239
+[extended 02:48:40] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 240 W
+[extended 02:48:47] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 240 W | 92.8 | 239
+[extended 02:48:47] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 240 W
+[extended 02:48:52] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 240 W | 5004.3 | 240
+[extended 02:48:52] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 240 W
+[extended 02:48:58] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 240 W | 118.8 | 239
+[extended 02:48:58] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 240 W
+[extended 02:49:04] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 240 W | 5024.4 | 239
+[extended 02:49:04] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 240 W
+[extended 02:49:13] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 240 W | 98.7 | 239
+[extended 02:49:13] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 240 W
+[extended 02:49:18] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 240 W | 5723.5 | 240
+[extended 02:49:18] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 240 W
+[extended 02:49:24] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 240 W | 136.1 | 239
+[extended 02:49:24] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 240 W
+[extended 02:49:31] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 240 W | 5103.9 | 239
+[extended 02:49:31] start | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 240 W
+[extended 02:49:46] result | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 240 W | 28.4 | 239
+[extended 02:49:46] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 240 W
+[extended 02:50:00] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 240 W | 1263.9 | 240
+[extended 02:50:00] start | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 240 W
+[extended 02:50:16] result | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 240 W | 29.0 | 240
+[extended 02:50:16] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 240 W
+[extended 02:50:33] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 240 W | 1140.6 | 239
+[extended 02:50:34] start | gpt-oss 20B MXFP4 | rocm | tg128, limit 210 W
+[extended 02:50:40] result | gpt-oss 20B MXFP4 | rocm | tg128, limit 210 W | 145.1 | 209
+[extended 02:50:40] start | gpt-oss 20B MXFP4 | rocm | pp4096, limit 210 W
+[extended 02:50:44] result | gpt-oss 20B MXFP4 | rocm | pp4096, limit 210 W | 6526.8 | 210
+[extended 02:50:44] start | gpt-oss 20B MXFP4 | vulkan | tg128, limit 210 W
+[extended 02:50:48] result | gpt-oss 20B MXFP4 | vulkan | tg128, limit 210 W | 174.2 | 209
+[extended 02:50:48] start | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 210 W
+[extended 02:50:53] result | gpt-oss 20B MXFP4 | vulkan | pp4096, limit 210 W | 6037.1 | 209
+[extended 02:50:53] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 210 W
+[extended 02:51:02] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | tg128, limit 210 W | 90.2 | 209
+[extended 02:51:02] start | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 210 W
+[extended 02:51:08] result | Gemma 4 26B-A4B UD-Q4_K_M | rocm | pp4096, limit 210 W | 4705.9 | 210
+[extended 02:51:08] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 210 W
+[extended 02:51:14] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | tg128, limit 210 W | 117.7 | 209
+[extended 02:51:14] start | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 210 W
+[extended 02:51:20] result | Gemma 4 26B-A4B UD-Q4_K_M | vulkan | pp4096, limit 210 W | 4778.2 | 209
+[extended 02:51:20] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 210 W
+[extended 02:51:26] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | tg128, limit 210 W | 97.7 | 209
+[extended 02:51:26] start | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 210 W
+[extended 02:51:31] result | Qwen3.6 35B-A3B UD-Q4_K_M | rocm | pp4096, limit 210 W | 5465.6 | 209
+[extended 02:51:31] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 210 W
+[extended 02:51:37] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | tg128, limit 210 W | 134.2 | 209
+[extended 02:51:37] start | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 210 W
+[extended 02:51:44] result | Qwen3.6 35B-A3B UD-Q4_K_M | vulkan | pp4096, limit 210 W | 4832.9 | 210
+[extended 02:51:44] start | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 210 W
+[extended 02:52:02] result | Qwen3.8 27B Q4_K_M | rocm | tg128, limit 210 W | 27.9 | 210
+[extended 02:52:02] start | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 210 W
+[extended 02:52:17] result | Qwen3.8 27B Q4_K_M | rocm | pp4096, limit 210 W | 1200.6 | 210
+[extended 02:52:17] start | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 210 W
+[extended 02:52:34] result | Qwen3.8 27B Q4_K_M | vulkan | tg128, limit 210 W | 28.8 | 209
+[extended 02:52:34] start | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 210 W
+[extended 02:52:52] result | Qwen3.8 27B Q4_K_M | vulkan | pp4096, limit 210 W | 1067.5 | 209
+[extended 02:52:53] stage | 8 | 11 | quantizations
+[extended 02:52:53] download | Qwen3.5-9B-UD-IQ2_XXS.gguf | 3.2 GB
+[extended 02:53:29] download | Qwen3.5-9B-UD-IQ2_M.gguf | 3.6 GB
+[extended 02:54:02] download | Qwen3.5-9B-UD-Q2_K_XL.gguf | 4.1 GB
+[extended 02:54:40] download | Qwen3.5-9B-UD-IQ3_XXS.gguf | 4.0 GB
+[extended 02:55:16] download | Qwen3.5-9B-Q3_K_S.gguf | 4.3 GB
+[extended 02:55:56] download | Qwen3.5-9B-Q3_K_M.gguf | 4.7 GB
+[extended 02:56:39] download | Qwen3.5-9B-UD-Q3_K_XL.gguf | 5.1 GB
+[extended 02:57:25] download | Qwen3.5-9B-IQ4_XS.gguf | 5.2 GB
+[extended 02:58:12] download | Qwen3.5-9B-IQ4_NL.gguf | 5.4 GB
+[extended 02:59:02] download | Qwen3.5-9B-Q4_0.gguf | 5.4 GB
+[extended 02:59:51] download | Qwen3.5-9B-Q4_1.gguf | 5.8 GB
+[extended 03:00:44] download | Qwen3.5-9B-Q4_K_S.gguf | 5.4 GB
+[extended 03:01:34] download | Qwen3.5-9B-UD-Q4_K_XL.gguf | 6.0 GB
+[extended 03:02:29] download | Qwen3.5-9B-Q5_K_S.gguf | 6.4 GB
+[extended 03:03:29] download | Qwen3.5-9B-Q5_K_M.gguf | 6.6 GB
+[extended 03:04:31] download | Qwen3.5-9B-UD-Q5_K_XL.gguf | 6.7 GB
+[extended 03:05:33] download | Qwen3.5-9B-Q6_K.gguf | 7.5 GB
+[extended 03:06:42] download | Qwen3.5-9B-UD-Q6_K_XL.gguf | 8.8 GB
+[extended 03:08:04] download | Qwen3.5-9B-Q8_0.gguf | 9.5 GB
+[extended 03:09:32] download | Qwen3.5-9B-UD-Q8_K_XL.gguf | 13.0 GB
+[extended 03:11:32] download | Qwen3.6-35B-A3B-UD-IQ1_M.gguf | 10.0 GB
+[extended 03:13:05] download | Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf | 10.8 GB
+[extended 03:14:46] download | Qwen3.6-35B-A3B-UD-IQ2_M.gguf | 11.5 GB
+[extended 03:16:32] download | Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf | 12.3 GB
+[extended 03:18:26] download | Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf | 13.2 GB
+[extended 03:20:29] download | Qwen3.6-35B-A3B-UD-IQ3_S.gguf | 13.7 GB
+[extended 03:22:35] download | Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf | 16.8 GB
+[extended 03:25:12] download | Qwen3.6-35B-A3B-UD-IQ4_XS.gguf | 17.7 GB
+[extended 03:27:57] download | Qwen3.6-35B-A3B-UD-IQ4_NL.gguf | 18.0 GB
+[extended 03:30:44] download | Qwen3.6-35B-A3B-UD-Q4_K_S.gguf | 20.9 GB
+[extended 03:33:57] download | Qwen3.6-35B-A3B-MXFP4_MOE.gguf | 21.7 GB
+[extended 03:37:48] start | Qwen 3.5 9B UD-IQ2_XXS | rocm | pp512
+[extended 03:37:50] result | Qwen 3.5 9B UD-IQ2_XXS | rocm | pp512 | 4260.6 | 270
+[extended 03:37:50] start | Qwen 3.5 9B UD-IQ2_XXS | rocm | tg128
+[extended 03:37:54] result | Qwen 3.5 9B UD-IQ2_XXS | rocm | tg128 | 123.8 | 299
+[extended 03:37:54] start | Qwen 3.5 9B UD-IQ2_XXS | rocm | pp4096
+[extended 03:37:59] result | Qwen 3.5 9B UD-IQ2_XXS | rocm | pp4096 | 4613.6 | 299
+[extended 03:37:59] start | Qwen 3.5 9B UD-IQ2_XXS | vulkan | pp512
+[extended 03:38:00] result | Qwen 3.5 9B UD-IQ2_XXS | vulkan | pp512 | 3544.0 | 178
+[extended 03:38:00] start | Qwen 3.5 9B UD-IQ2_XXS | vulkan | tg128
+[extended 03:38:05] result | Qwen 3.5 9B UD-IQ2_XXS | vulkan | tg128 | 132.4 | 296
+[extended 03:38:05] start | Qwen 3.5 9B UD-IQ2_XXS | vulkan | pp4096
+[extended 03:38:10] result | Qwen 3.5 9B UD-IQ2_XXS | vulkan | pp4096 | 4387.6 | 299
+[extended 03:38:10] start | Qwen 3.5 9B UD-IQ2_M | rocm | pp512
+[extended 03:38:12] result | Qwen 3.5 9B UD-IQ2_M | rocm | pp512 | 4712.8 | 294
+[extended 03:38:12] start | Qwen 3.5 9B UD-IQ2_M | rocm | tg128
+[extended 03:38:16] result | Qwen 3.5 9B UD-IQ2_M | rocm | tg128 | 112.8 | 299
+[extended 03:38:16] start | Qwen 3.5 9B UD-IQ2_M | rocm | pp4096
+[extended 03:38:20] result | Qwen 3.5 9B UD-IQ2_M | rocm | pp4096 | 4572.7 | 299
+[extended 03:38:20] start | Qwen 3.5 9B UD-IQ2_M | vulkan | pp512
+[extended 03:38:22] result | Qwen 3.5 9B UD-IQ2_M | vulkan | pp512 | 3351.7 | 195
+[extended 03:38:22] start | Qwen 3.5 9B UD-IQ2_M | vulkan | tg128
+[extended 03:38:27] result | Qwen 3.5 9B UD-IQ2_M | vulkan | tg128 | 122.0 | 298
+[extended 03:38:27] start | Qwen 3.5 9B UD-IQ2_M | vulkan | pp4096
+[extended 03:38:32] result | Qwen 3.5 9B UD-IQ2_M | vulkan | pp4096 | 4297.6 | 299
+[extended 03:38:32] start | Qwen 3.5 9B UD-Q2_K_XL | rocm | pp512
+[extended 03:38:34] result | Qwen 3.5 9B UD-Q2_K_XL | rocm | pp512 | 3992.5 | 298
+[extended 03:38:34] start | Qwen 3.5 9B UD-Q2_K_XL | rocm | tg128
+[extended 03:38:38] result | Qwen 3.5 9B UD-Q2_K_XL | rocm | tg128 | 116.0 | 300
+[extended 03:38:38] start | Qwen 3.5 9B UD-Q2_K_XL | rocm | pp4096
+[extended 03:38:43] result | Qwen 3.5 9B UD-Q2_K_XL | rocm | pp4096 | 4070.5 | 299
+[extended 03:38:43] start | Qwen 3.5 9B UD-Q2_K_XL | vulkan | pp512
+[extended 03:38:45] result | Qwen 3.5 9B UD-Q2_K_XL | vulkan | pp512 | 3761.9 | 192
+[extended 03:38:45] start | Qwen 3.5 9B UD-Q2_K_XL | vulkan | tg128
+[extended 03:38:50] result | Qwen 3.5 9B UD-Q2_K_XL | vulkan | tg128 | 116.7 | 299
+[extended 03:38:50] start | Qwen 3.5 9B UD-Q2_K_XL | vulkan | pp4096
+[extended 03:38:56] result | Qwen 3.5 9B UD-Q2_K_XL | vulkan | pp4096 | 4002.0 | 299
+[extended 03:38:56] start | Qwen 3.5 9B UD-IQ3_XXS | rocm | pp512
+[extended 03:38:58] result | Qwen 3.5 9B UD-IQ3_XXS | rocm | pp512 | 4471.0 | 290
+[extended 03:38:58] start | Qwen 3.5 9B UD-IQ3_XXS | rocm | tg128
+[extended 03:39:02] result | Qwen 3.5 9B UD-IQ3_XXS | rocm | tg128 | 108.9 | 299
+[extended 03:39:02] start | Qwen 3.5 9B UD-IQ3_XXS | rocm | pp4096
+[extended 03:39:07] result | Qwen 3.5 9B UD-IQ3_XXS | rocm | pp4096 | 4454.7 | 300
+[extended 03:39:07] start | Qwen 3.5 9B UD-IQ3_XXS | vulkan | pp512
+[extended 03:39:09] result | Qwen 3.5 9B UD-IQ3_XXS | vulkan | pp512 | 3704.8 | 252
+[extended 03:39:09] start | Qwen 3.5 9B UD-IQ3_XXS | vulkan | tg128
+[extended 03:39:14] result | Qwen 3.5 9B UD-IQ3_XXS | vulkan | tg128 | 116.5 | 298
+[extended 03:39:14] start | Qwen 3.5 9B UD-IQ3_XXS | vulkan | pp4096
+[extended 03:39:19] result | Qwen 3.5 9B UD-IQ3_XXS | vulkan | pp4096 | 4134.5 | 298
+[extended 03:39:19] start | Qwen 3.5 9B Q3_K_S | rocm | pp512
+[extended 03:39:22] result | Qwen 3.5 9B Q3_K_S | rocm | pp512 | 3917.6 | 298
+[extended 03:39:22] start | Qwen 3.5 9B Q3_K_S | rocm | tg128
+[extended 03:39:26] result | Qwen 3.5 9B Q3_K_S | rocm | tg128 | 112.8 | 299
+[extended 03:39:26] start | Qwen 3.5 9B Q3_K_S | rocm | pp4096
+[extended 03:39:31] result | Qwen 3.5 9B Q3_K_S | rocm | pp4096 | 3837.0 | 299
+[extended 03:39:31] start | Qwen 3.5 9B Q3_K_S | vulkan | pp512
+[extended 03:39:33] result | Qwen 3.5 9B Q3_K_S | vulkan | pp512 | 3077.9 | 253
+[extended 03:39:33] start | Qwen 3.5 9B Q3_K_S | vulkan | tg128
+[extended 03:39:38] result | Qwen 3.5 9B Q3_K_S | vulkan | tg128 | 107.5 | 299
+[extended 03:39:38] start | Qwen 3.5 9B Q3_K_S | vulkan | pp4096
+[extended 03:39:44] result | Qwen 3.5 9B Q3_K_S | vulkan | pp4096 | 3423.2 | 299
+[extended 03:39:44] start | Qwen 3.5 9B Q3_K_M | rocm | pp512
+[extended 03:39:46] result | Qwen 3.5 9B Q3_K_M | rocm | pp512 | 4094.9 | 308
+[extended 03:39:46] start | Qwen 3.5 9B Q3_K_M | rocm | tg128
+[extended 03:39:51] result | Qwen 3.5 9B Q3_K_M | rocm | tg128 | 108.3 | 299
+[extended 03:39:51] start | Qwen 3.5 9B Q3_K_M | rocm | pp4096
+[extended 03:39:56] result | Qwen 3.5 9B Q3_K_M | rocm | pp4096 | 4020.0 | 299
+[extended 03:39:56] start | Qwen 3.5 9B Q3_K_M | vulkan | pp512
+[extended 03:39:58] result | Qwen 3.5 9B Q3_K_M | vulkan | pp512 | 2969.6 | 250
+[extended 03:39:58] start | Qwen 3.5 9B Q3_K_M | vulkan | tg128
+[extended 03:40:04] result | Qwen 3.5 9B Q3_K_M | vulkan | tg128 | 105.8 | 299
+[extended 03:40:04] start | Qwen 3.5 9B Q3_K_M | vulkan | pp4096
+[extended 03:40:10] result | Qwen 3.5 9B Q3_K_M | vulkan | pp4096 | 3640.7 | 299
+[extended 03:40:10] start | Qwen 3.5 9B UD-Q3_K_XL | rocm | pp512
+[extended 03:40:13] result | Qwen 3.5 9B UD-Q3_K_XL | rocm | pp512 | 4009.7 | 306
+[extended 03:40:13] start | Qwen 3.5 9B UD-Q3_K_XL | rocm | tg128
+[extended 03:40:17] result | Qwen 3.5 9B UD-Q3_K_XL | rocm | tg128 | 104.9 | 299
+[extended 03:40:17] start | Qwen 3.5 9B UD-Q3_K_XL | rocm | pp4096
+[extended 03:40:22] result | Qwen 3.5 9B UD-Q3_K_XL | rocm | pp4096 | 4059.7 | 299
+[extended 03:40:22] start | Qwen 3.5 9B UD-Q3_K_XL | vulkan | pp512
+[extended 03:40:25] result | Qwen 3.5 9B UD-Q3_K_XL | vulkan | pp512 | 3579.0 | 269
+[extended 03:40:25] start | Qwen 3.5 9B UD-Q3_K_XL | vulkan | tg128
+[extended 03:40:31] result | Qwen 3.5 9B UD-Q3_K_XL | vulkan | tg128 | 102.0 | 299
+[extended 03:40:31] start | Qwen 3.5 9B UD-Q3_K_XL | vulkan | pp4096
+[extended 03:40:37] result | Qwen 3.5 9B UD-Q3_K_XL | vulkan | pp4096 | 3723.7 | 300
+[extended 03:40:37] start | Qwen 3.5 9B IQ4_XS | rocm | pp512
+[extended 03:40:39] result | Qwen 3.5 9B IQ4_XS | rocm | pp512 | 4894.8 | 294
+[extended 03:40:39] start | Qwen 3.5 9B IQ4_XS | rocm | tg128
+[extended 03:40:44] result | Qwen 3.5 9B IQ4_XS | rocm | tg128 | 106.2 | 299
+[extended 03:40:44] start | Qwen 3.5 9B IQ4_XS | rocm | pp4096
+[extended 03:40:48] result | Qwen 3.5 9B IQ4_XS | rocm | pp4096 | 4796.8 | 299
+[extended 03:40:48] start | Qwen 3.5 9B IQ4_XS | vulkan | pp512
+[extended 03:40:50] result | Qwen 3.5 9B IQ4_XS | vulkan | pp512 | 3706.1 | 236
+[extended 03:40:50] start | Qwen 3.5 9B IQ4_XS | vulkan | tg128
+[extended 03:40:56] result | Qwen 3.5 9B IQ4_XS | vulkan | tg128 | 99.5 | 297
+[extended 03:40:56] start | Qwen 3.5 9B IQ4_XS | vulkan | pp4096
+[extended 03:41:01] result | Qwen 3.5 9B IQ4_XS | vulkan | pp4096 | 4289.0 | 299
+[extended 03:41:01] start | Qwen 3.5 9B IQ4_NL | rocm | pp512
+[extended 03:41:03] result | Qwen 3.5 9B IQ4_NL | rocm | pp512 | 4590.4 | 292
+[extended 03:41:03] start | Qwen 3.5 9B IQ4_NL | rocm | tg128
+[extended 03:41:08] result | Qwen 3.5 9B IQ4_NL | rocm | tg128 | 102.2 | 299
+[extended 03:41:08] start | Qwen 3.5 9B IQ4_NL | rocm | pp4096
+[extended 03:41:12] result | Qwen 3.5 9B IQ4_NL | rocm | pp4096 | 4783.6 | 299
+[extended 03:41:12] start | Qwen 3.5 9B IQ4_NL | vulkan | pp512
+[extended 03:41:14] result | Qwen 3.5 9B IQ4_NL | vulkan | pp512 | 4185.0 | 272
+[extended 03:41:14] start | Qwen 3.5 9B IQ4_NL | vulkan | tg128
+[extended 03:41:20] result | Qwen 3.5 9B IQ4_NL | vulkan | tg128 | 96.8 | 299
+[extended 03:41:20] start | Qwen 3.5 9B IQ4_NL | vulkan | pp4096
+[extended 03:41:25] result | Qwen 3.5 9B IQ4_NL | vulkan | pp4096 | 4366.2 | 299
+[extended 03:41:25] start | Qwen 3.5 9B Q4_0 | rocm | pp512
+[extended 03:41:28] result | Qwen 3.5 9B Q4_0 | rocm | pp512 | 4979.1 | 294
+[extended 03:41:28] start | Qwen 3.5 9B Q4_0 | rocm | tg128
+[extended 03:41:32] result | Qwen 3.5 9B Q4_0 | rocm | tg128 | 102.4 | 299
+[extended 03:41:32] start | Qwen 3.5 9B Q4_0 | rocm | pp4096
+[extended 03:41:37] result | Qwen 3.5 9B Q4_0 | rocm | pp4096 | 4879.3 | 299
+[extended 03:41:37] start | Qwen 3.5 9B Q4_0 | vulkan | pp512
+[extended 03:41:39] result | Qwen 3.5 9B Q4_0 | vulkan | pp512 | 3848.2 | 209
+[extended 03:41:39] start | Qwen 3.5 9B Q4_0 | vulkan | tg128
+[extended 03:41:44] result | Qwen 3.5 9B Q4_0 | vulkan | tg128 | 97.7 | 299
+[extended 03:41:44] start | Qwen 3.5 9B Q4_0 | vulkan | pp4096
+[extended 03:41:50] result | Qwen 3.5 9B Q4_0 | vulkan | pp4096 | 4542.2 | 299
+[extended 03:41:50] start | Qwen 3.5 9B Q4_1 | rocm | pp512
+[extended 03:41:52] result | Qwen 3.5 9B Q4_1 | rocm | pp512 | 4328.2 | 296
+[extended 03:41:52] start | Qwen 3.5 9B Q4_1 | rocm | tg128
+[extended 03:41:57] result | Qwen 3.5 9B Q4_1 | rocm | tg128 | 96.5 | 299
+[extended 03:41:57] start | Qwen 3.5 9B Q4_1 | rocm | pp4096
+[extended 03:42:01] result | Qwen 3.5 9B Q4_1 | rocm | pp4096 | 4365.3 | 299
+[extended 03:42:01] start | Qwen 3.5 9B Q4_1 | vulkan | pp512
+[extended 03:42:04] result | Qwen 3.5 9B Q4_1 | vulkan | pp512 | 3350.1 | 197
+[extended 03:42:04] start | Qwen 3.5 9B Q4_1 | vulkan | tg128
+[extended 03:42:10] result | Qwen 3.5 9B Q4_1 | vulkan | tg128 | 93.2 | 299
+[extended 03:42:10] start | Qwen 3.5 9B Q4_1 | vulkan | pp4096
+[extended 03:42:15] result | Qwen 3.5 9B Q4_1 | vulkan | pp4096 | 4615.3 | 299
+[extended 03:42:15] start | Qwen 3.5 9B Q4_K_S | rocm | pp512
+[extended 03:42:17] result | Qwen 3.5 9B Q4_K_S | rocm | pp512 | 4396.5 | 302
+[extended 03:42:17] start | Qwen 3.5 9B Q4_K_S | rocm | tg128
+[extended 03:42:22] result | Qwen 3.5 9B Q4_K_S | rocm | tg128 | 101.1 | 299
+[extended 03:42:22] start | Qwen 3.5 9B Q4_K_S | rocm | pp4096
+[extended 03:42:26] result | Qwen 3.5 9B Q4_K_S | rocm | pp4096 | 4312.0 | 299
+[extended 03:42:26] start | Qwen 3.5 9B Q4_K_S | vulkan | pp512
+[extended 03:42:28] result | Qwen 3.5 9B Q4_K_S | vulkan | pp512 | 3237.6 | 213
+[extended 03:42:28] start | Qwen 3.5 9B Q4_K_S | vulkan | tg128
+[extended 03:42:34] result | Qwen 3.5 9B Q4_K_S | vulkan | tg128 | 98.4 | 298
+[extended 03:42:34] start | Qwen 3.5 9B Q4_K_S | vulkan | pp4096
+[extended 03:42:40] result | Qwen 3.5 9B Q4_K_S | vulkan | pp4096 | 4003.0 | 298
+[extended 03:42:40] start | Qwen 3.5 9B Q4_K_M | rocm | pp512
+[extended 03:42:42] result | Qwen 3.5 9B Q4_K_M | rocm | pp512 | 4069.0 | 292
+[extended 03:42:42] start | Qwen 3.5 9B Q4_K_M | rocm | tg128
+[extended 03:42:47] result | Qwen 3.5 9B Q4_K_M | rocm | tg128 | 96.6 | 299
+[extended 03:42:47] start | Qwen 3.5 9B Q4_K_M | rocm | pp4096
+[extended 03:42:52] result | Qwen 3.5 9B Q4_K_M | rocm | pp4096 | 4007.4 | 299
+[extended 03:42:52] start | Qwen 3.5 9B Q4_K_M | vulkan | pp512
+[extended 03:42:54] result | Qwen 3.5 9B Q4_K_M | vulkan | pp512 | 3206.6 | 247
+[extended 03:42:54] start | Qwen 3.5 9B Q4_K_M | vulkan | tg128
+[extended 03:43:00] result | Qwen 3.5 9B Q4_K_M | vulkan | tg128 | 93.9 | 299
+[extended 03:43:00] start | Qwen 3.5 9B Q4_K_M | vulkan | pp4096
+[extended 03:43:06] result | Qwen 3.5 9B Q4_K_M | vulkan | pp4096 | 3869.0 | 299
+[extended 03:43:06] start | Qwen 3.5 9B UD-Q4_K_XL | rocm | pp512
+[extended 03:43:09] result | Qwen 3.5 9B UD-Q4_K_XL | rocm | pp512 | 4114.4 | 292
+[extended 03:43:09] start | Qwen 3.5 9B UD-Q4_K_XL | rocm | tg128
+[extended 03:43:14] result | Qwen 3.5 9B UD-Q4_K_XL | rocm | tg128 | 92.1 | 300
+[extended 03:43:14] start | Qwen 3.5 9B UD-Q4_K_XL | rocm | pp4096
+[extended 03:43:19] result | Qwen 3.5 9B UD-Q4_K_XL | rocm | pp4096 | 4079.0 | 299
+[extended 03:43:19] start | Qwen 3.5 9B UD-Q4_K_XL | vulkan | pp512
+[extended 03:43:21] result | Qwen 3.5 9B UD-Q4_K_XL | vulkan | pp512 | 3355.6 | 247
+[extended 03:43:21] start | Qwen 3.5 9B UD-Q4_K_XL | vulkan | tg128
+[extended 03:43:28] result | Qwen 3.5 9B UD-Q4_K_XL | vulkan | tg128 | 90.1 | 299
+[extended 03:43:28] start | Qwen 3.5 9B UD-Q4_K_XL | vulkan | pp4096
+[extended 03:43:34] result | Qwen 3.5 9B UD-Q4_K_XL | vulkan | pp4096 | 3910.8 | 299
+[extended 03:43:34] start | Qwen 3.5 9B Q5_K_S | rocm | pp512
+[extended 03:43:36] result | Qwen 3.5 9B Q5_K_S | rocm | pp512 | 3858.0 | 278
+[extended 03:43:36] start | Qwen 3.5 9B Q5_K_S | rocm | tg128
+[extended 03:43:41] result | Qwen 3.5 9B Q5_K_S | rocm | tg128 | 89.6 | 299
+[extended 03:43:41] start | Qwen 3.5 9B Q5_K_S | rocm | pp4096
+[extended 03:43:46] result | Qwen 3.5 9B Q5_K_S | rocm | pp4096 | 4031.1 | 299
+[extended 03:43:46] start | Qwen 3.5 9B Q5_K_S | vulkan | pp512
+[extended 03:43:49] result | Qwen 3.5 9B Q5_K_S | vulkan | pp512 | 3069.5 | 251
+[extended 03:43:49] start | Qwen 3.5 9B Q5_K_S | vulkan | tg128
+[extended 03:43:55] result | Qwen 3.5 9B Q5_K_S | vulkan | tg128 | 86.5 | 299
+[extended 03:43:55] start | Qwen 3.5 9B Q5_K_S | vulkan | pp4096
+[extended 03:44:01] result | Qwen 3.5 9B Q5_K_S | vulkan | pp4096 | 3833.5 | 299
+[extended 03:44:01] start | Qwen 3.5 9B Q5_K_M | rocm | pp512
+[extended 03:44:04] result | Qwen 3.5 9B Q5_K_M | rocm | pp512 | 3344.2 | 289
+[extended 03:44:04] start | Qwen 3.5 9B Q5_K_M | rocm | tg128
+[extended 03:44:09] result | Qwen 3.5 9B Q5_K_M | rocm | tg128 | 86.8 | 299
+[extended 03:44:09] start | Qwen 3.5 9B Q5_K_M | rocm | pp4096
+[extended 03:44:14] result | Qwen 3.5 9B Q5_K_M | rocm | pp4096 | 3562.5 | 299
+[extended 03:44:14] start | Qwen 3.5 9B Q5_K_M | vulkan | pp512
+[extended 03:44:17] result | Qwen 3.5 9B Q5_K_M | vulkan | pp512 | 3231.6 | 216
+[extended 03:44:17] start | Qwen 3.5 9B Q5_K_M | vulkan | tg128
+[extended 03:44:23] result | Qwen 3.5 9B Q5_K_M | vulkan | tg128 | 84.4 | 299
+[extended 03:44:23] start | Qwen 3.5 9B Q5_K_M | vulkan | pp4096
+[extended 03:44:29] result | Qwen 3.5 9B Q5_K_M | vulkan | pp4096 | 3673.0 | 299
+[extended 03:44:29] start | Qwen 3.5 9B UD-Q5_K_XL | rocm | pp512
+[extended 03:44:32] result | Qwen 3.5 9B UD-Q5_K_XL | rocm | pp512 | 3367.1 | 296
+[extended 03:44:32] start | Qwen 3.5 9B UD-Q5_K_XL | rocm | tg128
+[extended 03:44:38] result | Qwen 3.5 9B UD-Q5_K_XL | rocm | tg128 | 84.1 | 299
+[extended 03:44:38] start | Qwen 3.5 9B UD-Q5_K_XL | rocm | pp4096
+[extended 03:44:44] result | Qwen 3.5 9B UD-Q5_K_XL | rocm | pp4096 | 3499.9 | 299
+[extended 03:44:44] start | Qwen 3.5 9B UD-Q5_K_XL | vulkan | pp512
+[extended 03:44:46] result | Qwen 3.5 9B UD-Q5_K_XL | vulkan | pp512 | 3419.0 | 303
+[extended 03:44:46] start | Qwen 3.5 9B UD-Q5_K_XL | vulkan | tg128
+[extended 03:44:53] result | Qwen 3.5 9B UD-Q5_K_XL | vulkan | tg128 | 83.0 | 299
+[extended 03:44:53] start | Qwen 3.5 9B UD-Q5_K_XL | vulkan | pp4096
+[extended 03:44:59] result | Qwen 3.5 9B UD-Q5_K_XL | vulkan | pp4096 | 3682.0 | 300
+[extended 03:44:59] start | Qwen 3.5 9B Q6_K | rocm | pp512
+[extended 03:45:02] result | Qwen 3.5 9B Q6_K | rocm | pp512 | 2550.1 | 282
+[extended 03:45:02] start | Qwen 3.5 9B Q6_K | rocm | tg128
+[extended 03:45:08] result | Qwen 3.5 9B Q6_K | rocm | tg128 | 78.8 | 299
+[extended 03:45:08] start | Qwen 3.5 9B Q6_K | rocm | pp4096
+[extended 03:45:15] result | Qwen 3.5 9B Q6_K | rocm | pp4096 | 2718.1 | 299
+[extended 03:45:15] start | Qwen 3.5 9B Q6_K | vulkan | pp512
+[extended 03:45:17] result | Qwen 3.5 9B Q6_K | vulkan | pp512 | 3226.2 | 298
+[extended 03:45:17] start | Qwen 3.5 9B Q6_K | vulkan | tg128
+[extended 03:45:24] result | Qwen 3.5 9B Q6_K | vulkan | tg128 | 77.4 | 299
+[extended 03:45:24] start | Qwen 3.5 9B Q6_K | vulkan | pp4096
+[extended 03:45:31] result | Qwen 3.5 9B Q6_K | vulkan | pp4096 | 3339.6 | 299
+[extended 03:45:31] start | Qwen 3.5 9B UD-Q6_K_XL | rocm | pp512
+[extended 03:45:35] result | Qwen 3.5 9B UD-Q6_K_XL | rocm | pp512 | 3037.2 | 304
+[extended 03:45:35] start | Qwen 3.5 9B UD-Q6_K_XL | rocm | tg128
+[extended 03:45:41] result | Qwen 3.5 9B UD-Q6_K_XL | rocm | tg128 | 69.1 | 299
+[extended 03:45:41] start | Qwen 3.5 9B UD-Q6_K_XL | rocm | pp4096
+[extended 03:45:48] result | Qwen 3.5 9B UD-Q6_K_XL | rocm | pp4096 | 3073.6 | 299
+[extended 03:45:48] start | Qwen 3.5 9B UD-Q6_K_XL | vulkan | pp512
+[extended 03:45:50] result | Qwen 3.5 9B UD-Q6_K_XL | vulkan | pp512 | 3232.0 | 272
+[extended 03:45:50] start | Qwen 3.5 9B UD-Q6_K_XL | vulkan | tg128
+[extended 03:45:57] result | Qwen 3.5 9B UD-Q6_K_XL | vulkan | tg128 | 70.1 | 299
+[extended 03:45:57] start | Qwen 3.5 9B UD-Q6_K_XL | vulkan | pp4096
+[extended 03:46:04] result | Qwen 3.5 9B UD-Q6_K_XL | vulkan | pp4096 | 3527.8 | 299
+[extended 03:46:04] start | Qwen 3.5 9B Q8_0 | rocm | pp512
+[extended 03:46:07] result | Qwen 3.5 9B Q8_0 | rocm | pp512 | 4805.4 | 292
+[extended 03:46:07] start | Qwen 3.5 9B Q8_0 | rocm | tg128
+[extended 03:46:14] result | Qwen 3.5 9B Q8_0 | rocm | tg128 | 63.9 | 299
+[extended 03:46:14] start | Qwen 3.5 9B Q8_0 | rocm | pp4096
+[extended 03:46:18] result | Qwen 3.5 9B Q8_0 | rocm | pp4096 | 4821.8 | 299
+[extended 03:46:18] start | Qwen 3.5 9B Q8_0 | vulkan | pp512
+[extended 03:46:21] result | Qwen 3.5 9B Q8_0 | vulkan | pp512 | 4030.3 | 252
+[extended 03:46:21] start | Qwen 3.5 9B Q8_0 | vulkan | tg128
+[extended 03:46:28] result | Qwen 3.5 9B Q8_0 | vulkan | tg128 | 64.7 | 299
+[extended 03:46:28] start | Qwen 3.5 9B Q8_0 | vulkan | pp4096
+[extended 03:46:34] result | Qwen 3.5 9B Q8_0 | vulkan | pp4096 | 4182.1 | 300
+[extended 03:46:34] start | Qwen 3.5 9B UD-Q8_K_XL | rocm | pp512
+[extended 03:46:38] result | Qwen 3.5 9B UD-Q8_K_XL | rocm | pp512 | 4941.5 | 308
+[extended 03:46:38] start | Qwen 3.5 9B UD-Q8_K_XL | rocm | tg128
+[extended 03:46:47] result | Qwen 3.5 9B UD-Q8_K_XL | rocm | tg128 | 50.6 | 299
+[extended 03:46:47] start | Qwen 3.5 9B UD-Q8_K_XL | rocm | pp4096
+[extended 03:46:52] result | Qwen 3.5 9B UD-Q8_K_XL | rocm | pp4096 | 4979.3 | 299
+[extended 03:46:52] start | Qwen 3.5 9B UD-Q8_K_XL | vulkan | pp512
+[extended 03:46:54] result | Qwen 3.5 9B UD-Q8_K_XL | vulkan | pp512 | 3769.3 | 222
+[extended 03:46:54] start | Qwen 3.5 9B UD-Q8_K_XL | vulkan | tg128
+[extended 03:47:05] result | Qwen 3.5 9B UD-Q8_K_XL | vulkan | tg128 | 50.9 | 299
+[extended 03:47:05] start | Qwen 3.5 9B UD-Q8_K_XL | vulkan | pp4096
+[extended 03:47:11] result | Qwen 3.5 9B UD-Q8_K_XL | vulkan | pp4096 | 4154.2 | 300
+[extended 03:47:11] start | Qwen 3.6 35B A3B UD-IQ1_M | rocm | pp512
+[extended 03:47:14] result | Qwen 3.6 35B A3B UD-IQ1_M | rocm | pp512 | 4547.9 | 304
+[extended 03:47:14] start | Qwen 3.6 35B A3B UD-IQ1_M | rocm | tg128
+[extended 03:47:19] result | Qwen 3.6 35B A3B UD-IQ1_M | rocm | tg128 | 123.0 | 258
+[extended 03:47:19] start | Qwen 3.6 35B A3B UD-IQ1_M | rocm | pp4096
+[extended 03:47:22] result | Qwen 3.6 35B A3B UD-IQ1_M | rocm | pp4096 | 5754.9 | 299
+[extended 03:47:22] start | Qwen 3.6 35B A3B UD-IQ1_M | vulkan | pp512
+[extended 03:47:25] result | Qwen 3.6 35B A3B UD-IQ1_M | vulkan | pp512 | 3928.9 | 196
+[extended 03:47:25] start | Qwen 3.6 35B A3B UD-IQ1_M | vulkan | tg128
+[extended 03:47:31] result | Qwen 3.6 35B A3B UD-IQ1_M | vulkan | tg128 | 163.9 | 251
+[extended 03:47:31] start | Qwen 3.6 35B A3B UD-IQ1_M | vulkan | pp4096
+[extended 03:47:36] result | Qwen 3.6 35B A3B UD-IQ1_M | vulkan | pp4096 | 5275.4 | 299
+[extended 03:47:36] start | Qwen 3.6 35B A3B UD-IQ2_XXS | rocm | pp512
+[extended 03:47:40] result | Qwen 3.6 35B A3B UD-IQ2_XXS | rocm | pp512 | 4503.7 | 292
+[extended 03:47:40] start | Qwen 3.6 35B A3B UD-IQ2_XXS | rocm | tg128
+[extended 03:47:44] result | Qwen 3.6 35B A3B UD-IQ2_XXS | rocm | tg128 | 123.9 | 264
+[extended 03:47:44] start | Qwen 3.6 35B A3B UD-IQ2_XXS | rocm | pp4096
+[extended 03:47:48] result | Qwen 3.6 35B A3B UD-IQ2_XXS | rocm | pp4096 | 5739.8 | 298
+[extended 03:47:48] start | Qwen 3.6 35B A3B UD-IQ2_XXS | vulkan | pp512
+[extended 03:47:51] result | Qwen 3.6 35B A3B UD-IQ2_XXS | vulkan | pp512 | 3749.7 | 181
+[extended 03:47:51] start | Qwen 3.6 35B A3B UD-IQ2_XXS | vulkan | tg128
+[extended 03:47:56] result | Qwen 3.6 35B A3B UD-IQ2_XXS | vulkan | tg128 | 163.8 | 254
+[extended 03:47:56] start | Qwen 3.6 35B A3B UD-IQ2_XXS | vulkan | pp4096
+[extended 03:48:01] result | Qwen 3.6 35B A3B UD-IQ2_XXS | vulkan | pp4096 | 5199.7 | 299
+[extended 03:48:01] start | Qwen 3.6 35B A3B UD-IQ2_M | rocm | pp512
+[extended 03:48:05] result | Qwen 3.6 35B A3B UD-IQ2_M | rocm | pp512 | 4218.2 | 279
+[extended 03:48:05] start | Qwen 3.6 35B A3B UD-IQ2_M | rocm | tg128
+[extended 03:48:10] result | Qwen 3.6 35B A3B UD-IQ2_M | rocm | tg128 | 123.3 | 267
+[extended 03:48:10] start | Qwen 3.6 35B A3B UD-IQ2_M | rocm | pp4096
+[extended 03:48:14] result | Qwen 3.6 35B A3B UD-IQ2_M | rocm | pp4096 | 5724.8 | 299
+[extended 03:48:14] start | Qwen 3.6 35B A3B UD-IQ2_M | vulkan | pp512
+[extended 03:48:17] result | Qwen 3.6 35B A3B UD-IQ2_M | vulkan | pp512 | 3690.8 | 170
+[extended 03:48:17] start | Qwen 3.6 35B A3B UD-IQ2_M | vulkan | tg128
+[extended 03:48:22] result | Qwen 3.6 35B A3B UD-IQ2_M | vulkan | tg128 | 163.5 | 247
+[extended 03:48:22] start | Qwen 3.6 35B A3B UD-IQ2_M | vulkan | pp4096
+[extended 03:48:27] result | Qwen 3.6 35B A3B UD-IQ2_M | vulkan | pp4096 | 5196.4 | 298
+[extended 03:48:27] start | Qwen 3.6 35B A3B UD-Q2_K_XL | rocm | pp512
+[extended 03:48:31] result | Qwen 3.6 35B A3B UD-Q2_K_XL | rocm | pp512 | 3977.2 | 287
+[extended 03:48:31] start | Qwen 3.6 35B A3B UD-Q2_K_XL | rocm | tg128
+[extended 03:48:35] result | Qwen 3.6 35B A3B UD-Q2_K_XL | rocm | tg128 | 123.1 | 264
+[extended 03:48:35] start | Qwen 3.6 35B A3B UD-Q2_K_XL | rocm | pp4096
+[extended 03:48:40] result | Qwen 3.6 35B A3B UD-Q2_K_XL | rocm | pp4096 | 5628.9 | 299
+[extended 03:48:40] start | Qwen 3.6 35B A3B UD-Q2_K_XL | vulkan | pp512
+[extended 03:48:42] result | Qwen 3.6 35B A3B UD-Q2_K_XL | vulkan | pp512 | 3896.4 | 212
+[extended 03:48:42] start | Qwen 3.6 35B A3B UD-Q2_K_XL | vulkan | tg128
+[extended 03:48:48] result | Qwen 3.6 35B A3B UD-Q2_K_XL | vulkan | tg128 | 162.8 | 249
+[extended 03:48:48] start | Qwen 3.6 35B A3B UD-Q2_K_XL | vulkan | pp4096
+[extended 03:48:53] result | Qwen 3.6 35B A3B UD-Q2_K_XL | vulkan | pp4096 | 5277.3 | 300
+[extended 03:48:53] start | Qwen 3.6 35B A3B UD-IQ3_XXS | rocm | pp512
+[extended 03:48:58] result | Qwen 3.6 35B A3B UD-IQ3_XXS | rocm | pp512 | 3788.8 | 279
+[extended 03:48:58] start | Qwen 3.6 35B A3B UD-IQ3_XXS | rocm | tg128
+[extended 03:49:02] result | Qwen 3.6 35B A3B UD-IQ3_XXS | rocm | tg128 | 119.7 | 267
+[extended 03:49:02] start | Qwen 3.6 35B A3B UD-IQ3_XXS | rocm | pp4096
+[extended 03:49:06] result | Qwen 3.6 35B A3B UD-IQ3_XXS | rocm | pp4096 | 5043.9 | 299
+[extended 03:49:06] start | Qwen 3.6 35B A3B UD-IQ3_XXS | vulkan | pp512
+[extended 03:49:09] result | Qwen 3.6 35B A3B UD-IQ3_XXS | vulkan | pp512 | 3736.4 | 225
+[extended 03:49:09] start | Qwen 3.6 35B A3B UD-IQ3_XXS | vulkan | tg128
+[extended 03:49:14] result | Qwen 3.6 35B A3B UD-IQ3_XXS | vulkan | tg128 | 155.7 | 266
+[extended 03:49:14] start | Qwen 3.6 35B A3B UD-IQ3_XXS | vulkan | pp4096
+[extended 03:49:20] result | Qwen 3.6 35B A3B UD-IQ3_XXS | vulkan | pp4096 | 4768.1 | 299
+[extended 03:49:20] start | Qwen 3.6 35B A3B UD-IQ3_S | rocm | pp512
+[extended 03:49:25] result | Qwen 3.6 35B A3B UD-IQ3_S | rocm | pp512 | 3635.2 | 291
+[extended 03:49:25] start | Qwen 3.6 35B A3B UD-IQ3_S | rocm | tg128
+[extended 03:49:29] result | Qwen 3.6 35B A3B UD-IQ3_S | rocm | tg128 | 119.2 | 270
+[extended 03:49:29] start | Qwen 3.6 35B A3B UD-IQ3_S | rocm | pp4096
+[extended 03:49:33] result | Qwen 3.6 35B A3B UD-IQ3_S | rocm | pp4096 | 5023.3 | 299
+[extended 03:49:33] start | Qwen 3.6 35B A3B UD-IQ3_S | vulkan | pp512
+[extended 03:49:36] result | Qwen 3.6 35B A3B UD-IQ3_S | vulkan | pp512 | 3647.9 | 217
+[extended 03:49:36] start | Qwen 3.6 35B A3B UD-IQ3_S | vulkan | tg128
+[extended 03:49:41] result | Qwen 3.6 35B A3B UD-IQ3_S | vulkan | tg128 | 155.8 | 265
+[extended 03:49:41] start | Qwen 3.6 35B A3B UD-IQ3_S | vulkan | pp4096
+[extended 03:49:47] result | Qwen 3.6 35B A3B UD-IQ3_S | vulkan | pp4096 | 4756.0 | 298
+[extended 03:49:47] start | Qwen 3.6 35B A3B UD-Q3_K_M | rocm | pp512
+[extended 03:49:53] result | Qwen 3.6 35B A3B UD-Q3_K_M | rocm | pp512 | 4085.9 | 246
+[extended 03:49:53] start | Qwen 3.6 35B A3B UD-Q3_K_M | rocm | tg128
+[extended 03:49:58] result | Qwen 3.6 35B A3B UD-Q3_K_M | rocm | tg128 | 100.0 | 260
+[extended 03:49:58] start | Qwen 3.6 35B A3B UD-Q3_K_M | rocm | pp4096
+[extended 03:50:02] result | Qwen 3.6 35B A3B UD-Q3_K_M | rocm | pp4096 | 6119.6 | 299
+[extended 03:50:02] start | Qwen 3.6 35B A3B UD-Q3_K_M | vulkan | pp512
+[extended 03:50:05] result | Qwen 3.6 35B A3B UD-Q3_K_M | vulkan | pp512 | 3879.9 | 200
+[extended 03:50:05] start | Qwen 3.6 35B A3B UD-Q3_K_M | vulkan | tg128
+[extended 03:50:11] result | Qwen 3.6 35B A3B UD-Q3_K_M | vulkan | tg128 | 142.9 | 270
+[extended 03:50:11] start | Qwen 3.6 35B A3B UD-Q3_K_M | vulkan | pp4096
+[extended 03:50:17] result | Qwen 3.6 35B A3B UD-Q3_K_M | vulkan | pp4096 | 5421.5 | 299
+[extended 03:50:17] start | Qwen 3.6 35B A3B UD-Q3_K_XL | rocm | pp512
+[extended 03:50:22] result | Qwen 3.6 35B A3B UD-Q3_K_XL | rocm | pp512 | 4698.6 | 274
+[extended 03:50:22] start | Qwen 3.6 35B A3B UD-Q3_K_XL | rocm | tg128
+[extended 03:50:27] result | Qwen 3.6 35B A3B UD-Q3_K_XL | rocm | tg128 | 100.1 | 260
+[extended 03:50:27] start | Qwen 3.6 35B A3B UD-Q3_K_XL | rocm | pp4096
+[extended 03:50:31] result | Qwen 3.6 35B A3B UD-Q3_K_XL | rocm | pp4096 | 6122.8 | 299
+[extended 03:50:31] start | Qwen 3.6 35B A3B UD-Q3_K_XL | vulkan | pp512
+[extended 03:50:35] result | Qwen 3.6 35B A3B UD-Q3_K_XL | vulkan | pp512 | 3646.6 | 179
+[extended 03:50:35] start | Qwen 3.6 35B A3B UD-Q3_K_XL | vulkan | tg128
+[extended 03:50:40] result | Qwen 3.6 35B A3B UD-Q3_K_XL | vulkan | tg128 | 142.8 | 272
+[extended 03:50:40] start | Qwen 3.6 35B A3B UD-Q3_K_XL | vulkan | pp4096
+[extended 03:50:46] result | Qwen 3.6 35B A3B UD-Q3_K_XL | vulkan | pp4096 | 5435.1 | 298
+[extended 03:50:46] start | Qwen 3.6 35B A3B UD-IQ4_XS | rocm | pp512
+[extended 03:50:51] result | Qwen 3.6 35B A3B UD-IQ4_XS | rocm | pp512 | 4416.5 | 284
+[extended 03:50:51] start | Qwen 3.6 35B A3B UD-IQ4_XS | rocm | tg128
+[extended 03:50:57] result | Qwen 3.6 35B A3B UD-IQ4_XS | rocm | tg128 | 98.8 | 264
+[extended 03:50:57] start | Qwen 3.6 35B A3B UD-IQ4_XS | rocm | pp4096
+[extended 03:51:01] result | Qwen 3.6 35B A3B UD-IQ4_XS | rocm | pp4096 | 6074.0 | 299
+[extended 03:51:01] start | Qwen 3.6 35B A3B UD-IQ4_XS | vulkan | pp512
+[extended 03:51:04] result | Qwen 3.6 35B A3B UD-IQ4_XS | vulkan | pp512 | 3895.8 | 184
+[extended 03:51:04] start | Qwen 3.6 35B A3B UD-IQ4_XS | vulkan | tg128
+[extended 03:51:10] result | Qwen 3.6 35B A3B UD-IQ4_XS | vulkan | tg128 | 140.8 | 270
+[extended 03:51:10] start | Qwen 3.6 35B A3B UD-IQ4_XS | vulkan | pp4096
+[extended 03:51:16] result | Qwen 3.6 35B A3B UD-IQ4_XS | vulkan | pp4096 | 5370.8 | 298
+[extended 03:51:16] start | Qwen 3.6 35B A3B UD-IQ4_NL | rocm | pp512
+[extended 03:51:21] result | Qwen 3.6 35B A3B UD-IQ4_NL | rocm | pp512 | 4303.5 | 286
+[extended 03:51:21] start | Qwen 3.6 35B A3B UD-IQ4_NL | rocm | tg128
+[extended 03:51:26] result | Qwen 3.6 35B A3B UD-IQ4_NL | rocm | tg128 | 100.3 | 262
+[extended 03:51:26] start | Qwen 3.6 35B A3B UD-IQ4_NL | rocm | pp4096
+[extended 03:51:30] result | Qwen 3.6 35B A3B UD-IQ4_NL | rocm | pp4096 | 6099.6 | 299
+[extended 03:51:30] start | Qwen 3.6 35B A3B UD-IQ4_NL | vulkan | pp512
+[extended 03:51:34] result | Qwen 3.6 35B A3B UD-IQ4_NL | vulkan | pp512 | 3912.1 | 213
+[extended 03:51:34] start | Qwen 3.6 35B A3B UD-IQ4_NL | vulkan | tg128
+[extended 03:51:40] result | Qwen 3.6 35B A3B UD-IQ4_NL | vulkan | tg128 | 141.2 | 265
+[extended 03:51:40] start | Qwen 3.6 35B A3B UD-IQ4_NL | vulkan | pp4096
+[extended 03:51:45] result | Qwen 3.6 35B A3B UD-IQ4_NL | vulkan | pp4096 | 5427.9 | 299
+[extended 03:51:45] start | Qwen 3.6 35B A3B UD-Q4_K_S | rocm | pp512
+[extended 03:51:52] result | Qwen 3.6 35B A3B UD-Q4_K_S | rocm | pp512 | 4884.4 | 286
+[extended 03:51:52] start | Qwen 3.6 35B A3B UD-Q4_K_S | rocm | tg128
+[extended 03:51:57] result | Qwen 3.6 35B A3B UD-Q4_K_S | rocm | tg128 | 101.9 | 271
+[extended 03:51:57] start | Qwen 3.6 35B A3B UD-Q4_K_S | rocm | pp4096
+[extended 03:52:02] result | Qwen 3.6 35B A3B UD-Q4_K_S | rocm | pp4096 | 6091.7 | 299
+[extended 03:52:02] start | Qwen 3.6 35B A3B UD-Q4_K_S | vulkan | pp512
+[extended 03:52:05] result | Qwen 3.6 35B A3B UD-Q4_K_S | vulkan | pp512 | 3989.7 | 195
+[extended 03:52:05] start | Qwen 3.6 35B A3B UD-Q4_K_S | vulkan | tg128
+[extended 03:52:11] result | Qwen 3.6 35B A3B UD-Q4_K_S | vulkan | tg128 | 139.0 | 257
+[extended 03:52:11] start | Qwen 3.6 35B A3B UD-Q4_K_S | vulkan | pp4096
+[extended 03:52:17] result | Qwen 3.6 35B A3B UD-Q4_K_S | vulkan | pp4096 | 5570.1 | 298
+[extended 03:52:17] start | Qwen 3.6 35B A3B UD-Q4_K_M | rocm | pp512
+[extended 03:52:24] result | Qwen 3.6 35B A3B UD-Q4_K_M | rocm | pp512 | 4812.2 | 294
+[extended 03:52:24] start | Qwen 3.6 35B A3B UD-Q4_K_M | rocm | tg128
+[extended 03:52:29] result | Qwen 3.6 35B A3B UD-Q4_K_M | rocm | tg128 | 101.4 | 272
+[extended 03:52:29] start | Qwen 3.6 35B A3B UD-Q4_K_M | rocm | pp4096
+[extended 03:52:34] result | Qwen 3.6 35B A3B UD-Q4_K_M | rocm | pp4096 | 6064.4 | 299
+[extended 03:52:34] start | Qwen 3.6 35B A3B UD-Q4_K_M | vulkan | pp512
+[extended 03:52:38] result | Qwen 3.6 35B A3B UD-Q4_K_M | vulkan | pp512 | 3747.6 | 195
+[extended 03:52:38] start | Qwen 3.6 35B A3B UD-Q4_K_M | vulkan | tg128
+[extended 03:52:44] result | Qwen 3.6 35B A3B UD-Q4_K_M | vulkan | tg128 | 137.5 | 256
+[extended 03:52:44] start | Qwen 3.6 35B A3B UD-Q4_K_M | vulkan | pp4096
+[extended 03:52:50] result | Qwen 3.6 35B A3B UD-Q4_K_M | vulkan | pp4096 | 5536.1 | 299
+[extended 03:52:50] start | Qwen 3.6 35B A3B MXFP4_MOE | rocm | pp512
+[extended 03:52:57] result | Qwen 3.6 35B A3B MXFP4_MOE | rocm | pp512 | 4853.5 | 286
+[extended 03:52:57] start | Qwen 3.6 35B A3B MXFP4_MOE | rocm | tg128
+[extended 03:53:03] result | Qwen 3.6 35B A3B MXFP4_MOE | rocm | tg128 | 97.7 | 262
+[extended 03:53:03] start | Qwen 3.6 35B A3B MXFP4_MOE | rocm | pp4096
+[extended 03:53:07] result | Qwen 3.6 35B A3B MXFP4_MOE | rocm | pp4096 | 6130.3 | 299
+[extended 03:53:07] start | Qwen 3.6 35B A3B MXFP4_MOE | vulkan | pp512
+[extended 03:53:11] result | Qwen 3.6 35B A3B MXFP4_MOE | vulkan | pp512 | 3729.2 | 168
+[extended 03:53:11] start | Qwen 3.6 35B A3B MXFP4_MOE | vulkan | tg128
+[extended 03:53:17] result | Qwen 3.6 35B A3B MXFP4_MOE | vulkan | tg128 | 134.5 | 264
+[extended 03:53:17] start | Qwen 3.6 35B A3B MXFP4_MOE | vulkan | pp4096
+[extended 03:53:23] result | Qwen 3.6 35B A3B MXFP4_MOE | vulkan | pp4096 | 5819.9 | 300
+[extended 03:53:23] stage | 9 | 11 | endurance
+[extended 03:53:23] start | Qwen3.8 27B Q4_K_M | rocm | calibration
+[extended 03:53:42] result | Qwen3.8 27B Q4_K_M | rocm | calibration | 28.7 | 299
+[extended 03:53:42] start | Qwen3.8 27B Q4_K_M | rocm | endurance 1 h
+[extended 04:53:41] result | Qwen3.8 27B Q4_K_M | rocm | endurance 1 h | 28.7 | 299
+[extended 04:53:41] stage | 10 | 11 | model larger than the card
+[extended 05:45:59] stage | 11 | 11 | protocol repeats
+[extended 05:45:59] start | Llama 2 7B Q4_0 | rocm | pp512
+[extended 05:46:01] result | Llama 2 7B Q4_0 | rocm | pp512 | 5581.3 | 312
+[extended 05:46:01] start | Llama 2 7B Q4_0 | rocm | tg128
+[extended 05:46:05] result | Llama 2 7B Q4_0 | rocm | tg128 | 119.4 | 298
+[extended 05:46:05] start | Llama 2 7B Q4_0 | rocm | pp512-fa
+[extended 05:46:06] result | Llama 2 7B Q4_0 | rocm | pp512-fa | 5553.6 | 291
+[extended 05:46:06] start | Llama 2 7B Q4_0 | rocm | tg128-fa
+[extended 05:46:10] result | Llama 2 7B Q4_0 | rocm | tg128-fa | 125.3 | 298
+[extended 05:46:10] start | Gemma 4 E4B Q4_K_M | rocm | pp512
+[extended 05:46:12] result | Gemma 4 E4B Q4_K_M | rocm | pp512 | 9126.7 | 205
+[extended 05:46:12] start | Gemma 4 E4B Q4_K_M | rocm | tg128
+[extended 05:46:16] result | Gemma 4 E4B Q4_K_M | rocm | tg128 | 111.6 | 281
+[extended 05:46:16] start | Gemma 4 E4B Q4_K_M | rocm | pp4096
+[extended 05:46:19] result | Gemma 4 E4B Q4_K_M | rocm | pp4096 | 9857.2 | 298
+[extended 05:46:19] start | Gemma 4 E4B Q4_K_M | rocm | tg128@16k
+[extended 05:46:26] result | Gemma 4 E4B Q4_K_M | rocm | tg128@16k | 98.9 | 291
+[extended 05:46:26] start | Qwen3.5 9B Q4_K_M | rocm | pp512
+[extended 05:46:29] result | Qwen3.5 9B Q4_K_M | rocm | pp512 | 4113.2 | 295
+[extended 05:46:29] start | Qwen3.5 9B Q4_K_M | rocm | tg128
+[extended 05:46:34] result | Qwen3.5 9B Q4_K_M | rocm | tg128 | 96.8 | 300
+[extended 05:46:34] start | Qwen3.5 9B Q4_K_M | rocm | pp4096
+[extended 05:46:38] result | Qwen3.5 9B Q4_K_M | rocm | pp4096 | 4053.2 | 300
+[extended 05:46:38] start | Qwen3.5 9B Q4_K_M | rocm | tg128@16k
+[extended 05:46:48] result | Qwen3.5 9B Q4_K_M | rocm | tg128@16k | 89.3 | 299
+[extended 05:46:48] start | Ornith 1.0 9B Q4_K_M | rocm | pp512
+[extended 05:46:50] result | Ornith 1.0 9B Q4_K_M | rocm | pp512 | 3322.6 | 269
+[extended 05:46:50] start | Ornith 1.0 9B Q4_K_M | rocm | tg128
+[extended 05:46:55] result | Ornith 1.0 9B Q4_K_M | rocm | tg128 | 97.7 | 299
+[extended 05:46:55] start | Ornith 1.0 9B Q4_K_M | rocm | pp4096
+[extended 05:47:00] result | Ornith 1.0 9B Q4_K_M | rocm | pp4096 | 3930.3 | 299
+[extended 05:47:00] start | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k
+[extended 05:47:10] result | Ornith 1.0 9B Q4_K_M | rocm | tg128@16k | 89.5 | 299
+[extended 05:47:10] start | gpt-oss 20B MXFP4 | rocm | pp512
+[extended 05:47:14] result | gpt-oss 20B MXFP4 | rocm | pp512 | 5420.0 | 244
+[extended 05:47:14] start | gpt-oss 20B MXFP4 | rocm | tg128
+[extended 05:47:18] result | gpt-oss 20B MXFP4 | rocm | tg128 | 149.7 | 266
+[extended 05:47:18] start | gpt-oss 20B MXFP4 | rocm | pp4096
+[extended 05:47:22] result | gpt-oss 20B MXFP4 | rocm | pp4096 | 7468.5 | 300
+[extended 05:47:22] start | gpt-oss 20B MXFP4 | rocm | tg128@16k
+[extended 05:47:29] result | gpt-oss 20B MXFP4 | rocm | tg128@16k | 131.5 | 272
+[extended 05:47:29] start | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512
+[extended 05:47:34] result | Devstral Small 2 24B UD-Q4_K_XL | rocm | pp512 | 1502.1 | 299
+[extended 05:47:34] start | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[extended 05:47:42] program | radeon-ai-pro-r9700 | 1798174060 | 1798185436
+[extended 05:47:42] stage | 1 | 11 | common protocol
+[extended 05:47:52] stage | 2 | 11 | Vulkan settings
+[extended 05:47:52] stage | 3 | 11 | llama-server
+[extended 05:47:52] stage | 4 | 11 | long context
+[extended 05:47:52] stage | 5 | 11 | concurrent requests
+[extended 05:47:52] stage | 6 | 11 | batch size and cache
+[extended 05:47:52] stage | 7 | 11 | power limit
+[extended 05:47:57] stage | 8 | 11 | quantizations
+[extended 05:48:27] stage | 9 | 11 | endurance
+[extended 05:48:27] stage | 10 | 11 | model larger than the card
+[extended 06:14:39] start | idle | default
+[extended 06:15:49] result | idle | default | default,60,23.3
+[extended 06:15:49] start | idle | active
+[extended 06:20:28] result | idle | active | active,270,-13000.9
+[extended 06:20:28] start | idle | spin-3M
+[extended 06:22:46] result | idle | spin-3M | spin-3M,60,20.5
+[extended 06:22:46] start | idle | spin-30M
+[extended 06:24:16] program | radeon-ai-pro-r9700 | 1798176228 | 1798185408
+[extended 06:24:16] stage | 1 | 11 | common protocol
+[extended 06:24:26] stage | 2 | 11 | Vulkan settings
+[extended 06:24:26] stage | 3 | 11 | llama-server
+[extended 06:24:26] stage | 4 | 11 | long context
+[extended 06:24:26] stage | 5 | 11 | concurrent requests
+[extended 06:24:26] stage | 6 | 11 | batch size and cache
+[extended 06:24:26] stage | 7 | 11 | power limit
+[extended 06:24:31] stage | 8 | 11 | quantizations
+[extended 06:25:01] stage | 9 | 11 | endurance
+[extended 06:25:01] stage | 10 | 11 | model larger than the card
+[extended 06:25:41] start | idle | default
+[extended 06:27:25] result | idle | default | default,60,21.0
+[extended 06:27:25] start | idle | active
+[extended 06:32:26] result | idle | active | default,60,21.0
+[extended 06:32:26] start | idle | spin-3M
+[extended 06:34:23] result | idle | spin-3M | spin-3M,60,20.4
+[extended 06:34:23] start | idle | spin-30M
+[extended 06:36:19] result | idle | spin-30M | spin-30M,60,20.1
+[extended 06:36:19] stage | 11 | 11 | protocol repeats
+[extended 06:36:19] start | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128
+[extended 06:37:19] program | radeon-ai-pro-r9700 | 1798177010 | 1798185434
+[extended 06:37:19] stage | 1 | 11 | common protocol
+[extended 06:37:29] stage | 2 | 11 | Vulkan settings
+[extended 06:37:29] stage | 3 | 11 | llama-server
+[extended 06:37:29] stage | 4 | 11 | long context
+[extended 06:37:29] stage | 5 | 11 | concurrent requests
+[extended 06:37:29] stage | 6 | 11 | batch size and cache
+[extended 06:37:29] stage | 7 | 11 | power limit
+[extended 06:37:34] stage | 8 | 11 | quantizations
+[extended 06:38:04] stage | 9 | 11 | endurance
+[extended 06:38:04] stage | 10 | 11 | model larger than the card
+[extended 06:38:44] start | idle | active
+[extended 06:47:59] program | radeon-ai-pro-r9700 | 1798177672 | 1798185412
+[extended 06:47:59] stage | 1 | 11 | common protocol
+[extended 06:48:09] stage | 2 | 11 | Vulkan settings
+[extended 06:48:09] stage | 3 | 11 | llama-server
+[extended 06:48:09] stage | 4 | 11 | long context
+[extended 06:48:09] stage | 5 | 11 | concurrent requests
+[extended 06:48:09] stage | 6 | 11 | batch size and cache
+[extended 06:48:09] stage | 7 | 11 | power limit
+[extended 06:48:14] stage | 8 | 11 | quantizations
+[extended 06:48:44] stage | 9 | 11 | endurance
+[extended 06:48:44] stage | 10 | 11 | model larger than the card
+[extended 06:49:24] start | idle | default
+[extended 06:50:54] result | idle | default | default,60,22.4
+[extended 06:50:54] start | idle | active
+[extended 06:57:07] result | idle | active | active,365,21.9
+[extended 06:57:07] start | idle | spin-3M
+[extended 06:58:16] result | idle | spin-3M | spin-3M,60,21.3
+[extended 06:58:16] start | idle | spin-30M
+[extended 06:59:24] result | idle | spin-30M | spin-30M,60,22.0
+[extended 06:59:24] stage | 11 | 11 | protocol repeats
+[extended 06:59:24] start | Devstral Small 2 24B UD-Q4_K_XL | rocm | tg128

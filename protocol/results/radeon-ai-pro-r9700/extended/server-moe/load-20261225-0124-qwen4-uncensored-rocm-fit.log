@@ -1,0 +1,24 @@
+0.00.068.863 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.278.503 I srv  llama_server: initializing ...
+0.00.278.513 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.279.055 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.280.941 I srv    load_model: loading model '/home/llm/models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf'
+0.01.578.218 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+0.01.578.221 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+0.01.582.811 W resolve_fused_ops: layer 1 is assigned to device ROCm0 but direct depthwise conv is assigned to device CPU (usually due to missing support)
+0.01.582.812 W resolve_fused_ops: direct depthwise conv not supported, set to disabled
+0.01.616.509 I cmn          init: llama threadpool init, n_threads = 16
+0.01.741.261 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.01.741.264 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.01.741.264 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.01.741.266 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.01.741.266 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+0.01.815.742 I srv    load_model: loaded multimodal model, '/home/llm/models/qwen4-35b-a3b/mmproj-F16.gguf'
+0.01.840.140 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.01.840.153 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.01.840.165 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.01.842.273 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.01.842.315 I srv  server_run_i: model loaded
+0.01.842.423 I srv  server_on_li: listening on http://localhost:18124

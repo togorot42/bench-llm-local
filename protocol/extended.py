@@ -4,9 +4,9 @@
 sudo ./extended.py [--hours 8.5]
 
 Runs the common protocol if it is missing for this card, then: Vulkan backend settings, llama-server, long context,
-concurrent requests, settings, power limit, quantizations, endurance. The remaining time is used to repeat the protocol.
-A failed stage does not stop the next ones; started again, the programme resumes where it stopped. Results: one JSON
-line per test in extended-<card>.jsonl.
+concurrent requests, settings, power limit, quantizations, endurance, model larger than the card. The remaining time is
+used to repeat the protocol. A failed stage does not stop the next ones; started again, the programme resumes where it
+stopped. Results: one JSON line per test in extended-<card>.jsonl.
 """
 
 import argparse
@@ -126,15 +126,19 @@ class Extended:
                     binary = "/home/llm/llama.cpp/build/bin/llama-server"
                 rest[1] = re.sub(r"--device \S+ ?", "", rest[1]) + (f" --device {a.device}" if a.device else "")
                 lines.append(" | ".join([name.replace("-sycl-", f"-{a.backend}-"), binary, *rest]))
-            output.mkdir(exist_ok=True)
-            (output / "list.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-            self.follow(output / "run.log", output / "list.txt", output)
-            with open(output / "run.log", "w", encoding="utf-8") as j:
-                r = subprocess.run(["bash", str(HERE.parent / "bench-spec.sh"), str(output / "list.txt"), str(output)], env={**os.environ, "CTX_MEASURE": str(ctx)},
-                                   stdout=j, stderr=subprocess.STDOUT, check=False, timeout=3 * 3600)
-            if r.returncode == 0:
-                (output / "done").touch()
-            self.follow(self.log, self.log, self.output)
+            self.bench_spec(output, lines, ctx)
+
+    def bench_spec(self, output, lines, ctx):
+        """Runs bench-spec.sh on these configurations; "done" avoids running them again when resuming."""
+        output.mkdir(exist_ok=True)
+        (output / "list.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        self.follow(output / "run.log", output / "list.txt", output)
+        with open(output / "run.log", "w", encoding="utf-8") as j:
+            r = subprocess.run(["bash", str(HERE.parent / "bench-spec.sh"), str(output / "list.txt"), str(output)], env={**os.environ, "CTX_MEASURE": str(ctx)},
+                               stdout=j, stderr=subprocess.STDOUT, check=False, timeout=3 * 3600)
+        if r.returncode == 0:
+            (output / "done").touch()
+        self.follow(self.log, self.log, self.output)
 
     def context(self):
         """Speed as the context fills up, up to 65,536 tokens."""
@@ -148,15 +152,15 @@ class Extended:
         """Total throughput with 1 to 32 requests at once: 512 tokens read, 128 written per request."""
         for name in VARIED:
             for a in self.backends:
-                m, test = CATALOGUE[name], "concurrent 1 to 32"
+                m, test = CATALOGUE[name], "concurrent 1 to 32, warm"
                 if (self.stage, a.backend, name, test, 1) in self.done:
                     continue
                 self.say(f"start | {name} | {a.backend} | {test}")
                 c = [*shlex.split(a.bin.replace("llama-bench", "llama-batched-bench")), "-m", str(MODELS / m["file"]), "-ngl", "99", "-c", "20480", "-b", "2048", "-ub", "512",
-                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device] if a.device else [])]
+                     "-fa", "on", "-npp", "512", "-ntg", "128", "-npl", "1,2,4,8,16,32,1,2,4,8,16,32", "--output-format", "jsonl", *(["-dev", a.device] if a.device else [])]
                 try:
                     r = subprocess.run(c, capture_output=True, text=True, check=False, timeout=1200)
-                    points = [json.loads(li) for li in r.stdout.split("\n") if li.startswith("{")]
+                    points = [json.loads(li) for li in r.stdout.split("\n") if li.startswith("{")][6:]  # first round: Vulkan compiles its programs
                     error = "" if points else r.stderr[-300:]
                 except subprocess.TimeoutExpired:
                     points, error = [], "timeout exceeded"
@@ -251,6 +255,74 @@ class Extended:
             with open(self.output / "endurance.csv", "w", encoding="utf-8") as f:
                 f.write("minute,watts,temp_max\n" + "".join(f"{k},{statistics.mean(x[0] for x in v):.1f},{max(x[1] for x in v):.0f}\n" for k, v in minutes.items()))
 
+    def spin(self):
+        """Mistral 5 Nano overflows into RAM: the same configurations, with processor threads that stay awake between two computations.
+
+        libgomp, the OpenMP library of GCC, puts them to sleep too early; llama.cpp only tunes the one from Intel (KMP_BLOCKTIME).
+        """
+        output, moe = self.output / "server-spin", self.output / "server-moe"
+        if not (moe / "list.txt").exists():
+            return
+        output.mkdir(exist_ok=True)
+
+        def wrap(name, variable, binary):
+            f = output / f"{Path(binary).name}-{name}"
+            f.write_text(f'#!/bin/sh\n{variable} exec {binary} "$@"\n', encoding="utf-8")
+            f.chmod(0o755)
+            return str(f)
+
+        waits = {"active": "OMP_WAIT_POLICY=active", "spin-3M": "GOMP_SPINCOUNT=3000000", "spin-30M": "GOMP_SPINCOUNT=30000000"}
+        succeeded = {d["name"] for f in moe.glob("spec-*.jsonl") for d in map(json.loads, filter(None, bc.read(f).split("\n"))) if d["ok"]}
+        base = {li.split(" | ")[0]: li.split(" | ")[1:] for li in (moe / "list.txt").read_text(encoding="utf-8").split("\n") if li.split(" | ")[0] in succeeded}
+        reference, lines = f"nano-iq3-{self.main.backend}-fit", []
+        for name, (binary, *rest) in base.items():
+            if name.startswith("nano-") or name == f"qwen4-{self.main.backend}-fit":  # Qwen4 fits entirely in 32 GB and serves as the control
+                lines += [" | ".join([f"{name}-{k}", wrap(k, v, binary), *rest]) for k, v in waits.items() if k == "active" or name == reference]
+        if reference in base:
+            binary, ctx, options, sampling = base[reference]
+            alone = re.sub(r"--device \S+ ?", "", options) + " --device none -fit off -ngl 0"
+            lines.append(" | ".join(["nano-iq3-cpu-active", wrap("active", waits["active"], binary), ctx, alone, sampling]))
+        if not (output / "done").exists():
+            self.bench_spec(output, lines, 131072)
+        if reference in base:
+            self.idle(output, {"default": binary, **{k: wrap(k, v, binary) for k, v in waits.items()}}, ctx, options)
+
+    def idle(self, output, binaries, ctx, options):
+        """Power of the processor after an answer: threads that stay awake also draw power when the server does nothing."""
+        rapl = Path("/sys/class/powercap/intel-rapl:0")
+        wrap = int(bc.read(rapl / "max_energy_range_uj"))  # the counter wraps around
+
+        def watts(duration):
+            a, t = int(bc.read(rapl / "energy_uj")), time.time()
+            time.sleep(duration)
+            return (int(bc.read(rapl / "energy_uj")) - a) % wrap / 1e6 / (time.time() - t)
+
+        f = output / "idle.csv"
+        finished = {li.split(",")[0] for li in bc.read(f).split("\n")}
+        if set(binaries) <= finished:
+            return
+        time.sleep(20)
+        empty = watts(20)
+        if not f.exists():
+            f.write_text(f"wait,seconds,cpu_w\nno server,0,{empty:.1f}\n", encoding="utf-8")
+        for name, binary in ((n, b) for n, b in binaries.items() if n not in finished):
+            lines, log = [], output / f"idle-{name.replace(' ', '-')}.log"
+            self.say(f"start | idle | {name}")
+            with open(log, "w", encoding="utf-8") as j, subprocess.Popen([binary, *shlex.split(options), "--ctx-size", ctx, "--host", "127.0.0.1", "--port", "18099"], stdout=j, stderr=j) as server:
+                try:
+                    ready = subprocess.run(["curl", "-sf", "--retry", "150", "--retry-all-errors", "--retry-delay", "2", "-o", "/dev/null", "http://127.0.0.1:18099/health"], check=False).returncode == 0
+                    body = json.dumps({"prompt": "Tell a story.", "n_predict": 128, "ignore_eos": True})
+                    if ready and subprocess.run(["curl", "-sf", "-m", "120", "-o", "/dev/null", "-d", body, "http://127.0.0.1:18099/completion"], check=False).returncode == 0:
+                        t0, w = time.time(), None
+                        while (elapsed := time.time() - t0) < 60 or (w > empty * 1.3 and elapsed < 600):
+                            w = watts(5)
+                            lines.append(f"{name},{time.time() - t0:.0f},{w:.1f}")
+                finally:
+                    server.terminate()
+            self.say(f"result | idle | {name} | " + (lines[-1] if lines else "failed, see " + log.name))
+            with open(f, "a", encoding="utf-8") as csv_file:
+                csv_file.writelines(li + "\n" for li in lines)
+
     def repeats(self):
         """The reference protocol, repeated until the end of the planned time."""
         run = 2
@@ -269,7 +341,8 @@ class Extended:
     def go(self):
         stages = [(self.protocol, "common protocol"), (self.vulkan, "Vulkan settings"), (self.server, "llama-server"), (self.context, "long context"),
                   (self.concurrent, "concurrent requests"), (self.settings, "batch size and cache"), (self.power, "power limit"),
-                  (self.quantizations, "quantizations"), (self.endurance, "endurance"), (self.repeats, "protocol repeats")]
+                  (self.quantizations, "quantizations"), (self.endurance, "endurance"), (self.spin, "model larger than the card"),
+                  (self.repeats, "protocol repeats")]
         governors = {f: bc.read(f) for f in bc.CPU.glob("cpu[0-9]*/cpufreq/scaling_governor")}
         self.say(f"program | {self.card} | {self.start:.0f} | {self.end:.0f}")
         self.power_meter = bc.Power(self.pci)
@@ -289,7 +362,7 @@ class Extended:
                             (self.output / f"env-{a.backend}.json").write_text(json.dumps(bc.environment(a), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
                     else:
                         f()
-                except Exception as ex:  # a failed stage must not lose the others
+                except Exception as ex:  # noqa: BLE001 -- a failed stage must not lose the whole run
                     self.say(f"stage failed: {type(ex).__name__} {ex}")
                     self.follow(self.log, self.log, self.output)
         finally:

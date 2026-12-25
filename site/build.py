@@ -84,6 +84,32 @@ def bars(groups, series, unit, dec=0):
     return "".join(out)
 
 
+def deltas(lines):
+    """Bars of differences in % around zero. lines: [(label, percentage, details)]."""
+    low = min(0, min(p for _, p, _ in lines))
+    high = max(0, max(p for _, p, _ in lines))
+    span = (high - low) or 1
+    # room kept for the values written at the end of the bars
+    left, right = (14 if low < 0 else 0), 14
+    scale = (100 - left - right) / span
+    zero = left - low * scale
+    out = ['<div class="bars deltas">']
+    for label, p, details in lines:
+        width = abs(p) * scale
+        start = zero if p >= 0 else zero - width
+        sign = "pos" if p >= 0 else "neg"
+        pos = f"left:calc({zero + width:.2f}% + 6px)" if p >= 0 else f"right:calc({100 - zero + width:.2f}% + 6px)"
+        out.append(
+            f'<div class="row"><div class="name">{label_html(label)}</div><div class="tracks">'
+            f'<div class="track delta" tabindex="0" data-tip="{tip(label, [[percent(p, 1), "difference"]] + details)}">'
+            f'<span class="zero" style="left:{zero:.2f}%"></span>'
+            f'<span class="bar {sign}" style="left:{start:.2f}%;width:{width:.2f}%"></span>'
+            f'<span class="val" style="{pos}">{percent(p, 1)}</span></div></div></div>'
+        )
+    out.append("</div>")
+    return "".join(out)
+
+
 def table(headers, lines, first_num=1):
     t = "".join(f'<th{" class=n" if i >= first_num else ""}>{e(h)}</th>' for i, h in enumerate(headers))
     c = "".join("<tr>" + "".join(
@@ -192,8 +218,12 @@ def protocol(q):
 
 
 def server(q):
-    """llama-server with everyday settings, one backend next to the other."""
+    """llama-server with everyday settings, on two cards mounted in the same machine."""
     results = {c["id"]: read_server(c["files"]) for c in q["cards"]}
+    for c in q["cards"]:
+        m, suffix = results[c["id"]], c["suffix"]
+        # model that overflows into RAM: the measurement with the right setting replaces the first one
+        m |= {k.removesuffix(suffix): v for k, v in m.items() if k.startswith("nano-") and k.endswith(suffix)}
     names = {c["id"]: c["name"] for c in q["cards"]}
     series = [((x["card"], x["backend"]), f"{names[x['card']]}, {BACKENDS[x['backend']]}", x["class"]) for x in q["series"]]
     groups = []
@@ -206,6 +236,116 @@ def server(q):
                       for k in ("tg", "pp") for s, _, _ in series)] for key, name in q["models"].items()]
     return heading(SPEED) + bars(groups, series, "tok/s") + fold(
         "Every measurement", table(["Model", *(f"{t}, {n}" for t in ("Generation", "Prompt") for _, n, _ in series)], lines))
+
+
+def spin(q):
+    """A model that overflows into RAM: processor threads asleep or awake between two computations, and what this draws."""
+    d = read_server(q["files"])
+    series = [("base", "Default", "s-ref"), ("active", "Threads kept awake", "s-1")]
+    groups = [(name, {k: (x["tg_mean"], [[f"{num(x['long']['pp'])} tok/s", "long prompt processing"]]) for k, x in (("base", d[key]), ("active", d[key + "-active"]))})
+              for key, name in q["models"].items()]
+    variants = [[name, num(d[key]["tg_mean"], 1), num(d[key]["long"]["pp"])] for key, name in q["variants"].items()]
+    with open(RESULTS / q["idle"], encoding="utf-8") as f:
+        idle = list(csv.DictReader(f))
+    after = []
+    for key, name in q["waits"].items():
+        w = [(int(r["seconds"]), float(r["cpu_w"])) for r in idle if r["wait"] == key]
+        end = next((s for s, x in w if x < q["idle_threshold"]), None)
+        after.append([name, f"{num(w[0][1])} W", f"not reached in {num(w[-1][0] / 60)} min" if end is None else "less than 5 s" if end <= 5 else f"{num(end / 60)} min"])
+    return (heading(SPEED) + bars(groups, series, "tok/s")
+            + fold(q["variants_title"], table(["Setting", "Generation (tok/s)", "Prompt (tok/s)"], variants))
+            + fold("What the threads draw after an answer", table(["Setting", "Processor, first five seconds", "Back to idle"], after)))
+
+
+def extended(q):
+    """The long measurements of a single card: power, context, concurrent requests, quantizations, settings."""
+    d = [x for x in read_lines(q["file"]) if x["ok"]]
+    m = {(x["stage"], x["model"], x["backend"], x["test"]): x for x in d if x["pass"] == 1}
+    series = [(k, BACKENDS[k], c) for k, c in q["backends"].items()]
+    models = q["models"]
+    out = {}
+
+    def pairs(stage, test, value, details):
+        res = [(name, {k: (value(x), details(x)) for k, _, _ in series if (x := m.get((stage, model, k, test)))}) for model, name in models.items()]
+        return [g for g in res if g[1]]
+
+    # power limit: what is lost, what is saved
+    high, low, chosen = q["limits"][0], q["limits"][-1], q["limits_backend"]
+    lines, detail = [], []
+    for model, name in models.items():
+        for k, _, _ in series:
+            for test, title in (("tg128", "generation"), ("pp4096", "prompt processing")):
+                x = [m.get(("power", model, k, f"{test}, limit {w} W")) for w in q["limits"]]
+                if all(x):
+                    eff = [y["mean"] / y["watts"] for y in x]
+                    detail.append([name, BACKENDS[k], title, *(num(y["mean"], 1 if test == "tg128" else 0) for y in x), percent((x[-1]["mean"] / x[0]["mean"] - 1) * 100),
+                                   percent((eff[-1] / eff[0] - 1) * 100)])
+                    if k == chosen:
+                        info = [[f"{num(y['mean'], 1)} tok/s, {num(y['watts'])} W", f"limit of {w} W"] for y, w in zip(x, q["limits"], strict=True)]
+                        lines.append((f"{name.split(',')[0]}, {title}", (x[-1]["mean"] / x[0]["mean"] - 1) * 100, info))
+                        if test == "tg128":
+                            lines.append((f"{name.split(',')[0]}, tokens generated per joule", (eff[-1] / eff[0] - 1) * 100,
+                                          [[f"{num(j, 2)} tok/J", f"limit of {w} W"] for j, w in zip(eff, q["limits"], strict=True)]))
+    lines.sort(key=lambda li: ("prompt" in li[0], "joule" in li[0]))
+    out["power"] = heading(f"What a limit of {low} W changes compared with {high} W, {BACKENDS[chosen]}") + deltas(lines) + fold(
+        "Every limit, in tok/s", table(["Model", "Backend", "Test", *(f"{w} W" for w in q["limits"]), f"Speed at {low} W", f"Tokens per joule at {low} W"], detail, 3))
+
+    # endurance: start, end, spread, temperatures once the card is hot
+    x = next((x for x in d if x["test"] == "endurance 1 h"), None)
+    if x:
+        tenth = len(x["ts"]) // 10
+        start, end = (sum(v) / tenth for v in (x["ts"][:tenth], x["ts"][-tenth:]))
+        with open((RESULTS / q["file"]).parent / "endurance.csv", encoding="utf-8") as f:
+            hot = max(float(r["temp_max"]) for r in csv.DictReader(f))
+        out["endurance"] = '<div class="tiles">' + "".join(
+            f'<div class="tile"><div class="label">{e(label)}</div><div class="big">{v}</div><div class="sub">{e(note)}</div></div>' for label, v, note in (
+                ("First six minutes", f"{num(start, 1)} tok/s", f"{len(x['ts'])} measurements of 128 tokens in one hour"),
+                ("Last six minutes", f"{num(end, 1)} tok/s", f"slowest measurement: {num(min(x['ts']), 1)} tok/s"),
+                ("Card power", f"{num(x['watts'])} W", "the factory limit, held for the whole hour"),
+                ("Hottest point", f"{num(hot)} °C", q["hot_point"]))) + "</div>"
+
+    # long context
+    depths = q["contexts"]
+    long = depths[-1]
+    out["context"] = heading(f"Tokens generated per second with {num(long)} tokens already in context") + bars(
+        pairs("context", f"tg64@{long}", lambda x: x["mean"], lambda x: [[f"{num(x['watts'])} W", "card power"]]), series, "tok/s") + fold(
+        "Every context size, in tok/s", table(["Model", "Backend", "Test", *(num(p) for p in depths)],
+                                              [[name, BACKENDS[k], title, *(num(x["mean"], 1 if t == "tg64" else 0) if (x := m.get(("context", model, k, f"{t}@{p}"))) else "—" for p in depths)]
+                                               for model, name in models.items() for k, _, _ in series for t, title in (("tg64", "generation"), ("pp2048", "prompt processing"))], 3))
+
+    # concurrent requests
+    test = q["concurrent"]
+    clients = [p["pl"] for p in next(x for x in d if x["test"] == test)["points"]]
+    out["concurrent"] = heading(f"Tokens generated per second in total, {clients[-1]} requests at once") + bars(
+        pairs("concurrent", test, lambda x: x["points"][-1]["speed_tg"],
+              lambda x: [[f"{num(p['speed_tg'])} tok/s", f"{p['pl']} request{'s' if p['pl'] > 1 else ''}"] for p in x["points"]]), series, "tok/s") + fold(
+        "From one to thirty-two requests, in tok/s in total",
+        table(["Model", "Backend", *map(str, clients)], [[name, BACKENDS[k], *(num(p["speed_tg"]) for p in m[("concurrent", model, k, test)]["points"])]
+                                                         for model, name in models.items() for k, _, _ in series if ("concurrent", model, k, test) in m], 2))
+
+    # quantizations
+    names = list(dict.fromkeys(x["model"] for x in d if x["stage"] == "quantizations"))
+    quants = {n: {(k, t): m[("quantizations", n, k, t)] for k, _, _ in series for t in ("tg128", "pp4096")} for n in names}
+    body = ""
+    for i, (prefix, title) in enumerate(q["quantizations"].items()):
+        groups = [(f"{n[len(prefix):].strip()}, {num(v[(series[0][0], 'tg128')]['size'] / 1e9, 1)} GB",
+                   {k: (v[(k, "tg128")]["mean"], [[f"{num(v[(k, 'pp4096')]['mean'])} tok/s", "prompt of 4,096 tokens"], [f"{num(v[(k, 'tg128')]['watts'])} W", "card power"]])
+                    for k, _, _ in series}) for n, v in quants.items() if n.startswith(prefix)]
+        chart = bars(groups, series, "tok/s")
+        body += fold(title, chart) if i else heading(e(title)) + chart
+    out["quantizations"] = body
+
+    # settings
+    accel = q["acceleration"]
+    out["settings"] = (heading("Accelerations of the Vulkan backend: prompt tokens per second")
+                       + table(["Model", "Prompt", *(t.capitalize() for t in accel)],
+                               [[model, num(int(t[2:])), *(num(m[("vulkan", model, "vulkan", f"{t}, {a}")]["mean"]) for a in accel)]
+                                for model in dict.fromkeys(x["model"] for x in d if x["stage"] == "vulkan") for t in ("pp512", "pp4096")], 2)
+                       + heading("Batch size (<code>--ubatch-size</code>): prompt tokens per second, prompt of 4,096 tokens. Context cache: tokens generated per second", True)
+                       + table(["Model", "Backend", *(f"Batch of {num(u)}" for u in q["batches"]), "Cache f16", "Cache q8_0"],
+                               [[name, BACKENDS[k], *(num(m[("settings", model, k, f"pp4096, ub {u}")]["mean"]) for u in q["batches"]),
+                                 *(num(m[("settings", model, k, f"tg128@4096, cache {c}")]["mean"], 1) for c in ("f16", "q8_0"))] for model, name in models.items() for k, _, _ in series], 2))
+    return out
 
 
 def models_table():
@@ -227,6 +367,8 @@ def bodies(c):
     return {
         "protocol": protocol(c["protocol"]),
         "server": server(c["server"]),
+        "r9700-spin": spin(c["r9700"]["spin"]),
+        **{f"r9700-{k}": v for k, v in extended(c["r9700"]["extended"]).items()},
         "b70-others": two_backends(c["b70"]["others"]),
         "quality": quality(c["quality"]),
         "models": models_table(),

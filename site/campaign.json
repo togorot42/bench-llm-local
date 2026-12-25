@@ -1,6 +1,6 @@
 {
  "title": "Local LLMs on Arc Pro B70 and Radeon AI PRO R9700",
- "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then Qwen4 and Mistral 5 Nano on the Arc Pro B70, with a context of 131,072 tokens, and eleven other models. Finally, what Mistral loses when going from Q4 to IQ3.",
+ "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine. Then llama-server, and the settings that matter on the Radeon AI PRO R9700: processor threads, power, long context. Finally, eleven other models on the Arc Pro B70, and what Mistral loses when going from Q4 to IQ3.",
  "date": "December 24 and 25, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: Arc Pro B70 32 GB and Radeon AI PRO R9700 32 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
@@ -10,8 +10,36 @@
    "Same machine, same files, same llama.cpp version (b13704), three measurements per test. Each card with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens already in context. With a prompt of 4,096 tokens, it is 1.4 to 2 times faster on the four 20 to 35B MoE models, but the B70 processes prompts faster on almost all the dense ones. On the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models. On the B70, SYCL is ahead of Vulkan everywhere, except on Qwen2.5 Coder 32B with 16,384 tokens in context; Vulkan only appears in the table. Power comes from the sensor of each card, not from a measurement at the wall."
   ],
   "server": [
-   "Arc Pro B70: Qwen4 and Mistral 5 Nano",
-   "llama-server with its default settings and a context of 131,072 tokens. SYCL processes the long prompt 1.6 to 2.5 times faster than Vulkan and generates 1.6 to 2.4 times faster on three of the four models; on uncensored Qwen4, Vulkan generates 5% faster. With SYCL, the expert cache slows Mistral 5 Nano down by 13 to 30%. Mistral Q4 with the cache does not start with Vulkan."
+   "llama-server: B70 against R9700",
+   "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. Its measurements on the R9700 use the thread setting described below; those of the B70 with Vulkan, made before, are probably too low."
+  ],
+  "r9700-spin": [
+   "R9700: a model larger than the card",
+   "Mistral 5 Nano does not fit in 32 GB: the processor computes part of it. By default, its threads fall asleep between two computations, and waking them up costs more than the computation itself. OMP_WAIT_POLICY=active multiplies the speed by 1.5 to 4.6 without the expert cache; a model that fits entirely on the card gains nothing. GOMP_SPINCOUNT=3000000 is the better choice: same speed, whereas with active the processor stays at 104 W for six minutes after each answer."
+  ],
+  "r9700-power": [
+   "R9700: lowering the power limit",
+   "From 300 to 210 W, generation loses only 1 to 5% and each joule produces 20 to 41% more tokens. Prompt processing loses 10 to 14%."
+  ],
+  "r9700-endurance": [
+   "R9700: one hour without a pause",
+   "Qwen3.8 27B with ROCm, at the factory limit of 300 W: the card does not slow down as it heats up."
+  ],
+  "r9700-context": [
+   "R9700: long context",
+   "With 65,536 tokens in context, generation loses 17 to 36%. Vulkan keeps a 26 to 29% lead on the three MoE models."
+  ],
+  "r9700-concurrent": [
+   "R9700: concurrent requests",
+   "Vulkan leads for a single user on the MoE models, ROCm from 8 to 16 requests upwards. At 32, ROCm produces 18 to 47% more tokens on every model. Each request reads 512 tokens and writes 128."
+  ],
+  "r9700-quantizations": [
+   "R9700: speed by quantization",
+   "On Qwen3.6 35B, a MoE, going from Q4 (22 GB) to IQ2 (11 GB) only brings about 20% more speed: the gain is mostly space. On Qwen3.5 9B, a dense model, speed follows the size of the file."
+  ],
+  "r9700-settings": [
+   "R9700: llama.cpp settings",
+   "The matrix extension of Vulkan (coopmat) multiplies prompt processing by 1.5 to 2.2. With a batch of 2,048, the MoE models process prompts 16 to 30% faster than with a batch of 512; the dense models gain 5% at most."
   ],
   "b70-others": [
    "Eleven other models on the Arc Pro B70",
@@ -76,10 +104,22 @@
   "cards": [
    {
     "id": "b70",
-    "name": "Arc Pro B70",
+    "name": "Arc Pro B70 32 GB",
     "files": [
+     "arc-b70/extended/server-others/spec-20261224-2055.jsonl",
      "arc-b70/extended/server-moe/spec-20261224-2009.jsonl"
-    ]
+    ],
+    "suffix": "-active"
+   },
+   {
+    "id": "r9700",
+    "name": "Radeon AI PRO R9700 32 GB",
+    "files": [
+     "radeon-ai-pro-r9700/extended/server-others/spec-20261225-0035.jsonl",
+     "radeon-ai-pro-r9700/extended/server-moe/spec-20261225-0124.jsonl",
+     "radeon-ai-pro-r9700/extended/server-spin/spec-20261225-0548.jsonl"
+    ],
+    "suffix": "-active"
    }
   ],
   "series": [
@@ -89,7 +129,12 @@
     "class": "s-1"
    },
    {
-    "card": "b70",
+    "card": "r9700",
+    "backend": "rocm",
+    "class": "s-3"
+   },
+   {
+    "card": "r9700",
     "backend": "vulkan",
     "class": "s-2"
    }
@@ -100,7 +145,104 @@
    "nano-iq3-*-fit": "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS",
    "nano-iq3-*-moecache": "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS and expert cache",
    "nano-q4-*-fit": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL",
-   "nano-q4-*-moecache": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL and expert cache"
+   "nano-q4-*-moecache": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL and expert cache",
+   "gpt-oss-20b-*-std": "gpt-oss 20B, MXFP4",
+   "gemma4-e4b-*-std": "Gemma 4 E4B, Q4_K_M",
+   "gemma4-26b-*-std": "Gemma 4 26B-A4B, UD-Q4_K_M",
+   "qwen3.5-9b-*-std": "Qwen3.5 9B, Q4_K_M",
+   "devstral-24b-*-std": "Devstral Small 2 24B, UD-Q4_K_XL",
+   "qwen3.5-27b-*-std": "Qwen3.5 27B, Q4_K_M",
+   "qwen3.6-27b-*-std": "Qwen3.6 27B, UD-Q4_K_XL",
+   "qwen3.8-27b-*-std": "Qwen3.8 27B, Q4_K_M",
+   "qwen3.8-27b-*-mtp": "Qwen3.8 27B, with MTP",
+   "qwen38-turbo-*-std": "Qwen3.8 27B Turbo, Q4_K_M",
+   "qwen38-turbo-*-mtp": "Qwen3.8 27B Turbo, with MTP",
+   "qwen3.8-heretic-*-std": "Qwen3.8 27B Heretic, Q4_K_M",
+   "qwen2.5-coder-32b-*-std": "Qwen2.5 Coder 32B, Q4_K_M"
+  }
+ },
+ "r9700": {
+  "spin": {
+   "files": [
+    "radeon-ai-pro-r9700/extended/server-offload/spec-20261225-0453.jsonl",
+    "radeon-ai-pro-r9700/extended/server-moe/spec-20261225-0124.jsonl",
+    "radeon-ai-pro-r9700/extended/server-spin/spec-20261225-0548.jsonl"
+   ],
+   "idle": "radeon-ai-pro-r9700/extended/server-spin/idle.csv",
+   "models": {
+    "nano-iq3-rocm-fit": "Mistral 5 Nano IQ3, ROCm",
+    "nano-iq3-vulkan-fit": "Mistral 5 Nano IQ3, Vulkan",
+    "nano-q4-rocm-fit": "Mistral 5 Nano Q4, ROCm",
+    "nano-q4-vulkan-fit": "Mistral 5 Nano Q4, Vulkan",
+    "nano-iq3-rocm-moecache": "Mistral 5 Nano IQ3, ROCm and expert cache",
+    "nano-q4-rocm-moecache": "Mistral 5 Nano Q4, ROCm and expert cache",
+    "qwen4-rocm-fit": "Qwen4, ROCm, fits on the card"
+   },
+   "variants_title": "Mistral 5 Nano IQ3 with ROCm: the other settings tried",
+   "variants": {
+    "nano-iq3-rocm-fit": "Default",
+    "nano-iq3-rocm-fit-no-mmap": "Model loaded into RAM (--load-mode none)",
+    "nano-iq3-rocm-fit-no-pin": "Memory not pinned (GGML_CUDA_NO_PINNED=1)",
+    "nano-iq3-rocm-fit-no-host": "No shared buffer (--no-host)",
+    "nano-iq3-rocm-fit-ub512": "Batch of 512 (-ub 512)",
+    "nano-iq3-rocm-fit-active": "OMP_WAIT_POLICY=active",
+    "nano-iq3-rocm-fit-spin-3M": "GOMP_SPINCOUNT=3000000",
+    "nano-iq3-rocm-fit-spin-30M": "GOMP_SPINCOUNT=30000000",
+    "nano-iq3-rocm-fit-iomp": "Intel OpenMP (libiomp5)"
+   },
+   "waits": {
+    "default": "Default",
+    "active": "OMP_WAIT_POLICY=active",
+    "spin-3M": "GOMP_SPINCOUNT=3000000",
+    "spin-30M": "GOMP_SPINCOUNT=30000000"
+   },
+   "idle_threshold": 40
+  },
+  "extended": {
+   "file": "radeon-ai-pro-r9700/extended/extended.jsonl",
+   "backends": {
+    "rocm": "s-3",
+    "vulkan": "s-2"
+   },
+   "models": {
+    "gpt-oss 20B MXFP4": "gpt-oss 20B, MXFP4",
+    "Gemma 4 26B-A4B UD-Q4_K_M": "Gemma 4 26B-A4B, UD-Q4_K_M",
+    "Qwen3.6 35B-A3B UD-Q4_K_M": "Qwen3.6 35B-A3B, UD-Q4_K_M",
+    "Qwen3.5 9B Q4_K_M": "Qwen3.5 9B, Q4_K_M",
+    "Qwen3.8 27B Q4_K_M": "Qwen3.8 27B, Q4_K_M"
+   },
+   "limits": [
+    300,
+    270,
+    240,
+    210
+   ],
+   "limits_backend": "vulkan",
+   "contexts": [
+    0,
+    4096,
+    8192,
+    32768,
+    65536
+   ],
+   "concurrent": "concurrent 1 to 32, warm",
+   "quantizations": {
+    "Qwen 3.6 35B A3B": "Qwen3.6 35B-A3B: tokens generated per second",
+    "Qwen 3.5 9B": "Qwen3.5 9B: tokens generated per second"
+   },
+   "acceleration": [
+    "default",
+    "no coopmat",
+    "no integer dot product",
+    "neither"
+   ],
+   "batches": [
+    512,
+    1024,
+    2048,
+    4096
+   ],
+   "hot_point": "the memory; critical threshold at 108 °C. The chip stays below 90 °C"
   }
  },
  "b70": {
@@ -157,7 +299,7 @@
  "setup": [
   [
    "Processor",
-   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance for the common protocol, powersave for llama-server"
+   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance, except for llama-server on the B70: powersave"
   ],
   [
    "Memory",

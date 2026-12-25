@@ -1,0 +1,321 @@
+0.00.073.332 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.288.798 W DEPRECATED: argument '-ub' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.288.858 I srv  llama_server: initializing ...
+0.00.288.871 I cmn  common_param: common_params_print_info: build 13665 (868803eb5) with GNU 14.2.0 for Linux x86_64
+0.00.288.872 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+0.00.288.873 I cmn  common_param: device_info:
+0.00.288.890 I cmn  common_param:   - ROCm0   : AMD Radeon AI PRO R9700 (32624 MiB, 32548 MiB free)
+0.00.288.896 I cmn  common_param:   - ROCm1   : AMD Radeon Graphics (30975 MiB, 30971 MiB free)
+0.00.288.986 I cmn  common_param:   - Vulkan0 : AMD Radeon Graphics (RADV RAPHAEL_MENDOCINO) (33023 MiB, 32995 MiB free)
+0.00.289.058 I cmn  common_param:   - Vulkan1 : AMD Radeon Graphics (RADV GFX1201) (32624 MiB, 32558 MiB free)
+0.00.289.061 I cmn  common_param:   - CPU     : AMD Ryzen 9 9950X3D 16-Core Processor (61951 MiB, 61951 MiB free)
+0.00.291.956 I cmn  common_param: system_info: n_threads = 16 (n_threads_batch = 16) / 32 | CUDA : ARCHS = 750,800,860,890,900,1030,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | Vulkan : NATIVE_FP8 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.291.992 I srv  init_listene: running without SSL
+0.00.292.620 I srv          init: using 31 threads for HTTP server
+0.00.292.658 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.294.379 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.00.294.381 I srv    load_model: local path '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.00.294.411 I cmn  common_fit_a: fitting params to device memory ...
+0.00.294.412 I cmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.294.438 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.517.215 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.00.517.218 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32402 + (40124 = 38935 +     736 +     452) +      -39902 |
+0.00.517.218 I common_memory_breakdown_print: |   - Host                 |                    680 =   528 +       0 +     152                |
+0.00.577.606 I common_params_fit_impl: projected to use 40124 MiB of device memory vs. 32402 MiB of free device memory
+0.00.577.610 I common_params_fit_impl: cannot meet free memory target of 1024 MiB, need to reduce device memory by 8746 MiB
+0.00.577.610 I common_params_fit_impl: context size set by user to 131072 -> no change
+0.00.577.615 I common_params_fit_impl: getting device memory data with all MoE tensors moved to system memory:
+0.00.758.467 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.00.758.471 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32400 + ( 5880 =  3415 +     736 +    1727) +       -5656 |
+0.00.758.472 I common_memory_breakdown_print: |   - Host                 |                  36200 = 36048 +       0 +     152                |
+0.00.815.615 I common_params_fit_impl: with only dense weights in device memory there is a total surplus of 25495 MiB
+0.00.815.619 I common_params_fit_impl: id=0, target=31378 MiB
+0.00.988.334 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.00.988.337 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32398 + ( 1733 =     0 +       0 +    1733) +       -1507 |
+0.00.988.337 I common_memory_breakdown_print: |   - Host                 |                  40373 = 39463 +     736 +     173                |
+0.01.046.754 I common_params_fit_impl: memory for test allocation by device:
+0.01.046.757 I common_params_fit_impl: id=0, n_layer= 0, n_part= 0, overflow_type=4, mem=  1733 MiB
+0.01.046.758 I common_params_fit_impl: filling dense-only layers back-to-front:
+0.01.280.861 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.01.280.864 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + ( 5880 =  3415 +     736 +    1727) +       -5652 |
+0.01.280.865 I common_memory_breakdown_print: |   - Host                 |                  36200 = 36048 +       0 +     152                |
+0.01.337.342 I common_params_fit_impl: memory for test allocation by device:
+0.01.337.348 I common_params_fit_impl: id=0, n_layer=41, n_part=40, overflow_type=4, mem=  5880 MiB
+0.01.337.350 I common_params_fit_impl: set ngl_per_device[0].n_layer=41
+0.01.337.351 I common_params_fit_impl:   - ROCm0 (AMD Radeon AI PRO R9700): 41 layers,   5880 MiB used,  26521 MiB free
+0.01.337.351 I common_params_fit_impl: converting dense-only layers to full layers and filling them front-to-back with overflow to next device/system memory:
+0.01.512.066 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.01.512.071 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + (40124 = 38935 +     736 +     452) +      -39896 |
+0.01.512.071 I common_memory_breakdown_print: |   - Host                 |                    680 =   528 +       0 +     152                |
+0.01.568.890 I common_params_fit_impl: memory for test allocation by device:
+0.01.568.898 I common_params_fit_impl: id=0, n_layer=41, n_part= 0, overflow_type=4, mem= 40124 MiB
+0.01.760.765 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.01.760.770 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + (34004 = 32155 +     736 +    1112) +      -33776 |
+0.01.760.770 I common_memory_breakdown_print: |   - Host                 |                   7460 =  7308 +       0 +     152                |
+0.01.817.452 I common_params_fit_impl: memory for test allocation by device:
+0.01.817.458 I common_params_fit_impl: id=0, n_layer=41, n_part=11, overflow_type=4, mem= 34004 MiB
+0.01.817.460 I common_params_fit_impl: set ngl_per_device_high[0].(n_layer, n_part)=(41, 11), id_dense_start_high=0
+0.02.012.192 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.02.012.196 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + (30408 = 28531 +     736 +    1139) +      -30180 |
+0.02.012.196 I common_memory_breakdown_print: |   - Host                 |                  11084 = 10932 +       0 +     152                |
+0.02.070.646 I common_params_fit_impl: memory for test allocation by device:
+0.02.070.651 I common_params_fit_impl: id=0, n_layer=41, n_part=14, overflow_type=4, mem= 30408 MiB
+0.02.070.652 I common_params_fit_impl: set ngl_per_device[0].(n_layer, n_part)=(41, 14), id_dense_start=0
+0.02.265.133 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.02.265.137 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + (31560 = 29683 +     736 +    1139) +      -31332 |
+0.02.265.138 I common_memory_breakdown_print: |   - Host                 |                   9932 =  9780 +       0 +     152                |
+0.02.322.297 I common_params_fit_impl: memory for test allocation by device:
+0.02.322.303 I common_params_fit_impl: id=0, n_layer=41, n_part=13, overflow_type=4, mem= 31560 MiB
+0.02.322.304 I common_params_fit_impl: set ngl_per_device_high[0].(n_layer, n_part)=(41, 13), id_dense_start_high=0
+0.02.322.305 I common_params_fit_impl: trying to fit one extra layer with overflow_type=LAYER_FRACTION_UP
+0.02.519.478 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.02.519.482 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + (31052 = 29176 +     736 +    1139) +      -30824 |
+0.02.519.482 I common_memory_breakdown_print: |   - Host                 |                  10439 = 10287 +       0 +     152                |
+0.02.579.474 I common_params_fit_impl: memory for test allocation by device:
+0.02.579.480 I common_params_fit_impl: id=0, n_layer=41, n_part=14, overflow_type=2, mem= 31052 MiB
+0.02.579.481 I common_params_fit_impl: set ngl_per_device[0].(n_layer, n_part, overflow_type)=(41, 14, UP), id_dense_start=0
+0.02.579.481 I common_params_fit_impl: trying to fit one extra layer with overflow_type=LAYER_FRACTION_GATE
+0.02.776.397 I common_memory_breakdown_print: | memory breakdown [MiB]   | total    free     self   model   context   compute    unaccounted |
+0.02.776.401 I common_memory_breakdown_print: |   - ROCm0 (AI PRO R9700) | 32624 = 32396 + (31058 = 29182 +     736 +    1139) +      -30830 |
+0.02.776.401 I common_memory_breakdown_print: |   - Host                 |                  10433 = 10281 +       0 +     152                |
+0.02.834.311 I common_params_fit_impl: memory for test allocation by device:
+0.02.834.318 I common_params_fit_impl: id=0, n_layer=41, n_part=14, overflow_type=3, mem= 31058 MiB
+0.02.834.320 I common_params_fit_impl: set ngl_per_device[0].(n_layer, n_part, overflow_type)=(41, 14, GATE), id_dense_start=0
+0.02.834.320 I common_params_fit_impl:   - ROCm0 (AMD Radeon AI PRO R9700): 41 layers (14 overflowing),  31058 MiB used,   1343 MiB free
+0.02.834.322 I common_fit_params: successfully fit params to free device memory
+0.02.834.324 I common_fit_params: fitting params to free memory took 2.54 seconds
+0.02.880.813 I llama_model_loader: loaded meta data with 71 key-value pairs and 1048 tensors from /home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf (version GGUF V3 (latest))
+0.02.880.834 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.02.880.837 I llama_model_loader: - kv   0:                       general.architecture str              = nemochonk
+0.02.880.838 I llama_model_loader: - kv   1:                               general.type str              = model
+0.02.880.838 I llama_model_loader: - kv   2:                               general.name str              = NemoChonk-Nano-95B-A7B-Preview
+0.02.880.839 I llama_model_loader: - kv   3:                         general.size_label str              = 95B-A7B
+0.02.880.839 I llama_model_loader: - kv   4:                            general.license str              = other
+0.02.880.839 I llama_model_loader: - kv   5:                       general.license.name str              = mistral-5-ecosystem-open-weight-license
+0.02.880.840 I llama_model_loader: - kv   6:                       general.license.link str              = https://huggingface.co/mistralai/Nemo...
+0.02.880.841 I llama_model_loader: - kv   7:                               general.tags arr[str,1]       = ["unsloth"]
+0.02.880.843 I llama_model_loader: - kv   8:                          general.languages arr[str,49]      = ["en", "fr", "de", "es", "pt", "it", ...
+0.02.880.843 I llama_model_loader: - kv   9:                      nemochonk.block_count u32              = 40
+0.02.880.844 I llama_model_loader: - kv  10:                   nemochonk.context_length u32              = 1048576
+0.02.880.844 I llama_model_loader: - kv  11:                 nemochonk.embedding_length u32              = 3072
+0.02.880.846 I llama_model_loader: - kv  12:              nemochonk.feed_forward_length arr[i32,40]      = [12288, 12288, 0, 0, 0, 0, 0, 0, 0, 0...
+0.02.880.846 I llama_model_loader: - kv  13:             nemochonk.attention.head_count u32              = 16
+0.02.880.847 I llama_model_loader: - kv  14:          nemochonk.attention.head_count_kv arr[i32,40]      = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, ...
+0.02.880.851 I llama_model_loader: - kv  15:                   nemochonk.rope.freq_base f32              = 10000.000000
+0.02.880.852 I llama_model_loader: - kv  16: nemochonk.attention.layer_norm_rms_epsilon f32              = 0.000010
+0.02.880.852 I llama_model_loader: - kv  17:             nemochonk.attention.key_length u32              = 256
+0.02.880.852 I llama_model_loader: - kv  18:           nemochonk.attention.value_length u32              = 256
+0.02.880.852 I llama_model_loader: - kv  19:                     nemochonk.expert_count u32              = 512
+0.02.880.853 I llama_model_loader: - kv  20:                nemochonk.expert_used_count u32              = 10
+0.02.880.853 I llama_model_loader: - kv  21:              nemochonk.expert_shared_count u32              = 1
+0.02.880.854 I llama_model_loader: - kv  22:       nemochonk.expert_feed_forward_length arr[i32,40]      = [0, 0, 0, 4096, 4096, 4096, 0, 4096, ...
+0.02.880.854 I llama_model_loader: - kv  23:             nemochonk.expert_weights_scale f32              = 3.160000
+0.02.880.855 I llama_model_loader: - kv  24:              nemochonk.expert_weights_norm bool             = true
+0.02.880.855 I llama_model_loader: - kv  25:               nemochonk.expert_gating_func u32              = 2
+0.02.880.855 I llama_model_loader: - kv  26:                  nemochonk.moe_latent_size u32              = 768
+0.02.880.855 I llama_model_loader: - kv  27:     nemochonk.attention.indexer.head_count u32              = 4
+0.02.880.856 I llama_model_loader: - kv  28:     nemochonk.attention.indexer.key_length u32              = 128
+0.02.880.856 I llama_model_loader: - kv  29:          nemochonk.attention.indexer.top_k u32              = 2048
+0.02.880.857 I llama_model_loader: - kv  30:     nemochonk.attention.layer_norm_epsilon f32              = 0.000001
+0.02.880.857 I llama_model_loader: - kv  31:                  nemochonk.ssm.conv_kernel u32              = 4
+0.02.880.857 I llama_model_loader: - kv  32:                  nemochonk.ssm.group_count u32              = 24
+0.02.880.857 I llama_model_loader: - kv  33:                   nemochonk.ssm.state_size u32              = 128
+0.02.880.858 I llama_model_loader: - kv  34:               nemochonk.ssm.time_step_rank u32              = 24
+0.02.880.858 I llama_model_loader: - kv  35:                   nemochonk.ssm.inner_size u32              = 1536
+0.02.880.858 I llama_model_loader: - kv  36:                nemochonk.router_bias_space str              = score
+0.02.880.858 I llama_model_loader: - kv  37:           nemochonk.hyper_connection.count u32              = 3
+0.02.880.859 I llama_model_loader: - kv  38:                       tokenizer.ggml.model str              = gpt2
+0.02.880.859 I llama_model_loader: - kv  39:                         tokenizer.ggml.pre str              = tekken-num3
+0.02.880.860 I llama_model_loader: - kv  40:                      tokenizer.ggml.merges arr[str,532391]  = ["Ġ Ġ", "Ġ ĠĠĠ", "ĠĠ ĠĠ", "...
+0.02.880.860 I llama_model_loader: - kv  41:                tokenizer.ggml.bos_token_id u32              = 1
+0.02.880.860 I llama_model_loader: - kv  42:                tokenizer.ggml.eos_token_id u32              = 2
+0.02.880.860 I llama_model_loader: - kv  43:            tokenizer.ggml.unknown_token_id u32              = 0
+0.02.880.860 I llama_model_loader: - kv  44:            tokenizer.ggml.padding_token_id u32              = 11
+0.02.880.861 I llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,262144]  = ["<unk>", "<s>", "</s>", "[INST]", "[...
+0.02.880.862 I llama_model_loader: - kv  46:                      tokenizer.ggml.scores arr[i32,262144]  = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...
+0.02.880.862 I llama_model_loader: - kv  47:                  tokenizer.ggml.token_type arr[i32,262144]  = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+0.02.880.862 I llama_model_loader: - kv  48:                       nemochonk.vocab_size u32              = 262144
+0.02.880.862 I llama_model_loader: - kv  49:               tokenizer.ggml.add_bos_token bool             = true
+0.02.880.863 I llama_model_loader: - kv  50:               tokenizer.ggml.add_eos_token bool             = false
+0.02.880.863 I llama_model_loader: - kv  51:               general.quantization_version u32              = 2
+0.02.880.863 I llama_model_loader: - kv  52:                          general.file_type u32              = 23
+0.02.880.863 I llama_model_loader: - kv  53:                      quantize.imatrix.file str              = imatrix_final.gguf
+0.02.880.864 I llama_model_loader: - kv  54:                   quantize.imatrix.dataset str              = calib_final.txt
+0.02.880.864 I llama_model_loader: - kv  55:             quantize.imatrix.entries_count u32              = 729
+0.02.880.864 I llama_model_loader: - kv  56:              quantize.imatrix.chunks_count u32              = 365568
+0.02.880.864 I llama_model_loader: - kv  57:                                   split.no u16              = 0
+0.02.880.864 I llama_model_loader: - kv  58:                        split.tensors.count i32              = 1048
+0.02.880.865 I llama_model_loader: - kv  59:                                split.count u16              = 1
+0.02.880.865 I llama_model_loader: - kv  60:                    tokenizer.chat_template str              = {#- Mirrors mistral_common (tokenizer...
+0.02.880.866 I llama_model_loader: - kv  61:                           general.basename str              = NemoChonk-Nano
+0.02.880.866 I llama_model_loader: - kv  62:                       general.quantized_by str              = Unsloth
+0.02.880.866 I llama_model_loader: - kv  63:                           general.repo_url str              = https://huggingface.co/unsloth
+0.02.880.866 I llama_model_loader: - kv  64:                   general.base_model.count u32              = 1
+0.02.880.866 I llama_model_loader: - kv  65:                  general.base_model.0.name str              = NemoChonk Nano 95B A7B Preview
+0.02.880.867 I llama_model_loader: - kv  66:          general.base_model.0.organization str              = Mistralai
+0.02.880.867 I llama_model_loader: - kv  67:              general.base_model.0.repo_url str              = https://huggingface.co/mistralai/Nemo...
+0.02.880.867 I llama_model_loader: - kv  68:                      general.sampling.temp f32              = 1.000000
+0.02.880.867 I llama_model_loader: - kv  69:                     general.sampling.top_p f32              = 1.000000
+0.02.880.868 I llama_model_loader: - kv  70:                     general.sampling.min_p f32              = 0.005000
+0.02.880.868 I llama_model_loader: - type  f32:  598 tensors
+0.02.880.868 I llama_model_loader: - type q8_0:  157 tensors
+0.02.880.869 I llama_model_loader: - type q2_K:    6 tensors
+0.02.880.869 I llama_model_loader: - type q3_K:    6 tensors
+0.02.880.869 I llama_model_loader: - type q5_K:    6 tensors
+0.02.880.869 I llama_model_loader: - type q6_K:  173 tensors
+0.02.880.869 I llama_model_loader: - type iq3_xxs:   24 tensors
+0.02.880.869 I llama_model_loader: - type iq3_s:    8 tensors
+0.02.880.869 I llama_model_loader: - type iq2_s:    2 tensors
+0.02.880.869 I llama_model_loader: - type bf16:   58 tensors
+0.02.880.869 I llama_model_loader: - type mxfp4:   10 tensors
+0.02.880.870 I print_info: file format = GGUF V3 (latest)
+0.02.880.871 I print_info: file type   = IQ3_XXS - 3.0625 bpw
+0.02.880.871 I print_info: file size   = 38.54 GiB (3.48 BPW) 
+0.02.880.887 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon AI PRO R9700) (0000:03:00.0) - 32396 MiB free
+0.02.954.025 I load: 0 unused tokens
+0.02.967.118 I load: printing all EOG tokens:
+0.02.967.120 I load:   - 2 ('</s>')
+0.02.967.275 I load: special tokens cache size = 1000
+0.02.986.165 I load: token to piece cache size = 2.0416 MB
+0.02.986.176 I print_info: arch                  = nemochonk
+0.02.986.176 I print_info: vocab_only            = 0
+0.02.986.176 I print_info: no_alloc              = 0
+0.02.986.176 I print_info: n_ctx_train           = 1048576
+0.02.986.177 I print_info: n_embd_inp            = 3072
+0.02.986.177 I print_info: n_embd                = 3072
+0.02.986.177 I print_info: n_embd_out            = 3072
+0.02.986.177 I print_info: n_layer               = 40
+0.02.986.177 I print_info: n_layer_all           = 40
+0.02.986.184 I print_info: n_head                = 16
+0.02.986.187 I print_info: n_head_kv             = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+0.02.986.188 I print_info: n_rot                 = 256
+0.02.986.188 I print_info: n_swa                 = 0
+0.02.986.188 I print_info: is_swa_any            = 0
+0.02.986.188 I print_info: non_causal_type       = 0
+0.02.986.188 I print_info: n_embd_head_k         = 256
+0.02.986.188 I print_info: n_embd_head_v         = 256
+0.02.986.190 I print_info: n_gqa                 = [0, 0, 0, 16, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0, 0, 0, 16, 0, 0, 0, 16, 0, 0, 0]
+0.02.986.192 I print_info: n_embd_k_gqa          = [0, 0, 0, 256, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 256, 0, 0, 0]
+0.02.986.194 I print_info: n_embd_v_gqa          = [0, 0, 0, 256, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 0, 256, 0, 0, 0, 256, 0, 0, 0]
+0.02.986.195 I print_info: f_norm_eps            = 1.0e-06
+0.02.986.195 I print_info: f_norm_rms_eps        = 1.0e-05
+0.02.986.195 I print_info: f_clamp_kqv           = 0.0e+00
+0.02.986.195 I print_info: f_max_alibi_bias      = 0.0e+00
+0.02.986.196 I print_info: f_logit_scale         = 0.0e+00
+0.02.986.196 I print_info: f_attn_scale          = 0.0e+00
+0.02.986.196 I print_info: f_attn_value_scale    = 0.0000
+0.02.986.197 I print_info: n_ff                  = [12288, 12288, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12288, 12288]
+0.02.986.197 I print_info: n_expert              = 512
+0.02.986.198 I print_info: n_expert_used         = 10
+0.02.986.198 I print_info: n_expert_groups       = 0
+0.02.986.198 I print_info: n_group_used          = 0
+0.02.986.198 I print_info: causal attn           = 1
+0.02.986.198 I print_info: pooling type          = -1
+0.02.986.198 I print_info: rope type             = -1
+0.02.986.198 I print_info: rope scaling          = linear
+0.02.986.199 I print_info: freq_base_train       = 10000.0
+0.02.986.200 I print_info: freq_scale_train      = 1
+0.02.986.200 I print_info: n_ctx_orig_yarn       = 1048576
+0.02.986.200 I print_info: rope_yarn_log_mul     = 0.0000
+0.02.986.200 I print_info: rope_finetuned        = unknown
+0.02.986.201 I print_info: model type            = ?B
+0.02.986.201 I print_info: model params          = 95.19 B
+0.02.986.201 I print_info: general.name          = NemoChonk-Nano-95B-A7B-Preview
+0.02.986.202 I print_info: vocab type            = BPE
+0.02.986.203 I print_info: n_vocab               = 262144
+0.02.986.203 I print_info: n_merges              = 532391
+0.02.986.203 I print_info: BOS token             = 1 '<s>'
+0.02.986.203 I print_info: EOS token             = 2 '</s>'
+0.02.986.203 I print_info: UNK token             = 0 '<unk>'
+0.02.986.203 I print_info: PAD token             = 11 '<pad>'
+0.02.986.204 I print_info: LF token              = 1010 'Ċ'
+0.02.986.204 I print_info: EOG token             = 2 '</s>'
+0.02.986.204 I print_info: max token length      = 2048
+0.02.986.212 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.03.007.533 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.03.323.257 I load_tensors: offloading output layer to GPU
+0.03.323.260 I load_tensors: offloading 39 repeating layers to GPU
+0.03.323.260 I load_tensors: offloaded 41/41 layers to GPU
+0.03.323.264 I load_tensors:   CPU_Mapped model buffer size =   528.00 MiB
+0.03.323.264 I load_tensors:   CPU_Mapped model buffer size =   501.84 MiB
+0.03.323.265 I load_tensors:   CPU_Mapped model buffer size =   492.00 MiB
+0.03.323.265 I load_tensors:   CPU_Mapped model buffer size =   816.00 MiB
+0.03.323.265 I load_tensors:   CPU_Mapped model buffer size =   504.00 MiB
+0.03.323.265 I load_tensors:   CPU_Mapped model buffer size =   660.00 MiB
+0.03.323.266 I load_tensors:   CPU_Mapped model buffer size =   504.00 MiB
+0.03.323.266 I load_tensors:   CPU_Mapped model buffer size =   588.00 MiB
+0.03.323.266 I load_tensors:   CPU_Mapped model buffer size =   504.00 MiB
+0.03.323.266 I load_tensors:   CPU_Mapped model buffer size =   660.00 MiB
+0.03.323.266 I load_tensors:   CPU_Mapped model buffer size =   504.00 MiB
+0.03.323.267 I load_tensors:   CPU_Mapped model buffer size =   588.00 MiB
+0.03.323.267 I load_tensors:   CPU_Mapped model buffer size =   504.00 MiB
+0.03.323.267 I load_tensors:   CPU_Mapped model buffer size =   588.00 MiB
+0.03.323.267 I load_tensors:   CPU_Mapped model buffer size =   660.00 MiB
+0.03.323.267 I load_tensors:   CPU_Mapped model buffer size =   588.00 MiB
+0.03.323.267 I load_tensors:   CPU_Mapped model buffer size =   504.00 MiB
+0.03.323.268 I load_tensors:   CPU_Mapped model buffer size =   588.00 MiB
+0.03.323.268 I load_tensors:        ROCm0 model buffer size = 29182.07 MiB
+0.04.568.186 I cmn  common_init_: added </s> logit bias = -inf
+0.04.569.350 I llama_context: constructing llama_context
+0.04.569.354 I llama_context: n_seq_max             = 1
+0.04.569.354 I llama_context: n_ctx                 = 131072
+0.04.569.354 I llama_context: n_ctx_seq             = 131072
+0.04.569.355 I llama_context: n_batch               = 2048
+0.04.569.355 I llama_context: n_ubatch              = 512
+0.04.569.355 I llama_context: causal_attn           = 1
+0.04.569.355 I llama_context: flash_attn            = enabled
+0.04.569.356 I llama_context: kv_unified            = false
+0.04.569.358 I llama_context: freq_base             = 10000.0
+0.04.569.358 I llama_context: freq_scale            = 1
+0.04.569.358 I llama_context: n_rs_seq              = 0
+0.04.569.359 I llama_context: rs_replay             = false
+0.04.569.359 I llama_context: n_outputs_max         = 1
+0.04.569.359 I llama_context: n_outputs_max_per_seq = 1
+0.04.569.359 I llama_context: n_ctx_seq (131072) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+0.04.570.993 I llama_context:  ROCm_Host  output buffer size =     1.00 MiB
+0.04.573.146 I llama_kv_cache:      ROCm0 KV buffer size =   544.01 MiB
+0.04.573.149 I llama_kv_cache: size =  544.00 MiB (131072 cells,   8 layers,  1/1 seqs), K (q8_0):  272.00 MiB, V (q8_0):  272.00 MiB
+0.04.573.150 I llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256
+0.04.573.151 I llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256
+0.04.573.226 I init_rotation:      ROCm0 rotation buffer size =     2.12 MiB
+0.04.574.111 I llama_memory_recurrent:      ROCm0 RS buffer size =    54.19 MiB
+0.04.574.115 I llama_memory_recurrent: size =   54.19 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    6.19 MiB, S (f32):   48.00 MiB, P (f32):    0.00 MiB
+0.04.574.118 I operator(): creating indexer KV cache, size = 131072 cells
+0.04.575.025 I llama_kv_cache:      ROCm0 KV buffer size =   136.00 MiB
+0.04.575.027 I llama_kv_cache: size =  136.00 MiB (131072 cells,   8 layers,  1/1 seqs), K (q8_0):  136.00 MiB, V (q8_0):    0.00 MiB
+0.04.575.027 I llama_kv_cache: n_rot_k = 128, n_embd_head_k_all = 128
+0.04.575.028 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+0.04.575.097 I init_rotation:      ROCm0 rotation buffer size =     0.50 MiB
+0.04.575.245 I sched_reserve: reserving ...
+0.04.576.827 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.04.578.073 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.04.579.014 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.04.579.944 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.04.579.945 I resolve_fused_ops: resolving fused top-k mask support:
+0.04.580.856 I resolve_fused_ops: fused top-k mask enabled
+0.04.613.579 I sched_reserve:      ROCm0 compute buffer size =  1498.03 MiB
+0.04.613.582 I sched_reserve:  ROCm_Host compute buffer size =   158.02 MiB
+0.04.613.584 I sched_reserve: graph (pp bs=512, tg bs=1): nodes = 5061 / 5061, splits = 20 / 22, input objects = 3 / 3, input tensors = 9 / 9
+0.04.613.585 I sched_reserve: reserve took 38.34 ms, sched copies = 1
+0.04.613.644 I cmn          init: llama threadpool init, n_threads = 16
+0.04.613.664 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.04.845.559 I cmn  common_conte: the context does not support partial sequence removal
+0.04.848.792 I srv    load_model: speculative decoding will use checkpoints
+0.04.848.796 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.04.848.814 I spec common_specu: no implementations specified for speculative decoding
+0.04.848.816 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.04.848.818 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.04.848.833 W srv    load_model: LLAMA_SERVER_SLOTS_DEBUG = 1
+0.04.848.847 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.04.848.848 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.04.848.848 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.04.848.849 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+0.04.848.863 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+0.04.851.588 I srv          init: init: chat template, example_format: '[SYSTEM_PROMPT]You are a helpful assistant[/SYSTEM_PROMPT][MODEL_SETTINGS]{"reasoning_effort": "high"}[/MODEL_SETTINGS][INST]Hello[/INST]Hi there</s>[INST]How are you?[/INST]'
+0.04.851.825 I srv          init: init: chat template, thinking = 1
+0.04.851.838 I srv          init: preserve_reasoning kwarg: true
+0.04.851.838 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.04.851.879 I srv  server_run_i: model loaded
+0.04.851.992 I srv  server_on_li: listening on http://localhost:18124
+0.04.852.011 I srv  update_slots: all slots are idle

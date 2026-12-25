@@ -31,4 +31,5 @@ Speeds in tok/s.
 ## Limits
 
 - Each configuration was measured only once.
+- Mistral with Vulkan was measured before the [thread setting](radeon-r9700.md) found on the R9700: it is probably underestimated.
 - Vulkan depends on the driver: Mesa 26.1.6 here, which is not the most recent one.

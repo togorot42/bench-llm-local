@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-from build import read_protocol, read_server
+from build import read_lines, read_protocol, read_server
 
 HERE = Path(__file__).resolve().parent
 STYLE = """
@@ -47,12 +47,24 @@ def main():
     c = json.loads((HERE / "campaign.json").read_text(encoding="utf-8"))
     (HERE.parent / "charts").mkdir(exist_ok=True)
 
+    def generation(files):
+        return {k: x["tg_mean"] for k, x in read_server(files).items()}
+
     q = c["protocol"]
     results = [read_protocol(x["card"])[x["backend"], False] for x in q["series"]]
     legends = [("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan")]
     short = {key: name.split(",")[0].replace("Small 2 ", "") for key, name in q["charts"].items()}
     for name, test, title in (("protocol-generation", "tg128", "Tokens generated per second"), ("protocol-prompt", "pp4096", "Prompt tokens per second, prompt of 4,096")):
         chart(name, title, legends, [(label, [m[key][test]["mean"] for m in results]) for key, label in short.items()])
+
+    q = c["r9700"]["spin"]
+    d = generation(q["files"])
+    chart("r9700-threads", "R9700, Mistral 5 Nano: tok/s generated", [("a", "Default"), ("b", "Threads kept awake")],
+          [(name.replace("Mistral 5 Nano ", ""), [d[key], d[key + "-active"]]) for key, name in q["models"].items() if key.endswith("-fit") and key.startswith("nano-")])
+    q = c["r9700"]["extended"]
+    d = {(x["model"], x["backend"]): x["points"][-1]["speed_tg"] for x in read_lines(q["file"]) if x["ok"] and x["test"] == q["concurrent"]}
+    chart("r9700-concurrent", "R9700: total tok/s, 32 requests at once", [("d", "ROCm"), ("c", "Vulkan")],
+          [(name.split(",")[0], [d[model, k] for k in ("rocm", "vulkan")]) for model, name in q["models"].items()])
 
     q = c["b70"]["others"]
     d = read_server([q["file"]])

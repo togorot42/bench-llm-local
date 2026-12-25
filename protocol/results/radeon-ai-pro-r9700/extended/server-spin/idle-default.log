@@ -1,0 +1,23 @@
+0.00.524.137 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+WARNING: radv is not a conformant Vulkan implementation, testing use only.
+0.00.737.446 I srv  llama_server: initializing ...
+0.00.737.459 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.739.302 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.741.292 I srv    load_model: loading model '/home/llm/models/mistral5-nano/NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf'
+0.03.667.356 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.16.336.744 I cmn          init: llama threadpool init, n_threads = 16
+0.17.312.566 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.17.312.583 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.17.318.048 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.17.318.094 I srv  server_run_i: model loaded
+0.17.318.220 I srv  server_on_li: listening on http://localhost:18099
+0.18.024.189 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.18.024.370 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.27.117.779 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  11.28 t/s, tg_3s =  11.40 t/s
+0.29.629.783 I slot print_timing: id  0 | task 0 | prompt eval time =     318.31 ms /     6 tokens (   53.05 ms per token,    18.85 tokens per second)
+0.29.629.786 I slot print_timing: id  0 | task 0 |        eval time =   11287.08 ms /   128 tokens (   88.87 ms per token,    11.25 tokens per second)
+0.29.629.787 I slot print_timing: id  0 | task 0 |       total time =   11605.39 ms /   134 tokens
+0.29.629.791 I slot print_timing: id  0 | task 0 |    graphs reused =        127
+0.29.629.791 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+0.29.629.813 I slot      release: id  0 | task 0 | stop processing: n_tokens = 133, truncated = 0
+1.29.635.517 I srv    operator(): operator(): cleaning up before exit...

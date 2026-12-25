@@ -23,6 +23,21 @@ Two 32 GB cards, same machine, same files, same llama.cpp version.
 
 Details: [common protocol](reports/protocol.md).
 
+## Radeon AI PRO R9700: which settings?
+
+<p>
+<img width="49%" src="charts/r9700-threads.svg" alt="Mistral 5 Nano on the R9700: tokens generated per second, processor threads by default, then kept awake">
+<img width="49%" src="charts/r9700-concurrent.svg" alt="R9700: tokens generated per second in total with 32 concurrent requests, ROCm and Vulkan, five models">
+</p>
+
+- **Does the model overflow into RAM? Keep the processor threads awake**: `GOMP_SPINCOUNT=3000000` takes Mistral 5 Nano IQ3 from 12 to
+  55 tok/s with ROCm. Any llama.cpp built with GCC can be affected, whatever the card.
+- **Lower the power limit to 210 W**: generation loses 1 to 5%, prompt processing 10 to 14%, and each joule produces 20 to 41% more tokens.
+- **Vulkan for a single user, ROCm for many**: ROCm takes the lead between 8 and 16 concurrent requests.
+- **One hour without a pause does not slow it down**: 28.7 tok/s from start to finish.
+
+Details: [Radeon AI PRO R9700](reports/radeon-r9700.md).
+
 ## Arc Pro B70: Qwen4 and Mistral 5 Nano
 
 <p>
@@ -33,6 +48,8 @@ Details: [common protocol](reports/protocol.md).
 - **SYCL processes the long prompt 1.6 to 2.5 times faster than Vulkan** and generates 1.6 to 2.4 times faster on three of the four models. On
   uncensored Qwen4, Vulkan generates 5% faster.
 - **The expert cache slows the B70 down with SYCL**, by 13 to 30%.
+
+**To be repeated**: Mistral with Vulkan was measured before the thread setting described above. It is probably underestimated.
 
 Details: [Arc Pro B70](reports/arc-pro-b70.md).
 
@@ -62,6 +79,7 @@ Details: [quality](reports/quality.md).
 | Files | Content |
 |---|---|
 | `protocol/results/` | Common protocol, card by card: every measurement (`card-*.jsonl`), the environment and one sensor reading per second |
+| `protocol/results/*/extended/` | Long measurements: power, context, concurrent requests, quantizations, one hour of endurance |
 | `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs and the versions |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
