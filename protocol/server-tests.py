@@ -3,7 +3,7 @@
 
 sudo ./server-tests.py --bin /path/llama.cpp/build/bin/llama-server --models-dir /path/models --output results \\
      [--device CUDA0] [--stages context,concurrent,kv,experts,batch] [--passes 1]
-sudo ./server-tests.py ... --device ROCm0 --fits --stages context,concurrent,kv,batch      # a card that holds the whole model
+sudo ./server-tests.py ... --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified      # a card that holds the whole model
 
 Every request goes through HTTP (/completion, streamed, prompt never reused) and is recorded with:
   - tokens read and written, and the speed of both (timings of the server);
@@ -20,6 +20,10 @@ Stages:
               and with MTP. The size picked by --moe-cache-fit alone is the one of the stages above
   batch       Qwen4 35B-A3B, --ubatch-size from 512 to 8192, prompts of 4K, 16K and 32K tokens; for the size used in the context stage (8192, picked by
               --moe-cache-fit, or 2048 with --fits), only 4K is missing above
+  tuned       Qwen4 35B-A3B, KV cache in F16 and the batch that suits the backend (1,024 with ROCm, 4,096 with Vulkan), 131,072 tokens reserved,
+              prompts of 64K and 120K tokens, without and with MTP; AMD cards only
+  unified     Qwen4 35B-A3B, eight slots that share one KV cache (--kv-unified), 4 and 8 requests at once, without and with MTP; the server picks
+              the slots, whereas the concurrent stage puts the requests of a group in slots that follow one another
 The prompts are the documentation of llama.cpp at the version measured (docs/ then tools/, files sorted by path), cut to
 the exact number of tokens, followed by a question. Before the first measurement (except in the experts stage), one request that is not
 recorded contains every token of these prompts once: Qwen4 fetches its embeddings from the file, and would otherwise read the first
@@ -59,6 +63,7 @@ EXPERTS = (*((f"{n}-mib", BY_HAND.replace("{size}", str(n))) for n in (2048, 409
 EXPERTS_MTP = ("2048-mib", "4096-mib", "8192-mib", "fit-margin-256")
 FILLED = (1024, 16384, 32768, 65536, 98304, 122880)
 CLIENTS = (1, 2, 4, 8)
+TUNED = {"rocm": 1024, "vulkan": 4096}  # from the batch stage
 LONG_QUESTION = "\n\nUsing only the documentation above, write a detailed guide to the settings that matter most for speed, with a command line for each one."
 SHORT_QUESTIONS = ("\n\nExplain the extract above to a beginner, step by step, with a concrete example.",
                    "\n\nWrite a Python script that puts the extract above into practice, with comments and unit tests.",
@@ -323,7 +328,7 @@ class Bench:
         if t.get("cache_n"):
             sys.exit("prompt reused: the reading speed would be wrong")
         return {"prompt_n": t["prompt_n"], "prompt_tps": round(t["prompt_per_second"], 2), "written_n": t["predicted_n"], "written_tps": round(t["predicted_per_second"], 2),
-                "ttft_s": round(first[0] - sent[0], 4), "server_prompt_s": round(t["prompt_ms"] / 1000, 4), "drafted_n": t.get("draft_n"), "accepted_n": t.get("draft_n_accepted"),
+                "slot": d.get("id_slot"), "ttft_s": round(first[0] - sent[0], 4), "server_prompt_s": round(t["prompt_ms"] / 1000, 4), "drafted_n": t.get("draft_n"), "accepted_n": t.get("draft_n_accepted"),
                 "marks": (sent, first, end)}
 
     def single(self, test, size, question, run, share=0.0, written=WRITTEN, **more):
@@ -348,10 +353,11 @@ class Bench:
         self.say(f"result | {name} | {self.backend} | {test} | {r['written_tps']:.1f} | {writing['card_j'] / writing['seconds']:.0f}")
         return r
 
-    def together(self, clients, run):
+    def together(self, clients, run, pick=False):
         """The same eight requests, sent by groups of this size: each group starts when the previous one has finished.
 
         The requests of a group are in slots that follow one another: llama.cpp does not compute the others together (src/llama-batch.cpp, split_equal).
+        With pick, the server chooses the slots.
         """
         name, test = self.config["config"], f"{clients} at once"
         self.say(f"start | {name} | {self.backend} | {test}, pass {run}")
@@ -362,7 +368,7 @@ class Bench:
 
             def client(i, g=g, answers=answers, barrier=barrier):
                 n = g + i
-                answers[i] = self.request(self.prompt(512, SHORT_QUESTIONS[n], n / len(SHORT_QUESTIONS)), 100 * run + n, barrier=barrier, slot=n)
+                answers[i] = self.request(self.prompt(512, SHORT_QUESTIONS[n], n / len(SHORT_QUESTIONS)), 100 * run + n, barrier=barrier, slot=-1 if pick else n)
 
             threads = [threading.Thread(target=client, args=(i,)) for i in range(clients)]
             for t in threads:
@@ -446,8 +452,28 @@ class Bench:
                         self.single(f"{size // 1024}K read, ubatch {n}", size, LONG_QUESTION, run, written=128, filled=size, ubatch=n)
             self.stop()
 
+    def tuned(self):
+        n = TUNED[self.backend]
+        for name, extra in ((f"qwen4-{self.backend}-tuned", ""), (f"qwen4-{self.backend}-mtp-tuned", QWEN4_MTP)):
+            if self.start("tuned", name, "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + f" -b {max(n, 2048)} -ub {n}" + extra, 131072, "f16"):
+                self.fetch(self.prompt(FILLED[-1], LONG_QUESTION))
+                for run in range(1, self.a.passes + 1):
+                    for size in (65536, 122880):
+                        self.single(f"{size // 1024}K filled", size, LONG_QUESTION, run, filled=size, ubatch=n)
+            self.stop()
+
+    def unified(self):
+        for name, extra in self.variants("unified"):
+            if self.start("unified", name, "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + " --kv-unified" + extra, 131072, "q8_0", len(SHORT_QUESTIONS)):
+                self.fetch(*(self.prompt(512, q, n / len(SHORT_QUESTIONS)) for n, q in enumerate(SHORT_QUESTIONS)))
+                for run in range(1, self.a.passes + 1):
+                    for clients in (4, 8):
+                        self.together(clients, run, pick=True)
+            self.stop()
+
     def go(self):
-        stages = {"context": "filled contexts", "concurrent": "simultaneous requests", "kv": "KV cache types", "experts": "expert cache", "batch": "batch size"}
+        stages = {"context": "filled contexts", "concurrent": "simultaneous requests", "kv": "KV cache types", "experts": "expert cache", "batch": "batch size",
+                  "tuned": "F16 and best batch", "unified": "unified KV cache"}
         governors = {f: read(f) for f in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/cpufreq/scaling_governor")}
         begin = time.time()
         (self.output / f"env-{self.backend}.json").write_text(json.dumps({

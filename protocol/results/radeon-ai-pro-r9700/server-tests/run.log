@@ -259,4 +259,52 @@
 [server-tests 20:59:33] start | qwen4-vulkan-ubatch-8192 | vulkan | 32K read, ubatch 8192, pass 1
 [server-tests 20:59:43] result | qwen4-vulkan-ubatch-8192 | vulkan | 32K read, ubatch 8192 | 97.7 | 238
 [server-tests 20:59:44] finished after 14 min
+[server-tests 22:33:39] program | server | 1798320819 | 1798321239
+[server-tests 22:33:39] stage | 1 | 2 | F16 and best batch
+[server-tests 22:33:39] start | qwen4-rocm-tuned | rocm | loading, 131,072 tokens
+[server-tests 22:33:55] start | qwen4-rocm-tuned | rocm | 64K filled, pass 1
+[server-tests 22:34:22] result | qwen4-rocm-tuned | rocm | 64K filled | 63.5 | 221
+[server-tests 22:34:22] start | qwen4-rocm-tuned | rocm | 120K filled, pass 1
+[server-tests 22:35:05] result | qwen4-rocm-tuned | rocm | 120K filled | 61.8 | 231
+[server-tests 22:35:06] start | qwen4-rocm-mtp-tuned | rocm | loading, 131,072 tokens
+[server-tests 22:35:16] start | qwen4-rocm-mtp-tuned | rocm | 64K filled, pass 1
+[server-tests 22:35:39] result | qwen4-rocm-mtp-tuned | rocm | 64K filled | 104.4 | 272
+[server-tests 22:35:39] start | qwen4-rocm-mtp-tuned | rocm | 120K filled, pass 1
+[server-tests 22:36:22] result | qwen4-rocm-mtp-tuned | rocm | 120K filled | 104.0 | 279
+[server-tests 22:36:22] stage | 2 | 2 | unified KV cache
+[server-tests 22:36:22] start | qwen4-rocm-unified | rocm | loading, 131,072 tokens
+[server-tests 22:36:30] start | qwen4-rocm-unified | rocm | 4 at once, pass 1
+[server-tests 22:36:51] result | qwen4-rocm-unified | rocm | 4 at once | 197.2 | 279
+[server-tests 22:36:51] start | qwen4-rocm-unified | rocm | 8 at once, pass 1
+[server-tests 22:37:07] result | qwen4-rocm-unified | rocm | 8 at once | 248.5 | 293
+[server-tests 22:37:08] start | qwen4-rocm-mtp-unified | rocm | loading, 131,072 tokens
+[server-tests 22:37:15] start | qwen4-rocm-mtp-unified | rocm | 4 at once, pass 1
+[server-tests 22:37:35] result | qwen4-rocm-mtp-unified | rocm | 4 at once | 203.4 | 270
+[server-tests 22:37:35] start | qwen4-rocm-mtp-unified | rocm | 8 at once, pass 1
+[server-tests 22:37:51] result | qwen4-rocm-mtp-unified | rocm | 8 at once | 269.0 | 279
+[server-tests 22:37:51] finished after 4 min
+[server-tests 22:37:51] program | server | 1798321072 | 1798321492
+[server-tests 22:37:51] stage | 1 | 2 | F16 and best batch
+[server-tests 22:37:51] start | qwen4-vulkan-tuned | vulkan | loading, 131,072 tokens
+[server-tests 22:38:03] start | qwen4-vulkan-tuned | vulkan | 64K filled, pass 1
+[server-tests 22:38:26] result | qwen4-vulkan-tuned | vulkan | 64K filled | 96.5 | 266
+[server-tests 22:38:26] start | qwen4-vulkan-tuned | vulkan | 120K filled, pass 1
+[server-tests 22:39:09] result | qwen4-vulkan-tuned | vulkan | 120K filled | 94.3 | 271
+[server-tests 22:39:09] start | qwen4-vulkan-mtp-tuned | vulkan | loading, 131,072 tokens
+[server-tests 22:39:22] start | qwen4-vulkan-mtp-tuned | vulkan | 64K filled, pass 1
+[server-tests 22:39:47] result | qwen4-vulkan-mtp-tuned | vulkan | 64K filled | 130.4 | 289
+[server-tests 22:39:47] start | qwen4-vulkan-mtp-tuned | vulkan | 120K filled, pass 1
+[server-tests 22:41:00] result | qwen4-vulkan-mtp-tuned | vulkan | 120K filled | 66.7 | 228
+[server-tests 22:41:01] stage | 2 | 2 | unified KV cache
+[server-tests 22:41:01] start | qwen4-vulkan-unified | vulkan | loading, 131,072 tokens
+[server-tests 22:41:10] start | qwen4-vulkan-unified | vulkan | 4 at once, pass 1
+[server-tests 22:41:29] result | qwen4-vulkan-unified | vulkan | 4 at once | 226.9 | 279
+[server-tests 22:41:29] start | qwen4-vulkan-unified | vulkan | 8 at once, pass 1
+[server-tests 22:41:43] result | qwen4-vulkan-unified | vulkan | 8 at once | 291.6 | 281
+[server-tests 22:41:43] start | qwen4-vulkan-mtp-unified | vulkan | loading, 131,072 tokens
+[server-tests 22:41:54] start | qwen4-vulkan-mtp-unified | vulkan | 4 at once, pass 1
+[server-tests 22:42:13] result | qwen4-vulkan-mtp-unified | vulkan | 4 at once | 218.7 | 244
+[server-tests 22:42:13] start | qwen4-vulkan-mtp-unified | vulkan | 8 at once, pass 1
+[server-tests 22:42:28] result | qwen4-vulkan-mtp-unified | vulkan | 8 at once | 261.2 | 226
+[server-tests 22:42:29] finished after 5 min
 END

@@ -1,0 +1,40 @@
+0.00.207.413 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.980.536 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.01.138.576 I load_tensors: offloaded 42/42 layers to GPU
+0.01.138.579 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.01.138.579 I load_tensors:      Vulkan0 model buffer size = 22224.13 MiB
+0.01.138.579 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.03.355.113 I llama_context: n_ctx                 = 131072
+0.03.355.276 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+0.03.367.297 I llama_kv_cache:    Vulkan0 KV buffer size =  2560.00 MiB
+0.03.367.301 I llama_kv_cache: size = 2560.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (f16): 1280.00 MiB, V (f16): 1280.00 MiB
+0.03.367.577 I llama_memory_recurrent:    Vulkan0 RS buffer size =    69.81 MiB
+0.03.367.583 I llama_memory_recurrent: size =   69.81 MiB (     1 cells,  40 layers,  1 seqs  3 rs_seq replay), R (f32):    6.56 MiB, S (f32):   62.84 MiB, P (f32):    0.41 MiB
+0.03.369.048 I llama_kv_cache:    Vulkan0 KV buffer size =   640.00 MiB
+0.03.369.050 I llama_kv_cache: size =  640.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (f16):  640.00 MiB, V (f16):    0.00 MiB
+0.03.412.942 I sched_reserve:    Vulkan0 compute buffer size =  1656.39 MiB
+0.03.412.944 I sched_reserve: Vulkan_Host compute buffer size =   450.91 MiB
+0.04.586.395 I load_tensors: offloaded 42/42 layers to GPU
+0.04.586.398 I load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+0.04.586.399 I load_tensors:      Vulkan0 model buffer size =  1388.08 MiB
+0.04.728.631 I llama_context: n_ctx                 = 131072
+0.04.728.783 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+0.04.730.133 I llama_kv_cache:    Vulkan0 KV buffer size =   256.00 MiB
+0.04.730.136 I llama_kv_cache: size =  256.00 MiB (131072 cells,   1 layers,  1/1 seqs), K (f16):  128.00 MiB, V (f16):  128.00 MiB
+0.04.730.145 I llama_memory_recurrent: size =    0.00 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+0.04.730.637 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+0.04.730.639 I llama_kv_cache: size =   64.00 MiB (131072 cells,   1 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):    0.00 MiB
+0.04.732.066 I sched_reserve:    Vulkan0 compute buffer size =  1656.39 MiB
+0.04.732.068 I sched_reserve: Vulkan_Host compute buffer size =   450.91 MiB
+0.04.867.717 I mtmd_context:    Vulkan0 compute buffer size =   275.48 MiB
+0.04.867.718 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.04.867.747 I reserve_output:    Vulkan0 output buffer size =    16.53 MiB
+0.04.867.770 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.04.867.869 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =   128.03 MiB
+0.04.870.242 I sched_reserve:    Vulkan0 compute buffer size =  1656.39 MiB
+0.04.870.244 I sched_reserve: Vulkan_Host compute buffer size =   450.91 MiB
+0.04.896.912 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.04.899.489 I srv  server_on_li: listening on http://localhost:18125
+0.05.162.921 I sched_reserve:    Vulkan0 compute buffer size =  1656.42 MiB
+0.05.162.923 I sched_reserve: Vulkan_Host compute buffer size =   450.95 MiB
+1.48.176.512 W ~llama_context:    Vulkan0 compute buffer size of 1658.8805 MiB, does not match expectation of 1656.4238 MiB

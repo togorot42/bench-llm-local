@@ -13,8 +13,10 @@ Program: `protocol/extended.py`.
 - **Quantization.** On Qwen3.6 35B, a MoE, going from Q4 (22 GB) to IQ2 (11 GB) only brings about 20% more speed.
 - **A batch of 2,048 for MoE models**: they read prompts 16 to 30% faster than with the default of 512. For Qwen4 with Vulkan, 4,096 brings another 4 to
   9%.
-- **Keep the KV cache in F16.** With 64K tokens in context, Qwen4 with ROCm generates 17% faster than in Q8_0. With Vulkan, the type hardly matters.
-- **Qwen4 with a long context or a few users: Vulkan and MTP.** 123 tok/s with 120K tokens in context. See [below](#qwen4-under-load).
+- **With ROCm, keep the KV cache in F16.** Without MTP, Qwen4 generates 17% faster than in Q8_0 with 64K tokens in context, 38% with 120K. With Vulkan,
+  the type hardly matters.
+- **Qwen4 with a long context or a few users: Vulkan and MTP**, in Q8_0 with a batch of 2,048. 123 tok/s with 120K tokens in context. See
+  [below](#qwen4-under-load).
 - **Vulkan needs coopmat**, its matrix extension: without it, prompt processing is 1.5 to 2.2 times slower.
 - **One hour without a pause**: 28.7 tok/s from start to finish on Qwen3.8 27B, at 299 W. The memory reaches 98 °C, the chip 90 °C.
 
@@ -90,8 +92,9 @@ answers:
 | 8 requests | 282 | 270 | 255 | 274 |
 
 - **Vulkan with MTP** is the best choice up to four requests at once. With eight, MTP costs 4% with Vulkan.
-- **ROCm without MTP loses a third of its speed** between 1K and 120K tokens, Vulkan 9%. Up to 64K, the KV cache in Q8_0 is the
-  main reason (see the next section).
+- **ROCm without MTP loses a third of its speed** between 1K and 120K tokens, Vulkan 9%. The KV cache in Q8_0 is the reason: in F16, ROCm only loses 8%.
+- **F16 and a batch of 4,096 with Vulkan and MTP: not beyond 64K tokens.** With 120K, the card overflows and generation falls to 67 tok/s.
+- **Several users: `--kv-unified`.** Otherwise, requests whose slots do not follow one another may run at half the speed.
 - Every length, energy, memory and the comparison with the RTX 4090: [Qwen4 under load](server-tests.md).
 - Uncensored Qwen4 and Heretic with MTP and 65,536 tokens reserved, against the RTX 4090 and the two RTX 5060 Ti: [three configurations in the same
   conditions](server-tests.md#three-configurations-in-the-same-conditions).
@@ -132,6 +135,15 @@ Then with `llama-server`, longer contexts and Qwen4, on December 26. One pass, w
 | Qwen3.8 27B, 64K | Vulkan | 24.3 | 24.5 | 25.1 |
 | Qwen3.8 27B, 64K | ROCm | 23.1 | 23.9 | 24.2 |
 
+Qwen4 with the KV cache in F16 and the best batch (4,096 with Vulkan, 1,024 with ROCm), against Q8_0 and 2,048. Tokens generated per second:
+
+| Context | Setting | Vulkan | Vulkan, MTP | ROCm | ROCm, MTP |
+|---|---|---:|---:|---:|---:|
+| 64K | Q8_0, 2,048 | 95.9 | 128.0 | 54.0 | 107.0 |
+| 64K | F16, best batch | 96.5 | 130.4 | 63.5 | 104.4 |
+| 120K | Q8_0, 2,048 | 94.1 | 123.5 | 44.9 | 99.0 |
+| 120K | F16, best batch | 94.3 | 66.7 | 61.8 | 104.0 |
+
 Prompt tokens per second, Qwen4:
 
 | Prompt | Backend | Batch of 512 | 1,024 | 2,048 | 4,096 | 8,192 |
@@ -143,10 +155,12 @@ Prompt tokens per second, Qwen4:
 | 32K | Vulkan | 2,997 | 3,506 | 3,561 | 3,746 | 3,774 |
 | 32K | ROCm | 3,237 | 3,823 | 3,748 | 3,794 | 3,652 |
 
-- **Qwen4 with ROCm: F16.** In Q8_0, it loses 7% with 32K tokens and 15% with 64K, and the card draws 284 W instead of 234. F16 takes 0.5 GiB more.
+- **Qwen4 with ROCm: F16.** In Q8_0, it loses 7% with 32K tokens, 15% with 64K and 27% with 120K, and the card draws 284 to 299 W instead of 231 to 234.
+  F16 takes 0.5 GiB more. With MTP, the type hardly matters.
 - **Qwen3.8 27B**: a quantized cache generates 0 to 5% faster, but reads 2 to 5% slower. With 64K tokens, Q8_0 saves 1.6 to 1.7 GiB, Q4_0 2.6 to 2.7.
 - **Qwen4 with Vulkan: a batch of 4,096.** With ROCm, 1,024 is enough.
-- Memory, power and the RTX 4090: [KV cache](server-tests.md#r9700-kv-cache), [batch](server-tests.md#r9700-batch).
+- Memory, power and the RTX 4090: [KV cache](server-tests.md#r9700-kv-cache), [batch](server-tests.md#r9700-batch), [F16 up to 120K
+  tokens](server-tests.md#r9700-f16-and-the-best-batch), [`--kv-unified`](server-tests.md#r9700-one-kv-cache-for-all-the-slots).
 
 ## Repeats: are the figures stable?
 

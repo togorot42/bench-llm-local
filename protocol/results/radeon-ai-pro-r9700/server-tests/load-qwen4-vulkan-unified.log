@@ -1,0 +1,31 @@
+0.00.205.618 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.721.440 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.00.882.347 I load_tensors: offloaded 42/42 layers to GPU
+0.00.882.351 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.00.882.352 I load_tensors:      Vulkan0 model buffer size = 21657.75 MiB
+0.00.882.352 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.03.048.042 I llama_context: n_ctx                 = 131072
+0.03.048.871 I llama_context: Vulkan_Host  output buffer size =     7.58 MiB
+0.03.058.054 I llama_kv_cache:    Vulkan0 KV buffer size =  1360.00 MiB
+0.03.058.058 I llama_kv_cache: size = 1360.00 MiB (131072 cells,  10 layers,  8/1 seqs), K (q8_0):  680.00 MiB, V (q8_0):  680.00 MiB
+0.03.058.251 I init_rotation:    Vulkan0 rotation buffer size =     2.66 MiB
+0.03.060.100 I llama_memory_recurrent:    Vulkan0 RS buffer size =   504.75 MiB
+0.03.060.104 I llama_memory_recurrent: size =  504.75 MiB (     8 cells,  40 layers,  8 seqs  0 rs_seq), R (f32):   22.50 MiB, S (f32):  480.00 MiB, P (f32):    2.25 MiB
+0.03.061.099 I llama_kv_cache:    Vulkan0 KV buffer size =   340.00 MiB
+0.03.061.101 I llama_kv_cache: size =  340.00 MiB (131072 cells,  10 layers,  8/1 seqs), K (q8_0):  340.00 MiB, V (q8_0):    0.00 MiB
+0.03.061.273 I init_rotation:    Vulkan0 rotation buffer size =     2.50 MiB
+0.03.098.411 I sched_reserve:    Vulkan0 compute buffer size =   725.04 MiB
+0.03.098.413 I sched_reserve: Vulkan_Host compute buffer size =   226.40 MiB
+0.04.318.353 I mtmd_context:    Vulkan0 compute buffer size =   275.48 MiB
+0.04.318.353 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.04.318.374 I reserve_output:    Vulkan0 output buffer size =    16.53 MiB
+0.04.345.118 I srv    load_model: initializing, n_slots = 8, n_ctx_slot = 131072, kv_unified = 'true'
+0.04.345.143 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.04.345.151 I slot   load_model: id  1 | task -1 | new slot, n_ctx = 131072
+0.04.345.152 I slot   load_model: id  2 | task -1 | new slot, n_ctx = 131072
+0.04.345.152 I slot   load_model: id  3 | task -1 | new slot, n_ctx = 131072
+0.04.345.152 I slot   load_model: id  4 | task -1 | new slot, n_ctx = 131072
+0.04.345.152 I slot   load_model: id  5 | task -1 | new slot, n_ctx = 131072
+0.04.345.152 I slot   load_model: id  6 | task -1 | new slot, n_ctx = 131072
+0.04.345.152 I slot   load_model: id  7 | task -1 | new slot, n_ctx = 131072
+0.04.347.854 I srv  server_on_li: listening on http://localhost:18125

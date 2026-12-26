@@ -559,6 +559,20 @@ def under_load(runs, backends):
                 for _, start, tests in found[stage] for t, d in tests.items()]
         return [row for *_, row in sorted(rows, key=lambda r: r[:2])]
 
+    def against(stage, before, titles, charts, label, headers, speeds):
+        """The tests of one stage next to the same tests in the stage before: a chart per value, then every measurement. titles: name of each setting."""
+        tests = {}
+        for i, name in enumerate((before, stage)):
+            for _, start, found_tests in found[name]:
+                for t, d in found_tests.items():
+                    tests.setdefault((t, key(start)), {})[i] = (start, d)
+        names, order = {k: text for k, text, _ in series}, [k for k, _, _ in series]
+        both = sorted((k for k, v in tests.items() if len(v) == 2), key=lambda k: (int(k[0].split(" ")[0].rstrip("K")), order.index(k[1])))
+        rows = [[label(t), BACKENDS[start["backend"]], "with" if start["mtp"] else "without", titles[i], *speeds(d), *used(d), accepted(d)] for t, k in both for i, (start, d) in sorted(tests[t, k].items())]
+        return ("".join(heading(title, i > 0) + bars([(f"{label(t)}, {names[k]}", {i: (d[value], about(d)) for i, (_, d) in tests[t, k].items()}) for t, k in both],
+                                                     [(0, titles[0], "s-ref"), (1, titles[1], "s-1")], unit, dec) for i, (title, value, unit, dec) in enumerate(charts))
+                + fold("Every measurement", table([headers[0], "Backend", "MTP", "Setting", *headers[1:], *MEMORY, "Tokens accepted"], rows, 4)))
+
     def size(t):
         return t.split(" ")[0]
 
@@ -576,7 +590,14 @@ def under_load(runs, backends):
         + heading("Tokens generated per second for each request", True) + bars(groups("concurrent", "each", clients), series, "tok/s", 1)
         + fold("Every measurement", table(["Requests", *settings, "Total (tok/s)", "Each (tok/s)", "Prompts (tok/s)", "TTFT, mean (s)", "TTFT, longest (s)", *MEMORY, "Tokens accepted"], users, 1 + len(settings))),
         "kv": kv_types(found["kv"], several),
-        "batch": batch_sizes(found["batch"], several)}
+        "batch": batch_sizes(found["batch"], several),
+        **({"tuned": against("tuned", "context", ("Q8_0, batch of 2,048", "F16, batch chosen for the backend"),
+                             [("Tokens generated per second", "each", "tok/s", 1), ("Prompt tokens per second", "prompt", "tok/s", 0)], lambda t: f"{size(t)} tokens",
+                             ["Prompt", "Generation (tok/s)", "Prompt (tok/s)", "TTFT (s)"], lambda d: [num(d["each"], 1), num(d["prompt"]), num(d["first"], 1)])} if "tuned" in found else {}),
+        **({"unified": against("unified", "concurrent", ("One KV cache per slot, neighbouring slots", "--kv-unified, slots picked by the server"),
+                               [("Tokens generated per second in total, reading of the prompts included", "total", "tok/s", 0)], clients,
+                               ["Requests", "Total (tok/s)", "Each (tok/s)", "Prompts (tok/s)", "TTFT, mean (s)", "TTFT, longest (s)"],
+                               lambda d: [num(d["total"]), num(d["each"], 1), num(d["prompt"]), num(d["first"], 2), num(d["last_first"], 2)])} if "unified" in found else {})}
 
 
 def loaded(q):

@@ -1,0 +1,39 @@
+0.00.204.122 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.958.983 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.01.118.347 I load_tensors: offloaded 42/42 layers to GPU
+0.01.118.351 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.01.118.351 I load_tensors:        ROCm0 model buffer size = 22224.16 MiB
+0.01.118.352 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.02.168.465 I llama_context: n_ctx                 = 131072
+0.02.168.980 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+0.02.175.688 I llama_kv_cache:      ROCm0 KV buffer size =  2560.00 MiB
+0.02.175.692 I llama_kv_cache: size = 2560.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (f16): 1280.00 MiB, V (f16): 1280.00 MiB
+0.02.175.907 I llama_memory_recurrent:      ROCm0 RS buffer size =    69.81 MiB
+0.02.175.912 I llama_memory_recurrent: size =   69.81 MiB (     1 cells,  40 layers,  1 seqs  3 rs_seq replay), R (f32):    6.56 MiB, S (f32):   62.84 MiB, P (f32):    0.41 MiB
+0.02.177.671 I llama_kv_cache:      ROCm0 KV buffer size =   640.00 MiB
+0.02.177.674 I llama_kv_cache: size =  640.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (f16):  640.00 MiB, V (f16):    0.00 MiB
+0.02.209.147 I sched_reserve:      ROCm0 compute buffer size =   577.99 MiB
+0.02.209.150 I sched_reserve:  ROCm_Host compute buffer size =   114.13 MiB
+0.02.962.917 I load_tensors: offloaded 42/42 layers to GPU
+0.02.962.920 I load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+0.02.962.921 I load_tensors:        ROCm0 model buffer size =  1388.09 MiB
+0.03.034.239 I llama_context: n_ctx                 = 131072
+0.03.034.759 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+0.03.037.100 I llama_kv_cache:      ROCm0 KV buffer size =   256.00 MiB
+0.03.037.103 I llama_kv_cache: size =  256.00 MiB (131072 cells,   1 layers,  1/1 seqs), K (f16):  128.00 MiB, V (f16):  128.00 MiB
+0.03.037.111 I llama_memory_recurrent: size =    0.00 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+0.03.037.545 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.03.037.547 I llama_kv_cache: size =   64.00 MiB (131072 cells,   1 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):    0.00 MiB
+0.03.039.459 I sched_reserve:      ROCm0 compute buffer size =   577.99 MiB
+0.03.039.461 I sched_reserve:  ROCm_Host compute buffer size =   114.13 MiB
+0.03.116.880 I mtmd_context:      ROCm0 compute buffer size =   248.10 MiB
+0.03.116.881 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.03.116.977 I reserve_output:      ROCm0 output buffer size =    16.53 MiB
+0.03.117.002 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.03.117.098 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.03 MiB
+0.03.118.496 I sched_reserve:      ROCm0 compute buffer size =   577.99 MiB
+0.03.118.498 I sched_reserve:  ROCm_Host compute buffer size =   114.13 MiB
+0.03.125.350 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.03.127.965 I srv  server_on_li: listening on http://localhost:18125
+0.03.196.740 I sched_reserve:      ROCm0 compute buffer size =   578.00 MiB
+0.03.196.744 I sched_reserve:  ROCm_Host compute buffer size =   114.14 MiB

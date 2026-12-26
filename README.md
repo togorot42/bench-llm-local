@@ -158,11 +158,13 @@ Details: [RTX 4090](reports/rtx-4090.md).
 each answer has 512 tokens.
 
 - **A long context barely slows generation down**: from 1K to 120K tokens, the RTX 4090 loses 6% without MTP and 8% with it, the R9700 9 and 4%. With
-  ROCm and no MTP, the R9700 loses a third. Up to 64K tokens, [a KV cache in F16 instead of Q8_0 avoids most of it](reports/server-tests.md#r9700-kv-cache).
+  ROCm and no MTP, the R9700 loses a third, but only 8% with [a KV cache in F16 instead of Q8_0](reports/server-tests.md#r9700-f16-and-the-best-batch).
 - **Reading is what takes time**: with 120K tokens, the first token comes after 20 seconds on the RTX 4090 and 38.5 on the R9700, 28 and 45 with MTP.
 - **On the RTX 4090, MTP is for one or two users**: it costs 17% of the total speed with four requests at once, 53% with eight. On the R9700, it
   brings 23% to a single user and 11% to two, then hardly matters.
 - **Eight users without MTP** get 63 tok/s each on the RTX 4090 and 40 on the R9700: 437 and 282 in total.
+- **With `--parallel`, add `--kv-unified`.** Otherwise, requests whose slots do not follow one another may run at half the speed.
+  [Measured on the R9700](reports/server-tests.md#r9700-one-kv-cache-for-all-the-slots).
 
 ## RTX 4090: expert cache, batch and KV cache
 

@@ -17,7 +17,10 @@ RTX 4090 only: the size of the expert cache.
 - **Batch: 8,192 on the RTX 4090**, as picked by `--moe-cache-fit`: it reads a prompt of 32K tokens 4.1 times faster than the default of 512. On the
   R9700, 4,096 with Vulkan and 1,024 with ROCm are enough: 18 to 25% faster than 512.
 - **KV cache: F16 as long as it fits.** On the RTX 4090, Q8_0 and Q4_0 save memory, not time, and the card draws more power on Qwen3.8 27B. On the
-  R9700 with ROCm, Qwen4 generates 17% faster in F16 than in Q8_0 with 64K tokens in context.
+  R9700 with ROCm and without MTP, Qwen4 generates 17% faster in F16 than in Q8_0 with 64K tokens in context, 38% with 120K.
+- **R9700 with Vulkan and MTP: stay in Q8_0 with a batch of 2,048.** F16 and a batch of 4,096 overflow the card with 120K tokens: 67 tok/s instead
+  of 123.
+- **Several users on one server: `--kv-unified`.** On the R9700, requests run at full speed whatever their slots, and each may use the whole context.
 - **Same conditions, with MTP**: on uncensored Qwen4, 190 tok/s for the RTX 4090, 149 for the two RTX 5060 Ti and 134 for the R9700; on Qwen3.8 27B
   Heretic, 116, 102 and 73.
 
@@ -95,12 +98,45 @@ One request at a time, one pass.
 
 - **For generation, Vulkan and MTP**: 119 to 138 tok/s, whatever the length. The differences come from the share of tokens accepted.
 - **ROCm without MTP slows down as the context fills up**: a third of its speed is lost at 120K tokens, against 9% with Vulkan. MTP then multiplies
-  it by 2.2. Up to 64K tokens, the KV cache in Q8_0 is the main reason: [F16 avoids most of it](#r9700-kv-cache).
+  it by 2.2. The KV cache in Q8_0 is the reason: [in F16, only 8% is lost](#r9700-f16-and-the-best-batch).
 - **ROCm reads faster**: 5 to 9% from 32K tokens without MTP, 14 to 19% from 16K with it. The first token comes 3 to 6 seconds sooner with 120K tokens.
   Without MTP, [a batch of 4,096](#r9700-batch) is enough for Vulkan to catch up.
 - **Against the RTX 4090**, each card with its best backend for generation: the 4090 generates 27 to 31% faster without MTP and 29 to 43% with it. From
   16K tokens, it reads 1.5 to 1.9 times faster. The R9700 needs only 1 GiB of RAM, against 22 for the expert cache.
 - On 1K tokens, reading lasts half a second at most: this speed is not reliable.
+
+### R9700: F16 and the best batch
+
+The same prompts of 64K and 120K tokens, with the KV cache in F16 and the best batch of the [batch tests](#r9700-batch): 4,096 with Vulkan, 1,024 with
+ROCm. One pass.
+
+| Prompt | Backend | MTP | Setting | Generation (tok/s) | Prompt (tok/s) | TTFT (s) | Card memory (GiB) | RAM (GiB) | Card (W) | Processor (W) | Tokens per joule | Tokens accepted |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64K | Vulkan | without | Q8_0, 2,048 | 95.9 | 3,397 | 19.3 | 25.2 | 1.0 | 270 | 49 | 0.30 | — |
+| 64K | Vulkan | without | F16, chosen batch | 96.5 | 3,574 | 18.3 | 27.7 | 1.2 | 266 | 50 | 0.31 | — |
+| 64K | Vulkan | with | Q8_0, 2,048 | 128.0 | 2,924 | 22.4 | 27.7 | 1.1 | 290 | 52 | 0.37 | 53% |
+| 64K | Vulkan | with | F16, chosen batch | 130.4 | 3,102 | 21.1 | 31.1 | 1.4 | 289 | 53 | 0.38 | 54% |
+| 64K | ROCm | without | Q8_0, 2,048 | 54.0 | 3,644 | 18.0 | 26.2 | 1.2 | 286 | 51 | 0.16 | — |
+| 64K | ROCm | without | F16, chosen batch | 63.5 | 3,620 | 18.1 | 26.7 | 1.1 | 221 | 52 | 0.23 | — |
+| 64K | ROCm | with | Q8_0, 2,048 | 107.0 | 3,474 | 18.9 | 28.8 | 1.3 | 284 | 56 | 0.32 | 55% |
+| 64K | ROCm | with | F16, chosen batch | 104.4 | 3,502 | 18.7 | 29.2 | 1.2 | 272 | 56 | 0.32 | 52% |
+| 120K | Vulkan | without | Q8_0, 2,048 | 94.1 | 3,193 | 38.5 | 25.4 | 1.0 | 274 | 50 | 0.29 | — |
+| 120K | Vulkan | without | F16, chosen batch | 94.3 | 3,355 | 36.6 | 28.3 | 1.2 | 271 | 49 | 0.30 | — |
+| 120K | Vulkan | with | Q8_0, 2,048 | 123.5 | 2,724 | 45.1 | 28.5 | 1.2 | 291 | 54 | 0.36 | 51% |
+| 120K | Vulkan | with | F16, chosen batch | 66.7 | 1,868 | 65.8 | 31.4 | 3.0 | 228 | 48 | 0.24 | 51% |
+| 120K | ROCm | without | Q8_0, 2,048 | 44.9 | 3,468 | 35.4 | 26.2 | 1.3 | 299 | 50 | 0.13 | — |
+| 120K | ROCm | without | F16, chosen batch | 61.8 | 3,455 | 35.6 | 26.7 | 1.1 | 231 | 53 | 0.22 | — |
+| 120K | ROCm | with | Q8_0, 2,048 | 99.0 | 3,153 | 39.0 | 28.8 | 1.4 | 283 | 56 | 0.29 | 52% |
+| 120K | ROCm | with | F16, chosen batch | 104.0 | 3,288 | 37.4 | 29.2 | 1.3 | 279 | 57 | 0.31 | 55% |
+
+- **ROCm without MTP: F16 removes the slowdown.** With 120K tokens, 61.8 tok/s instead of 44.9, and the card draws 231 W instead of 299. That is only 8%
+  slower than with 1K tokens in Q8_0.
+- **ROCm with MTP: the setting hardly matters**, −2 to +5% in generation. The differences follow the share of tokens accepted.
+- **Vulkan without MTP**: reading is 5% faster and generation unchanged, for 2.5 to 3 GiB more on the card.
+- **Vulkan with MTP: with 120K tokens, it no longer fits.** The card is full, 31.4 GiB out of 31.9, and the server takes 1.8 GiB more RAM. Generation
+  is almost halved, and the first token comes after 66 seconds instead of 45. With 64K tokens, it still fits, for 6% in reading and 2% in generation.
+  Whether F16 or the batch alone is enough to overflow was not measured.
+- **The best choice for a long context is still Vulkan with MTP in Q8_0**: 19 to 23% faster than ROCm with MTP in F16.
 
 ## From 1 to 8 requests at once
 
@@ -170,7 +206,39 @@ ROCm and without MTP, `llama-server` picked the slots:
 
 The tables above only use slots that follow one another. On the R9700, each request sets its own (`id_slot`). On the RTX 4090, the server had picked them
 that way: its log shows it with MTP; without MTP, the log is missing, but every group of the same size ran at the same speed, within 2%. According to
-the code of llama.cpp, `--kv-unified` removes this limit; it was not measured.
+the code of llama.cpp, `--kv-unified` removes this limit; the next section confirms it.
+
+### R9700: one KV cache for all the slots
+
+The same requests, sent to a server started with `--kv-unified`: the eight slots share one cache of 131,072 tokens, and `llama-server` picks the slots.
+One pass.
+
+| Requests | Backend | MTP | Setting | Total (tok/s) | Each (tok/s) | Prompts (tok/s) | TTFT, mean (s) | TTFT, longest (s) | Card memory (GiB) | RAM (GiB) | Card (W) | Processor (W) | Tokens per joule | Tokens accepted |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | Vulkan | without | neighbouring slots | 223 | 62.8 | 1,818 | 1.02 | 1.35 | 25.2 | 1.4 | 276 | 53 | 0.68 | — |
+| 4 | Vulkan | without | `--kv-unified` | 227 | 62.4 | 2,380 | 0.82 | 1.08 | 25.3 | 1.3 | 279 | 52 | 0.68 | — |
+| 4 | Vulkan | with | neighbouring slots | 232 | 71.0 | 2,142 | 0.91 | 1.02 | 27.7 | 1.6 | 262 | 54 | 0.73 | 51% |
+| 4 | Vulkan | with | `--kv-unified` | 219 | 66.4 | 1,897 | 1.04 | 1.42 | 27.7 | 1.6 | 241 | 53 | 0.74 | 47% |
+| 4 | ROCm | without | neighbouring slots | 202 | 53.5 | 3,442 | 0.58 | 0.61 | 26.0 | 1.5 | 292 | 54 | 0.58 | — |
+| 4 | ROCm | without | `--kv-unified` | 197 | 52.5 | 3,035 | 0.65 | 0.77 | 26.4 | 1.5 | 279 | 54 | 0.59 | — |
+| 4 | ROCm | with | neighbouring slots | 210 | 60.8 | 3,200 | 0.62 | 0.64 | 28.5 | 1.8 | 289 | 56 | 0.61 | 48% |
+| 4 | ROCm | with | `--kv-unified` | 203 | 58.8 | 3,148 | 0.63 | 0.70 | 29.0 | 1.8 | 270 | 55 | 0.63 | 46% |
+| 8 | Vulkan | without | neighbouring slots | 282 | 40.2 | 2,119 | 1.79 | 1.93 | 25.2 | 1.4 | 272 | 51 | 0.87 | — |
+| 8 | Vulkan | without | `--kv-unified` | 292 | 40.6 | 2,576 | 1.44 | 1.59 | 25.3 | 1.4 | 281 | 51 | 0.88 | — |
+| 8 | Vulkan | with | neighbouring slots | 270 | 41.5 | 1,888 | 1.74 | 2.17 | 27.7 | 1.6 | 237 | 52 | 0.93 | 48% |
+| 8 | Vulkan | with | `--kv-unified` | 261 | 40.3 | 2,182 | 1.73 | 1.88 | 27.7 | 1.7 | 226 | 51 | 0.94 | 47% |
+| 8 | ROCm | without | neighbouring slots | 255 | 34.3 | 3,478 | 1.12 | 1.18 | 26.0 | 1.6 | 294 | 55 | 0.73 | — |
+| 8 | ROCm | without | `--kv-unified` | 249 | 33.4 | 3,287 | 1.14 | 1.25 | 26.4 | 1.5 | 293 | 54 | 0.72 | — |
+| 8 | ROCm | with | neighbouring slots | 274 | 39.9 | 3,032 | 1.26 | 1.35 | 28.6 | 1.9 | 277 | 56 | 0.82 | 49% |
+| 8 | ROCm | with | `--kv-unified` | 269 | 39.5 | 3,352 | 1.15 | 1.22 | 29.0 | 1.9 | 279 | 54 | 0.81 | 47% |
+
+- **Distant slots no longer slow anything down.** The second group of four ran in slots 0, 5, 6 and 7, from 2% slower to 20% faster than the first one,
+  in slots 1 to 4. With ROCm and no MTP, four requests in distant slots now get 195 tok/s in total, against 111 before.
+- **Compared with neighbouring slots, the total changes by −5 to +3%.** The speed comes back without having to choose the slots.
+- **Each request may use the whole context**: 131,072 tokens instead of 16,384 per slot, as long as the total fits.
+- With eight requests, MTP costs 10% with Vulkan and brings 8% with ROCm.
+
+Without `--parallel`, `llama-server` already works this way, with four slots.
 
 ## Three configurations in the same conditions
 
@@ -271,8 +339,8 @@ The context is filled up to 1,024 tokens from its end, then 512 tokens are writt
 
 - **Qwen4 with ROCm: keep F16.** With Q8_0 or Q4_0, generation is 7% slower with 32K tokens in context and 13 to 15% with 64K. The card then draws
   284 W instead of 234, for 26 to 27% fewer tokens per joule. Yet F16 only takes 0.5 GiB more than Q8_0.
-- **This explains most of the slowdown of ROCm up to 64K tokens**: in Q8_0, generation loses 20% from 1K to 64K. In F16, 64K tokens are only 6% slower
-  than 1K in Q8_0. F16 was not measured with 120K tokens, nor with MTP.
+- **This explains the slowdown of ROCm with a long context**: in Q8_0, generation loses 20% from 1K to 64K tokens, and a third to 120K. In F16, 64K
+  tokens are only 6% slower than 1K in Q8_0, and [120K tokens 8%](#r9700-f16-and-the-best-batch).
 - **Qwen4 with Vulkan: the type does not matter**, 1% at most. Vulkan stays 56 to 57% faster than ROCm, even in F16.
 - **Qwen3.8 27B**: a quantized cache generates 0 to 5% faster and reads 2 to 5% slower. With 64K tokens, Q8_0 saves 1.6 to 1.7 GiB on the card and Q4_0
   2.6 to 2.7. Unlike on the RTX 4090, the power does not change: the card is always at its limit of 300 W.
@@ -369,7 +437,7 @@ For the batch of 2,048, the prompts of 16K and 32K are the ones of the long cont
 ```sh
 sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output <folder>
 sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output <folder> \
-  --device ROCm0 --fits --stages context,concurrent,kv,batch   # R9700, then again with Vulkan0
+  --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified   # R9700, then again with Vulkan0
 sudo CTX_MEASURE=131072 ./bench-spec.sh protocol/results/geforce-rtx-4090/extended/server-qwen4-64k/list.txt <folder>
 sudo CTX_MEASURE=131072 ./bench-spec.sh protocol/results/geforce-rtx-4090/extended/server-heretic-mtp/list.txt <folder>
 sudo CTX_MEASURE=65536 ./bench-spec.sh protocol/results/radeon-ai-pro-r9700/extended/server-mtp-64k/list.txt <folder>
