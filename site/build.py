@@ -38,9 +38,40 @@ def read_server(files):
     return {d["name"]: d for f in files for d in read_lines(f) if d.get("ok")}
 
 
+def read_sensors(file):
+    """What the sensors showed during a llama-server series, one reading per second: {configuration: {power, memory}}.
+
+    Steps of bench-spec.sh: 0 and 1, start; 2 to 7, six short answers; 8, long prompt. Step 2 is left out: the card is still speeding up, and some
+    of its readings belong to the start of the next configuration. RAM: what the server takes compared with the moment when the card is empty,
+    without the part of the model mapped from its file, which the system can take back.
+    """
+    sensors = file.with_name(file.name.replace("spec-", "sensors-")).with_suffix(".csv")
+    if not sensors.exists():
+        return {}
+    readings = {}
+    with open(sensors, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            readings.setdefault(r["config"], []).append(r)
+
+    def values(rows, column, last):
+        return [float(r[column]) for r in rows if r["step"].isdigit() and 3 <= int(r["step"]) <= last and r[column]]
+
+    res = {}
+    for name, rows in readings.items():
+        card, processor, memory, ram = values(rows, "card_w", 7), values(rows, "cpu_w", 7), values(rows, "vram_mib", 8), values(rows, "ram_available_mib", 8)
+        empty = [float(r["ram_available_mib"]) for r in rows if r["vram_mib"] and float(r["vram_mib"]) < 700 and r["ram_available_mib"]]
+        if card and processor and memory and ram and empty:
+            res[name] = {"card_w": statistics.mean(card), "cpu_w": statistics.mean(processor), "vram_gib": max(memory) / 1024, "ram_gib": (max(empty) - min(ram)) / 1024}
+    return res
+
+
 def read_settings(card):
     """llama-server on one card: {model: {(backend, setting): {MTP: measurement}}}, models named as in the lists."""
-    runs = read_server([f"{card['id']}/extended/{f}" for f in card["server"]])
+    runs = {}
+    for f in card["server"]:
+        file = f"{card['id']}/extended/{f}"
+        sensors = read_sensors(RESULTS / file)
+        runs |= {k: {"vram_gib": int(d["vram_mib_at_max"]) / 1024} | d | sensors.get(k, {}) for k, d in read_server([file]).items()}
     res = {}
     for name, d in runs.items():
         m = re.fullmatch(rf"(.+?)-({'|'.join(BACKENDS)})-(.+)", name)
@@ -59,6 +90,33 @@ def read_settings(card):
             elif end == "fit":
                 setting = "asleep"
         res.setdefault(model, {}).setdefault((backend, setting), {})[mtp] = d
+    return res
+
+
+def read_contexts(card):
+    """Speed with a context already filled: {model: {backend: {"tg" or "pp": {tokens in context: tok/s}}}}. 16,384 tokens: common protocol."""
+    res = {}
+    for (backend, control), m in read_protocol(card).items():
+        for model, t in m.items() if not control else ():
+            if "tg128@16k" in t:
+                res.setdefault(model, {})[backend] = {"tg": {0: t["tg128"]["mean"], 16384: t["tg128@16k"]["mean"]}, "pp": {}}
+    file = Path(card) / "extended" / "extended.jsonl"
+    for d in read_lines(file) if (RESULTS / file).exists() else ():
+        if d["ok"] and d["pass"] == 1 and d["stage"] == "context":
+            test, _, place = d["test"].partition("@")
+            res[d["model"]][d["backend"]][test[:2]][int(place)] = d["mean"]
+    return {model: {k: {t: dict(sorted(p.items())) for t, p in v.items()} for k, v in m.items()} for model, m in res.items()}
+
+
+def read_requests(card, partial):
+    """Several requests at once: {model: {backend: {requests: tokens generated per second in total}}}."""
+    res = {}
+    file = Path(card) / "extended" / "extended.jsonl"
+    for d in read_lines(file) if (RESULTS / file).exists() else ():
+        if d["ok"] and d["stage"] == "concurrent" and d["test"] == "concurrent 1 to 32, warm":
+            res.setdefault(d["model"], {})[d["backend"]] = {p["pl"]: p["speed_tg"] for p in d["points"]}
+    for model, backend, file in partial:  # not enough memory for 32 requests: measured apart
+        res.setdefault(model, {}).setdefault(backend, {p["pl"]: p["speed_tg"] for p in read_lines(file)})
     return res
 
 
@@ -217,13 +275,13 @@ def read_protocol(card):
 
 
 def explorer(q, all_cards):
-    """Data of the explorer, card by card: llama-server with and without MTP, the common protocol, the speed for each context length."""
+    """Data of the explorer, card by card: llama-server with and without MTP, the common protocol, long contexts, concurrent requests."""
     tests = {"pp512": "pp512", "pp4096": "pp4096", "tg128": "tg", "tg128@16k": "tg16k"}
-    models, results, contexts, cards = {}, {}, {}, []
+    models, results, contexts, requests, cards = {}, {}, {}, {}, []
     versions = set()
     for c in all_cards:
         found = {backend: m for (backend, control), m in read_protocol(c["id"]).items() if not control}
-        cards.append({**{k: v for k, v in c.items() if k not in ("server", "overflow")}, "backends": sorted(found, key=lambda m: m == "vulkan")})
+        cards.append({k: v for k, v in c.items() if k not in ("server", "overflow", "requests")})
         for backend, m in found.items():
             for name, t in m.items():
                 if "tg128" not in t:
@@ -233,24 +291,24 @@ def explorer(q, all_cards):
                 models[name] = [model, quant, t["tg128"]["size"] / 1e9]
                 results.setdefault(name, {}).setdefault(c["id"], {})[backend] = {
                     key: [round(t[x]["mean"], 2), round(t[x]["stdev"], 2), round(t[x]["watts"])] for x, key in tests.items() if x in t}
-        extra = Path(c["id"]) / "extended" / "extended.jsonl"
-        for d in read_lines(extra) if (RESULTS / extra).exists() else ():
-            if d["ok"] and d["pass"] == 1 and d["stage"] == "context":
-                test, _, place = d["test"].partition("@")
-                curve = contexts.setdefault(d["model"], {}).setdefault(c["id"], {}).setdefault(d["backend"], {"tg": [], "pp": []})
-                curve[test[:2]].append([int(place), round(d["mean"], 1)])
+        for name, m in read_contexts(c["id"]).items():
+            contexts.setdefault(name, {})[c["id"]] = {k: {t: [[p, round(x, 6)] for p, x in v[t].items()] for t in v} for k, v in m.items()}
+        for name, m in read_requests(c["id"], c.get("requests", ())).items():
+            requests.setdefault(name, {})[c["id"]] = {k: [[n, round(x, 6)] for n, x in v.items()] for k, v in m.items()}
     if len(versions) != 1:
         raise ValueError(f"several llama.cpp versions: {versions}")
     shared = {n: m for n, m in results.items() if len(m) > 1}  # a model measured on a single card cannot be compared
     files = {f"{m['name']} {m['quantization']}": m for m in json.loads((HERE.parent / "models.json").read_text(encoding="utf-8"))}
 
     def measure(d):
-        """Generation: mean, lowest and highest answer, after a long prompt; long prompt, short prompts, tokens accepted in %, context."""
+        """Generation: mean, lowest and highest answer, after a long prompt; long prompt, short prompts, tokens accepted in %, context;
+        power of the card and of the processor, card memory, RAM."""
         if d:
             speeds = [x["tg"] for x in d["short"]]
             accepted = None if d["accept_rate"] is None else round(d["accept_rate"] * 100)
             after, prompt = (round(d["long"][k], dec) if d["long"] else None for k, dec in (("tg", 1), ("pp", None)))
-            return [round(d["tg_mean"], 1), round(min(speeds)), round(max(speeds)), after, prompt, round(d["pp_mean"]), accepted, d["run_ctx"]]
+            sensors = [round(d[k], 3) if k in d else None for k in ("card_w", "cpu_w", "vram_gib", "ram_gib")]
+            return [d["tg_mean"], round(min(speeds)), round(max(speeds)), after, prompt, round(d["pp_mean"]), accepted, d["run_ctx"], *sensors]
 
     real = {}
     for c in all_cards:
@@ -262,7 +320,8 @@ def explorer(q, all_cards):
                 models[name] = [files[name]["name"], files[name]["quantization"], size / 1e9]
     order = sorted(shared.keys() | real.keys(), key=lambda n: models[n][2])
     data = {"versions": {**q["versions"], "bench": versions.pop()}, "start": q["start"], "settings": SETTINGS, "cards": cards, "models": {n: models[n] for n in order},
-            "server": {n: real[n] for n in order if n in real}, "bench": {n: shared[n] for n in order if n in shared}, "contexts": contexts}
+            "server": {n: real[n] for n in order if n in real}, "bench": {n: shared[n] for n in order if n in shared},
+            "contexts": {n: contexts[n] for n in order if n in contexts}, "requests": {n: requests[n] for n in order if n in requests}}
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 

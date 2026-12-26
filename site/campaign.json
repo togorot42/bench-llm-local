@@ -1,6 +1,6 @@
 {
  "title": "Local LLMs on RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti",
- "lead": "More than twenty models, five card configurations, the same machine and the same llama.cpp version for every card. Pick a card to see all its models, or a model to compare the cards: real answers with llama-server, without and with MTP, or raw speed with llama-bench.",
+ "lead": "More than twenty models, five card configurations, the same machine and the same llama.cpp version for every card. Pick a card to see all its models, or a model to compare the cards: speed without and with MTP, context already filled up to 64K tokens, 1 to 32 requests at once, energy and memory.",
  "date": "December 24 and 25, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: RTX 4090 24 GB, Arc Pro B70 32 GB, Radeon AI PRO R9700 32 GB and two RTX 5060 Ti 16 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
@@ -23,6 +23,13 @@
    "overflow": [
     "qwen4",
     "nano"
+   ],
+   "requests": [
+    [
+     "Qwen3.8 27B Q4_K_M",
+     "cuda",
+     "geforce-rtx-4090/extended/concurrent-qwen38.jsonl"
+    ]
    ]
   },
   {
@@ -322,6 +329,64 @@
    "qwen4-uncensored": "Qwen4 uncensored",
    "nano-iq3": "Mistral 5 Nano IQ3",
    "nano-q4": "Mistral 5 Nano Q4"
+  }
+ },
+ "resources": {
+  "models": [
+   "qwen3.8-27b",
+   "qwen4",
+   "nano-iq3",
+   "gpt-oss-20b"
+  ],
+  "context": {
+   "models": {
+    "gpt-oss 20B MXFP4": [
+     "gpt-oss 20B",
+     "gpt-oss"
+    ],
+    "Qwen3.8 27B Q4_K_M": [
+     "Qwen3.8 27B",
+     "qwen38"
+    ]
+   },
+   "backends": [
+    "cuda",
+    "sycl",
+    "vulkan",
+    "cuda"
+   ],
+   "points": {
+    "0": "empty",
+    "16384": "16K tokens",
+    "32768": "32K tokens",
+    "65536": "64K tokens"
+   }
+  },
+  "requests": {
+   "models": {
+    "gpt-oss 20B MXFP4": [
+     "gpt-oss 20B",
+     "gpt-oss"
+    ],
+    "Qwen3.8 27B Q4_K_M": [
+     "Qwen3.8 27B",
+     "qwen38"
+    ]
+   },
+   "backends": [
+    "cuda",
+    "sycl",
+    "rocm",
+    "cuda"
+   ],
+   "points": {
+    "1": "1 request",
+    "2": "2 requests",
+    "4": "4 requests",
+    "8": "8 requests",
+    "16": "16 requests",
+    "32": "32 requests"
+   }
   }
  },
  "protocol": {

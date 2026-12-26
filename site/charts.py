@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-from build import BACKENDS, fastest, read_lines, read_protocol, read_server, read_settings
+from build import BACKENDS, fastest, read_contexts, read_lines, read_protocol, read_requests, read_server, read_settings
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"Qwen4 35B-A3B uncensored, Q4_K_M": "Qwen4 uncensored", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
@@ -31,11 +31,14 @@ text{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19}} .
 STRIPES = '<defs><pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="h" width="2.5" height="6"/></pattern></defs>\n'
 
 
-def chart(name, title, legend, lines, unit="", top=None, step=14):
-    """legend: [(class, text)]; lines: [(label, [(class, name, value)])], without a bar when the value is None. Bars start from zero."""
+def chart(name, title, legend, lines, unit="", top=None, step=14, digits=0):
+    """legend: [(class, text)]; lines: [(label, [(class, name, value)])], without a bar when the value is None, a text when it is one. Bars start from zero."""
     width, x0, full = 420, 150, 205
     lines = [(label, [b for b in bars if b[2] is not None]) for label, bars in lines]
-    top = top or max(v for _, bars in lines for _, _, v in bars)
+    top = top or max(v for _, bars in lines for _, _, v in bars if not isinstance(v, str))
+
+    def written(v):
+        return v if isinstance(v, str) else f"{v:,.{digits}f}{unit}"
 
     def bar(css, shape):
         return f'<path class="{css.replace("s", "").strip()}" d="{shape}"/>' + (f'<path class="s" d="{shape}"/>' if "s" in css else "")
@@ -50,12 +53,12 @@ def chart(name, title, legend, lines, unit="", top=None, step=14):
     for label, bars in lines:
         body.append(f'<text class="n" x="{x0 - 10}" y="{y + len(bars) * step / 2 + 3:.0f}" text-anchor="end">{html.escape(label)}</text>')
         for i, (css, _, v) in enumerate(bars):
-            w, yy = max(4, v / top * full), y + i * step
+            w, yy = 4 if isinstance(v, str) else max(4, v / top * full), y + i * step
             body.append(bar(css, f"M{x0} {yy}h{w - 3:.1f}a3 3 0 0 1 3 3v{step - 8}a3 3 0 0 1-3 3h-{w - 3:.1f}z")
-                        + f'<text class="v" x="{x0 + w + 6:.1f}" y="{yy + step / 2 + 3:.0f}">{v:,.0f}{unit}</text>')
+                        + f'<text class="{"l" if isinstance(v, str) else "v"}" x="{x0 + w + 6:.1f}" y="{yy + step / 2 + 3:.0f}">{written(v)}</text>')
         y += len(bars) * step + 10
     height = y + 6
-    summary = "; ".join(f"{label}: " + ", ".join(f"{what} {v:,.0f}{unit}" for _, what, v in bars) for label, bars in lines)
+    summary = "; ".join(f"{label}: " + ", ".join(f"{what} {written(v)}" for _, what, v in bars) for label, bars in lines)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">\n'
            f'<title id="t">{html.escape(title)}</title><desc id="d">{html.escape(summary)}</desc>\n<style>{STYLE}</style>\n'
            + (STRIPES if 'class="s"' in "".join(body) else "")
@@ -99,6 +102,29 @@ def main():
         for end, title, value in measures:
             chart(key + (end or "-generation"), f"{model}: {title}", [("a", "without MTP"), ("a m", "with MTP"), ("a s", "stripes: Vulkan")],
                   [(label, with_mtp(css, label, pair, value)) for label, css, pair in rows])
+
+    # energy and memory, with the same settings
+    q = c["resources"]
+    for name, title, digits, value in (("energy", "Tokens per joule, card + processor", 2, lambda d: d["tg_mean"] / (d["card_w"] + d["cpu_w"]) if "card_w" in d else None),
+                                       ("power", "Card + processor while generating, in W", 0, lambda d: d["card_w"] + d["cpu_w"] if "card_w" in d else None),
+                                       ("memory", "Card memory used, in GiB", 1, lambda d: d["vram_gib"]), ("ram", "RAM taken by llama-server, in GiB", 1, lambda d: d.get("ram_gib"))):
+        chart(name, title, [*CARDS.values(), lighter],
+              [(NAMES.get(label, label.split(",")[0]), [b for i, (css, card) in CARDS.items() for b in with_mtp(css, card, fastest(settings[i][model])[1], value)])
+               for model, label in ((m, c["best"]["models"][m]) for m in q["models"])], step=12, digits=digits)
+
+    # context already filled, then requests at once: one backend per card
+    cards = {x["id"]: x for x in c["cards"] if x["id"] in CARDS}
+    failed = {(i, d["stage"], d["model"], d["backend"]) for i in CARDS for d in read_lines(f"{i}/extended/extended.jsonl") if not d["ok"]}
+    speeds = {"context": {i: read_contexts(i) for i in CARDS}, "concurrent": {i: read_requests(i, x.get("requests", ())) for i, x in cards.items()}}
+    for stage, end, title in (("context", "context", "{}: tok/s as the context fills"), ("concurrent", "requests", "{}, 1 to 32 requests: total tok/s")):
+        series = [(i, k, css + (" s" if k == "vulkan" else ""), f"{card} {BACKENDS[k]}") for (i, (css, card)), k in zip(CARDS.items(), q[end]["backends"], strict=True)]
+        for model, (label, file) in q[end]["models"].items():
+            def measured(i, k, x, stage=stage, model=model):
+                points = speeds[stage][i][model][k]
+                return (points["tg"] if stage == "context" else points).get(x) or ("not enough memory" if (i, stage, model, k) in failed else "not measured")
+
+            compare(f"{end}-{file}", title.format(label), [(css, name) for _, _, css, name in series],
+                    [(text, [measured(i, k, int(x)) for i, k, _, _ in series]) for x, text in q[end]["points"].items()])
 
     q = c["protocol"]
     shown = [x for x in q["series"] if x["backend"] != "vulkan" or x["card"] == "radeon-ai-pro-r9700"]

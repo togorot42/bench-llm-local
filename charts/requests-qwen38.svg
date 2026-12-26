@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="485" viewBox="0 0 420 485" role="img" aria-labelledby="t d">
+<title id="t">Qwen3.8 27B, 1 to 32 requests: total tok/s</title><desc id="d">1 request: RTX 4090 CUDA 46, B70 SYCL 28, R9700 ROCm 29, 2 × 5060 Ti CUDA 22; 2 requests: RTX 4090 CUDA 88, B70 SYCL 52, R9700 ROCm 52, 2 × 5060 Ti CUDA 42; 4 requests: RTX 4090 CUDA 166, B70 SYCL 96, R9700 ROCm 92, 2 × 5060 Ti CUDA 81; 8 requests: RTX 4090 CUDA 296, B70 SYCL 167, R9700 ROCm 161, 2 × 5060 Ti CUDA 148; 16 requests: RTX 4090 CUDA 490, B70 SYCL 264, R9700 ROCm 291, 2 × 5060 Ti CUDA 248; 32 requests: RTX 4090 CUDA not enough memory, B70 SYCL 357, R9700 ROCm 427, 2 × 5060 Ti CUDA 356</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="484" rx="8"/>
+<text class="t" x="16" y="26">Qwen3.8 27B, 1 to 32 requests: total tok/s</text>
+<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">RTX 4090 CUDA</text>
+<path class="b" d="M138 38h10v10h-10z"/><text class="l" x="153" y="47">B70 SYCL</text>
+<path class="c" d="M226 38h10v10h-10z"/><text class="l" x="241" y="47">R9700 ROCm</text>
+<path class="e" d="M16 55h10v10h-10z"/><text class="l" x="31" y="64">2 × 5060 Ti CUDA</text>
+<text class="n" x="140" y="114" text-anchor="end">1 request</text>
+<path class="d" d="M150 83h16.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-16.3z"/><text class="v" x="175.3" y="93">46</text>
+<path class="b" d="M150 97h8.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-8.6z"/><text class="v" x="167.6" y="107">28</text>
+<path class="c" d="M150 111h9.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-9.0z"/><text class="v" x="168.0" y="121">29</text>
+<path class="e" d="M150 125h6.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6.0z"/><text class="v" x="165.0" y="135">22</text>
+<text class="n" x="140" y="180" text-anchor="end">2 requests</text>
+<path class="d" d="M150 149h33.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-33.9z"/><text class="v" x="192.9" y="159">88</text>
+<path class="b" d="M150 163h18.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-18.6z"/><text class="v" x="177.6" y="173">52</text>
+<path class="c" d="M150 177h18.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-18.9z"/><text class="v" x="177.9" y="187">52</text>
+<path class="e" d="M150 191h14.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-14.5z"/><text class="v" x="173.5" y="201">42</text>
+<text class="n" x="140" y="246" text-anchor="end">4 requests</text>
+<path class="d" d="M150 215h66.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-66.3z"/><text class="v" x="225.3" y="225">166</text>
+<path class="b" d="M150 229h37.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-37.0z"/><text class="v" x="196.0" y="239">96</text>
+<path class="c" d="M150 243h35.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-35.6z"/><text class="v" x="194.6" y="253">92</text>
+<path class="e" d="M150 257h30.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-30.9z"/><text class="v" x="189.9" y="267">81</text>
+<text class="n" x="140" y="312" text-anchor="end">8 requests</text>
+<path class="d" d="M150 281h120.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-120.9z"/><text class="v" x="279.9" y="291">296</text>
+<path class="b" d="M150 295h66.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-66.7z"/><text class="v" x="225.7" y="305">167</text>
+<path class="c" d="M150 309h64.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-64.2z"/><text class="v" x="223.2" y="319">161</text>
+<path class="e" d="M150 323h58.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-58.9z"/><text class="v" x="217.9" y="333">148</text>
+<text class="n" x="140" y="378" text-anchor="end">16 requests</text>
+<path class="d" d="M150 347h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="357">490</text>
+<path class="b" d="M150 361h107.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-107.6z"/><text class="v" x="266.6" y="371">264</text>
+<path class="c" d="M150 375h119.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-119.0z"/><text class="v" x="278.0" y="385">291</text>
+<path class="e" d="M150 389h100.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-100.8z"/><text class="v" x="259.8" y="399">248</text>
+<text class="n" x="140" y="444" text-anchor="end">32 requests</text>
+<path class="d" d="M150 413h1.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-1.0z"/><text class="l" x="160.0" y="423">not enough memory</text>
+<path class="b" d="M150 427h146.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-146.5z"/><text class="v" x="305.5" y="437">357</text>
+<path class="c" d="M150 441h175.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-175.7z"/><text class="v" x="334.7" y="451">427</text>
+<path class="e" d="M150 455h146.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-146.0z"/><text class="v" x="305.0" y="465">356</text>
+</svg>

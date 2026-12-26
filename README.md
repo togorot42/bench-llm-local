@@ -5,8 +5,8 @@ Seventeen models go through a common protocol with `llama-bench`. `llama-server`
 decoding), on up to fifteen models per card, including Qwen4 35B-A3B, standard and uncensored, and Mistral 5 Nano 95B-A7B. One part also checks
 what Mistral loses in quality when going from Q4 to IQ3.
 
-**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, `llama-server` or `llama-bench`, then see
-every chart, every table and the commands.
+**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, then what to compare: speed, long context,
+concurrent requests, energy or memory. It also has every chart, every table and the commands.
 
 ## Each card with its best setting, without and with MTP
 
@@ -38,7 +38,8 @@ Details: [every card and every backend, without and with MTP](reports/mtp.md).
 - **With MTP, the R9700 generates 33% faster than the B70**: 127 tok/s against 96 on the standard version, 129 against 97 on the uncensored one.
 - **On the R9700, Vulkan to generate, ROCm to read**: with MTP, Vulkan generates 12 to 19% faster, ROCm processes long prompts 15 to 27% faster.
 - **On the B70, SYCL with MTP**: it processes long prompts 2.2 to 2.6 times faster than Vulkan, and generates 11 to 16% faster.
-- **Only the RTX 4090 needs the expert cache**: Qwen4 fits on the 32 GB cards and on the pair, but slightly exceeds its 24 GB.
+- **Only the RTX 4090 needs the expert cache**: Qwen4 slightly exceeds its 24 GB, but fits on the 32 GB cards and on the pair. With MTP, the
+  standard version overflows a little on the pair too.
 - **On the two 5060 Ti**, standard Qwen4 was only measured in `layer` mode. The uncensored version runs in `tensor` mode, with a context of 65,536
   tokens with MTP, against 131,072 everywhere else.
 - On the NVIDIA cards, `llama-server` was only measured with CUDA.
@@ -61,6 +62,69 @@ Same machine, same files, same llama.cpp version. The two RTX 5060 Ti share the 
 - **On the B70, prefer SYCL**: prompt processing with Vulkan even lost 5 to 64% between llama.cpp b13665 and b13704.
 
 Details: [common protocol](reports/protocol.md).
+
+## Long context: 16K, 32K and 64K tokens already there
+
+<p>
+<img width="49%" src="charts/context-gpt-oss.svg" alt="gpt-oss 20B: tokens generated per second with an empty context, then with 16K, 32K and 64K tokens in it, on the RTX 4090, the B70, the R9700 and two RTX 5060 Ti">
+<img width="49%" src="charts/context-qwen38.svg" alt="Qwen3.8 27B: tokens generated per second with an empty context, then with 16K, 32K and 64K tokens in it, on the same cards">
+</p>
+
+The context is really filled before each measurement, not just reserved.
+
+- **The B70 loses the most speed**: with 64K tokens, generation drops by 32 to 55% with SYCL, against 17 to 32% on the R9700 with Vulkan and 26
+  to 35% on the RTX 4090. The R9700 is then 30 to 86% faster than the B70, each card with its best backend.
+- **64K tokens can be too much for 24 GB**: Qwen3.6 35B and Qwen3.8 27B no longer fit on the RTX 4090, with a cache that is not quantized.
+- **Reading slows down even more**: with 64K tokens, prompt processing loses 40 to 59% on the RTX 4090, 37 to 68% on the R9700 with Vulkan and
+  56 to 88% on the B70 with SYCL.
+- **Not measured**: 128K tokens, on any card, and more than 16K on the RTX 5060 Ti.
+
+Details: [five models, from 0 to 64K tokens](reports/resources.md#long-context).
+
+## From 1 to 32 requests at once
+
+<p>
+<img width="49%" src="charts/requests-gpt-oss.svg" alt="gpt-oss 20B: tokens generated per second in total with 1, 2, 4, 8, 16 and 32 requests at once, on the RTX 4090, the B70, the R9700 and two RTX 5060 Ti">
+<img width="49%" src="charts/requests-qwen38.svg" alt="Qwen3.8 27B: tokens generated per second in total with 1, 2, 4, 8, 16 and 32 requests at once, on the same cards">
+</p>
+
+- **The RTX 4090 produces 1.6 to 2 times more tokens than the R9700** with 32 requests, except on Qwen3.8 27B, which then runs out of memory.
+- **The R9700 beats the B70 as requests pile up**: with 32, it produces 4 to 121% more tokens, each card with its best backend.
+- **The two RTX 5060 Ti follow the R9700 closely**: 5 to 19% fewer tokens with 32 requests, in `layer` mode, the only one measured here.
+- **The B70 with gpt-oss 20B is a special case**: with 32 requests, Vulkan reaches 635 tok/s, against 448 with SYCL, shown here.
+
+Details: [five models, every backend](reports/resources.md#from-1-to-32-requests-at-once).
+
+## Energy: watts and tokens per joule
+
+<p>
+<img width="49%" src="charts/energy.svg" alt="Tokens generated per joule, card and processor together, without and with MTP: Qwen3.8 27B, Qwen4, Mistral 5 Nano IQ3 and gpt-oss 20B on the RTX 4090, the B70, the R9700 and two RTX 5060 Ti">
+<img width="49%" src="charts/power.svg" alt="Power of the card and the processor together while generating, in watts, without and with MTP: the same models and cards">
+</p>
+
+Card and processor together, with the settings that generate fastest: when a model overflows into RAM, the processor does part of the work.
+
+- **The NVIDIA cards produce the most tokens per joule.** With MTP on Qwen3.8 27B: 0.27 for the two RTX 5060 Ti and 0.26 for the RTX 4090,
+  against 0.23 for the B70 and 0.18 for the R9700.
+- **MTP saves energy too**: 2.1 to 2.9 times more tokens per joule on Qwen3.8 and Qwen3.6 27B, 16 to 31% more on Qwen4. The exception is
+  standard Qwen4 on the two RTX 5060 Ti, 15% fewer: it then overflows into RAM, and the processor goes from 56 to 114 W.
+- **Overflowing into RAM is expensive**: on Mistral 5 Nano with MTP, the B70 draws 183 W and the processor 179.
+
+Details: [every model and every backend](reports/resources.md#energy).
+
+## Memory: card and RAM
+
+<p>
+<img width="49%" src="charts/memory.svg" alt="Card memory used in GiB, without and with MTP: Qwen3.8 27B, Qwen4, Mistral 5 Nano IQ3 and gpt-oss 20B on the RTX 4090, the B70, the R9700 and two RTX 5060 Ti">
+<img width="49%" src="charts/ram.svg" alt="RAM taken by llama-server in GiB, without and with MTP: the same models and cards">
+</p>
+
+- **Qwen4 takes 24 to 28 GiB without MTP and 26 to 30 with it**, on the 32 GB cards and on the pair.
+- **MTP takes 0.6 to 1.5 GiB more** on Qwen3.8 and Qwen3.6 27B.
+- **The expert cache costs a lot of RAM on the NVIDIA cards**: 21 to 24 GiB on Qwen4, 39 to 52 GiB on Mistral. Everywhere else, `llama-server`
+  takes 5 GiB at most, but the part of the model read through its file (mmap) is not counted.
+
+Details: [every model and every backend](reports/resources.md#memory).
 
 ## RTX 4090: which settings?
 
@@ -141,7 +205,7 @@ Details: [quality](reports/quality.md).
 |---|---|
 | `protocol/results/` | Common protocol, card by card: every measurement (`card-*.jsonl`), the environment and one sensor reading per second |
 | `protocol/results/*/extended/` | Long measurements: power, context, concurrent requests, split between two cards, quantizations, one hour of endurance |
-| `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, the exact commands (`list.txt`), the startup logs and the versions |
+| `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, one sensor reading per second, the exact commands (`list.txt`), the startup logs and the versions |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
 | `models.json` | Hugging Face repository, revision, size and SHA-256 checksum of every model |
