@@ -11,6 +11,8 @@ Program: `protocol/extended.py`.
   between 8 and 16 concurrent requests; at 32, it produces 18 to 47% more tokens, on every model.
 - **Long context.** With 65,536 tokens in context, generation loses 17 to 36%.
 - **Quantization.** On Qwen3.6 35B, a MoE, going from Q4 (22 GB) to IQ2 (11 GB) only brings about 20% more speed.
+- **A batch of 2,048 for MoE models**: they read prompts 16 to 30% faster than with the default of 512. Keep the KV cache in F16, never slower than
+  Q8_0.
 - **Vulkan needs coopmat**, its matrix extension: without it, prompt processing is 1.5 to 2.2 times slower.
 - **One hour without a pause**: 28.7 tok/s from start to finish on Qwen3.8 27B, at 299 W. The memory reaches 98 °C, the chip 90 °C.
 
@@ -67,6 +69,29 @@ answers:
   the same quantization.
 - The processor governor was `performance` for the measurements without MTP and `powersave` for those with it. Three configurations repeated
   with `performance` give the same speeds within 1%.
+
+## Batch size and KV cache
+
+Five models that fit on the card, with `llama-bench`. Batch: a prompt of 4,096 tokens (`-b 4096 -ub N`), in tokens read per second. KV cache: tokens
+generated per second with 4,096 tokens in context.
+
+| Model | Backend | Batch of 512 (default) | 1,024 | 2,048 | 4,096 | 2,048 against 512 | Cache in F16 (default) | in Q8_0 | Difference |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| gpt-oss 20B | ROCm | 6,212 | 6,857 | 7,337 | 6,910 | +18% | 144.0 | 137.3 | −5% |
+| gpt-oss 20B | Vulkan | 6,147 | 6,523 | 7,112 | 6,806 | +16% | 176.2 | 169.3 | −4% |
+| Qwen3.6 35B-A3B | ROCm | 4,703 | 5,801 | 6,043 | 5,785 | +28% | 99.4 | 98.4 | −1% |
+| Qwen3.6 35B-A3B | Vulkan | 4,335 | 5,245 | 5,614 | 5,876 | +30% | 137.0 | 134.1 | −2% |
+| Gemma 4 26B-A4B | ROCm | 4,542 | 5,236 | 5,371 | 5,478 | +18% | 88.7 | 88.5 | 0% |
+| Gemma 4 26B-A4B | Vulkan | 4,259 | 5,168 | 5,427 | 5,381 | +27% | 114.0 | 106.5 | −7% |
+| Qwen3.5 9B | ROCm | 4,039 | 4,073 | 3,971 | 3,829 | −2% | 94.3 | 93.7 | −1% |
+| Qwen3.5 9B | Vulkan | 3,943 | 3,956 | 3,898 | 3,848 | −1% | 92.3 | 91.4 | −1% |
+| Qwen3.8 27B | ROCm | 1,364 | 1,370 | 1,361 | 1,327 | 0% | 28.3 | 28.2 | 0% |
+| Qwen3.8 27B | Vulkan | 1,168 | 1,220 | 1,231 | 1,228 | +5% | 28.8 | 28.6 | −1% |
+
+- **Set `--ubatch-size` to 2,048 for MoE models.** The two dense ones hardly depend on it.
+- **Going up to 4,096 changes reading by −6 to +5%**, depending on the model and the backend.
+- **F16 is never slower than Q8_0.** The difference only exceeds 3% on gpt-oss 20B, and on Gemma 4 26B with Vulkan.
+- The same tests on the [RTX 4090](rtx-4090.md#batch-size-and-kv-cache): 2,048 is the best choice there too, but 4,096 is 5 to 15% slower.
 
 ## Repeats: are the figures stable?
 

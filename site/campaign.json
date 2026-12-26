@@ -173,7 +173,8 @@
     "r9700-context",
     "r9700-concurrent",
     "r9700-quantizations",
-    "r9700-settings"
+    "r9700-settings",
+    "r9700-vulkan"
    ]
   ],
   [
@@ -299,8 +300,12 @@
    "On Qwen3.6 35B, a MoE, going from Q4 (22 GB) to IQ2 (11 GB) only brings about 20% more speed: the gain is mostly space. On Qwen3.5 9B, a dense model, speed follows the size of the file."
   ],
   "r9700-settings": [
-   "R9700: llama.cpp settings",
-   "The matrix extension of Vulkan (coopmat) multiplies prompt processing by 1.5 to 2.2. With a batch of 2,048, the MoE models process prompts 16 to 30% faster than with a batch of 512; the dense models gain 5% at most."
+   "R9700: batch size and KV cache",
+   "On five models that fit on the card. With a batch of 2,048, the three MoE models read a prompt of 4,096 tokens 16 to 30% faster than with the default of 512; the two dense ones gain 5% at most. Going up to 4,096 changes reading by −6 to +5%, depending on the model and the backend. With 4,096 tokens in context, a KV cache in Q8_0 instead of F16 makes generation 4 to 5% slower on gpt-oss 20B, 7% on Gemma 4 26B with Vulkan, and 0 to 2% elsewhere. The same tests on the RTX 4090 are in its tab. Measured with llama-bench, three measurements per test."
+  ],
+  "r9700-vulkan": [
+   "R9700: accelerations of the Vulkan backend",
+   "The matrix extension of Vulkan (coopmat) multiplies prompt processing by 1.5 to 2.2. Each column turns off one or two accelerations of llama.cpp."
   ],
   "b70-mtp": [
    "B70: speculative decoding (MTP)",
@@ -1075,7 +1080,8 @@
     2048,
     4096
    ],
-   "hot_point": "the memory; critical threshold at 108 °C. The chip stays below 90 °C"
+   "hot_point": "the memory; critical threshold at 108 °C. The chip stays below 90 °C",
+   "name": "R9700"
   }
  },
  "b70": {

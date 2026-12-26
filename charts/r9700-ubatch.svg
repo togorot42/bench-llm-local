@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="402" viewBox="0 0 420 402" role="img" aria-labelledby="t d">
+<title id="t">R9700, ROCm: prompt tok/s by batch</title><desc id="d">gpt-oss 20B: ubatch 512 6,212, 1,024 6,857, 2,048 7,337, 4,096 6,910; Gemma 4 26B-A4B: ubatch 512 4,542, 1,024 5,236, 2,048 5,371, 4,096 5,478; Qwen3.6 35B-A3B: ubatch 512 4,703, 1,024 5,801, 2,048 6,043, 4,096 5,785; Qwen3.5 9B: ubatch 512 4,039, 1,024 4,073, 2,048 3,971, 4,096 3,829; Qwen3.8 27B: ubatch 512 1,364, 1,024 1,370, 2,048 1,361, 4,096 1,327</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="401" rx="8"/>
+<text class="t" x="16" y="26">R9700, ROCm: prompt tok/s by batch</text>
+<path class="a" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">ubatch 512</text>
+<path class="b" d="M118 38h10v10h-10z"/><text class="l" x="133" y="47">1,024</text>
+<path class="c" d="M186 38h10v10h-10z"/><text class="l" x="201" y="47">2,048</text>
+<path class="d" d="M254 38h10v10h-10z"/><text class="l" x="269" y="47">4,096</text>
+<text class="n" x="140" y="97" text-anchor="end">gpt-oss 20B</text>
+<path class="a" d="M150 66h170.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-170.6z"/><text class="v" x="329.6" y="76">6,212</text>
+<path class="b" d="M150 80h188.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-188.6z"/><text class="v" x="347.6" y="90">6,857</text>
+<path class="c" d="M150 94h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="104">7,337</text>
+<path class="d" d="M150 108h190.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-190.1z"/><text class="v" x="349.1" y="118">6,910</text>
+<text class="n" x="140" y="163" text-anchor="end">Gemma 4 26B-A4B</text>
+<path class="a" d="M150 132h123.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-123.9z"/><text class="v" x="282.9" y="142">4,542</text>
+<path class="b" d="M150 146h143.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-143.3z"/><text class="v" x="302.3" y="156">5,236</text>
+<path class="c" d="M150 160h147.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-147.1z"/><text class="v" x="306.1" y="170">5,371</text>
+<path class="d" d="M150 174h150.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-150.1z"/><text class="v" x="309.1" y="184">5,478</text>
+<text class="n" x="140" y="229" text-anchor="end">Qwen3.6 35B-A3B</text>
+<path class="a" d="M150 198h128.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-128.4z"/><text class="v" x="287.4" y="208">4,703</text>
+<path class="b" d="M150 212h159.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-159.1z"/><text class="v" x="318.1" y="222">5,801</text>
+<path class="c" d="M150 226h165.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-165.8z"/><text class="v" x="324.8" y="236">6,043</text>
+<path class="d" d="M150 240h158.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-158.6z"/><text class="v" x="317.6" y="250">5,785</text>
+<text class="n" x="140" y="295" text-anchor="end">Qwen3.5 9B</text>
+<path class="a" d="M150 264h109.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-109.9z"/><text class="v" x="268.9" y="274">4,039</text>
+<path class="b" d="M150 278h110.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-110.8z"/><text class="v" x="269.8" y="288">4,073</text>
+<path class="c" d="M150 292h108.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-108.0z"/><text class="v" x="267.0" y="302">3,971</text>
+<path class="d" d="M150 306h104.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-104.0z"/><text class="v" x="263.0" y="316">3,829</text>
+<text class="n" x="140" y="361" text-anchor="end">Qwen3.8 27B</text>
+<path class="a" d="M150 330h35.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-35.1z"/><text class="v" x="194.1" y="340">1,364</text>
+<path class="b" d="M150 344h35.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-35.3z"/><text class="v" x="194.3" y="354">1,370</text>
+<path class="c" d="M150 358h35.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-35.0z"/><text class="v" x="194.0" y="368">1,361</text>
+<path class="d" d="M150 372h34.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-34.1z"/><text class="v" x="193.1" y="382">1,327</text>
+</svg>

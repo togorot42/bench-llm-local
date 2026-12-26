@@ -202,6 +202,7 @@ Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 <img width="49%" src="charts/r9700-threads.svg" alt="Mistral 5 Nano on the R9700: tokens generated per second, processor threads by default, then kept awake">
 <img width="49%" src="charts/r9700-concurrent.svg" alt="R9700: tokens generated per second in total with 32 concurrent requests, ROCm and Vulkan, five models">
 <img width="49%" src="charts/r9700-mtp.svg" alt="R9700: tokens generated per second with and without MTP, Qwen3.8 27B, Qwen3.6 27B, Qwen4 and Mistral 5 Nano">
+<img width="49%" src="charts/r9700-ubatch.svg" alt="R9700 with ROCm: prompt tokens per second with a batch of 512, 1,024, 2,048 and 4,096, prompt of 4K tokens, five models">
 </p>
 
 - **Does the model overflow into RAM? Keep the processor threads awake**: `GOMP_SPINCOUNT=3000000` takes Mistral 5 Nano IQ3 from 12 to
@@ -209,6 +210,8 @@ Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 - **Turn MTP on for the 27B models and Qwen4**: 1.8 to 2.3 times faster on the former, +21 to +65% on Qwen4. On Mistral 5 Nano, it only helps
   with the expert cache.
 - **Lower the power limit to 210 W**: generation loses 1 to 5%, prompt processing 10 to 14%, and each joule produces 20 to 41% more tokens.
+- **Set `--ubatch-size` to 2,048 for MoE models**: they read a prompt of 4K tokens 16 to 30% faster than with 512. The dense ones hardly change.
+- **Keep the KV cache in F16**: with 4K tokens in context, Q8_0 makes generation 0 to 7% slower.
 - **Vulkan for a single user, ROCm for many**: ROCm takes the lead between 8 and 16 concurrent requests.
 - **One hour without a pause does not slow it down**: 28.7 tok/s from start to finish.
 

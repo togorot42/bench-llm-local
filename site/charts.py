@@ -177,10 +177,11 @@ def main():
           [("ubatch " + next(iter(tests)).rsplit(" ", 1)[1], [(css, t.split(" ")[0], d["prompt"]) for css, (t, d) in zip("abd", tests.items(), strict=True)]) for _, start, tests in runs if start["stage"] == "batch" and tests])
 
     # the same question for models that fit on the card: stage "settings" of extended.py
-    q = c["rtx4090"]["extended"]
-    d = {(x["model"], x["test"]): x["mean"] if x["ok"] else "out of memory" for x in read_lines(q["file"]) if x["stage"] == "settings"}
-    compare("ubatch-models", "RTX 4090: prompt tok/s by batch, 4K tokens", [(css, f"{'ubatch ' if css == 'a' else ''}{u:,}") for css, u in zip("abcd", q["batches"], strict=True)],
-            [(name.split(",")[0], [d[model, f"pp4096, ub {u}"] for u in q["batches"]]) for model, name in q["models"].items()])
+    for name, title, card, backend in (("ubatch-models", "RTX 4090: prompt tok/s by batch, 4K tokens", "rtx4090", "cuda"), ("r9700-ubatch", "R9700, ROCm: prompt tok/s by batch", "r9700", "rocm")):
+        q = c[card]["extended"]
+        d = {(x["model"], x["test"]): x["mean"] if x["ok"] else "out of memory" for x in read_lines(q["file"]) if x["stage"] == "settings" and x["backend"] == backend}
+        compare(name, title, [(css, f"{'ubatch ' if css == 'a' else ''}{u:,}") for css, u in zip("abcd", q["batches"], strict=True)],
+                [(model.split(",")[0], [d[key, f"pp4096, ub {u}"] for u in q["batches"]]) for key, model in q["models"].items()])
 
     q = c["rtx5060ti"]
     d = generation(q["server"])
