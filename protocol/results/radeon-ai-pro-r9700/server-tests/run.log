@@ -307,4 +307,121 @@
 [server-tests 22:42:13] start | qwen4-vulkan-mtp-unified | vulkan | 8 at once, pass 1
 [server-tests 22:42:28] result | qwen4-vulkan-mtp-unified | vulkan | 8 at once | 261.2 | 226
 [server-tests 22:42:29] finished after 5 min
+[server-tests 23:29:40] program | server | 1798324180 | 1798324960
+[server-tests 23:29:40] stage | 1 | 2 | KV cache type or batch
+[server-tests 23:29:40] start | qwen4-vulkan-mtp-f16-2048 | vulkan | loading, 131,072 tokens
+[server-tests 23:29:53] start | qwen4-vulkan-mtp-f16-2048 | vulkan | 64K filled, pass 1
+[server-tests 23:30:20] result | qwen4-vulkan-mtp-f16-2048 | vulkan | 64K filled | 124.0 | 287
+[server-tests 23:30:20] start | qwen4-vulkan-mtp-f16-2048 | vulkan | 120K filled, pass 1
+[server-tests 23:31:09] result | qwen4-vulkan-mtp-f16-2048 | vulkan | 120K filled | 125.6 | 290
+[server-tests 23:31:09] start | qwen4-vulkan-mtp-q8_0-4096 | vulkan | loading, 131,072 tokens
+[server-tests 23:31:23] start | qwen4-vulkan-mtp-q8_0-4096 | vulkan | 64K filled, pass 1
+[server-tests 23:31:48] result | qwen4-vulkan-mtp-q8_0-4096 | vulkan | 64K filled | 128.5 | 288
+[server-tests 23:31:48] start | qwen4-vulkan-mtp-q8_0-4096 | vulkan | 120K filled, pass 1
+[server-tests 23:32:34] result | qwen4-vulkan-mtp-q8_0-4096 | vulkan | 120K filled | 120.8 | 289
+[server-tests 23:32:35] stage | 2 | 2 | prompt cache
+[server-tests 23:32:35] start | qwen4-vulkan-reuse | vulkan | loading, 131,072 tokens
+[server-tests 23:32:48] start | qwen4-vulkan-reuse | vulkan | 64K, first request, pass 1
+[server-tests 23:33:11] result | qwen4-vulkan-reuse | vulkan | 64K, first request | 97.2 | 267
+[server-tests 23:33:11] start | qwen4-vulkan-reuse | vulkan | 64K, next turn, whole answer, pass 1
+[server-tests 23:33:17] result | qwen4-vulkan-reuse | vulkan | 64K, next turn, whole answer | 97.0 | 267
+[server-tests 23:33:17] start | qwen4-vulkan-reuse | vulkan | 64K, next turn, without the reasoning, pass 1
+[server-tests 23:33:23] result | qwen4-vulkan-reuse | vulkan | 64K, next turn, without the reasoning | 97.2 | 273
+[server-tests 23:33:23] start | qwen4-vulkan-reuse | vulkan | 64K, another question, pass 1
+[server-tests 23:33:29] result | qwen4-vulkan-reuse | vulkan | 64K, another question | 97.3 | 273
+[server-tests 23:33:29] start | qwen4-vulkan-reuse | vulkan | 64K, another conversation, pass 1
+[server-tests 23:33:48] result | qwen4-vulkan-reuse | vulkan | 64K, another conversation | 94.7 | 233
+[server-tests 23:33:48] start | qwen4-vulkan-reuse | vulkan | 64K, back to the first conversation, pass 1
+[server-tests 23:33:54] result | qwen4-vulkan-reuse | vulkan | 64K, back to the first conversation | 97.0 | 264
+[server-tests 23:33:54] start | qwen4-vulkan-reuse | vulkan | 120K, first request, pass 1
+[server-tests 23:34:37] result | qwen4-vulkan-reuse | vulkan | 120K, first request | 95.0 | 272
+[server-tests 23:34:37] start | qwen4-vulkan-reuse | vulkan | 120K, next turn, whole answer, pass 1
+[server-tests 23:34:42] result | qwen4-vulkan-reuse | vulkan | 120K, next turn, whole answer | 95.2 | 281
+[server-tests 23:34:42] start | qwen4-vulkan-reuse | vulkan | 120K, next turn, without the reasoning, pass 1
+[server-tests 23:34:48] result | qwen4-vulkan-reuse | vulkan | 120K, next turn, without the reasoning | 95.2 | 282
+[server-tests 23:34:48] start | qwen4-vulkan-reuse | vulkan | 120K, another question, pass 1
+[server-tests 23:34:55] result | qwen4-vulkan-reuse | vulkan | 120K, another question | 95.2 | 276
+[server-tests 23:34:55] start | qwen4-vulkan-reuse | vulkan | 120K, another conversation, pass 1
+[server-tests 23:35:32] result | qwen4-vulkan-reuse | vulkan | 120K, another conversation | 92.5 | 235
+[server-tests 23:35:32] start | qwen4-vulkan-reuse | vulkan | 120K, back to the first conversation, pass 1
+[server-tests 23:35:39] result | qwen4-vulkan-reuse | vulkan | 120K, back to the first conversation | 93.5 | 259
+[server-tests 23:35:39] start | qwen4-vulkan-mtp-reuse | vulkan | loading, 131,072 tokens
+[server-tests 23:35:53] start | qwen4-vulkan-mtp-reuse | vulkan | 64K, first request, pass 1
+[server-tests 23:36:20] result | qwen4-vulkan-mtp-reuse | vulkan | 64K, first request | 127.8 | 289
+[server-tests 23:36:20] start | qwen4-vulkan-mtp-reuse | vulkan | 64K, next turn, whole answer, pass 1
+[server-tests 23:36:25] result | qwen4-vulkan-mtp-reuse | vulkan | 64K, next turn, whole answer | 123.2 | 274
+[server-tests 23:36:25] start | qwen4-vulkan-mtp-reuse | vulkan | 64K, next turn, without the reasoning, pass 1
+[server-tests 23:36:29] result | qwen4-vulkan-mtp-reuse | vulkan | 64K, next turn, without the reasoning | 115.2 | 292
+[server-tests 23:36:29] start | qwen4-vulkan-mtp-reuse | vulkan | 64K, another question, pass 1
+[server-tests 23:36:34] result | qwen4-vulkan-mtp-reuse | vulkan | 64K, another question | 127.0 | 293
+[server-tests 23:36:34] start | qwen4-vulkan-mtp-reuse | vulkan | 64K, another conversation, pass 1
+[server-tests 23:36:57] result | qwen4-vulkan-mtp-reuse | vulkan | 64K, another conversation | 123.3 | 255
+[server-tests 23:36:57] start | qwen4-vulkan-mtp-reuse | vulkan | 64K, back to the first conversation, pass 1
+[server-tests 23:37:02] result | qwen4-vulkan-mtp-reuse | vulkan | 64K, back to the first conversation | 114.8 | 273
+[server-tests 23:37:02] start | qwen4-vulkan-mtp-reuse | vulkan | 120K, first request, pass 1
+[server-tests 23:37:52] result | qwen4-vulkan-mtp-reuse | vulkan | 120K, first request | 126.2 | 289
+[server-tests 23:37:52] start | qwen4-vulkan-mtp-reuse | vulkan | 120K, next turn, whole answer, pass 1
+[server-tests 23:37:56] result | qwen4-vulkan-mtp-reuse | vulkan | 120K, next turn, whole answer | 116.4 | 291
+[server-tests 23:37:56] start | qwen4-vulkan-mtp-reuse | vulkan | 120K, next turn, without the reasoning, pass 1
+[server-tests 23:38:01] result | qwen4-vulkan-mtp-reuse | vulkan | 120K, next turn, without the reasoning | 109.7 | 292
+[server-tests 23:38:01] start | qwen4-vulkan-mtp-reuse | vulkan | 120K, another question, pass 1
+[server-tests 23:38:06] result | qwen4-vulkan-mtp-reuse | vulkan | 120K, another question | 116.3 | 292
+[server-tests 23:38:06] start | qwen4-vulkan-mtp-reuse | vulkan | 120K, another conversation, pass 1
+[server-tests 23:38:52] result | qwen4-vulkan-mtp-reuse | vulkan | 120K, another conversation | 116.8 | 248
+[server-tests 23:38:52] start | qwen4-vulkan-mtp-reuse | vulkan | 120K, back to the first conversation, pass 1
+[server-tests 23:38:57] result | qwen4-vulkan-mtp-reuse | vulkan | 120K, back to the first conversation | 113.9 | 273
+[server-tests 23:38:58] finished after 9 min
+[server-tests 23:38:58] program | server | 1798324739 | 1798325219
+[server-tests 23:38:58] stage | 1 | 1 | prompt cache
+[server-tests 23:38:58] start | qwen4-rocm-reuse | rocm | loading, 131,072 tokens
+[server-tests 23:39:09] start | qwen4-rocm-reuse | rocm | 64K, first request, pass 1
+[server-tests 23:39:35] result | qwen4-rocm-reuse | rocm | 64K, first request | 63.9 | 238
+[server-tests 23:39:35] start | qwen4-rocm-reuse | rocm | 64K, next turn, whole answer, pass 1
+[server-tests 23:39:43] result | qwen4-rocm-reuse | rocm | 64K, next turn, whole answer | 63.7 | 240
+[server-tests 23:39:43] start | qwen4-rocm-reuse | rocm | 64K, next turn, without the reasoning, pass 1
+[server-tests 23:39:51] result | qwen4-rocm-reuse | rocm | 64K, next turn, without the reasoning | 63.9 | 240
+[server-tests 23:39:51] start | qwen4-rocm-reuse | rocm | 64K, another question, pass 1
+[server-tests 23:39:59] result | qwen4-rocm-reuse | rocm | 64K, another question | 64.0 | 239
+[server-tests 23:39:59] start | qwen4-rocm-reuse | rocm | 64K, another conversation, pass 1
+[server-tests 23:40:18] result | qwen4-rocm-reuse | rocm | 64K, another conversation | 62.7 | 211
+[server-tests 23:40:18] start | qwen4-rocm-reuse | rocm | 64K, back to the first conversation, pass 1
+[server-tests 23:40:26] result | qwen4-rocm-reuse | rocm | 64K, back to the first conversation | 63.6 | 237
+[server-tests 23:40:26] start | qwen4-rocm-reuse | rocm | 120K, first request, pass 1
+[server-tests 23:41:10] result | qwen4-rocm-reuse | rocm | 120K, first request | 62.0 | 237
+[server-tests 23:41:10] start | qwen4-rocm-reuse | rocm | 120K, next turn, whole answer, pass 1
+[server-tests 23:41:18] result | qwen4-rocm-reuse | rocm | 120K, next turn, whole answer | 62.2 | 241
+[server-tests 23:41:18] start | qwen4-rocm-reuse | rocm | 120K, next turn, without the reasoning, pass 1
+[server-tests 23:41:27] result | qwen4-rocm-reuse | rocm | 120K, next turn, without the reasoning | 62.2 | 240
+[server-tests 23:41:27] start | qwen4-rocm-reuse | rocm | 120K, another question, pass 1
+[server-tests 23:41:35] result | qwen4-rocm-reuse | rocm | 120K, another question | 62.1 | 239
+[server-tests 23:41:35] start | qwen4-rocm-reuse | rocm | 120K, another conversation, pass 1
+[server-tests 23:42:11] result | qwen4-rocm-reuse | rocm | 120K, another conversation | 60.9 | 210
+[server-tests 23:42:11] start | qwen4-rocm-reuse | rocm | 120K, back to the first conversation, pass 1
+[server-tests 23:42:20] result | qwen4-rocm-reuse | rocm | 120K, back to the first conversation | 62.0 | 238
+[server-tests 23:42:20] start | qwen4-rocm-mtp-reuse | rocm | loading, 131,072 tokens
+[server-tests 23:42:31] start | qwen4-rocm-mtp-reuse | rocm | 64K, first request, pass 1
+[server-tests 23:42:55] result | qwen4-rocm-mtp-reuse | rocm | 64K, first request | 102.0 | 282
+[server-tests 23:42:55] start | qwen4-rocm-mtp-reuse | rocm | 64K, next turn, whole answer, pass 1
+[server-tests 23:43:00] result | qwen4-rocm-mtp-reuse | rocm | 64K, next turn, whole answer | 95.0 | 293
+[server-tests 23:43:00] start | qwen4-rocm-mtp-reuse | rocm | 64K, next turn, without the reasoning, pass 1
+[server-tests 23:43:06] result | qwen4-rocm-mtp-reuse | rocm | 64K, next turn, without the reasoning | 97.1 | 289
+[server-tests 23:43:06] start | qwen4-rocm-mtp-reuse | rocm | 64K, another question, pass 1
+[server-tests 23:43:11] result | qwen4-rocm-mtp-reuse | rocm | 64K, another question | 105.8 | 292
+[server-tests 23:43:11] start | qwen4-rocm-mtp-reuse | rocm | 64K, another conversation, pass 1
+[server-tests 23:43:30] result | qwen4-rocm-mtp-reuse | rocm | 64K, another conversation | 97.3 | 240
+[server-tests 23:43:30] start | qwen4-rocm-mtp-reuse | rocm | 64K, back to the first conversation, pass 1
+[server-tests 23:43:36] result | qwen4-rocm-mtp-reuse | rocm | 64K, back to the first conversation | 91.8 | 285
+[server-tests 23:43:36] start | qwen4-rocm-mtp-reuse | rocm | 120K, first request, pass 1
+[server-tests 23:44:19] result | qwen4-rocm-mtp-reuse | rocm | 120K, first request | 103.1 | 284
+[server-tests 23:44:19] start | qwen4-rocm-mtp-reuse | rocm | 120K, next turn, whole answer, pass 1
+[server-tests 23:44:24] result | qwen4-rocm-mtp-reuse | rocm | 120K, next turn, whole answer | 95.9 | 294
+[server-tests 23:44:24] start | qwen4-rocm-mtp-reuse | rocm | 120K, next turn, without the reasoning, pass 1
+[server-tests 23:44:30] result | qwen4-rocm-mtp-reuse | rocm | 120K, next turn, without the reasoning | 95.0 | 292
+[server-tests 23:44:30] start | qwen4-rocm-mtp-reuse | rocm | 120K, another question, pass 1
+[server-tests 23:44:36] result | qwen4-rocm-mtp-reuse | rocm | 120K, another question | 91.9 | 293
+[server-tests 23:44:36] start | qwen4-rocm-mtp-reuse | rocm | 120K, another conversation, pass 1
+[server-tests 23:45:14] result | qwen4-rocm-mtp-reuse | rocm | 120K, another conversation | 98.7 | 241
+[server-tests 23:45:14] start | qwen4-rocm-mtp-reuse | rocm | 120K, back to the first conversation, pass 1
+[server-tests 23:45:20] result | qwen4-rocm-mtp-reuse | rocm | 120K, back to the first conversation | 93.3 | 284
+[server-tests 23:45:21] finished after 6 min
 END

@@ -5,8 +5,8 @@ Seventeen models go through a common protocol with `llama-bench`. `llama-server`
 decoding), on up to fifteen models per card, including Qwen4 35B-A3B, standard and uncensored, and Mistral 5 Nano 95B-A7B. One part also checks
 what Mistral loses in quality when going from Q4 to IQ3.
 
-**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, then what to compare: speed, long context,
-concurrent requests, energy or memory. It also has every chart, every table and the commands.
+**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, then what to compare: speed, response time, long
+context, concurrent requests, energy or memory. It also has every chart, every table and the commands.
 
 ## Each card with its best setting, without and with MTP
 
@@ -25,6 +25,29 @@ concurrent requests, energy or memory. It also has every chart, every table and 
 - **MTP slows long prompts down**: 5 to 31% on Qwen4, 2 to 21% on Mistral, 5% at most on the 27B models.
 
 Details: [every card and every backend, without and with MTP](reports/mtp.md).
+
+## How long does a whole answer take, and how much energy?
+
+<p>
+<img width="49%" src="charts/response.svg" alt="Seconds until the last token, about 11,000 tokens read then 512 written, without and with MTP: Qwen3.8 27B, Qwen4, Mistral 5 Nano Q4 and gpt-oss 20B on the RTX 4090, the B70, the R9700 and two RTX 5060 Ti">
+<img width="49%" src="charts/qwen4-total.svg" alt="Qwen4 on the RTX 4090 and the R9700: seconds until the last of 512 tokens after prompts of 1K, 16K, 32K, 64K, 96K and 120K tokens, without and with MTP">
+<img width="49%" src="charts/qwen4-energy.svg" alt="Qwen4 on the RTX 4090 and the R9700: energy of the card and the processor for the same requests, in kilojoules, without and with MTP">
+<img width="49%" src="charts/r9700-answers.svg" alt="Qwen4 on the R9700 after a prompt of 120K tokens: seconds until the last token for answers of 128, 512, 2,048 and 8,192 tokens, ROCm and Vulkan, without and with MTP">
+</p>
+
+The prompt is read first (in color), then the answer is written (in grey). Energy counts the card and the processor, for both.
+
+- **After a long prompt, reading decides**: with 120K tokens, it takes 76 to 92% of the time of an answer of 512 tokens on Qwen4.
+- **MTP reads more slowly, so it needs a long answer to pay off.** On the RTX 4090, from about 400 tokens written after a prompt of 16K tokens, 1,700
+  after 64K, 4,200 after 120K. Below, it costs time and energy: 28% and 16% more for 512 tokens after 120K.
+- **R9700, 120K tokens read for the first time**: Vulkan without MTP finishes first up to about 800 tokens written, ROCm with MTP from there to 3,600,
+  Vulkan with MTP beyond. If the length is not known, ROCm with MTP and a KV cache in F16 stays within 6% of the best.
+- **On the dense 27B models, MTP always pays off**: 35 to 44% less time on Qwen3.8 after 11,000 tokens.
+- **In a conversation, the text is only read once**: on the R9700, the next answer after 120K tokens starts in 0.1 to 0.3 seconds instead of 36 to 45, thanks
+  to the prompt cache. All the answers then add up to make MTP worth it.
+- **The RTX 4090 finishes 1.2 to 1.8 times sooner than the R9700** on Qwen4, with 30 to 45% less energy.
+
+Details: [whole requests](reports/server-tests.md#response-time-and-energy-of-a-whole-request), [prompt cache](reports/server-tests.md#r9700-prompt-cache).
 
 ## Qwen4: every card and every backend
 
@@ -160,8 +183,8 @@ each answer has 512 tokens.
 - **A long context barely slows generation down**: from 1K to 120K tokens, the RTX 4090 loses 6% without MTP and 8% with it, the R9700 9 and 4%. With
   ROCm and no MTP, the R9700 loses a third, but only 8% with [a KV cache in F16 instead of Q8_0](reports/server-tests.md#r9700-f16-and-the-best-batch).
 - **Reading is what takes time**: with 120K tokens, the first token comes after 20 seconds on the RTX 4090 and 38.5 on the R9700, 28 and 45 with MTP.
-- **On the RTX 4090, MTP is for one or two users**: it costs 17% of the total speed with four requests at once, 53% with eight. On the R9700, it
-  brings 23% to a single user and 11% to two, then hardly matters.
+- **On the RTX 4090, MTP is for one or two users, with short prompts or long answers**: it costs 17% of the total speed with four requests at once, 53%
+  with eight. On the R9700, with short prompts, it brings 23% to a single user and 11% to two, then hardly matters.
 - **Eight users without MTP** get 63 tok/s each on the RTX 4090 and 40 on the R9700: 437 and 282 in total.
 - **With `--parallel`, add `--kv-unified`.** Otherwise, requests whose slots do not follow one another may run at half the speed.
   [Measured on the R9700](reports/server-tests.md#r9700-one-kv-cache-for-all-the-slots).
@@ -210,14 +233,16 @@ Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 <img width="49%" src="charts/r9700-ubatch.svg" alt="R9700 with ROCm: prompt tokens per second with a batch of 512, 1,024, 2,048 and 4,096, prompt of 4K tokens, five models">
 <img width="49%" src="charts/r9700-ubatch-qwen4.svg" alt="Qwen4 on the R9700: prompt tokens per second with a batch of 512, 1,024, 2,048, 4,096 and 8,192, prompt of 32K tokens, ROCm and Vulkan">
 <img width="49%" src="charts/r9700-kv-cache.svg" alt="R9700: tokens generated per second with a KV cache in F16, Q8_0 and Q4_0, Qwen4 and Qwen3.8 27B with 32K and 64K tokens in context, ROCm and Vulkan">
+<img width="49%" src="charts/r9700-prompt-cache.svg" alt="Qwen4 on the R9700, conversation of 120K tokens: seconds until the first token for a first request, the next turn, the next turn without the reasoning, another question and the return after another conversation, ROCm and Vulkan, without and with MTP">
 </p>
 
 - **Does the model overflow into RAM? Keep the processor threads awake**: `GOMP_SPINCOUNT=3000000` takes Mistral 5 Nano IQ3 from 12 to
   55 tok/s with ROCm. Any llama.cpp built with GCC can be affected, whatever the card.
 - **Turn MTP on for the 27B models and Qwen4**: 1.8 to 2.3 times faster on the former, +21 to +65% on Qwen4. On Mistral 5 Nano, it only helps
   with the expert cache.
-- **Qwen4 with a long context or a few users: Vulkan and MTP.** 123 tok/s with 120K tokens in context, 232 in total with four requests at once.
-  [Detail](reports/server-tests.md).
+- **Qwen4 with short prompts, up to four users: Vulkan and MTP.** 232 tok/s in total with four requests at once. **After a long prompt, it depends on the
+  length of the answer**: see [the whole request](#how-long-does-a-whole-answer-take-and-how-much-energy).
+- **Qwen4 with Vulkan and MTP: F16 or a batch of 4,096, not both.** Together, they overflow the card with 120K tokens: 67 tok/s instead of 121 to 126.
 - **Lower the power limit to 210 W**: generation loses 1 to 5%, prompt processing 10 to 14%, and each joule produces 20 to 41% more tokens.
 - **Set `--ubatch-size` to 2,048 for MoE models**: they read a prompt of 4K tokens 16 to 30% faster than with 512. The dense ones hardly change. For Qwen4
   with Vulkan, 4,096 brings another 4 to 9%.

@@ -5,7 +5,26 @@ import html
 import json
 from pathlib import Path
 
-from build import BACKENDS, fastest, read_contexts, read_lines, read_protocol, read_requests, read_server, read_settings, read_tests, stages, summary, with_reference
+from build import (
+    BACKENDS,
+    SCENARIOS,
+    fastest,
+    long_prompts,
+    quickest,
+    quickest_setting,
+    read_contexts,
+    read_lines,
+    read_protocol,
+    read_requests,
+    read_reuse,
+    read_server,
+    read_settings,
+    read_tests,
+    stages,
+    summary,
+    whole,
+    with_reference,
+)
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"Qwen4 35B-A3B uncensored, Q4_K_M": "Qwen4 uncensored", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
@@ -32,13 +51,30 @@ STRIPES = '<defs><pattern id="stripes" width="6" height="6" patternUnits="userSp
 
 
 def chart(name, title, legend, lines, unit="", top=None, step=14, digits=0):
-    """legend: [(class, text)]; lines: [(label, [(class, name, value)])], without a bar when the value is None, a text when it is one. Bars start from zero."""
+    """legend: [(class, text)]; lines: [(label, [(class, name, value)])], without a bar when the value is None, a text when it is one,
+    two segments when it is a pair: the second one is grey and their sum is written. Bars start from zero."""
     width, x0, full = 420, 150, 205
     lines = [(label, [b for b in bars if b[2] is not None]) for label, bars in lines]
-    top = top or max(v for _, bars in lines for _, _, v in bars if not isinstance(v, str))
+
+    def total(v):
+        return sum(v) if isinstance(v, tuple) else v
+
+    top = top or max(total(v) for _, bars in lines for _, _, v in bars if not isinstance(v, str))
 
     def written(v):
-        return v if isinstance(v, str) else f"{v:,.{digits}f}{unit}"
+        return v if isinstance(v, str) else f"{total(v):,.{digits}f}{unit}"
+
+    def segments(css, v, x, y):
+        """The shapes of one bar, rounded at its end only, and where it ends."""
+        if isinstance(v, str):
+            v = 4 * top / full
+        parts, shapes = v if isinstance(v, tuple) else (v,), []
+        for i, part in enumerate(parts):
+            w, last = max(4, part / top * full), i == len(parts) - 1
+            start = f"M{x:.1f}".removesuffix(".0")
+            shapes.append(bar("a" if i else css, f"{start} {y}h{w - 3:.1f}a3 3 0 0 1 3 3v{step - 8}a3 3 0 0 1-3 3h-{w - 3:.1f}z" if last else f"{start} {y}h{w - 2:.1f}v{step - 2}h-{w - 2:.1f}z"))
+            x += w
+        return "".join(shapes), x
 
     def bar(css, shape):
         return f'<path class="{css.replace("s", "").strip()}" d="{shape}"/>' + (f'<path class="s" d="{shape}"/>' if "s" in css else "")
@@ -53,9 +89,9 @@ def chart(name, title, legend, lines, unit="", top=None, step=14, digits=0):
     for label, bars in lines:
         body.append(f'<text class="n" x="{x0 - 10}" y="{y + len(bars) * step / 2 + 3:.0f}" text-anchor="end">{html.escape(label)}</text>')
         for i, (css, _, v) in enumerate(bars):
-            w, yy = 4 if isinstance(v, str) else max(4, v / top * full), y + i * step
-            body.append(bar(css, f"M{x0} {yy}h{w - 3:.1f}a3 3 0 0 1 3 3v{step - 8}a3 3 0 0 1-3 3h-{w - 3:.1f}z")
-                        + f'<text class="{"l" if isinstance(v, str) else "v"}" x="{x0 + w + 6:.1f}" y="{yy + step / 2 + 3:.0f}">{written(v)}</text>')
+            yy = y + i * step
+            shapes, end = segments(css, v, x0, yy)
+            body.append(shapes + f'<text class="{"l" if isinstance(v, str) else "v"}" x="{end + 6:.1f}" y="{yy + step / 2 + 3:.0f}">{written(v)}</text>')
         y += len(bars) * step + 10
     height = y + 6
     summary = "; ".join(f"{label}: " + ", ".join(f"{what} {written(v)}" for _, what, v in bars) for label, bars in lines)
@@ -102,6 +138,13 @@ def main():
         for end, title, value in measures:
             chart(key + (end or "-generation"), f"{model}: {title}", [("a", "without MTP"), ("a m", "with MTP"), ("a s", "stripes: Vulkan")],
                   [(label, with_mtp(css, label, pair, value)) for label, css, pair in rows])
+
+    # a whole request: reading of the prompt, then writing of the answer; the settings are the ones that finish first
+    writing = ("a", "grey: writing")
+    chart("response", "Seconds for 11K tokens read, 512 written", [*CARDS.values(), lighter, writing],
+          [(NAMES.get(name, name.split(",")[0]), [(css + (" m" if mtp else ""), f"{card} {'with' if mtp else 'without'} MTP", found[mtp][0]) for i, (css, card) in CARDS.items()
+                                                  for found in [quickest(settings[i][key])] for mtp in (False, True) if mtp in found])
+           for key, name in c["response"]["models"].items()], step=12, digits=1)
 
     # energy and memory, with the same settings
     q = c["resources"]
@@ -154,13 +197,14 @@ def main():
             for mtp, end, text in ((False, "", "without MTP"), (True, " m", "with MTP")):
                 for _, start, measured in found[stage]:
                     for t, d in measured.items() if (start["backend"], start["mtp"]) == (backend, mtp) else ():
-                        rows.setdefault(label(t), []).append((css + end, f"{card} {text}", d[value]))
+                        rows.setdefault(label(t), []).append((css + end, f"{card} {text}", value(d) if callable(value) else d[value]))
         return list(rows.items())
 
     cards_shown = [*((css, f"{card} {BACKENDS[backend]}") for css, card, backend, _ in loads), ("a m", "lighter: with MTP")]
     for name, title, stage, value, digits in (("qwen4-context", "tok/s by prompt length", "context", "each", 0), ("qwen4-ttft", "seconds to first token", "context", "first", 1),
+                                              ("qwen4-total", "seconds to the last of 512 tokens", "context", lambda d: whole(d)["s"], 1), ("qwen4-energy", "kJ for a whole request", "context", lambda d: whole(d)["kj"], 1),
                                               ("qwen4-requests", "total tok/s, 1 to 8 requests", "concurrent", "total", 0), ("qwen4-requests-each", "tok/s for each request", "concurrent", "each", 0)):
-        chart(name, f"Qwen4: {title}", cards_shown, under_load(stage, value, lambda t: t.replace(" filled", " tokens").replace(" at once", " request" if t.startswith("1 ") else " requests")), step=12, digits=digits)
+        chart(name, f"Qwen4: {title}", [*cards_shown, *([writing] if callable(value) else [])], under_load(stage, value, lambda t: t.replace(" filled", " tokens").replace(" at once", " request" if t.startswith("1 ") else " requests")), step=12, digits=digits)
     runs = [(k, x["start"], {t: summary(p) for t, p in x["tests"].items()}) for k, x in tests.items()]
     duo = [("d", "without MTP"), ("d m", "with MTP")]
     kinds = {"f16": ("a", "F16"), "q8_0": ("b", "Q8_0"), "q4_0": ("d", "Q4_0")}
@@ -213,6 +257,16 @@ def main():
         n = next(iter(tests)).rsplit(" ", 1)[1]
         reading.setdefault(f"ubatch {n}", {})[start["backend"]] = tests[f"32K read, ubatch {n}"]["prompt"]
     compare("r9700-ubatch-qwen4", "R9700, Qwen4: prompt tok/s, 32K tokens", [("c", "ROCm"), ("c s", "Vulkan")], [(name, [v[k] for k in ("rocm", "vulkan")]) for name, v in reading.items()])
+    # Qwen4 after a long prompt: the length of the answer, then requests that begin like an earlier one
+    both = [(css, k, mtp) for css, k in (("c", "rocm"), ("c s", "vulkan")) for mtp in (False, True)]
+    measured = long_prompts(read_tests(c["r9700"]["tests"]))
+    chart("r9700-answers", "R9700, Qwen4: seconds, 120K tokens read", [("c", "ROCm"), ("c s", "Vulkan"), lighter, writing],
+          [(f"{written:,} written", [(css + (" m" if mtp else ""), f"{BACKENDS[k]} {'with' if mtp else 'without'} MTP", whole(quickest_setting(measured[120, k, mtp], written)[1], written)["s"]) for css, k, mtp in both])
+           for written in (128, 512, 2048, 8192)], step=12, digits=1)
+    measured = read_reuse(read_tests(c["r9700"]["tests"]))
+    chart("r9700-prompt-cache", "R9700, Qwen4, 120K: seconds to first token", [("c", "ROCm"), ("c s", "Vulkan"), lighter],
+          [(short, [(css + (" m" if mtp else ""), f"{BACKENDS[k]} {'with' if mtp else 'without'} MTP", measured[120, test, k, mtp]["first"]) for css, k, mtp in both if (120, test, k, mtp) in measured])
+           for test, (_, short) in SCENARIOS.items()], step=12, digits=1)
     q = c["r9700"]["extended"]
     d = {(x["model"], x["backend"]): x["points"][-1]["speed_tg"] for x in read_lines(q["file"]) if x["ok"] and x["test"] == q["concurrent"]}
     compare("r9700-concurrent", "R9700: total tok/s, 32 requests at once", [("c", "ROCm"), ("c s", "Vulkan")],

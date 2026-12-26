@@ -3,9 +3,9 @@
 
 sudo ./server-tests.py --bin /path/llama.cpp/build/bin/llama-server --models-dir /path/models --output results \\
      [--device CUDA0] [--stages context,concurrent,kv,experts,batch] [--passes 1]
-sudo ./server-tests.py ... --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified      # a card that holds the whole model
+sudo ./server-tests.py ... --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified,reuse   # a card that holds the whole model
 
-Every request goes through HTTP (/completion, streamed, prompt never reused) and is recorded with:
+Every request goes through HTTP (/completion, streamed; the prompt is never reused, except in the reuse stage) and is recorded with:
   - tokens read and written, and the speed of both (timings of the server);
   - time to first token, seen by the client;
   - tokens drafted by MTP and tokens accepted;
@@ -22,6 +22,11 @@ Stages:
               --moe-cache-fit, or 2048 with --fits), only 4K is missing above
   tuned       Qwen4 35B-A3B, KV cache in F16 and the batch that suits the backend (1,024 with ROCm, 4,096 with Vulkan), 131,072 tokens reserved,
               prompts of 64K and 120K tokens, without and with MTP; AMD cards only
+  corners     the two settings between the tuned stage and the context one, with MTP: F16 with a batch of 2,048, then Q8_0 with 4,096, to tell which of the
+              two fills the card; made for Vulkan
+  reuse       Qwen4 35B-A3B, prompt cache: a first request of 64K or 120K tokens, then requests that begin with the same text (next turn, with the whole
+              answer or without its reasoning; another question), then another conversation of the same length and the return to the first one, kept in
+              RAM (--cache-ram 16384); each backend with its best setting for a long context, without and with MTP; AMD cards only
   unified     Qwen4 35B-A3B, eight slots that share one KV cache (--kv-unified), 4 and 8 requests at once, without and with MTP; the server picks
               the slots, whereas the concurrent stage puts the requests of a group in slots that follow one another
 The prompts are the documentation of llama.cpp at the version measured (docs/ then tools/, files sorted by path), cut to
@@ -64,6 +69,8 @@ EXPERTS_MTP = ("2048-mib", "4096-mib", "8192-mib", "fit-margin-256")
 FILLED = (1024, 16384, 32768, 65536, 98304, 122880)
 CLIENTS = (1, 2, 4, 8)
 TUNED = {"rocm": 1024, "vulkan": 4096}  # from the batch stage
+# best setting with 120K tokens, without then with MTP: KV cache and batch, from the context, tuned and corners stages
+LONG = {"rocm": (("f16", 1024), ("f16", 1024)), "vulkan": (("f16", 4096), ("q8_0", 2048))}
 LONG_QUESTION = "\n\nUsing only the documentation above, write a detailed guide to the settings that matter most for speed, with a command line for each one."
 SHORT_QUESTIONS = ("\n\nExplain the extract above to a beginner, step by step, with a concrete example.",
                    "\n\nWrite a Python script that puts the extract above into practice, with comments and unit tests.",
@@ -240,13 +247,13 @@ class Bench:
         r = c.getresponse()
         return json.load(r) if r.status == 200 else None
 
-    def start(self, stage, name, model, arguments, ctx, kv, slots=1):
+    def start(self, stage, name, model, arguments, ctx, kv, slots=1, cache_ram=0):
         """Starts the server; False if it does not hold in memory, or if this configuration is already in the results."""
         if name in self.done:
             self.say(f"already measured: {name}")
             return False
         self.config = {"stage": stage, "config": name, "model": model, "backend": self.backend, "mtp": "draft-mtp" in arguments, "kv": kv, "ctx": ctx, "slots": slots}
-        words = (f"--ctx-size {ctx} --flash-attn on --cache-type-k {kv} --cache-type-v {kv} --cache-ram 0 " + arguments.format(models=self.a.models_dir, slots=slots) + f" --device {self.a.device}").split()
+        words = (f"--ctx-size {ctx} --flash-attn on --cache-type-k {kv} --cache-type-v {kv} --cache-ram {cache_ram} " + arguments.format(models=self.a.models_dir, slots=slots) + f" --device {self.a.device}").split()
         self.say(f"start | {name} | {self.backend} | loading, {ctx:,} tokens")
         time.sleep(3)
         self.meter.label, self.free = (name, "load"), self.meter.ram_available()
@@ -279,9 +286,11 @@ class Bench:
             self.stop()
             return False
         if model not in self.tokens:
-            head, tail = self.call("/apply-template", {"messages": [{"role": "user", "content": "@@@"}]})["prompt"].split("@@@")
-            self.tokens[model] = {k: self.call("/tokenize", {"content": v, "add_special": False, "parse_special": k in ("head", "tail")})["tokens"]
-                                  for k, v in (("head", head), ("tail", tail), ("text", self.text), *((q, q) for q in {LONG_QUESTION, *SHORT_QUESTIONS}))}
+            question, answer = {"role": "user", "content": "@@@"}, {"role": "assistant", "content": "###"}
+            head, tail = self.call("/apply-template", {"messages": [question]})["prompt"].split("@@@")
+            past, turn = self.call("/apply-template", {"messages": [question, answer, question]})["prompt"].split("@@@")[1].split("###")  # around an earlier answer
+            self.tokens[model] = {k: self.call("/tokenize", {"content": v, "add_special": False, "parse_special": k in ("head", "tail", "past", "turn")})["tokens"]
+                                  for k, v in (("head", head), ("tail", tail), ("past", past), ("turn", turn), ("text", self.text), *((q, q) for q in {LONG_QUESTION, *SHORT_QUESTIONS}))}
         self.request(self.prompt(256, SHORT_QUESTIONS[0]), 1, 32)  # not recorded: the first request also pays for the start-up
         return True
 
@@ -311,33 +320,35 @@ class Bench:
         begin = int(share * (len(t["text"]) - length))
         return t["head"] + t["text"][begin:begin + length] + t[question] + t["tail"]
 
-    def request(self, prompt, seed, written=WRITTEN, barrier=None, slot=0):
-        body = json.dumps({"prompt": prompt, "n_predict": written, "seed": seed, "id_slot": slot, "cache_prompt": False, "stream": True, **SAMPLING})
+    def request(self, prompt, seed, written=WRITTEN, barrier=None, slot=0, reuse=False):
+        body = json.dumps({"prompt": prompt, "n_predict": written, "seed": seed, "id_slot": slot, "cache_prompt": reuse, "return_tokens": reuse, "stream": True, **SAMPLING})
         c = http.client.HTTPConnection("127.0.0.1", PORT, timeout=900)
         c.connect()
         if barrier:
             barrier.wait()
-        sent, first, last = self.meter.energy(), None, {}
+        sent, first, last, parts = self.meter.energy(), None, {}, []
         c.request("POST", "/completion", body, {"Content-Type": "application/json"})
         for line in c.getresponse():
             if line.startswith(b"data: "):
                 first = first or self.meter.energy()
                 last = line
+                if reuse:
+                    parts.append(line)
         end, d = self.meter.energy(), json.loads(last[6:])
         t = d["timings"]
-        if t.get("cache_n"):
+        if t.get("cache_n") and not reuse:
             sys.exit("prompt reused: the reading speed would be wrong")
         return {"prompt_n": t["prompt_n"], "prompt_tps": round(t["prompt_per_second"], 2), "written_n": t["predicted_n"], "written_tps": round(t["predicted_per_second"], 2),
                 "slot": d.get("id_slot"), "ttft_s": round(first[0] - sent[0], 4), "server_prompt_s": round(t["prompt_ms"] / 1000, 4), "drafted_n": t.get("draft_n"), "accepted_n": t.get("draft_n_accepted"),
-                "marks": (sent, first, end)}
+                **({"reused_n": t.get("cache_n", 0), "answer": [n for p in parts for n in json.loads(p[6:]).get("tokens", ())]} if reuse else {}), "marks": (sent, first, end)}
 
-    def single(self, test, size, question, run, share=0.0, written=WRITTEN, **more):
-        """One request alone on the server."""
+    def single(self, test, size, question, run, share=0.0, written=WRITTEN, prompt=None, **more):
+        """One request alone on the server. With a prompt already made, the server may reuse what it has in cache; the tokens of the answer are returned."""
         name = self.config["config"]
         self.say(f"start | {name} | {self.backend} | {test}, pass {run}")
         self.meter.label = (name, test)
         try:
-            r = self.request(self.prompt(size, question, share), run, written)
+            r = self.request(prompt or self.prompt(size, question, share), run, written, reuse=prompt is not None)
         except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError) as ex:
             time.sleep(3)  # a server that stops writes its error first
             errors = re.findall(r"^\S+ E (.*(?:error|failed).*)$", read(self.output / f"load-{name}.log"), re.MULTILINE)
@@ -345,13 +356,13 @@ class Bench:
             self.write({"kind": "request", "test": test, "pass": run, "ok": False, "error": error})
             self.say(f"result | {name} | {self.backend} | {test} | failed: {error[:120]}")
             return None
-        sent, first, end = r.pop("marks")
+        (sent, first, end), answer = r.pop("marks"), r.pop("answer", None)
         reading, writing = spent(sent, first), spent(first, end)
         memory, temperature, ram = self.meter.since(sent[0])
         self.write({"kind": "request", "test": test, "pass": run, "ok": True, **more, **r, "reading": reading, "writing": writing, "card_memory_mib": round(memory),
                     "ram_mib": round(self.free - ram), "temperature_c": temperature})
         self.say(f"result | {name} | {self.backend} | {test} | {r['written_tps']:.1f} | {writing['card_j'] / writing['seconds']:.0f}")
-        return r
+        return r if answer is None else answer
 
     def together(self, clients, run, pick=False):
         """The same eight requests, sent by groups of this size: each group starts when the previous one has finished.
@@ -462,6 +473,42 @@ class Bench:
                         self.single(f"{size // 1024}K filled", size, LONG_QUESTION, run, filled=size, ubatch=n)
             self.stop()
 
+    def corners(self):
+        for kind, n in (("f16", 2048), ("q8_0", 4096)):
+            if self.start("corners", f"qwen4-{self.backend}-mtp-{kind}-{n}", "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + f" -b {n} -ub {n}" + QWEN4_MTP, 131072, kind):
+                self.fetch(self.prompt(FILLED[-1], LONG_QUESTION))
+                for run in range(1, self.a.passes + 1):
+                    for size in (65536, 122880):
+                        self.single(f"{size // 1024}K filled", size, LONG_QUESTION, run, filled=size, ubatch=n)
+            self.stop()
+
+    def reuse(self):
+        for (kind, n), end, extra in zip(LONG[self.backend], ("", "-mtp"), ("", QWEN4_MTP), strict=True):
+            if self.start("reuse", f"qwen4-{self.backend}{end}-reuse", "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + f" -b {max(n, 2048)} -ub {n}" + extra, 131072, kind, cache_ram=16384):
+                t = self.tokens[self.config["model"]]
+                # texts that do not begin at the same place: nothing is reused between two sizes or two conversations
+                plan = ((65536, 0.0, 0.3), (122880, 1.0, 0.5))
+                self.fetch(*(self.prompt(size, LONG_QUESTION, share) for size, *shares in plan for share in shares), *(t[q] for q in SHORT_QUESTIONS))
+
+                def turn(before, question, t=t):
+                    return before + t["turn"] + t[question] + t["tail"]
+
+                for run in range(1, self.a.passes + 1):
+                    for size, share, elsewhere in plan:
+                        def ask(test, prompt, written=WRITTEN, size=size, run=run, n=n):
+                            return self.single(f"{size // 1024}K, {test}", size, None, run, written=written, prompt=prompt, filled=len(prompt), ubatch=n)
+
+                        first = self.prompt(size, LONG_QUESTION, share)
+                        answer = ask("first request", first)
+                        ask("next turn, whole answer", turn(first + (answer or []), SHORT_QUESTIONS[0]))
+                        visible = t["text"][:256]  # stands for the answer without its reasoning, which most programs remove from the earlier turns
+                        ask("next turn, without the reasoning", turn(first[:-len(t["tail"])] + t["past"] + visible, SHORT_QUESTIONS[1]))
+                        other = first[:-len(t["tail"]) - len(t[LONG_QUESTION])] + t[SHORT_QUESTIONS[2]] + t["tail"]
+                        answer = ask("another question", other)
+                        ask("another conversation", self.prompt(size, LONG_QUESTION, elsewhere), 32)
+                        ask("back to the first conversation", turn(other + (answer or []), SHORT_QUESTIONS[3]))
+            self.stop()
+
     def unified(self):
         for name, extra in self.variants("unified"):
             if self.start("unified", name, "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + " --kv-unified" + extra, 131072, "q8_0", len(SHORT_QUESTIONS)):
@@ -473,7 +520,7 @@ class Bench:
 
     def go(self):
         stages = {"context": "filled contexts", "concurrent": "simultaneous requests", "kv": "KV cache types", "experts": "expert cache", "batch": "batch size",
-                  "tuned": "F16 and best batch", "unified": "unified KV cache"}
+                  "tuned": "F16 and best batch", "corners": "KV cache type or batch", "reuse": "prompt cache", "unified": "unified KV cache"}
         governors = {f: read(f) for f in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/cpufreq/scaling_governor")}
         begin = time.time()
         (self.output / f"env-{self.backend}.json").write_text(json.dumps({

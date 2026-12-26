@@ -31,7 +31,7 @@ button[aria-pressed=true],button[aria-selected=true]{border-color:var(--green)!i
 .modes button[aria-pressed=true] b,.chips button[aria-pressed=true],.seg button[aria-pressed=true],.tab[aria-selected=true]{color:var(--green)}
 .controls{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 26px;align-items:center;font-size:14px;color:var(--ink2)}
 .controls>div{display:flex;align-items:center;gap:9px}.seg{display:inline-flex;overflow:hidden}.seg button{border:0;background:none;padding:6px 12px;font-size:14px}.seg button+button{border-left:1px solid var(--border)}
-.bar.more,.legend i.more{background:var(--ref);opacity:.6}.bar.more{margin-left:2px}#values td:first-child{white-space:nowrap}.seg{flex-wrap:wrap}.chips button.off{opacity:.45}.copy{margin-left:auto;background:none;border:1px solid var(--border);border-radius:7px;padding:6px 12px}
+.bar.more,.legend i.more{background:var(--ref);opacity:.6}.bar.more{margin-left:2px}.bar:has(+.more){border-radius:0}#values td:first-child{white-space:nowrap}.seg{flex-wrap:wrap}.chips button.off{opacity:.45}.copy{margin-left:auto;background:none;border:1px solid var(--border);border-radius:7px;padding:6px 12px}
 .subtitle{color:var(--ink2);font-size:14px;margin:0 0 14px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel,.box{padding:18px 20px;min-width:0}.panel h3{margin:0 0 2px;font-size:16px}.panel>p{margin:0 0 12px;font-size:13px;color:var(--ink3)}
 .panel svg{display:block;width:100%;height:auto;touch-action:pan-y}.panel svg text{fill:var(--ink3);font-size:12px}.panel .legend{font-size:13px}
@@ -120,9 +120,9 @@ openGroup(groups[0]);addEventListener('hashchange',followHash);
 
 // explorer
 const D=JSON.parse($('#explorer-data').textContent),NAMES={'cuda-mtp':'CUDA with MTP','rocm-mtp':'ROCm with MTP','vulkan-mtp':'Vulkan with MTP',cuda:'CUDA',rocm:'ROCm',sycl:'SYCL',vulkan:'Vulkan'},has=Object.hasOwn;
-const SHOW={speed:'Speed',context:'Long context',requests:'Concurrent requests',energy:'Energy',memory:'Memory'};
+const SHOW={speed:'Speed',response:'Response time',context:'Long context',requests:'Concurrent requests',energy:'Energy',memory:'Memory'};
 // what each view is drawn from: {tool: {model: {card: measurements}}}
-const SOURCES={speed:{server:D.server,bench:D.bench},energy:{server:D.server,bench:D.bench},memory:{server:D.server},context:{bench:D.contexts,server:D.served.contexts},requests:{bench:D.requests,server:D.served.requests}};
+const SOURCES={speed:{server:D.server,bench:D.bench},energy:{server:D.server,bench:D.bench},memory:{server:D.server},response:{server:D.server},context:{bench:D.contexts,server:D.served.contexts},requests:{bench:D.requests,server:D.served.requests}};
 const cardOf=id=>D.cards.find(c=>c.id===id),state={view:'card',show:'speed',tool:'server',points:'bench',card:D.cards[0].id,model:D.start,backend:'best',context:'empty'};
 for(const[k,v]of new URLSearchParams(location.search))if(k in state)state[k]=v;
 if(!cardOf(state.card))state.card=D.cards[0].id;if(!has(D.models,state.model))state.model=D.start;if(!has(SHOW,state.show))state.show='speed';if(!has(SOURCES.speed,state.tool))state.tool='server';if(!has(SOURCES.context,state.points))state.points='bench';
@@ -131,11 +131,11 @@ const icon=n=>{const e=el('span');e.innerHTML='<svg viewBox="0 0 46 '+(n.pair?40
 function choose(change){Object.assign(state,change);draw();try{history.replaceState(null,'','?'+new URLSearchParams(state)+location.hash)}catch{}}
 function segments(title,key,options){return el('div',{},title,el('div',{class:'seg'},...options.map(([v,n])=>{const b=el('button',{'aria-pressed':state[key]===v},n);b.onclick=()=>choose({[key]:v});return b})))}
 
-// chart of grouped bars. rows: {name, sec, <part>: [{v, more, css, tip}]}, one bar per measurement; more: second piece of the bar, in grey
-function bars({title,note,part,legend,format=speed},rows){const top=Math.max(...rows.flatMap(r=>r[part].map(b=>b.v+(b.more||0)))),width=v=>'width:'+(v/top*80).toFixed(2)+'%';
+// chart of grouped bars. rows: {name, sec, <part>: [{v, more, css, tip}]}, one bar per measurement; more: second piece of the bar, in grey; sum: write their total
+function bars({title,note,part,legend,sum,format=speed},rows){const top=Math.max(...rows.flatMap(r=>r[part].map(b=>b.v+(b.more||0)))),width=v=>'width:'+(v/top*80).toFixed(2)+'%';
 return el('div',{class:'panel'},el('h3',{},title),el('p',{},note),...(legend?[el('div',{class:'legend'},...legend.map(([css,n])=>el('span',{},el('i',{class:css}),n)))]:[]),
 el('div',{class:'bars'},...rows.map(r=>el('div',{class:'row'},el('div',{class:'name'},r.name,el('span',{class:'sec'},r.sec)),el('div',{class:'tracks'},...(r[part].length?r[part].map(b=>
-el('div',{class:'track',tabindex:0,'data-tip':JSON.stringify(b.tip)},el('span',{class:'bar '+b.css,style:width(b.v)}),...(b.more?[el('span',{class:'bar more',style:width(b.more)})]:[]),el('span',{class:'val'},format(b.v)+(b.more?' + '+format(b.more):'')))):[el('div',{class:'track'},el('span',{class:'val none'},'not measured'))]))))))}
+el('div',{class:'track',tabindex:0,'data-tip':JSON.stringify(b.tip)},el('span',{class:'bar '+b.css,style:width(b.v)}),...(b.more?[el('span',{class:'bar more',style:width(b.more)})]:[]),el('span',{class:'val'},sum?format(b.v+b.more):format(b.v)+(b.more?' + '+format(b.more):'')))):[el('div',{class:'track'},el('span',{class:'val none'},'not measured'))]))))))}
 
 // chart of curves. axis: {at: value → position from 0 to 1, ticks, tick, label, title}
 const svg=(name,attrs,...children)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);e.append(...children);return e};
@@ -162,21 +162,24 @@ el('tbody',{},...rows.map(r=>el('tr',{},...r.map((x,i)=>head[i][1]?el('td',{clas
 const cell=(x,d)=>x==null?null:[x,nb(x,d)];
 
 // llama-server: [backend, setting, without MTP, with MTP], each measurement = [0 mean, 1 lowest, 2 highest, 3 after a long prompt, 4 long prompt, 5 short prompts,
-// 6 tokens accepted, 7 context, 8 card power, 9 processor power, 10 card memory, 11 RAM]
-const G=()=>state.show==='speed'&&state.context==='long'?3:0,peak=x=>Math.max(...x.slice(2).map(m=>m?.[G()]??0)),fastest=all=>all.reduce((a,b)=>peak(b)>peak(a)?b:a);
+// 6 tokens accepted, 7 context, 8 card power, 9 processor power, 10 card memory, 11 RAM, 12 tokens of the long prompt]
+// one request from end to end, in seconds: the long prompt is read, then n tokens are written at the speed measured after it
+const whole=(m,n)=>m?.[3]?[m[12]/m[4],n/m[3]]:null,total=(m,n)=>whole(m,n)?.reduce((a,b)=>a+b);
+const G=()=>state.show==='speed'&&state.context==='long'?3:0,peak=x=>Math.max(...x.slice(2).map(m=>state.show==='response'?1/(total(m,512)??Infinity):m?.[G()]??0)),fastest=all=>all.reduce((a,b)=>peak(b)>peak(a)?b:a);
 const perJoule=m=>m?.[8]?m[0]/(m[8]+m[9]):null; // card and processor together: when part of the model stays in RAM, the processor does part of the work
-const SERVER={speed:[m=>m[G()],m=>m[4]],energy:[perJoule,m=>m[8]],memory:[m=>m[10],m=>m[11]]};
+const SERVER={speed:[m=>m[G()],m=>m[4]],energy:[perJoule,m=>m[8]],memory:[m=>m[10],m=>m[11]],response:[m=>whole(m,512),m=>whole(m,2048)]};
 function serverRow(who,css,[backend,setting,...runs]){
-const draw=(value,second)=>runs.flatMap((m,i)=>m&&value(m)!=null?[{v:value(m),more:second&&state.show==='energy'?m[9]:0,css:css+(i?' mtp':'')+(backend==='vulkan'?' striped':''),tip:{title:list(who,NAMES[backend],D.settings[setting],i&&'MTP'),lines:[[speed(m[0])+' tok/s',`six answers, from ${m[1]} to ${m[2]}`],
+const draw=(value,second)=>runs.flatMap((m,i)=>m&&value(m)!=null?[{...(state.show==='response'?{v:value(m)[0],more:value(m)[1]}:{v:value(m),more:second&&state.show==='energy'?m[9]:0}),css:css+(i?' mtp':'')+(backend==='vulkan'?' striped':''),tip:{title:list(who,NAMES[backend],D.settings[setting],i&&'MTP'),lines:[...(state.show==='response'?(([a,b])=>[[nb(a+b,1)+' s','in total'],[nb(a,1)+' s','to read '+nb(m[12])+' tokens'],[nb(b,1)+' s','to write the answer']])(value(m)):[]),[speed(m[0])+' tok/s',`six answers, from ${m[1]} to ${m[2]}`],
 ...(m[3]?[[speed(m[3])+' tok/s','after a long prompt'],[nb(m[4])+' tok/s','long prompt processing']]:[]),...(m[6]?[[m[6]+'%','tokens accepted']]:[]),
 ...(m[8]?[[nb(perJoule(m),2)+' tok/J','card and processor'],[nb(m[8])+' W','card'],[nb(m[9])+' W','processor']]:[]),[nb(m[10],1)+' GiB','card memory'],...(m[11]?[[nb(m[11],1)+' GiB','RAM']]:[]),[nb(m[7])+' tokens','context']]}}]:[]);
 const[a,b]=SERVER[state.show].map(draw);return{a,b,rank:peak([,,...runs])}}
 function serverTable(first,entries){const two=(a,b,value,d)=>[a,b].map(m=>m?cell(value(m),d):null);
 const context=(a,b)=>[0,[...new Set([a,b].filter(Boolean).map(m=>nb(m[7])))].join(' / ')],gain=(a,b,value)=>a&&b&&value(a)&&value(b)?[0,(value(b)<value(a)?'−':'+')+nb(Math.abs(value(b)/value(a)-1)*100)+'%']:null,start=[[first],['Backend'],['Setting']];
-const[value]=SERVER[state.show],top=x=>Math.max(...x.slice(2).map(m=>m&&value(m)||0)),[head,row]={
+const[value]=SERVER[state.show],top=x=>state.show==='response'?peak(x):Math.max(...x.slice(2).map(m=>m&&value(m)||0)),[head,row]={
 speed:[[['Generation','max'],['with MTP','max'],['Gain',1],['Prompt','max'],['with MTP','max'],['Tokens accepted',1],['Context',1]],(a,b)=>[...two(a,b,value,1),gain(a,b,value),...two(a,b,m=>m[4]),b?.[6]?[0,b[6]+'%']:null,context(a,b)]],
 energy:[[['Tokens per joule','max'],['with MTP','max'],['Gain',1],['Card (W)',1],['with MTP',1],['Processor (W)',1],['with MTP',1]],(a,b)=>[...two(a,b,value,2),gain(a,b,value),...two(a,b,m=>m[8]),...two(a,b,m=>m[9])]],
-memory:[[['Card memory (GiB)',1],['with MTP',1],['RAM (GiB)',1],['with MTP',1],['Context',1]],(a,b)=>[...two(a,b,value,1),...two(a,b,m=>m[11],1),context(a,b)]]}[state.show];
+memory:[[['Card memory (GiB)',1],['with MTP',1],['RAM (GiB)',1],['with MTP',1],['Context',1]],(a,b)=>[...two(a,b,value,1),...two(a,b,m=>m[11],1),context(a,b)]],
+response:[[['Reading (s)','min'],['with MTP','min'],...[512,2048].flatMap(n=>[['Total, '+nb(n)+' tokens written (s)','min'],['with MTP','min'],['Change',1]]),['Tokens accepted',1]],(a,b)=>[...two(a,b,m=>whole(m,0)?.[0],1),...[512,2048].flatMap(n=>[...two(a,b,m=>total(m,n),1),gain(a,b,m=>total(m,n))]),b?.[6]?[0,b[6]+'%']:null]]}[state.show];
 return table([...start,...head],entries.sort((a,b)=>top(b[1])-top(a[1])).map(([name,[backend,setting,a,b]])=>[name,NAMES[backend],D.settings[setting]||'—',...row(a,b)]))}
 
 // llama-bench: {test: [mean, standard deviation, card power]}
@@ -192,20 +195,20 @@ table([[first],['Backend'],['Generation: tokens per joule','max'],['Card (W)',1]
 all.map(([name,backend,m])=>[name,NAMES[backend],...['tg','tg16k','pp4096'].flatMap(x=>m[x]?[[m[x][0]/m[x][2],efficiency(m[x])],cell(m[x][2])]:[null,null])]))}
 
 // several points for the same setting: context already filled, requests at once.
-// llama-bench: {tg, pp: [[tokens, tok/s]]} or [[requests, tok/s in total]]; llama-server: {tg, pp, first, joule} or [[requests, total, each, first token, tokens per joule]]
-const PLACES={context:{bench:[[0,16384,32768,65536],[0,8192,32768,65536]],server:Array(4).fill([1024,16384,32768,65536,98304,122880])},requests:{bench:Array(2).fill([1,2,4,8,16,32]),server:Array(4).fill([1,2,4,8])}};
-const POINTS={context:{bench:[m=>m.tg,m=>m.pp],server:[m=>m.tg,m=>m.pp,m=>m.first,m=>m.joule]},requests:{bench:[m=>m,m=>m.map(([n,v])=>[n,v/n])],server:[1,2,3,4].map(i=>m=>m.map(p=>[p[0],p[i]]))}};
-const PARTS=['a','b','c','d'];
+// llama-bench: {tg, pp: [[tokens, tok/s]]} or [[requests, tok/s in total]]; llama-server: {tg, pp, first, joule, total, kj} or [[requests, total, each, first token, tokens per joule]]
+const PLACES={context:{bench:[[0,16384,32768,65536],[0,8192,32768,65536]],server:Array(6).fill([1024,16384,32768,65536,98304,122880])},requests:{bench:Array(2).fill([1,2,4,8,16,32]),server:Array(4).fill([1,2,4,8])}};
+const POINTS={context:{bench:[m=>m.tg,m=>m.pp],server:[m=>m.tg,m=>m.pp,m=>m.first,m=>m.joule,m=>m.total,m=>m.kj]},requests:{bench:[m=>m,m=>m.map(([n,v])=>[n,v/n])],server:[1,2,3,4].map(i=>m=>m.map(p=>[p[0],p[i]]))}};
+const PARTS=['a','b','c','d','e','f'];
 function pointsRow(who,css,backend,m,tool,text){const stripes=backend.startsWith('vulkan')?' striped':'',context=state.show==='context',where=context?FILLED[tool].title:requests,row={};
 POINTS[state.show][tool].forEach((value,i)=>{const t=text[PARTS[i]];row[PARTS[i]]=PLACES[state.show][tool][i].flatMap((x,j)=>{const v=value(m)?.find(p=>p[0]===x)?.[1];
 return v?[{v,css:`${css} q${context?j:5-j}${stripes}`,tip:{title:list(who,NAMES[backend]),lines:[[(t.format||speed)(v)+' '+t.unit,t.what],[where(x),'']]}}]:[]})});
 return{...row,rank:highest(row.a)}}
 function pointsTable(first,entries,tool){const context=state.show==='context',columns=(context?{bench:[['Gen. ',[0,4096,8192,16384,32768,65536],1,'max'],['Prompt ',[0,4096,8192,32768,65536],0,'max']],
-server:[['Gen. ',PLACES.context.server[0],1,'max'],['Prompt ',PLACES.context.server[0],0,'max'],['TTFT (s) ',PLACES.context.server[0],1,'min']]}:
+server:[['Gen. ',PLACES.context.server[0],1,'max'],['Prompt ',PLACES.context.server[0],0,'max'],['TTFT (s) ',PLACES.context.server[0],1,'min'],['Total (s) ',PLACES.context.server[0],1,'min',4],['Energy (kJ) ',PLACES.context.server[0],1,'min',5]]}:
 {bench:[['',PLACES.requests.bench[0],0,'max']],server:[['Total, ',PLACES.requests.server[0],0,'max'],['Each, ',PLACES.requests.server[0],1,'max'],['TTFT (s), ',PLACES.requests.server[0],2,'min']]})[tool];
 const most=m=>highest(POINTS[state.show][tool][0](m).map(([,v])=>({v}))),at=(points,x,d)=>cell(points?.find(p=>p[0]===x)?.[1],d);
 return table([[first],['Backend'],...columns.flatMap(([name,places,,kind])=>places.map(x=>[name+(context?k(x):requests(x)),kind]))],
-entries.sort((a,b)=>most(b[2])-most(a[2])).map(([name,backend,m])=>[name,NAMES[backend],...columns.flatMap(([,places,d],i)=>places.map(x=>at(POINTS[state.show][tool][i](m),x,d)))]))}
+entries.sort((a,b)=>most(b[2])-most(a[2])).map(([name,backend,m])=>[name,NAMES[backend],...columns.flatMap(([,places,d,,j],i)=>places.map(x=>at(POINTS[state.show][tool][j??i](m),x,d)))]))}
 
 // titles and notes of the two charts, then of the table
 const shades=(css,names,first=0,way=1)=>names.map((n,i)=>[`${css} q${first+way*i}`,n]);
@@ -214,13 +217,17 @@ function wording(tool,css){const server=tool==='server',long=state.context==='lo
 speed:{a:{title:'Generation',note:'tokens per second, '+(server?(long?'after a prompt of about 11,000 tokens':'mean of six short answers'):(long?'16,384 tokens already in context':'empty context')),legend:mtp},
 b:{title:'Prompt processing (prefill)',note:'tokens per second, prompt of '+(server?'about 11,000':'4,096')+' tokens',legend:mtp},
 foot:server?`Speeds in tokens per second. Generation: ${long?'after a prompt of about 11,000 tokens':'mean of six short answers'}; prompt: about 11,000 tokens. MTP: speculative decoding (--spec-type draft-mtp). Expert cache: --moe-cache-fit. Tensor split: --split-mode tensor. Threads kept awake: GOMP_SPINCOUNT=3000000. On the NVIDIA cards, llama-server was only measured with CUDA.`:'Speeds in tokens per second, three measurements per test.'},
+response:{a:{title:'Answer of 512 tokens',note:'seconds until the last token, after a prompt of about 11,000 tokens',legend:mtp&&[...mtp,['more','writing of the answer']],format:x=>nb(x,1),sum:1},
+b:{title:'Answer of 2,048 tokens',note:'seconds until the last token, after the same prompt',legend:mtp&&[...mtp,['more','writing of the answer']],format:x=>nb(x,1),sum:1},
+foot:'Seconds until the last token: about 11,000 tokens to read (in color), then the answer (in grey), at the speeds measured by llama-server for this prompt and the text that follows it. The shorter the prompt or the longer the answer, the more generation speed and MTP matter. Longer prompts, up to 120K tokens: Long context.'},
 energy:{a:{title:'Tokens per joule',note:'tokens generated for each joule used by the card'+(server?' and the processor':''),legend:mtp,format:x=>nb(x,2)},
 b:{title:server?'Power of the card, then of the processor':'Card power',note:'watts while generating',legend:mtp&&[...mtp,['more','processor']],format:x=>nb(x)},
-foot:'Power from the sensors of the card'+(server?' and of the processor':'')+', not at the wall: the rest of the machine is not counted.'+(server?' The processor counts: it does part of the work when a model does not fit on the card. On the B70, power was not recorded for Qwen4 and Mistral without MTP, except with the threads kept awake.':' The processor is not counted either, unlike with llama-server.')},
+foot:'Power from the sensors of the card'+(server?' and of the processor':'')+', not at the wall: the rest of the machine is not counted.'+(server?' Energy of a whole request, reading included: Long context, measured with llama-server. The processor counts: it does part of the work when a model does not fit on the card. On the B70, power was not recorded for Qwen4 and Mistral without MTP, except with the threads kept awake.':' The processor is not counted either, unlike with llama-server.')},
 memory:{a:{title:'Card memory',note:'GiB used, highest reading during the answers',legend:mtp,format:x=>nb(x,1)},b:{title:'RAM',note:'GiB taken by llama-server, without the part of the model mapped from its file',legend:mtp,format:x=>nb(x,1)},
 foot:'The part of the model that stays in RAM is read through its file (mmap): the system can take this memory back, so it is not counted here, but the model needs it to stay fast. With the expert cache on the NVIDIA cards, the experts are copied to RAM and counted.'},
 context:server?{a:{title:'Generation as the context fills up',note:'tokens per second, 512 tokens written',what:'generated',legend:depth(0),...toks},b:{title:'Prompt processing (prefill)',note:'tokens per second, prompt read from its first token',what:'prompt processing',legend:depth(1),...toks},
 c:{title:'Time to first token (TTFT)',note:'seconds between the request and the first word',unit:'s',what:'before the first token',legend:depth(2),format:x=>nb(x,1)},d:{note:'tokens generated for each joule used by the card and the processor',legend:depth(3),...joules},
+e:{title:'Total response time',note:'seconds until the last token: prompt read, then 512 tokens written',unit:'s',what:'in total',legend:depth(4),format:x=>nb(x,1)},f:{title:'Energy of the whole request',note:'kilojoules used by the card and the processor to read the prompt and write 512 tokens',unit:'kJ',what:'card and processor',legend:depth(5),format:x=>nb(x,1)},order:['e','f','a','b','c','d'],
 foot:'llama-server with 131,072 tokens reserved and Q8_0 context cache. The prompt has exactly this number of tokens (documentation of llama.cpp) and nothing is reused from the previous one: in a conversation, only the new tokens are read. Mean of three passes on the RTX 4090; one pass on the R9700, once the embeddings of these prompts are in RAM.'}
 :{a:{title:'Generation as the context fills up',note:'tokens per second',what:'generated',legend:depth(0),...toks},b:{title:'Prompt processing as the context fills up',note:'tokens per second, 2,048 more tokens',what:'prompt processing',legend:depth(1),...toks},
 foot:'Tokens per second, generated (gen.) or read (prompt), with these tokens really in the context before the measurement (llama-bench -d). A dash: not measured, or not enough card memory. Five models go up to 65,536 tokens, the others stop at 16,384. Qwen4 was filled up to 122,880 tokens with llama-server.'},
@@ -265,12 +272,12 @@ $('#controls').replaceChildren(segments('Show','show',Object.entries(SHOW)),...(
 $('#view-name').textContent=title;$('#subtitle').textContent=subtitle;$('#exact').hidden=!rows.length;
 if(!rows.length){$('#charts').replaceChildren(el('div',{class:'panel empty'},el('h3',{},'Not measured'),el('p',{},byCard?`${title} did not go through this test.`:`${title} did not go through this test. Models that did:`),
 ...(byCard?[]:[el('div',{class:'picker chips'},...Object.keys(data).map(n=>{const b=el('button',{},n);b.onclick=()=>choose({model:n});return b}))])));return}
-rows.sort((a,b)=>highest(b.a)-highest(a.a));
-if(server&&!rows.some(r=>r.a.length>1)){text.a.legend=null;text.b.legend=state.show==='energy'?[['more','processor']]:null}
+rows.sort((a,b)=>state.show==='response'?b.rank-a.rank:highest(b.a)-highest(a.a));
+if(server&&!rows.some(r=>r.a.length>1)){const rest=[['more','writing of the answer']];text.a.legend=state.show==='response'?rest:null;text.b.legend=state.show==='energy'?[['more','processor']]:text.a.legend}
 // one model, several points: curves; otherwise bars
 const curve=!byCard&&points&&rows.some(r=>r.a.length>2),lines=value=>rows.map(r=>{const c=D.cards.find(c=>c.name===r.name);return{name:`${r.name}, ${NAMES[r.backend]}`,css:c.class,dash:r.backend==='vulkan'?'6 5':r.backend==='vulkan-mtp'?'8 3 2 3':r.backend.endsWith('-mtp')||c.class==='5060'&&!c.pair?'2 4':'none',points:value(data[state.model][c.id][r.backend])}}).filter(l=>l.points.length);
-const axis=(state.show==='context'?FILLED:TOGETHER)[tool],shown=PARTS.filter(p=>text[p]&&rows.some(r=>r[p].length));
-$('#charts').replaceChildren(...shown.map((p,i)=>curve?curves(text[p],lines(POINTS[state.show][tool][i]),axis):bars({...text[p],part:p},points&&i?rows.filter(r=>r[p].length):rows)));
+const axis=(state.show==='context'?FILLED:TOGETHER)[tool],shown=(text.order||PARTS).filter(p=>text[p]&&rows.some(r=>r[p]?.length));
+$('#charts').replaceChildren(...shown.map((p,i)=>curve?curves(text[p],lines(POINTS[state.show][tool][PARTS.indexOf(p)]),axis):bars({...text[p],part:p},points&&i?rows.filter(r=>r[p].length):rows)));
 $('#values').replaceChildren((server?serverTable:points?pointsTable:benchTable)(byCard?'Model':'Card',entries,tool));$('#note').textContent=text.foot+(state.show==='memory'?'':' The best of each column is in green.')}
 $$('.modes button').forEach(b=>b.onclick=()=>choose({view:b.dataset.view}));
 $('#explorer').hidden=false;draw();followHash();

@@ -2,12 +2,16 @@
 
 `llama-server` (llama.cpp b13665) in the [same machine](rtx-4090.md#hardware) as every other measurement. On both cards: contexts that are really
 full, several requests at once, types of KV cache and batch sizes. Then these two cards and the two RTX 5060 Ti in the same conditions. On the
-RTX 4090 only: the size of the expert cache.
+RTX 4090 only: the size of the expert cache. On the R9700 only: the prompt cache.
 
 ## Conclusions
 
-- **One or two users: MTP on both cards**, with `--moe-cache-fit` on the RTX 4090 and Vulkan on the R9700. On short questions, 175 and 131 tok/s; with
-  120K tokens in context, still 160 and 123.
+- **Short prompts, one or two users: MTP on both cards**, with `--moe-cache-fit` on the RTX 4090 and Vulkan on the R9700: 175 and 131 tok/s.
+- **Long prompts: it depends on the length of the answer.** MTP writes faster but reads more slowly. After 120K tokens, it pays off from about 4,200
+  tokens written on the RTX 4090. On the R9700, Vulkan without MTP finishes first up to about 800 tokens, ROCm with MTP from there to 3,600, Vulkan with
+  MTP beyond. See [response time](#response-time-and-energy-of-a-whole-request).
+- **In a conversation, the text is only read once.** On the R9700, the next answer after 120K tokens starts in 0.1 to 0.3 seconds instead of 36 to 45, thanks
+  to the [prompt cache](#r9700-prompt-cache). To choose, add up all the answers.
 - **Four users or more on the RTX 4090: no MTP.** With eight requests at once, 437 tok/s in total without it, 207 with it. On the R9700, MTP then
   hardly matters: −4 to +7%.
 - **The RTX 4090 generates faster everywhere**: 27 to 43% ahead of the R9700 with a long context, 20 to 55% more tokens in total from one to eight
@@ -18,8 +22,7 @@ RTX 4090 only: the size of the expert cache.
   R9700, 4,096 with Vulkan and 1,024 with ROCm are enough: 18 to 25% faster than 512.
 - **KV cache: F16 as long as it fits.** On the RTX 4090, Q8_0 and Q4_0 save memory, not time, and the card draws more power on Qwen3.8 27B. On the
   R9700 with ROCm and without MTP, Qwen4 generates 17% faster in F16 than in Q8_0 with 64K tokens in context, 38% with 120K.
-- **R9700 with Vulkan and MTP: stay in Q8_0 with a batch of 2,048.** F16 and a batch of 4,096 overflow the card with 120K tokens: 67 tok/s instead
-  of 123.
+- **R9700 with Vulkan and MTP: F16 or a batch of 4,096, not both.** Together, they overflow the card with 120K tokens: 67 tok/s instead of 121 to 126.
 - **Several users on one server: `--kv-unified`.** On the R9700, requests run at full speed whatever their slots, and each may use the whole context.
 - **Same conditions, with MTP**: on uncensored Qwen4, 190 tok/s for the RTX 4090, 149 for the two RTX 5060 Ti and 134 for the R9700; on Qwen3.8 27B
   Heretic, 116, 102 and 73.
@@ -27,7 +30,7 @@ RTX 4090 only: the size of the expert cache.
 ## Method
 
 - **Prompts**: the documentation of llama.cpp, in English, cut to the exact number of tokens, then a question. Nothing is kept from one request to
-  the next. Each answer has 512 tokens, 128 in the batch tests. Temperature 0.6, top-p 0.95, top-k 20.
+  the next, except to test the prompt cache. Each answer has 512 tokens, 128 in the batch tests. Temperature 0.6, top-p 0.95, top-k 20.
 - **Qwen4**: UD-Q4_K_M, 131,072 tokens reserved, KV cache in Q8_0, flash attention, 16 threads kept awake. On the RTX 4090, `--moe-cache-fit`
   unless stated otherwise: the model exceeds its 24 GB. On the R9700, it fits entirely: batch of 2,048 (`-b 2048 -ub 2048`), without an expert cache.
 - **Speeds** come from the server. The time to first token (TTFT) is seen by the client.
@@ -96,7 +99,9 @@ One request at a time, one pass.
 | 120K | ROCm | without | 44.9 | 3,468 | 35.4 | 26.2 | 1.3 | 299 | 50 | 0.13 | — |
 | 120K | ROCm | with | 99.0 | 3,153 | 39.0 | 28.8 | 1.4 | 283 | 56 | 0.29 | 52% |
 
-- **For generation, Vulkan and MTP**: 119 to 138 tok/s, whatever the length. The differences come from the share of tokens accepted.
+- **Vulkan and MTP generate fastest**: 119 to 138 tok/s, whatever the length. The differences come from the share of tokens accepted. But this is only a
+  part of the wait: with MTP, Vulkan reads 13 to 15% more slowly from 16K tokens. The [whole request](#response-time-and-energy-of-a-whole-request)
+  decides.
 - **ROCm without MTP slows down as the context fills up**: a third of its speed is lost at 120K tokens, against 9% with Vulkan. MTP then multiplies
   it by 2.2. The KV cache in Q8_0 is the reason: [in F16, only 8% is lost](#r9700-f16-and-the-best-batch).
 - **ROCm reads faster**: 5 to 9% from 32K tokens without MTP, 14 to 19% from 16K with it. The first token comes 3 to 6 seconds sooner with 120K tokens.
@@ -135,8 +140,119 @@ ROCm. One pass.
 - **Vulkan without MTP**: reading is 5% faster and generation unchanged, for 2.5 to 3 GiB more on the card.
 - **Vulkan with MTP: with 120K tokens, it no longer fits.** The card is full, 31.4 GiB out of 31.9, and the server takes 1.8 GiB more RAM. Generation
   is almost halved, and the first token comes after 66 seconds instead of 45. With 64K tokens, it still fits, for 6% in reading and 2% in generation.
-  Whether F16 or the batch alone is enough to overflow was not measured.
-- **The best choice for a long context is still Vulkan with MTP in Q8_0**: 19 to 23% faster than ROCm with MTP in F16.
+
+### R9700: the KV cache type or the batch?
+
+Vulkan with MTP and the two settings changed one at a time. One pass.
+
+| Prompt | KV cache, batch | Generation (tok/s) | Prompt (tok/s) | TTFT (s) | Total, 512 tokens (s) | Card memory (GiB) | RAM (GiB) | Card (W) | Processor (W) | Tokens per joule | Tokens accepted |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64K | Q8_0, 2,048 | 128.0 | 2,924 | 22.4 | 26.4 | 27.7 | 1.1 | 290 | 52 | 0.37 | 53% |
+| 64K | Q8_0, 4,096 | 128.5 | 3,101 | 21.1 | 25.1 | 29.3 | 1.4 | 288 | 53 | 0.38 | 53% |
+| 64K | F16, 2,048 | 124.0 | 2,921 | 22.4 | 26.6 | 29.2 | 1.1 | 287 | 52 | 0.37 | 48% |
+| 64K | F16, 4,096 | 130.4 | 3,102 | 21.1 | 25.1 | 31.1 | 1.4 | 289 | 53 | 0.38 | 54% |
+| 120K | Q8_0, 2,048 | 123.5 | 2,724 | 45.1 | 49.3 | 28.5 | 1.2 | 291 | 54 | 0.36 | 51% |
+| 120K | Q8_0, 4,096 | 120.8 | 2,914 | 42.2 | 46.4 | 30.4 | 1.5 | 289 | 52 | 0.35 | 50% |
+| 120K | F16, 2,048 | 125.6 | 2,760 | 44.5 | 48.6 | 29.7 | 1.2 | 290 | 53 | 0.37 | 52% |
+| 120K | F16, 4,096 | 66.7 | 1,868 | 65.8 | 73.5 | 31.4 | 3.0 | 228 | 48 | 0.24 | 51% |
+
+- **Neither is enough to overflow the card.** With 120K tokens, F16 takes 1.3 GiB more and the batch of 4,096 1.9. Each of them fits; both do not.
+- **With MTP, choose the batch of 4,096 and Q8_0**: it reads 6 to 7% faster than 2,048. F16 alone brings nothing: 1% in reading, −3 to +2% in
+  generation.
+
+## Response time and energy of a whole request
+
+The prompt is read, then the answer is written. The tables add up both, from the measurements of the [long contexts](#long-context-up-to-120k-tokens).
+Seconds until the last of 512 tokens:
+
+| Prompt | RTX 4090 | RTX 4090, MTP | R9700, ROCm | R9700, ROCm, MTP | R9700, Vulkan | R9700, Vulkan, MTP |
+|---|---:|---:|---:|---:|---:|---:|
+| 1K | 4.4 | 3.6 | 8.1 | 4.9 | 5.3 | 4.4 |
+| 16K | 6.6 | 6.4 | 12.7 | 9.1 | 9.5 | 9.2 |
+| 32K | 9.3 | 10.0 | 17.3 | 14.1 | 14.4 | 14.2 |
+| 64K | 15.1 | 17.4 | 27.5 | 23.7 | 24.6 | 26.4 |
+| 96K | 20.6 | 25.8 | 38.0 | 35.4 | 35.4 | 39.4 |
+| 120K | 24.6 | 31.5 | 46.8 | 44.1 | 43.9 | 49.3 |
+
+Energy of the card and the processor for the same requests, in kilojoules:
+
+| Prompt | RTX 4090 | RTX 4090, MTP | R9700, ROCm | R9700, ROCm, MTP | R9700, Vulkan | R9700, Vulkan, MTP |
+|---|---:|---:|---:|---:|---:|---:|
+| 1K | 1.1 | 1.0 | 2.3 | 1.6 | 1.7 | 1.4 |
+| 16K | 1.9 | 1.9 | 3.8 | 3.1 | 3.1 | 3.1 |
+| 32K | 2.8 | 2.9 | 5.6 | 4.8 | 4.8 | 4.7 |
+| 64K | 4.7 | 5.2 | 9.4 | 8.1 | 8.2 | 8.6 |
+| 96K | 6.6 | 7.6 | 13.3 | 12.0 | 11.9 | 12.8 |
+| 120K | 8.2 | 9.5 | 16.3 | 14.9 | 14.8 | 15.9 |
+
+- **Reading decides**: with 120K tokens, it takes 76 to 92% of the time.
+- **On the RTX 4090, MTP makes this answer later from 32K tokens**: by 7%, then 15% with 64K tokens and 28% with 120K, for 5 to 16% more energy.
+- **On the R9700, MTP always helps ROCm**: 6 to 40% less time. With Vulkan, it costs 7 to 12% from 64K tokens.
+- **The R9700 takes 1.2 to 1.8 times as long as the RTX 4090**, and 1.4 to 1.8 times the energy.
+
+MTP reads more slowly and writes faster, so it pays off from a certain length of answer. In tokens written, computed from the same measurements:
+
+| Prompt | RTX 4090: time | RTX 4090: energy | R9700, ROCm: time | R9700, ROCm: energy | R9700, Vulkan: time | R9700, Vulkan: energy |
+|---|---:|---:|---:|---:|---:|---:|
+| 1K | always | always | always | always | always | always |
+| 16K | 400 | 400 | always | always | 400 | 400 |
+| 32K | 800 | 800 | always | always | 500 | 400 |
+| 64K | 1,700 | 2,000 | always | always | 1,200 | 1,100 |
+| 96K | 3,400 | 4,200 | 300 | 200 | 2,500 | 2,300 |
+| 120K | 4,200 | 4,700 | 300 | 200 | 2,600 | 2,200 |
+
+### R9700: which setting for which answer?
+
+The same calculation with every KV cache type and batch measured. Seconds until the last token; the quickest setting is given for each case, and the best
+of each line is in bold.
+
+| Prompt | Tokens written | Vulkan | Vulkan, MTP | ROCm | ROCm, MTP |
+|---|---:|---:|---:|---:|---:|
+| 64K | 128 | **19.7** (F16, 4,096) | 22.1 (F16, 4,096) | 20.1 (F16, 1,024) | 19.9 (F16, 1,024) |
+| 64K | 512 | 23.6 (F16, 4,096) | 25.1 (F16, 4,096) | 26.2 (F16, 1,024) | **23.6** (F16, 1,024) |
+| 64K | 2,048 | 39.5 (F16, 4,096) | **36.8** (F16, 4,096) | 50.3 (F16, 1,024) | 38.0 (Q8_0, 2,048) |
+| 64K | 8,192 | 103.1 (F16, 4,096) | **83.8** (F16, 4,096) | 147.0 (F16, 1,024) | 95.3 (Q8_0, 2,048) |
+| 120K | 128 | 38.0 (F16, 4,096) | 43.2 (Q8_0, 4,096) | **37.6** (F16, 1,024) | 38.6 (F16, 1,024) |
+| 120K | 512 | **42.1** (F16, 4,096) | 46.4 (Q8_0, 4,096) | 43.8 (F16, 1,024) | 42.3 (F16, 1,024) |
+| 120K | 2,048 | 58.3 (F16, 4,096) | 59.1 (Q8_0, 4,096) | 68.6 (F16, 1,024) | **57.1** (F16, 1,024) |
+| 120K | 8,192 | 123.4 (F16, 4,096) | **109.7** (F16, 2,048) | 167.8 (F16, 1,024) | 116.1 (F16, 1,024) |
+
+- **120K tokens**: Vulkan without MTP finishes first up to about 800 tokens written, ROCm with MTP from there to 3,600, Vulkan with MTP beyond.
+- **64K tokens**: Vulkan with MTP finishes first from about 1,400 tokens written. Below, Vulkan without MTP and ROCm with MTP are level.
+- **If the length is not known: ROCm with MTP in F16.** It is within 6% of the best with 120K tokens and, with 64K, within 4% up to 2,048 tokens written.
+- One pass: a difference of less than 5% proves nothing.
+
+## R9700: prompt cache
+
+`llama-server` keeps what it has read (`--cache-prompt`, on by default). A first request reads a text and writes 512 tokens; the next ones begin with the
+same text. F16 and a batch of 4,096 for Vulkan, Q8_0 and 2,048 with MTP, F16 and 1,024 for ROCm. One pass.
+
+| Conversation | Request | Vulkan: TTFT (s) | Vulkan, MTP: TTFT (s) | ROCm: TTFT (s) | ROCm, MTP: TTFT (s) | Vulkan: tokens read | Vulkan, MTP: tokens read | ROCm: tokens read | ROCm, MTP: tokens read |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64K | First request, nothing in cache | 18.5 | 22.5 | 17.8 | 18.6 | 65,536 | 65,536 | 65,536 | 65,536 |
+| 64K | Next turn, whole answer kept | 0.28 | 0.35 | 0.09 | 0.10 | 31 | 31 | 31 | 31 |
+| 64K | Next turn, reasoning removed | 0.29 | 0.29 | 0.20 | 0.24 | 291 | 291 | 291 | 291 |
+| 64K | Another question on the same text | 1.34 | 0.83 | 0.39 | 0.42 | 4,083 | 2,035 | 1,015 | 1,015 |
+| 64K | Back after another conversation | 0.75 | 0.44 | 0.28 | 0.35 | 33 | 33 | 33 | 33 |
+| 120K | First request, nothing in cache | 37.0 | 45.4 | 35.6 | 37.7 | 122,880 | 122,880 | 122,880 | 122,880 |
+| 120K | Next turn, whole answer kept | 0.10 | 0.12 | 0.09 | 0.11 | 31 | 31 | 31 | 31 |
+| 120K | Next turn, reasoning removed | 0.21 | 0.27 | 0.19 | 0.26 | 291 | 291 | 291 | 291 |
+| 120K | Another question on the same text | 1.48 | 0.91 | 0.42 | 0.47 | 4,083 | 2,035 | 1,015 | 1,015 |
+| 120K | Back after another conversation | 0.96 | 0.61 | 0.45 | 0.60 | 33 | 33 | 33 | 33 |
+
+- **The next turn only reads what is new**: with 120K tokens, the first one comes after 0.1 to 0.3 seconds instead of 36 to 45, for less than 0.1 kJ instead
+  of 12 to 14.
+- **Removing the reasoning from the earlier turns, as most programs do, costs almost nothing**: the server goes back to the end of the previous prompt and
+  reads the visible part of the answer again, 291 tokens here with the new question.
+- **Another question on the same text: 0.4 to 1.5 seconds.** Qwen4 has a recurrent state, which cannot be cut anywhere. The server restarts from its last
+  checkpoint, one batch before the end: the smaller the batch, the less there is to read again.
+- **Another conversation does not erase the first one**: the server sets it aside in RAM and takes it back in less than a second. With 120K tokens, it takes
+  3.1 GiB in F16, 3.5 with MTP, and 2.1 in Q8_0 with MTP. `--cache-ram` sets the limit: 8 GiB by default, 16 here.
+- **The text is only read once, so all the answers add up.** Ten answers of 512 tokens on 120K tokens take 93 to 94 seconds with Vulkan, without or with
+  MTP, and with ROCm and MTP, but 120 with ROCm without MTP. With twenty, Vulkan with MTP leads: 143 seconds, against 148 and 150. Computed from these
+  measurements, reasoning removed.
+- **MTP gained less on the later answers**: 41 to 53% of its tokens were accepted, against 50 to 54% on the first one. With 120K tokens, Vulkan then writes 110
+  to 116 tok/s instead of 126.
 
 ## From 1 to 8 requests at once
 
@@ -437,7 +553,7 @@ For the batch of 2,048, the prompts of 16K and 32K are the ones of the long cont
 ```sh
 sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output <folder>
 sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output <folder> \
-  --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified   # R9700, then again with Vulkan0
+  --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified,reuse   # R9700; with Vulkan0, add corners
 sudo CTX_MEASURE=131072 ./bench-spec.sh protocol/results/geforce-rtx-4090/extended/server-qwen4-64k/list.txt <folder>
 sudo CTX_MEASURE=131072 ./bench-spec.sh protocol/results/geforce-rtx-4090/extended/server-heretic-mtp/list.txt <folder>
 sudo CTX_MEASURE=65536 ./bench-spec.sh protocol/results/radeon-ai-pro-r9700/extended/server-mtp-64k/list.txt <folder>

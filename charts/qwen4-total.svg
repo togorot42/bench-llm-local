@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="437" viewBox="0 0 420 437" role="img" aria-labelledby="t d">
+<title id="t">Qwen4: seconds to the last of 512 tokens</title><desc id="d">1K tokens: RTX 4090 without MTP 4.4, RTX 4090 with MTP 3.6, R9700 without MTP 5.3, R9700 with MTP 4.4; 16K tokens: RTX 4090 without MTP 6.6, RTX 4090 with MTP 6.4, R9700 without MTP 9.5, R9700 with MTP 9.2; 32K tokens: RTX 4090 without MTP 9.3, RTX 4090 with MTP 10.0, R9700 without MTP 14.4, R9700 with MTP 14.2; 64K tokens: RTX 4090 without MTP 15.1, RTX 4090 with MTP 17.4, R9700 without MTP 24.6, R9700 with MTP 26.4; 96K tokens: RTX 4090 without MTP 20.6, RTX 4090 with MTP 25.8, R9700 without MTP 35.4, R9700 with MTP 39.4; 120K tokens: RTX 4090 without MTP 24.6, RTX 4090 with MTP 31.5, R9700 without MTP 43.9, R9700 with MTP 49.3</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="436" rx="8"/>
+<text class="t" x="16" y="26">Qwen4: seconds to the last of 512 tokens</text>
+<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">RTX 4090 CUDA</text>
+<path class="c" d="M138 38h10v10h-10z"/><text class="l" x="153" y="47">R9700 Vulkan</text>
+<path class="a m" d="M254 38h10v10h-10z"/><text class="l" x="269" y="47">lighter: with MTP</text>
+<path class="a" d="M16 55h10v10h-10z"/><text class="l" x="31" y="64">grey: writing</text>
+<text class="n" x="140" y="110" text-anchor="end">1K tokens</text>
+<path class="d" d="M150 83h2.0v10h-2.0z"/><path class="a" d="M154 83h13.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-13.2z"/><text class="v" x="176.2" y="92">4.4</text>
+<path class="d m" d="M150 95h2.0v10h-2.0z"/><path class="a" d="M154 95h9.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-9.2z"/><text class="v" x="172.2" y="104">3.6</text>
+<path class="c" d="M150 107h2.0v10h-2.0z"/><path class="a" d="M154 107h17.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-17.6z"/><text class="v" x="180.6" y="116">5.3</text>
+<path class="c m" d="M150 119h2.0v10h-2.0z"/><path class="a" d="M154 119h13.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-13.6z"/><text class="v" x="176.6" y="128">4.4</text>
+<text class="n" x="140" y="168" text-anchor="end">16K tokens</text>
+<path class="d" d="M150 141h9.1v10h-9.1z"/><path class="a" d="M161.1 141h13.4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-13.4z"/><text class="v" x="183.6" y="150">6.6</text>
+<path class="d m" d="M150 153h12.6v10h-12.6z"/><path class="a" d="M164.6 153h8.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-8.9z"/><text class="v" x="182.5" y="162">6.4</text>
+<path class="c" d="M150 165h16.5v10h-16.5z"/><path class="a" d="M168.5 165h18.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-18.2z"/><text class="v" x="195.7" y="174">9.5</text>
+<path class="c m" d="M150 177h19.4v10h-19.4z"/><path class="a" d="M171.4 177h14.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-14.0z"/><text class="v" x="194.4" y="186">9.2</text>
+<text class="n" x="140" y="226" text-anchor="end">32K tokens</text>
+<path class="d" d="M150 199h20.2v10h-20.2z"/><path class="a" d="M172.2 199h13.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-13.6z"/><text class="v" x="194.8" y="208">9.3</text>
+<path class="d m" d="M150 211h27.5v10h-27.5z"/><path class="a" d="M179.5 211h9.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-9.0z"/><text class="v" x="197.5" y="220">10.0</text>
+<path class="c" d="M150 223h36.3v10h-36.3z"/><path class="a" d="M188.3 223h18.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-18.6z"/><text class="v" x="215.9" y="232">14.4</text>
+<path class="c m" d="M150 235h41.9v10h-41.9z"/><path class="a" d="M193.9 235h12.4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-12.4z"/><text class="v" x="215.3" y="244">14.2</text>
+<text class="n" x="140" y="284" text-anchor="end">64K tokens</text>
+<path class="d" d="M150 257h43.8v10h-43.8z"/><path class="a" d="M195.8 257h13.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-13.9z"/><text class="v" x="218.6" y="266">15.1</text>
+<path class="d m" d="M150 269h57.7v10h-57.7z"/><path class="a" d="M209.7 269h9.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-9.6z"/><text class="v" x="228.3" y="278">17.4</text>
+<path class="c" d="M150 281h78.3v10h-78.3z"/><path class="a" d="M230.3 281h19.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-19.2z"/><text class="v" x="258.5" y="290">24.6</text>
+<path class="c m" d="M150 293h91.3v10h-91.3z"/><path class="a" d="M243.3 293h13.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-13.6z"/><text class="v" x="265.9" y="302">26.4</text>
+<text class="n" x="140" y="342" text-anchor="end">96K tokens</text>
+<path class="d" d="M150 315h66.7v10h-66.7z"/><path class="a" d="M218.7 315h14.1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-14.1z"/><text class="v" x="241.7" y="324">20.6</text>
+<path class="d m" d="M150 327h91.9v10h-91.9z"/><path class="a" d="M243.9 327h10.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-10.3z"/><text class="v" x="263.2" y="336">25.8</text>
+<path class="c" d="M150 339h122.9v10h-122.9z"/><path class="a" d="M274.9 339h19.4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-19.4z"/><text class="v" x="303.2" y="348">35.4</text>
+<path class="c m" d="M150 351h144.1v10h-144.1z"/><path class="a" d="M296.1 351h14.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-14.9z"/><text class="v" x="320.0" y="360">39.4</text>
+<text class="n" x="140" y="400" text-anchor="end">120K tokens</text>
+<path class="d" d="M150 373h83.1v10h-83.1z"/><path class="a" d="M235.1 373h14.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-14.3z"/><text class="v" x="258.4" y="382">24.6</text>
+<path class="d m" d="M150 385h115.7v10h-115.7z"/><path class="a" d="M267.7 385h10.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-10.3z"/><text class="v" x="287.0" y="394">31.5</text>
+<path class="c" d="M150 397h158.2v10h-158.2z"/><path class="a" d="M310.2 397h19.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-19.6z"/><text class="v" x="338.8" y="406">43.9</text>
+<path class="c m" d="M150 409h185.8v10h-185.8z"/><path class="a" d="M337.8 409h14.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-14.2z"/><text class="v" x="361.0" y="418">49.3</text>
+</svg>

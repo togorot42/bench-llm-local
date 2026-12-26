@@ -1,6 +1,6 @@
 {
  "title": "Local LLMs on RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti",
- "lead": "More than twenty models, five card configurations, the same machine and the same llama.cpp version for every card. Pick a card to see all its models, or a model to compare the cards: speed without and with MTP, context already filled, up to 120K tokens, 1 to 32 requests at once, energy and memory.",
+ "lead": "More than twenty models, five card configurations, the same machine and the same llama.cpp version for every card. Pick a card to see all its models, or a model to compare the cards: speed without and with MTP, time of a whole answer, context already filled, up to 120K tokens, 1 to 32 requests at once, energy and memory.",
  "date": "December 24 to 26, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: RTX 4090 24 GB, Arc Pro B70 32 GB, Radeon AI PRO R9700 32 GB and two RTX 5060 Ti 16 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
@@ -138,6 +138,7 @@
    "Comparison",
    [
     "best",
+    "response",
     "protocol",
     "server"
    ]
@@ -176,6 +177,8 @@
     "r9700-context",
     "r9700-long",
     "r9700-tuned",
+    "r9700-answers",
+    "r9700-reuse",
     "r9700-concurrent",
     "r9700-users",
     "r9700-unified",
@@ -216,6 +219,10 @@
    "Each card with its best setting, without and with MTP",
    "The same llama-server, each card with the backend and the setting that generate fastest. The RTX 4090 leads everywhere: 15 to 24% ahead of the two 5060 Ti where they run in tensor mode (Qwen3.8 27B, Qwen3.6 27B, uncensored Qwen4 and gpt-oss), 34 to 42% ahead of the R9700, second on standard Qwen4 and Mistral. Yet Qwen4 and Mistral exceed its 24 GB: it uses the expert cache for them. Between the two 32 GB cards with MTP, it depends on the model: within 5% on the dense 27B models, but 33% in favor of the R9700 on both versions of Qwen4. MTP has a price, the processing of long prompts: 5 to 31% slower on Qwen4, 2 to 21% on Mistral, 5% at most on the 27B models. On the 5060 Ti, standard Qwen4 and Mistral were only measured in layer mode, and uncensored Qwen4 with MTP runs with a context of 65,536 tokens, against 131,072 elsewhere. RAM ran at 6,000 MT/s for the 4090 and at 5,600 for the others: possibly a small advantage on Qwen4 and Mistral. On the NVIDIA cards, llama-server was only measured with CUDA."
   ],
+  "response": [
+   "Total response time and energy per request",
+   "How long until the last token? The prompt is read first, then the answer is written (in grey). MTP writes faster but reads more slowly: the longer the prompt, the longer the answer must be for MTP to pay off. The table gives this length. After 11,000 tokens, MTP cuts the total by 35 to 44% on Qwen3.8 27B, but by 10% at most on Qwen4 and Mistral, and the two RTX 5060 Ti even lose 11% on Qwen4. After 120K tokens, reading takes 76 to 92% of the time for an answer of 512 tokens. On the RTX 4090, this answer then comes 28% later with MTP and costs 16% more energy: MTP pays off from about 4,200 tokens written. The R9700 takes 1.8 times as long as the RTX 4090, for 1.8 times the energy. In a conversation, the text already read stays in the cache and only the new tokens are read: see the prompt cache in the Radeon R9700 tab. The first chart takes the setting that finishes first on each card, the others the settings of the long contexts. Energy was only measured for whole requests on the RTX 4090 and the R9700. Lengths other than 512 tokens are computed from the measured speeds."
+  ],
   "protocol": [
    "Common protocol: four card models in the same machine",
    "Same machine, same files, same llama.cpp version (b13704), three measurements per test. The RTX 4090 generates 1.5 to 1.6 times faster than the R9700, processes a 4,096-token prompt 2.3 to 3.1 times faster and produces the most tokens per joule. All seventeen models fit in its 24 GB. Between the two 32 GB cards, each with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens in context; in prompt processing, it leads on the 20 to 35B MoE models, the B70 on almost all the dense ones. Here the two RTX 5060 Ti share the layers of the model (layer, the default) and generate no faster than a single one; the RTX 5060 Ti tab shows what they do with a better split. As for backends: on the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models; on the B70, SYCL beats Vulkan almost everywhere; on the 4090, both generate at about the same speed, but CUDA processes prompts 3 to 24% faster than Vulkan. From one pass to the next, generation varies by 4.5% at most, prompt processing by 18%. Power comes from the sensor of each card."
@@ -242,7 +249,7 @@
   ],
   "rtx4090-long": [
    "RTX 4090: Qwen4 with up to 120K tokens in context",
-   "llama-server with the expert cache (--moe-cache-fit) and 131,072 tokens reserved. The prompt really has this many tokens, and 512 are written after it. From 1K to 120K tokens, generation loses only 6% without MTP and 8% with it, and MTP always brings 29 to 39%. Reading is what takes time: about 6,000 tokens per second, a quarter fewer with MTP. With 120K tokens, the first one comes after 20 seconds, 28 with MTP. Mean of three passes; the first one reads more slowly, since Qwen4 then fetches its embeddings from the file."
+   "llama-server with the expert cache (--moe-cache-fit) and 131,072 tokens reserved. The prompt really has this many tokens, and 512 are written after it. From 1K to 120K tokens, generation loses only 6% without MTP and 8% with it, and MTP always brings 29 to 39%. Reading is what takes time: about 6,000 tokens per second, a quarter fewer with MTP. With 120K tokens, the first one comes after 20 seconds, 28 with MTP. An answer of 512 tokens then comes 28% later with MTP, which pays off from about 4,200 tokens written (400 after a prompt of 16K tokens, 1,700 after 64K). Mean of three passes; the first one reads more slowly, since Qwen4 then fetches its embeddings from the file."
   ],
   "rtx4090-users": [
    "RTX 4090: Qwen4 with 1 to 8 requests at once",
@@ -302,11 +309,19 @@
   ],
   "r9700-long": [
    "R9700: Qwen4 with up to 120K tokens in context",
-   "llama-server with 131,072 tokens reserved and a batch of 2,048; the whole model is on the card. The prompt really has this many tokens, and 512 are written after it. For generation, Vulkan and MTP are the best choice: 119 to 138 tok/s, whatever the length. Without MTP, Vulkan loses 9% from 1K to 120K tokens, and ROCm a third. The KV cache in Q8_0 is the reason (next section). MTP brings 24 to 40% with the former, 66 to 120% with the latter. ROCm reads faster from 32K tokens: 5 to 9% without MTP, 14 to 19% with it. With 120K tokens, the first one comes after 35 to 45 seconds. From 16K tokens, the RTX 4090 generates 29 to 43% faster and reads 1.5 to 1.9 times faster. One pass, once the embeddings of the text are in RAM."
+   "llama-server with 131,072 tokens reserved and a batch of 2,048; the whole model is on the card. The prompt really has this many tokens, and 512 are written after it. Vulkan and MTP generate fastest: 119 to 138 tok/s, whatever the length. But with MTP, Vulkan reads 13 to 15% more slowly from 16K tokens, and reading takes most of the time: the best setting depends on the length of the answer (see “short or long answer” below). Without MTP, Vulkan loses 9% from 1K to 120K tokens, and ROCm a third. The KV cache in Q8_0 is the reason (next section). MTP brings 24 to 40% with the former, 66 to 120% with the latter. ROCm reads faster from 32K tokens: 5 to 9% without MTP, 14 to 19% with it. With 120K tokens, the first one comes after 35 to 45 seconds. From 16K tokens, the RTX 4090 generates 29 to 43% faster and reads 1.5 to 1.9 times faster. One pass, once the embeddings of the text are in RAM."
   ],
   "r9700-tuned": [
    "R9700: Qwen4 with F16 and the best batch, 64K and 120K tokens",
-   "KV cache in F16 and the best batch of each backend, 4,096 with Vulkan and 1,024 with ROCm, against Q8_0 and 2,048 in the section above. With ROCm and without MTP, the slowdown disappears: 61.8 tok/s instead of 44.9 with 120K tokens, for 231 W instead of 299. With MTP, ROCm changes by −2 to +5%. Vulkan without MTP reads 5% faster, for 2.5 to 3 GiB more on the card. With Vulkan and MTP, this setting overflows the card with 120K tokens: 66.7 tok/s instead of 123.5. The best choice for a long context is still Vulkan with MTP in Q8_0, 19 to 23% faster than ROCm with MTP in F16. One pass."
+   "KV cache in F16 and the best batch of each backend, 4,096 with Vulkan and 1,024 with ROCm, against Q8_0 and 2,048 in the section above. With ROCm and without MTP, the slowdown disappears: 61.8 tok/s instead of 44.9 with 120K tokens, for 231 W instead of 299. With MTP, ROCm changes by −2 to +5%. Vulkan without MTP reads 5% faster, for 2.5 to 3 GiB more on the card. With Vulkan and MTP, this setting overflows the card with 120K tokens: 66.7 tok/s instead of 123.5. The next section shows which of the two settings is to blame, and which one to choose. One pass."
+  ],
+  "r9700-answers": [
+   "R9700: Qwen4 after a long prompt, short or long answer",
+   "MTP writes faster but reads more slowly, so the best setting depends on the length of the answer. Each bar takes the KV cache type and the batch that finish first. With 120K tokens read for the first time: Vulkan without MTP up to about 800 tokens written, ROCm with MTP from there to 3,600, Vulkan with MTP beyond. With 64K tokens, Vulkan with MTP finishes first from about 1,400 tokens; below, Vulkan without MTP and ROCm with MTP are level. If the length is not known, ROCm with MTP in F16 stays within 6% of the best with 120K tokens. The last chart explains why the card overflowed: F16 takes 1.3 GiB more and the batch of 4,096 1.9; either of them fits with 120K tokens, both together do not. With MTP, choose the batch of 4,096 and Q8_0: it reads 6 to 7% faster than 2,048. Times computed from the speeds measured on 512 tokens. One pass: a difference of less than 5% proves nothing."
+  ],
+  "r9700-reuse": [
+   "R9700: prompt cache, when the conversation goes on",
+   "llama-server keeps what it has read. When a conversation of 120K tokens goes on, the next answer starts after 0.1 to 0.3 seconds instead of 36 to 45, even if the program removes the reasoning from the earlier turns. Another question on the same text takes 0.4 to 1.5 seconds: the server restarts from its last checkpoint, one batch before the end. Coming back after another conversation takes less than a second: the server had set the first one aside in RAM, 3.1 GiB for 120K tokens in F16, 2.1 in Q8_0 with MTP (--cache-ram, 8 GiB by default, 16 here). The text is only read once, so all the answers add up: ten answers of 512 tokens after 120K tokens take 93 to 94 seconds with Vulkan, without or with MTP, and with ROCm and MTP; beyond, Vulkan with MTP leads. Settings: F16 and a batch of 4,096 for Vulkan, Q8_0 and 2,048 with MTP, F16 and 1,024 for ROCm. One pass."
   ],
   "r9700-concurrent": [
    "R9700: concurrent requests",
@@ -375,6 +390,30 @@
   "reproduce": [
    "Reproduce the measurements",
    "The scripts expect the models in /home/llm/models and llama.cpp in /home/llm/llama.cpp. bench-spec.sh stops llama-swap and the containers named in CONTAINERS during the measurement, then restarts them."
+  ]
+ },
+ "response": {
+  "cards": [
+   "geforce-rtx-4090",
+   "arc-b70",
+   "radeon-ai-pro-r9700",
+   "2-x-geforce-rtx-5060-ti"
+  ],
+  "models": {
+   "qwen3.8-27b": "Qwen3.8 27B, Q4_K_M",
+   "qwen4": "Qwen4 35B-A3B, UD-Q4_K_M",
+   "nano-q4": "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL",
+   "gpt-oss-20b": "gpt-oss 20B, MXFP4"
+  },
+  "measured": {
+   "geforce-rtx-4090": false,
+   "radeon-ai-pro-r9700": true
+  },
+  "prompts": [
+   1,
+   16,
+   64,
+   120
   ]
  },
  "best": {
@@ -1546,7 +1585,7 @@
     "# Qwen4 under load: long contexts, requests at once, KV cache, expert cache and batch",
     "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-tests",
     "# on the R9700, which holds the whole model: once with ROCm0, once with Vulkan0",
-    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-r9700 --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified"
+    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-r9700 --device ROCm0 --fits --stages context,concurrent,kv,batch,tuned,unified,reuse"
    ]
   },
   {

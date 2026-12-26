@@ -15,8 +15,11 @@ Program: `protocol/extended.py`.
   9%.
 - **With ROCm, keep the KV cache in F16.** Without MTP, Qwen4 generates 17% faster than in Q8_0 with 64K tokens in context, 38% with 120K. With Vulkan,
   the type hardly matters.
-- **Qwen4 with a long context or a few users: Vulkan and MTP**, in Q8_0 with a batch of 2,048. 123 tok/s with 120K tokens in context. See
-  [below](#qwen4-under-load).
+- **Qwen4 with short prompts, up to four users: Vulkan and MTP.** See [below](#qwen4-under-load).
+- **Qwen4 after a long prompt: it depends on the length of the answer**, since MTP reads more slowly. With 120K tokens read for the first time: Vulkan
+  without MTP up to about 800 tokens written, ROCm with MTP from there to 3,600, Vulkan with MTP beyond. [Detail](#short-or-long-answer).
+- **In a conversation, the prompt cache removes the wait**: after 120K tokens, the next answer starts in 0.1 to 0.3 seconds instead of 36 to 45.
+  [Detail](server-tests.md#r9700-prompt-cache).
 - **Vulkan needs coopmat**, its matrix extension: without it, prompt processing is 1.5 to 2.2 times slower.
 - **One hour without a pause**: 28.7 tok/s from start to finish on Qwen3.8 27B, at 299 W. The memory reaches 98 °C, the chip 90 °C.
 
@@ -91,13 +94,34 @@ answers:
 | 4 requests | 223 | 232 | 202 | 210 |
 | 8 requests | 282 | 270 | 255 | 274 |
 
-- **Vulkan with MTP** is the best choice up to four requests at once. With eight, MTP costs 4% with Vulkan.
+- **Vulkan with MTP** is the best choice up to four requests at once with short prompts. With eight, MTP costs 4% with Vulkan.
 - **ROCm without MTP loses a third of its speed** between 1K and 120K tokens, Vulkan 9%. The KV cache in Q8_0 is the reason: in F16, ROCm only loses 8%.
-- **F16 and a batch of 4,096 with Vulkan and MTP: not beyond 64K tokens.** With 120K, the card overflows and generation falls to 67 tok/s.
+- **Vulkan and MTP: F16 or a batch of 4,096, not both.** Together, they overflow the card with 120K tokens and generation falls to 67 tok/s. Each of them
+  alone fits: 126 and 121 tok/s.
 - **Several users: `--kv-unified`.** Otherwise, requests whose slots do not follow one another may run at half the speed.
 - Every length, energy, memory and the comparison with the RTX 4090: [Qwen4 under load](server-tests.md).
 - Uncensored Qwen4 and Heretic with MTP and 65,536 tokens reserved, against the RTX 4090 and the two RTX 5060 Ti: [three configurations in the same
   conditions](server-tests.md#three-configurations-in-the-same-conditions).
+
+### Short or long answer?
+
+Seconds until the last token, reading included, with the quickest KV cache type and batch for each case:
+
+| Prompt | Tokens written | Vulkan | Vulkan, MTP | ROCm | ROCm, MTP |
+|---|---:|---:|---:|---:|---:|
+| 64K | 128 | **19.7** (F16, 4,096) | 22.1 (F16, 4,096) | 20.1 (F16, 1,024) | 19.9 (F16, 1,024) |
+| 64K | 512 | 23.6 (F16, 4,096) | 25.1 (F16, 4,096) | 26.2 (F16, 1,024) | **23.6** (F16, 1,024) |
+| 64K | 2,048 | 39.5 (F16, 4,096) | **36.8** (F16, 4,096) | 50.3 (F16, 1,024) | 38.0 (Q8_0, 2,048) |
+| 64K | 8,192 | 103.1 (F16, 4,096) | **83.8** (F16, 4,096) | 147.0 (F16, 1,024) | 95.3 (Q8_0, 2,048) |
+| 120K | 128 | 38.0 (F16, 4,096) | 43.2 (Q8_0, 4,096) | **37.6** (F16, 1,024) | 38.6 (F16, 1,024) |
+| 120K | 512 | **42.1** (F16, 4,096) | 46.4 (Q8_0, 4,096) | 43.8 (F16, 1,024) | 42.3 (F16, 1,024) |
+| 120K | 2,048 | 58.3 (F16, 4,096) | 59.1 (Q8_0, 4,096) | 68.6 (F16, 1,024) | **57.1** (F16, 1,024) |
+| 120K | 8,192 | 123.4 (F16, 4,096) | **109.7** (F16, 2,048) | 167.8 (F16, 1,024) | 116.1 (F16, 1,024) |
+
+- With 64K tokens, Vulkan with MTP finishes first from about 1,400 tokens written; below, Vulkan without MTP and ROCm with MTP are level.
+- If the length is not known, **ROCm with MTP in F16** stays within 6% of the best with 120K tokens.
+- In a conversation, the text is only read once: add up all the answers. [Prompt cache](server-tests.md#r9700-prompt-cache).
+- Energy and the RTX 4090: [whole requests](server-tests.md#response-time-and-energy-of-a-whole-request).
 
 ## Batch size and KV cache
 
