@@ -57,6 +57,8 @@ answers:
 | Mistral 5 Nano Q4, no cache | — | 41.7 → 41.7 | 38% |
 
 - **Turn it on for the 27B models and Qwen4.** Vulkan stays ahead of ROCm with MTP, but the gap on Qwen4 falls to 12 to 19%.
+- **Compared with the Arc Pro B70, also with MTP and its best backend**: 33% faster on both versions of Qwen4 (127 and 129 tok/s against 96 and
+  97), within 5% on the 27B models ([every card and every backend](mtp.md)).
 - **On Mistral 5 Nano, only with the expert cache**: +10% in IQ3, +21% in Q4.
 - **Processing a long prompt gets slower**: 2 to 4% on the 27B models, 4 to 16% on Qwen4, 17 to 26% on Mistral with ROCm.
 - **The gain depends on the text**: on Qwen4 with Vulkan, 24 to 33% on code or a calculation, 6 to 14% on an explanation in French.

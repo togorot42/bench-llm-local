@@ -20,6 +20,11 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "protocol" / "results"
 BACKENDS = {"cuda": "CUDA", "rocm": "ROCm", "sycl": "SYCL", "vulkan": "Vulkan"}
 SPEED = "Tokens generated per second, mean of six short answers"
+PROMPT = "Prompt tokens per second, prompt of about 11,000 tokens"
+SETTINGS = {"": "", "ram": "partly in RAM", "asleep": "threads asleep", "awake": "threads kept awake", "cache": "expert cache", "tensor": "tensor split"}
+# end of a configuration name in the lists: (setting, MTP)
+ENDINGS = {"std": ("", False), "mtp": ("", True), "fit": ("", False), "fit-active": ("awake", False), "fit-awake": ("awake", False), "fit-mtp": ("awake", True),
+           "moecache": ("cache", False), "moecache-active": ("cache", False), "moecache-mtp": ("cache", True), "tensor": ("tensor", False), "tensormtp": ("tensor", True)}
 sys.path.insert(0, str(HERE.parent / "quality"))
 from compare import compare
 
@@ -31,6 +36,35 @@ def read_lines(path):
 def read_server(files):
     """Successful llama-server configurations of several files; a later file replaces an earlier one."""
     return {d["name"]: d for f in files for d in read_lines(f) if d.get("ok")}
+
+
+def read_settings(card):
+    """llama-server on one card: {model: {(backend, setting): {MTP: measurement}}}, models named as in the lists."""
+    runs = read_server([f"{card['id']}/extended/{f}" for f in card["server"]])
+    res = {}
+    for name, d in runs.items():
+        m = re.fullmatch(rf"(.+?)-({'|'.join(BACKENDS)})-(.+)", name)
+        if not m or m[3] not in ENDINGS:
+            continue  # variant tried once: another context, another way to keep the threads awake
+        model, backend, end = m.groups()
+        setting, mtp = ENDINGS[end]
+        if end.startswith("fit"):
+            awake = any(f"{model}-{backend}-fit-{x}" in runs for x in ("active", "awake"))
+            if not model.startswith(tuple(card["overflow"])):  # the model fits on the card: the threads change nothing
+                if end in ("fit-active", "fit-awake"):
+                    continue
+                setting = ""
+            elif not awake:  # backend that does not need the thread setting, or that always had it
+                setting = "ram"
+            elif end == "fit":
+                setting = "asleep"
+        res.setdefault(model, {}).setdefault((backend, setting), {})[mtp] = d
+    return res
+
+
+def fastest(settings):
+    """The setting that generates fastest, with or without MTP: ((backend, setting), {MTP: measurement})."""
+    return max(settings.items(), key=lambda x: max(d["tg_mean"] for d in x[1].values()))
 
 
 def e(text):
@@ -61,8 +95,8 @@ def label_html(name):
     return e(model) + (f'<span class="sec">{e(rest)}</span>' if rest else "")
 
 
-def bars(groups, series, unit, dec=0):
-    """Grouped horizontal bars. groups: [(label, {series: (value, details)})]."""
+def bars(groups, series, unit, dec=0, legend=None):
+    """Grouped horizontal bars. groups: [(label, {series: (value, details)})]; legend: [(name, class)] if it is not simply the series."""
     top = max(v for _, vals in groups for v, _ in vals.values())
     out = ['<div class="bars">']
     for label, vals in groups:
@@ -81,7 +115,7 @@ def bars(groups, series, unit, dec=0):
     out.append("</div>")
     if len(series) > 1:
         out.insert(0, '<div class="legend">' + "".join(
-            f'<span><i class="{c}"></i>{e(n)}</span>' for _, n, c in series) + "</div>")
+            f'<span><i class="{c}"></i>{e(n)}</span>' for n, c in legend or [(n, c) for _, n, c in series]) + "</div>")
     return "".join(out)
 
 
@@ -182,14 +216,14 @@ def read_protocol(card):
     return res
 
 
-def explorer(q):
-    """Data of the explorer: the common protocol card by card, and the speed for each context length."""
+def explorer(q, all_cards):
+    """Data of the explorer, card by card: llama-server with and without MTP, the common protocol, the speed for each context length."""
     tests = {"pp512": "pp512", "pp4096": "pp4096", "tg128": "tg", "tg128@16k": "tg16k"}
     models, results, contexts, cards = {}, {}, {}, []
     versions = set()
-    for c in q["cards"]:
+    for c in all_cards:
         found = {backend: m for (backend, control), m in read_protocol(c["id"]).items() if not control}
-        cards.append({**c, "backends": sorted(found, key=lambda m: m == "vulkan")})
+        cards.append({**{k: v for k, v in c.items() if k not in ("server", "overflow")}, "backends": sorted(found, key=lambda m: m == "vulkan")})
         for backend, m in found.items():
             for name, t in m.items():
                 if "tg128" not in t:
@@ -205,12 +239,30 @@ def explorer(q):
                 test, _, place = d["test"].partition("@")
                 curve = contexts.setdefault(d["model"], {}).setdefault(c["id"], {}).setdefault(d["backend"], {"tg": [], "pp": []})
                 curve[test[:2]].append([int(place), round(d["mean"], 1)])
-    shared = {n: m for n, m in results.items() if len(m) > 1}  # a model measured on a single card cannot be compared
-    order = sorted(shared, key=lambda n: models[n][2])
     if len(versions) != 1:
         raise ValueError(f"several llama.cpp versions: {versions}")
-    data = {"version": versions.pop(), "start": q["start"], "cards": cards, "models": {n: models[n] for n in order},
-            "results": {n: shared[n] for n in order}, "contexts": contexts}
+    shared = {n: m for n, m in results.items() if len(m) > 1}  # a model measured on a single card cannot be compared
+    files = {f"{m['name']} {m['quantization']}": m for m in json.loads((HERE.parent / "models.json").read_text(encoding="utf-8"))}
+
+    def measure(d):
+        """Generation: mean, lowest and highest answer, after a long prompt; long prompt, short prompts, tokens accepted in %, context."""
+        if d:
+            speeds = [x["tg"] for x in d["short"]]
+            accepted = None if d["accept_rate"] is None else round(d["accept_rate"] * 100)
+            after, prompt = (round(d["long"][k], dec) if d["long"] else None for k, dec in (("tg", 1), ("pp", None)))
+            return [round(d["tg_mean"], 1), round(min(speeds)), round(max(speeds)), after, prompt, round(d["pp_mean"]), accepted, d["run_ctx"]]
+
+    real = {}
+    for c in all_cards:
+        for key, settings in read_settings(c).items():
+            name = q["models"][key]
+            real.setdefault(name, {})[c["id"]] = [[backend, setting, measure(pair.get(False)), measure(pair.get(True))] for (backend, setting), pair in settings.items()]
+            if name not in models:
+                size = sum(f["size"] for f in files[name]["files"] if "mmproj" not in f["file"] and "mtp-" not in f["file"])
+                models[name] = [files[name]["name"], files[name]["quantization"], size / 1e9]
+    order = sorted(shared.keys() | real.keys(), key=lambda n: models[n][2])
+    data = {"versions": {**q["versions"], "bench": versions.pop()}, "start": q["start"], "settings": SETTINGS, "cards": cards, "models": {n: models[n] for n in order},
+            "server": {n: real[n] for n in order if n in real}, "bench": {n: shared[n] for n in order if n in shared}, "contexts": contexts}
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
@@ -250,25 +302,52 @@ def protocol(q):
     return "".join(out)
 
 
-def server(q):
-    """llama-server with everyday settings, on two cards mounted in the same machine."""
-    results = {c["id"]: read_server(c["files"]) for c in q["cards"]}
-    for c in q["cards"]:
-        m, suffix = results[c["id"]], c["suffix"]
-        # model that overflows into RAM: the measurement with the right setting replaces the first one
-        m |= {k.removesuffix(suffix): v for k, v in m.items() if k.startswith("nano-") and k.endswith(suffix)}
-    names = {c["id"]: c["name"] for c in q["cards"]}
-    series = [((x["card"], x["backend"]), f"{names[x['card']]}, {BACKENDS[x['backend']]}", x["class"]) for x in q["series"]]
-    groups = []
+def servers(q, all_cards):
+    """llama-server on several cards, without then with MTP: charts with the fastest setting of each card, then every backend."""
+    cards = [next(c for c in all_cards if c["id"] == i) for i in q["cards"]]
+    results = {c["id"]: read_settings(c) for c in cards}
+    series = [((c["id"], mtp), c["name"] + (", with MTP" if mtp else ""), f"s-{c['class']}" + (" mtp" if mtp else "")) for c in cards for mtp in (False, True)]
+    legend = [(f"{c['name']} {c['vram'].split(' × ')[-1]}", f"s-{c['class']}") for c in cards] + [("lighter bar: with MTP", "s-ref mtp")]
+    chosen = {(key, c["id"]): fastest(results[c["id"]][key]) for key in q["models"] for c in cards}
+
+    def label(backend, setting):
+        return ", ".join(x for x in (BACKENDS[backend], SETTINGS[setting]) if x)
+
+    def groups(value):
+        return [(name, {(c["id"], mtp): (value(d), [[label(*setting) + (", MTP" if mtp else ""), "setting"], [f"{num(d['tg_mean'], 1)} tok/s", "generation"],
+                                                    [f"{num(d['long']['pp'])} tok/s", "long prompt processing"], [f"{num(d['run_ctx'])} tokens", "context"]])
+                        for c in cards for setting, pair in [chosen[key, c["id"]]] for mtp, d in sorted(pair.items())}) for key, name in q["models"].items()]
+
+    out = heading(SPEED) + bars(groups(lambda d: d["tg_mean"]), series, "tok/s", legend=legend)
+    out += heading(PROMPT, True) + bars(groups(lambda d: d["long"]["pp"]), series, "tok/s", legend=legend)
+
+    # every backend with its fastest setting, without and with MTP
+    if "every_backend" in q:
+        for value, title in ((lambda d: num(d["tg_mean"], 1), "tokens generated per second"), (lambda d: num(d["long"]["pp"]), "prompt tokens per second")):
+            lines = []
+            for c in cards:
+                for backend in dict.fromkeys(b for m in results[c["id"]].values() for b, _ in m):
+                    line = [f"{c['name']}, {BACKENDS[backend]}"]
+                    for key in q["every_backend"]:
+                        options = {k: v for k, v in results[c["id"]].get(key, {}).items() if k[0] == backend}
+                        pair = fastest(options)[1] if options else {}
+                        line.append(" → ".join(value(pair[mtp]) if mtp in pair else "—" for mtp in (False, True)))
+                    lines.append(line)
+            out += heading(f"Every backend, without → with MTP: {title}", True) + table(["Card, backend", *q["every_backend"].values()], lines)
+
+    # every setting
+    def cells(pair, value):
+        return [value(pair[mtp]) if mtp in pair else "—" for mtp in (False, True)]
+
+    lines = []
     for key, name in q["models"].items():
-        vals = {s: (d["tg_mean"], [[f"{num(d['tg_mean'], 1)} tok/s", "generation"], [f"{num(d['long']['pp'])} tok/s", "long prompt processing"],
-                                   [f"{num(d['run_ctx'])} tokens", "context"]]) for s, _, _ in series if (d := results[s[0]].get(key.replace("*", s[1])))}
-        if vals:
-            groups.append((name, vals))
-    lines = [[name, *((num(d["tg_mean"], 1) if k == "tg" else num(d["long"]["pp"])) if (d := results[s[0]].get(key.replace("*", s[1]))) else "failed"
-                      for k in ("tg", "pp") for s, _, _ in series)] for key, name in q["models"].items()]
-    return heading(SPEED) + bars(groups, series, "tok/s") + fold(
-        "Every measurement", table(["Model", *(f"{t}, {n}" for t in ("Generation", "Prompt") for _, n, _ in series)], lines))
+        for c in cards:
+            for (backend, setting), pair in sorted(results[c["id"]][key].items(), key=lambda x: -max(d["tg_mean"] for d in x[1].values())):
+                gain = percent((pair[True]["tg_mean"] / pair[False]["tg_mean"] - 1) * 100) if len(pair) == 2 else "—"
+                lines.append([name, f"{c['name']}, {BACKENDS[backend]}", SETTINGS[setting] or "—", *cells(pair, lambda d: num(d["tg_mean"], 1)), gain,
+                              *cells(pair, lambda d: num(d["long"]["pp"]))])
+    return out + fold("Every backend and every setting, in tok/s", table(
+        ["Model", "Card, backend", "Setting", "Generation", "Generation with MTP", "MTP gain", "Prompt", "Prompt with MTP"], lines, 3))
 
 
 def spin(q):
@@ -315,27 +394,6 @@ def overflow(q):
              for name, keys in q["models"].items() for (_, label, _), key in zip(q["series"], keys, strict=True) if key]
     return heading(SPEED) + bars(groups, q["series"], "tok/s") + fold(
         "Every measurement", table(["Model", "Setting", "Generation (tok/s)", "Prompt (tok/s)", "RAM available (GiB)"], lines, 2))
-
-
-def best(q):
-    """Each card with the setting that generates fastest: backend, MTP, expert cache, split."""
-    d = {c["id"]: read_server(c["files"]) for c in q["cards"]}
-    series = [(c["id"], c["name"], c["class"]) for c in q["cards"]]
-
-    def setting(name):
-        words = name.split("-")
-        return ", ".join([BACKENDS[next(m for m in words if m in BACKENDS)], *(t for m, t in q["settings"].items() if m in words)])
-
-    groups, lines = [], []
-    for start, name in q["models"].items():
-        vals = {}
-        for c, _, _ in series:
-            k = max((k for k in d[c] if re.match(start, k)), key=lambda k: d[c][k]["tg_mean"])
-            x = d[c][k]
-            vals[c] = (x["tg_mean"], [[setting(k), "setting"], [f"{num(x['long']['pp'])} tok/s", "long prompt processing"], [f"{num(x['run_ctx'])} tokens", "context"]])
-        groups.append((name, vals))
-        lines.append([name, *(f"{num(v, 1)} ({det[0][0]})" for v, det in vals.values())])
-    return heading(SPEED) + bars(groups, series, "tok/s") + fold("The setting used for each card", table(["Model", *(n for _, n, _ in series)], lines, 9))
 
 
 def two_cards(q):
@@ -505,9 +563,9 @@ def models_table():
 def bodies(c):
     """Content of every section, by identifier."""
     return {
-        "best": best(c["best"]),
+        "best": servers(c["best"], c["cards"]),
         "protocol": protocol(c["protocol"]),
-        "server": server(c["server"]),
+        "server": servers(c["server"], c["cards"]),
         "rtx4090-mtp": mtp(c["rtx4090"]["mtp"]),
         "rtx4090-ram": overflow(c["rtx4090"]["ram"]),
         **{f"rtx4090-{k}": v for k, v in extended(c["rtx4090"]["extended"]).items()},
@@ -544,7 +602,7 @@ def main():
     body = "".join(f'<div class="group" data-name="{e(name)}">' + "".join(section(i) for i in ids) + "</div>" for name, ids in c["groups"])
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, val in {"TITLE": e(c["title"]), "LEAD": e(c["lead"]), "DATE": e(c["date"]), "HARDWARE": e(c["machine"]),
-                     "DETAILS": e(c["explorer"]["details"]), "BODY": body, "CREDITS": c["credits_html"], "EXPLORER": explorer(c["explorer"])}.items():
+                     "DETAILS": e(c["explorer"]["details"]), "BODY": body, "CREDITS": c["credits_html"], "EXPLORER": explorer(c["explorer"], c["cards"])}.items():
         page = page.replace("{{" + key + "}}", val)
     Path(args.output).write_text(page, encoding="utf-8")
     print(f"{args.output}: {len(page.encode()) // 1024} KiB, {len(content)} sections")

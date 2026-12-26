@@ -34,7 +34,7 @@ button[aria-pressed=true],button[aria-selected=true]{border-color:var(--green)!i
 .copy{margin-left:auto;background:none;border:1px solid var(--border);border-radius:7px;padding:6px 12px}
 .subtitle{color:var(--ink2);font-size:14px;margin:0 0 14px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel,.box{padding:18px 20px;min-width:0}.panel h3{margin:0 0 2px;font-size:16px}.panel>p{margin:0 0 12px;font-size:13px;color:var(--ink3)}
-.panel svg{display:block;width:100%;height:auto;touch-action:pan-y}.panel svg text{fill:var(--ink3);font-size:12px}
+.panel svg{display:block;width:100%;height:auto;touch-action:pan-y}.panel svg text{fill:var(--ink3);font-size:12px}.panel .legend{font-size:13px}
 .note{color:var(--ink3);font-size:13px;margin:12px 0 2px}.explorer details{margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:12px 20px}
 .results{margin-top:64px;border-top:1px solid var(--border);padding-top:32px}.results>p{color:var(--ink2);margin:0 0 16px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:3;padding:10px 0;background:var(--bg)}.tab{padding:7px 14px;font-size:14px}
@@ -52,7 +52,7 @@ button[aria-pressed=true],button[aria-selected=true]{border-color:var(--green)!i
 .bar{display:block;height:15px;border-radius:0 4px 4px 0;min-width:2px;background-color:var(--c)}
 .none{color:var(--ink3)}.val{font-size:13px;font-variant-numeric:tabular-nums;margin-left:7px;white-space:nowrap}
 .s-1{--c:var(--s1)}.s-2{--c:var(--s2)}.s-3{--c:var(--s3)}.s-4{--c:var(--s4)}.s-ref{--c:var(--ref)}.s-4090{--c:var(--c-4090)}.s-b70{--c:var(--c-b70)}.s-r9700{--c:var(--c-r9700)}.s-5060{--c:var(--c-5060)}
-.legend i{background-color:var(--c)}.striped{background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(17,22,20,.62) 4px 7px)}
+.legend i{background-color:var(--c)}.bar.mtp,.legend i.mtp{background-color:color-mix(in srgb,var(--c) 48%,#fff)}.striped{background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(17,22,20,.62) 4px 7px)}
 .delta .bar{position:absolute}.pos{--c:var(--s1)}.neg{--c:var(--neg);border-radius:4px 0 0 4px}
 .delta .val{position:absolute;margin:0}.zero{position:absolute;top:-9px;bottom:-9px;width:1px;background:var(--axis)}
 .track:hover .bar{filter:brightness(1.15)}
@@ -83,7 +83,7 @@ footer{color:var(--ink3);font-size:14px;padding:48px 0 56px}
 <div class="controls" id="controls"></div>
 <h2 id="view-name"></h2><p class="subtitle" id="subtitle"></p>
 <div class="pair" id="charts"></div>
-<details open><summary>Exact values</summary><div class="scroll" id="values"></div><p class="note">Speeds in tokens per second, the highest of each column in green. Power and efficiency: while generating, empty context.</p></details>
+<details open><summary>Exact values</summary><div class="scroll" id="values"></div><p class="note" id="note"></p></details>
 </div>
 <div class="results" id="results">
 <h2>Detailed results</h2>
@@ -119,23 +119,43 @@ function followHash(){const s=location.hash.length>1&&document.getElementById(lo
 openGroup(groups[0]);addEventListener('hashchange',followHash);
 
 // explorer
-const D=JSON.parse($('#explorer-data').textContent),NAMES={cuda:'CUDA',rocm:'ROCm',sycl:'SYCL',vulkan:'Vulkan'};
-const cardOf=id=>D.cards.find(c=>c.id===id),state={view:'card',card:D.cards[0].id,model:D.start,backend:'best',context:'empty'};
+const D=JSON.parse($('#explorer-data').textContent),NAMES={cuda:'CUDA',rocm:'ROCm',sycl:'SYCL',vulkan:'Vulkan'},has=Object.hasOwn;
+const tools={server:D.server,bench:D.bench},cardOf=id=>D.cards.find(c=>c.id===id),state={view:'card',tool:'server',card:D.cards[0].id,model:D.start,backend:'best',context:'empty'};
 for(const[k,v]of new URLSearchParams(location.search))if(k in state)state[k]=v;
-if(!cardOf(state.card))state.card=D.cards[0].id;if(!Object.hasOwn(D.results,state.model))state.model=D.start;
-const TESTS=[['pp512','Prompt, 512 tokens',0],['pp4096','Prompt, 4,096 tokens',0],['tg','Generation',1],['tg16k','Generation at 16,384',1]];
-const key=()=>state.context==='empty'?'tg':'tg16k';
+if(!cardOf(state.card))state.card=D.cards[0].id;if(!has(D.models,state.model))state.model=D.start;if(!has(tools,state.tool))state.tool='server';
+const speed=x=>nb(x,x<100?1:0),list=(...words)=>words.filter(Boolean).join(', ');
 const icon=n=>{const e=el('span');e.innerHTML='<svg viewBox="0 0 46 '+(n.pair?40:26)+'" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+[0,...(n.pair?[14]:[])].map(y=>'<g transform="translate(0 '+y+')"><rect x="4" y="3" width="40" height="16" rx="2.5"/><path d="M2 1v22"/>'+Array.from({length:n.fans},(_,i)=>'<circle cx="'+(4+40*(i+.5)/n.fans)+'" cy="11" r="4.6"/>').join('')+'</g>').join('')+'</svg>';return e.firstChild};
 function choose(change){Object.assign(state,change);draw();try{history.replaceState(null,'','?'+new URLSearchParams(state)+location.hash)}catch{}}
 function segments(title,key,options){return el('div',{},title,el('div',{class:'seg'},...options.map(([v,n])=>{const b=el('button',{'aria-pressed':state[key]===v},n);b.onclick=()=>choose({[key]:v});return b})))}
-function bars(title,note,rows){const top=Math.max(...rows.map(r=>r.v||0));
-return el('div',{class:'panel'},el('h3',{},title),el('p',{},note),el('div',{class:'bars'},...rows.map(r=>el('div',{class:'row'},el('div',{class:'name'},r.name,el('span',{class:'sec'},r.sec)),
-el('div',{class:'tracks'},r.v?el('div',{class:'track',tabindex:0,'data-tip':JSON.stringify(r.tip)},el('span',{class:'bar '+r.css,style:'width:'+(r.v/top*80).toFixed(2)+'%'}),el('span',{class:'val'},nb(r.v,r.v<100?1:0))):el('div',{class:'track'},el('span',{class:'val none'},'not measured')))))))}
-function details(name,m,t){return{title:name,lines:[[nb(m[t][0],m[t][0]<100?1:0)+' tok/s','± '+nb(m[t][1],1)],[nb(m[t][2])+' W','card power'],[nb(m[t][0]/m[t][2],m[t][0]/m[t][2]<10?2:0)+' tok/J','efficiency']]}}
-function table(head,rows){const max=TESTS.map(([t])=>Math.max(...rows.map(r=>r.m[t]?.[0]??0)));
-return el('table',{},el('thead',{},el('tr',{},...head.map(h=>el('th',{},h)),...TESTS.map(([,n])=>el('th',{class:'n'},n)),el('th',{class:'n'},'Card (W)'),el('th',{class:'n'},'Tokens per joule'))),
-el('tbody',{},...rows.map(r=>el('tr',{},...r.start.map(x=>el('td',{},x)),...TESTS.map(([t,,d],i)=>el('td',{class:'n'+(r.m[t]&&r.m[t][0]===max[i]?' max':'')},r.m[t]?nb(r.m[t][0],d):'—')),
-el('td',{class:'n'},nb(r.m.tg[2])),el('td',{class:'n'},nb(r.m.tg[0]/r.m.tg[2],2))))))}
+// rows: {name, sec, <part>: [{v, css, tip}]}, one bar per measurement
+function bars(title,note,rows,part,legend){const top=Math.max(...rows.flatMap(r=>r[part].map(b=>b.v)));
+return el('div',{class:'panel'},el('h3',{},title),el('p',{},note),...(legend?[el('div',{class:'legend'},...legend.map(([css,n])=>el('span',{},el('i',{class:css}),n)))]:[]),
+el('div',{class:'bars'},...rows.map(r=>el('div',{class:'row'},el('div',{class:'name'},r.name,el('span',{class:'sec'},r.sec)),el('div',{class:'tracks'},...(r[part].length?r[part].map(b=>
+el('div',{class:'track',tabindex:0,'data-tip':JSON.stringify(b.tip)},el('span',{class:'bar '+b.css,style:'width:'+(b.v/top*80).toFixed(2)+'%'}),el('span',{class:'val'},speed(b.v)))):[el('div',{class:'track'},el('span',{class:'val none'},'not measured'))]))))))}
+function table(head,rows){const cols=head.map((_,i)=>rows.map(r=>r[i])),max=cols.map((c,i)=>head[i][1]==='max'?Math.max(...c.map(x=>x?.[0]??0)):0);
+return el('table',{},el('thead',{},el('tr',{},...head.map(([h,kind])=>el('th',kind?{class:'n'}:{},h)))),
+el('tbody',{},...rows.map(r=>el('tr',{},...r.map((x,i)=>head[i][1]?el('td',{class:'n'+(x&&head[i][1]==='max'&&x[0]===max[i]?' max':'')},x?x[1]:'—'):el('td',{},x))))))}
+const cell=(x,d)=>x==null?null:[x,nb(x,d)];
+
+// llama-server: [backend, setting, without MTP, with MTP], each measurement = [mean, lowest, highest, after a long prompt, long prompt, short prompts, tokens accepted, context]
+const G=()=>state.context==='long'?3:0,peak=x=>Math.max(...x.slice(2).map(m=>m?.[G()]??0)),fastest=all=>all.reduce((a,b)=>peak(b)>peak(a)?b:a);
+function serverRow(name,who,css,[backend,setting,...runs]){
+const draw=k=>runs.flatMap((m,i)=>m?.[k]?[{v:m[k],css:css+(i?' mtp':'')+(backend==='vulkan'?' striped':''),tip:{title:list(who,NAMES[backend],D.settings[setting],i&&'MTP'),lines:[[speed(m[0])+' tok/s',`six answers, from ${m[1]} to ${m[2]}`],
+...(m[3]?[[speed(m[3])+' tok/s','after a long prompt'],[nb(m[4])+' tok/s','long prompt processing']]:[]),...(m[6]?[[m[6]+'%','tokens accepted']]:[]),[nb(m[7])+' tokens','context']]}}]:[]);
+return{name,gen:draw(G()),pp:draw(4)}}
+function serverTable(first,entries){const k=G();
+return table([[first],['Backend'],['Setting'],['Generation','max'],['with MTP','max'],['Gain',1],['Prompt','max'],['with MTP','max'],['Tokens accepted',1],['Context',1]],
+entries.sort((a,b)=>peak(b[1])-peak(a[1])).map(([name,[backend,setting,a,b]])=>[name,NAMES[backend],D.settings[setting]||'—',cell(a?.[k],1),cell(b?.[k],1),a?.[k]&&b?.[k]?[0,(b[k]<a[k]?'−':'+')+nb(Math.abs(b[k]/a[k]-1)*100)+'%']:null,
+cell(a?.[4]),cell(b?.[4]),b?.[6]?[0,b[6]+'%']:null,[0,[...new Set([a,b].filter(Boolean).map(m=>nb(m[7])))].join(' / ')]]))}
+
+// llama-bench: {test: [mean, standard deviation, card power]}
+const TESTS=[['pp512','Prompt, 512 tokens',0],['pp4096','Prompt, 4,096 tokens',0],['tg','Generation',1],['tg16k','Generation at 16,384',1]],T=()=>state.context==='long'?'tg16k':'tg';
+function benchRow(name,who,css,backend,m){
+const draw=t=>m[t]?[{v:m[t][0],css:css+(backend==='vulkan'?' striped':''),tip:{title:list(who,NAMES[backend]),lines:[[speed(m[t][0])+' tok/s','± '+nb(m[t][1],1)],[nb(m[t][2])+' W','card power'],[nb(m[t][0]/m[t][2],m[t][0]/m[t][2]<10?2:0)+' tok/J','efficiency']]}}]:[];
+return{name,gen:draw(T()),pp:draw('pp4096')}}
+function benchTable(first,entries){const t=T();
+return table([[first],['Backend'],...TESTS.map(([,n])=>[n,'max']),['Card (W)',1],['Tokens per joule',1]],
+entries.sort((a,b)=>(b[2][t]?.[0]??0)-(a[2][t]?.[0]??0)).map(([name,backend,m])=>[name,NAMES[backend],...TESTS.map(([k,,d])=>cell(m[k]?.[0],d)),cell(m.tg[2]),[0,nb(m.tg[0]/m.tg[2],2)]]))}
 const svg=(name,attrs,...children)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);e.append(...children);return e};
 function curves(title,note,series){const L=560,H=262,g=50,h=10,W=L-g-14,B=H-h-44,high=Math.max(...series.flatMap(s=>s.points.map(p=>p[1]))),p10=10**Math.floor(Math.log10(high/4)),step=[1,2,2.5,5,10].find(x=>x*p10>=high/4)*p10,n=Math.ceil(high/step),top=step*n;
 const X=x=>g+x/65536*W,Y=y=>h+B-y/top*B,s=svg('svg',{viewBox:`0 0 ${L} ${H}`,class:'curve',role:'img','aria-label':title});
@@ -151,27 +171,40 @@ show({title:p?nb(p)+' tokens in context':'empty context',lines:series.map(c=>[c.
 s.onpointerleave=()=>{line.setAttribute('visibility','hidden');hide()};
 return el('div',{class:'panel'},el('h3',{},title),el('p',{},note),el('div',{class:'legend'},...series.map(c=>el('span',{},svg('svg',{viewBox:'0 0 26 10'},svg('path',{d:'M0 5H26',stroke:`var(--c-${c.css})`,'stroke-width':2.5,'stroke-dasharray':c.dashed?'6 4':'none'})),c.name))),s)}
 
-function draw(){const t=key(),end=state.context==='empty'?'empty context':'16,384 tokens already in context',picker=$('#picker');
+function draw(){const byCard=state.view==='card',both=m=>Object.keys(tools).filter(t=>has(tools[t],m)),picker=$('#picker');
+if(!byCard&&!has(tools[state.tool],state.model))state.tool=both(state.model)[0];
+const server=state.tool==='server',long=state.context==='long',data=tools[state.tool],backendsOf=x=>server?x.map(r=>r[0]):Object.keys(x);
 $$('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===state.view));
 const copy=el('button',{class:'copy'},'Copy link');copy.onclick=()=>navigator.clipboard?.writeText(location.href).then(()=>copy.textContent='Link copied');
-const context=segments('Generation with a context','context',[['empty','empty'],['long','of 16,384 tokens']]);
-let rows,head;
-if(state.view==='card'){const c=cardOf(state.card);if(state.backend!=='best'&&!c.backends.includes(state.backend))state.backend='best';
-picker.className='picker';picker.replaceChildren(...D.cards.map(x=>{const n=Object.values(D.results).filter(m=>m[x.id]).length,b=el('button',{'aria-pressed':x.id===state.card,class:'s-'+x.class},icon(x),el('span',{},el('b',{},x.name),el('span',{},`${x.vram} · ${n} models`)));b.onclick=()=>choose({card:x.id});return b}));
-$('#controls').replaceChildren(...(c.backends.length>1?[segments('Backend','backend',[['best','the fastest'],...c.backends.map(m=>[m,NAMES[m]])])]:[]),context,copy);
-rows=Object.entries(D.results).flatMap(([name,m])=>{const p=m[c.id];if(!p)return[];const k=(state.backend==='best'?Object.keys(p).sort((a,b)=>(p[b][t]?.[0]??0)-(p[a][t]?.[0]??0))[0]:state.backend),q=p[k];
-return q?[{name:D.models[name][0],sec:D.models[name][1]+(c.backends.length>1?' · '+NAMES[k]:''),css:'s-'+c.class+(k==='vulkan'?' striped':''),m:q,start:[name,NAMES[k]]}]:[]});
-head=['Model','Backend'];$('#view-name').textContent=c.name;$('#subtitle').textContent=`${c.vram}, ${rows.length} models, llama.cpp ${D.version} with its default settings`+(c.pair?', layers split between the two cards':'')+(state.backend==='best'&&c.backends.length>1?', fastest backend in generation for each model':'')}
-else{const m=D.results[state.model];picker.className='picker chips';picker.replaceChildren(...Object.keys(D.results).map(n=>{const b=el('button',{'aria-pressed':n===state.model},D.models[n][0],el('i',{},D.models[n][1]));b.onclick=()=>choose({model:n});return b}));
-$('#controls').replaceChildren(context,copy);
-rows=D.cards.flatMap(c=>Object.entries(m[c.id]||{}).map(([k,q])=>({name:c.name,sec:NAMES[k],css:'s-'+c.class+(k==='vulkan'?' striped':''),m:q,start:[c.name,NAMES[k]]})));
-head=['Card','Backend'];const missing=D.cards.filter(c=>!m[c.id]).map(c=>c.name);$('#view-name').textContent=state.model;$('#subtitle').textContent=`${nb(D.models[state.model][2],1)} GB, llama.cpp ${D.version} with its default settings`+(missing.length?`. Too large for a single ${missing.join(' or ')}`:'')}
-rows.sort((a,b)=>(b.m[t]?.[0]??0)-(a.m[t]?.[0]??0));
-const charts=[['Generation',`tokens per second, ${end}`,t],['Prompt processing','tokens per second, prompt of 4,096 tokens','pp4096']].map(([title,note,x])=>bars(title,note,rows.map(r=>r.m[x]?{...r,v:r.m[x][0],tip:details(r.start.join(', '),r.m,x)}:r)));
-const long=state.view==='model'&&D.contexts[state.model];
-if(long)for(const[title,note,x]of[['Generation as the context grows','tokens per second','tg'],['Prompt processing as the context grows','tokens per second, 2,048 more tokens','pp']])
-charts.push(curves(title,note,D.cards.flatMap(c=>Object.entries(long[c.id]||{}).map(([k,p])=>({name:`${c.name}, ${NAMES[k]}`,css:c.class,dashed:k==='vulkan',points:p[x]})))));
-$('#charts').replaceChildren(...charts);$('#values').replaceChildren(table(head,rows))}
+const tool=segments('Measured with','tool',(byCard?Object.keys(tools):both(state.model)).map(t=>[t,'llama-'+t])),
+context=server?segments('Generation','context',[['empty','short prompts'],['long','after 11,000 tokens']]):segments('Generation with a context','context',[['empty','empty'],['long','of 16,384 tokens']]);
+let rows=[],entries=[],legend;const css=c=>'s-'+c.class;
+// one row per model or per card and backend, with its fastest setting; the table lists every setting
+function add(c,name,m,first,who){const per=backend=>server?m.filter(r=>r[0]===backend):m[backend],backends=[...new Set(backendsOf(m))].filter(b=>!byCard||state.backend==='best'||b===state.backend);
+if(!backends.length)return;const one=b=>server?serverRow(first,who,css(c),fastest(per(b))):benchRow(first,who,css(c),b,m[b]),height=r=>Math.max(0,...r.gen.map(x=>x.v));
+const made=backends.map(b=>{const r=one(b),setting=server&&D.settings[fastest(per(b))[1]];return{...r,sec:[byCard&&D.models[name][1],(!byCard||severalBackends)&&NAMES[b],setting].filter(Boolean).join(' · ')}});
+rows.push(...(byCard?[made.reduce((a,b)=>height(b)>height(a)?b:a)]:made));const label=byCard?name:c.name;
+if(server)entries.push(...backends.flatMap(b=>per(b).map(r=>[label,r])));else entries.push(...(byCard&&state.backend==='best'?[backends.reduce((a,b)=>height(one(b))>height(one(a))?b:a)]:backends).map(b=>[label,b,m[b]]))}
+let severalBackends=false;
+if(byCard){const c=cardOf(state.card),mine=Object.entries(data).filter(([,m])=>m[c.id]),backends=[...new Set(mine.flatMap(([,m])=>backendsOf(m[c.id])))].sort((a,b)=>(a==='vulkan')-(b==='vulkan'));
+severalBackends=backends.length>1;if(!backends.includes(state.backend))state.backend='best';
+picker.className='picker';picker.replaceChildren(...D.cards.map(x=>{const n=Object.values(data).filter(m=>m[x.id]).length,b=el('button',{'aria-pressed':x.id===state.card,class:css(x)},icon(x),el('span',{},el('b',{},x.name),el('span',{},`${x.vram} · ${n} models`)));b.onclick=()=>choose({card:x.id});return b}));
+mine.forEach(([name,m])=>add(c,name,m[c.id],D.models[name][0],name));
+$('#controls').replaceChildren(tool,...(severalBackends?[segments('Backend','backend',[['best','the fastest'],...backends.map(m=>[m,NAMES[m]])])]:[]),context,copy);
+legend=[[css(c),'without MTP'],[css(c)+' mtp','with MTP']];$('#view-name').textContent=c.name;
+$('#subtitle').textContent=`${c.vram}, ${rows.length} models. `+(server?`Real answers from llama-server, with the fastest ${severalBackends&&state.backend==='best'?'backend and setting':'setting'} for each model`:`Raw speed with llama-bench and its default settings`+(c.pair?', layers split between the two cards':'')+(severalBackends&&state.backend==='best'?', fastest backend in generation for each model':''))+`. llama.cpp ${D.versions[state.tool]}.`}
+else{const m=data[state.model],missing=D.cards.filter(c=>!m[c.id]).map(c=>c.name);picker.className='picker chips';
+picker.replaceChildren(...Object.keys(D.models).filter(n=>has(D.bench,n)||Object.keys(D.server[n]).length>1).map(n=>{const b=el('button',{'aria-pressed':n===state.model},D.models[n][0],el('i',{},D.models[n][1]));b.onclick=()=>choose({model:n});return b}));
+D.cards.filter(c=>m[c.id]).forEach(c=>add(c,state.model,m[c.id],c.name,c.name));
+$('#controls').replaceChildren(tool,context,copy);legend=[['s-ref','without MTP'],['s-ref mtp','with MTP']];$('#view-name').textContent=state.model;
+$('#subtitle').textContent=`${nb(D.models[state.model][2],1)} GB file. `+(server?'Real answers from llama-server, with the fastest setting of each backend':'Raw speed with llama-bench and its default settings')+`. llama.cpp ${D.versions[state.tool]}.`+(missing.length?(server?' Not measured on: ':' Too large for a single ')+missing.join(', ')+'.':'')}
+const height=r=>Math.max(0,...r.gen.map(x=>x.v));rows.sort((a,b)=>height(b)-height(a));if(!rows.some(r=>r.gen.length>1))legend=null;
+const charts=[bars('Generation','tokens per second, '+(server?(long?'after a prompt of about 11,000 tokens':'mean of six short answers'):(long?'16,384 tokens already in context':'empty context')),rows,'gen',server&&legend),
+bars('Prompt processing (prefill)','tokens per second, prompt of '+(server?'about 11,000':'4,096')+' tokens',rows,'pp',server&&legend)],curve=!byCard&&!server&&D.contexts[state.model];
+if(curve)for(const[title,note,x]of[['Generation as the context grows','tokens per second','tg'],['Prompt processing as the context grows','tokens per second, 2,048 more tokens','pp']])
+charts.push(curves(title,note,D.cards.flatMap(c=>Object.entries(curve[c.id]||{}).map(([k,p])=>({name:`${c.name}, ${NAMES[k]}`,css:c.class,dashed:k==='vulkan',points:p[x]})))));
+$('#charts').replaceChildren(...charts);$('#values').replaceChildren((server?serverTable:benchTable)(byCard?'Model':'Card',entries));
+$('#note').textContent='Speeds in tokens per second, the highest of each column in green. '+(server?`Generation: ${long?'after a prompt of about 11,000 tokens':'mean of six short answers'}; prompt: about 11,000 tokens. MTP: speculative decoding (--spec-type draft-mtp). Expert cache: --moe-cache-fit. Tensor split: --split-mode tensor. Threads kept awake: GOMP_SPINCOUNT=3000000. On the NVIDIA cards, llama-server was only measured with CUDA.`:'Power and efficiency: while generating, empty context.')}
 $$('.modes button').forEach(b=>b.onclick=()=>choose({view:b.dataset.view}));
 $('#explorer').hidden=false;draw();followHash();
 </script>

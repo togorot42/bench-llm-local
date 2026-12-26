@@ -56,6 +56,8 @@ answers:
 | Mistral 5 Nano Q4, no cache | 44.7 → 43.6 | 29.2 → 33.7 | 36 to 38% |
 | Mistral 5 Nano Q4, expert cache | 31.4 → 27.4 | failed | 39% |
 
+- Compared with the R9700, also with MTP and its best backend: within 5% on the 27B models, but 25% slower on both versions of Qwen4 (96 and
+  97 tok/s against 127 and 129). See [every card and every backend](mtp.md).
 - On Mistral, MTP only pays off in one case, Q4 with Vulkan (+15%). On the R9700, it is useful with the expert cache; here, it is not.
 - Processing a long prompt loses 6 to 13% with Vulkan. With SYCL, it varies from −10 to +7%.
 - The measurements without MTP date from December 24, except Mistral with Vulkan, repeated on the 25th with the threads kept awake.

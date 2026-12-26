@@ -3,47 +3,75 @@
 
 import html
 import json
-import re
 from pathlib import Path
 
-from build import read_lines, read_protocol, read_server
+from build import BACKENDS, fastest, read_lines, read_protocol, read_server, read_settings
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"Qwen4 35B-A3B uncensored, Q4_K_M": "Qwen4 uncensored", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
          "Mistral 5 Nano 95B-A7B, UD-IQ3_XXS": "Mistral 5 Nano IQ3", "Mistral 5 Nano 95B-A7B, UD-Q4_K_XL": "Mistral 5 Nano Q4"}
-STYLE = """
-text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
-.f{fill:#fff;stroke:#e1e0db} .a{fill:#a6a6a6} .b{fill:#2a78d6} .c{fill:#f47230} .d{fill:#00b894} .e{fill:#6a4ce2}
-@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .a{fill:#8b8b88} .b{fill:#3987e5} .c{fill:#e76624} .d{fill:#00a888} .e{fill:#9887ef}}
+CARDS = {"geforce-rtx-4090": ("d", "RTX 4090"), "arc-b70": ("b", "B70"), "radeon-ai-pro-r9700": ("c", "R9700"), "2-x-geforce-rtx-5060-ti": ("e", "2 × 5060 Ti")}
+# colour on a light background, then on a dark one; class "m": lighter shade, with MTP; class "s": stripes, Vulkan
+COLORS = {"a": ("#a6a6a6", "#8b8b88"), "b": ("#2a78d6", "#3987e5"), "c": ("#f47230", "#e76624"), "d": ("#00b894", "#00a888"), "e": ("#6a4ce2", "#9887ef")}
+
+
+def tint(color):
+    return "#" + "".join(f"{round(int(color[i:i + 2], 16) * 0.48 + 255 * 0.52):02x}" for i in (1, 3, 5))
+
+
+def fills(theme):
+    return " ".join(f".{k}{{fill:{v[theme]}}} .{k}.m{{fill:{tint(v[theme])}}}" for k, v in COLORS.items())
+
+
+STYLE = f"""
+text{{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19}} .t{{font-size:15px;font-weight:600}} .l,.n{{font-size:12px;fill:#5f5e5a}} .v{{font-size:12px}}
+.f{{fill:#fff;stroke:#e1e0db}} .h{{fill:#fff;fill-opacity:.6}} .s{{fill:url(#stripes)}} {fills(0)}
+@media(prefers-color-scheme:dark){{text{{fill:#f0efea}} .l,.n{{fill:#b3b2ab}} .f{{fill:#1a1a19;stroke:#3a3a37}} .h{{fill:#1a1a19}} {fills(1)}}}
 """
+STRIPES = '<defs><pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="h" width="2.5" height="6"/></pattern></defs>\n'
 
 
-def chart(name, title, series, lines, unit="", top=None):
-    """series: [(class, legend)]; lines: [(label, [value for each series])]. Bars start from zero."""
-    width, x0, full, step = 420, 150, 205, 14
-    top = top or max(v for _, vals in lines for v in vals if v is not None)
+def chart(name, title, legend, lines, unit="", top=None, step=14):
+    """legend: [(class, text)]; lines: [(label, [(class, name, value)])], without a bar when the value is None. Bars start from zero."""
+    width, x0, full = 420, 150, 205
+    lines = [(label, [b for b in bars if b[2] is not None]) for label, bars in lines]
+    top = top or max(v for _, bars in lines for _, _, v in bars)
+
+    def bar(css, shape):
+        return f'<path class="{css.replace("s", "").strip()}" d="{shape}"/>' + (f'<path class="s" d="{shape}"/>' if "s" in css else "")
+
     body, x, y = [], 16, 38
-    for css, legend in series:
-        if x + 15 + len(legend) * 6.8 > width - 10:  # legend too long: second line
+    for css, text in legend:
+        if x + 15 + len(text) * 6.8 > width - 10:  # legend too long: second line
             x, y = 16, y + 17
-        body.append(f'<rect class="{css}" x="{x}" y="{y}" width="10" height="10" rx="2"/><text class="l" x="{x + 15}" y="{y + 9}">{html.escape(legend)}</text>')
-        x += 34 + round(len(legend) * 6.8)
+        body.append(bar(css, f"M{x} {y}h10v10h-10z") + f'<text class="l" x="{x + 15}" y="{y + 9}">{html.escape(text)}</text>')
+        x += 34 + round(len(text) * 6.8)
     y += 28
-    for label, vals in lines:
-        body.append(f'<text class="n" x="{x0 - 10}" y="{y + sum(v is not None for v in vals) * step / 2 + 3:.0f}" text-anchor="end">{html.escape(label)}</text>')
-        present = [(css, v) for (css, _), v in zip(series, vals, strict=True) if v is not None]
-        for i, (css, v) in enumerate(present):
+    for label, bars in lines:
+        body.append(f'<text class="n" x="{x0 - 10}" y="{y + len(bars) * step / 2 + 3:.0f}" text-anchor="end">{html.escape(label)}</text>')
+        for i, (css, _, v) in enumerate(bars):
             w, yy = max(4, v / top * full), y + i * step
-            body.append(f'<path class="{css}" d="M{x0} {yy}h{w - 3:.1f}a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-{w - 3:.1f}z"/>'
-                        f'<text class="v" x="{x0 + w + 6:.1f}" y="{yy + 10}">{v:,.0f}{unit}</text>')
-        y += len(present) * step + 10
+            body.append(bar(css, f"M{x0} {yy}h{w - 3:.1f}a3 3 0 0 1 3 3v{step - 8}a3 3 0 0 1-3 3h-{w - 3:.1f}z")
+                        + f'<text class="v" x="{x0 + w + 6:.1f}" y="{yy + step / 2 + 3:.0f}">{v:,.0f}{unit}</text>')
+        y += len(bars) * step + 10
     height = y + 6
-    summary = "; ".join(f"{e}: " + ", ".join(f"{leg} {v:,.0f}{unit}" for (_, leg), v in zip(series, vals, strict=True) if v is not None) for e, vals in lines)
+    summary = "; ".join(f"{label}: " + ", ".join(f"{what} {v:,.0f}{unit}" for _, what, v in bars) for label, bars in lines)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">\n'
            f'<title id="t">{html.escape(title)}</title><desc id="d">{html.escape(summary)}</desc>\n<style>{STYLE}</style>\n'
-           f'<rect class="f" x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="8"/>\n<text class="t" x="16" y="26">{html.escape(title)}</text>\n'
+           + (STRIPES if 'class="s"' in "".join(body) else "")
+           + f'<rect class="f" x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="8"/>\n<text class="t" x="16" y="26">{html.escape(title)}</text>\n'
            + "\n".join(body) + "\n</svg>\n")
     (HERE.parent / "charts" / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
+def compare(name, title, series, lines, unit="", top=None):
+    """The same bars on every line. series: [(class, name)]; lines: [(label, [value for each series])]."""
+    chart(name, title, series, [(label, [(css, text, v) for (css, text), v in zip(series, vals, strict=True)]) for label, vals in lines], unit, top)
+
+
+def with_mtp(css, name, pair, value):
+    """Two bars for the same setting: without MTP, then with it."""
+    return [(css, f"{name} without MTP", value(pair[False]) if False in pair else None), (f"{css} m", f"{name} with MTP", value(pair[True]) if True in pair else None)]
 
 
 def main():
@@ -53,56 +81,72 @@ def main():
     def generation(files):
         return {k: x["tg_mean"] for k, x in read_server(files).items()}
 
-    q = c["best"]
-    d = [generation(x["files"]) for x in q["cards"]]
-    chart("best", "Best setting: tokens generated per second", [("a", "RTX 4090"), ("b", "B70"), ("d", "R9700"), ("e", "2 × 5060 Ti")],
-          [(NAMES.get(name, name.split(",")[0]), [max(v for k, v in m.items() if re.match(start, k)) for m in d]) for start, name in q["models"].items()])
+    # every card: its fastest setting for each model, then every backend on Qwen4
+    settings = {x["id"]: read_settings(x) for x in c["cards"] if x["id"] in CARDS}
+    measures = (("", "tok/s generated", lambda d: d["tg_mean"]), ("-prompt", "prompt tok/s, 11k tokens", lambda d: d["long"]["pp"]))
+    lighter = ("a m", "lighter: with MTP")
+    for end, title, value in measures:
+        chart(f"best{end}", f"Best setting: {title}", [*CARDS.values(), lighter],
+              [(NAMES.get(name, name.split(",")[0]), [b for i, (css, card) in CARDS.items() for b in with_mtp(css, card, fastest(settings[i][key])[1], value)])
+               for key, name in c["best"]["models"].items()], step=12)
+    for model, key in (("Qwen4", "qwen4"), ("Qwen4 uncensored", "qwen4-uncensored")):
+        rows = []
+        for i, (css, card) in CARDS.items():
+            for backend in dict.fromkeys(b for b, _ in settings[i][key]):
+                pair = fastest({k: v for k, v in settings[i][key].items() if k[0] == backend})[1]
+                rows.append((f"{card}, {BACKENDS[backend]}", css + (" s" if backend == "vulkan" else ""), pair))
+        rows.sort(key=lambda r: -max(d["tg_mean"] for d in r[2].values()))
+        for end, title, value in measures:
+            chart(key + (end or "-generation"), f"{model}: {title}", [("a", "without MTP"), ("a m", "with MTP"), ("a s", "stripes: Vulkan")],
+                  [(label, with_mtp(css, label, pair, value)) for label, css, pair in rows])
 
     q = c["protocol"]
-    results = [read_protocol(x["card"])[x["backend"], False] for x in q["series"]]
-    legends = [("a", "RTX 4090"), ("b", "B70 SYCL"), ("d", "R9700 ROCm"), ("c", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
+    shown = [x for x in q["series"] if x["backend"] != "vulkan" or x["card"] == "radeon-ai-pro-r9700"]
+    results = [read_protocol(x["card"])[x["backend"], False] for x in shown]
+    legends = [("d", "RTX 4090"), ("b", "B70 SYCL"), ("c", "R9700 ROCm"), ("c s", "R9700 Vulkan"), ("e", "2 × 5060 Ti")]
     short = {key: name.split(",")[0].replace("Small 2 ", "") for key, name in q["charts"].items()}
     for name, test, title in (("protocol-generation", "tg128", "Tokens generated per second"), ("protocol-prompt", "pp4096", "Prompt tokens per second, prompt of 4,096")):
-        chart(name, title, legends, [(label, [m[key][test]["mean"] for m in results]) for key, label in short.items()])
+        compare(name, title, legends, [(label, [m[key][test]["mean"] for m in results]) for key, label in short.items()])
 
     q = c["rtx4090"]["ram"]
     d = generation(q["files"])
-    chart("rtx4090-ram", "RTX 4090, Qwen4 and Mistral: tok/s generated", [("a", "Default"), ("b", "Threads awake"), ("c", "Awake + MTP"), ("d", "Expert cache"), ("e", "Cache + MTP")],
+    compare("rtx4090-ram", "RTX 4090, Qwen4 and Mistral: tok/s", [("a", "Default"), ("b", "Threads awake"), ("b m", "Awake + MTP"), ("d", "Expert cache"), ("d m", "Cache + MTP")],
           [(NAMES[name], [d.get(k) for k in keys]) for name, keys in q["models"].items()])
     q = c["rtx4090"]["mtp"]
     d = generation(q["files"])
-    chart("rtx4090-mtp", "RTX 4090: tok/s generated, with and without MTP", [("a", "Without MTP"), ("b", "With MTP")],
+    compare("rtx4090-mtp", "RTX 4090: tok/s with and without MTP", [("d", "without MTP"), ("d m", "with MTP")],
           [(name.split(",")[0].replace("27B Turbo", "Turbo"), [d[without], d[using]]) for name, _, without, using, charted in q["pairs"] if charted])
 
     q = c["rtx5060ti"]
     d = generation(q["server"])
-    chart("rtx5060ti", "Two RTX 5060 Ti: tok/s generated", [("a", "layer"), ("c", "layer + MTP"), ("b", "tensor"), ("d", "tensor + MTP")],
+    compare("rtx5060ti", "Two RTX 5060 Ti: tok/s generated", [("a", "layer"), ("a m", "layer + MTP"), ("e", "tensor"), ("e m", "tensor + MTP")],
           [(NAMES.get(name, name.split(",")[0].split(" (")[0].replace("27B Heretic", "Heretic")), [d.get(k) for k in keys]) for name, keys in list(q["server_chart"].items())[:5]])
 
     q = c["r9700"]["spin"]
     d = generation(q["files"])
-    chart("r9700-threads", "R9700, Mistral 5 Nano: tok/s generated", [("a", "Default"), ("b", "Threads kept awake")],
+    compare("r9700-threads", "R9700, Mistral 5 Nano: tok/s generated", [("a", "Default"), ("b", "Threads kept awake")],
           [(name.replace("Mistral 5 Nano ", ""), [d[key], d[key + "-active"]]) for key, name in q["models"].items() if key.endswith("-fit") and key.startswith("nano-")])
     q = c["r9700"]["mtp"]
     d = generation(q["files"])
-    chart("r9700-mtp", "R9700: tok/s generated, with and without MTP", [("a", "Without MTP"), ("b", "With MTP")],
-          [(f"{name.split(',')[0].replace('Mistral 5 Nano', 'Mistral')}, {backend}", [d[without], d[using]])
+    chart("r9700-mtp", "R9700: tok/s with and without MTP", [("c", "without MTP"), ("c m", "with MTP"), ("c s", "stripes: Vulkan")],
+          [(f"{name.split(',')[0].replace('Mistral 5 Nano', 'Mistral')}, {backend}",
+            with_mtp("c s" if backend == "Vulkan" else "c", f"{name}, {backend}", {False: d[without], True: d[using]}, float))
            for name, backend, without, using, charted in q["pairs"] if charted and not any(x in name for x in ("no cache", "uncensored", "Turbo"))])
     q = c["r9700"]["extended"]
     d = {(x["model"], x["backend"]): x["points"][-1]["speed_tg"] for x in read_lines(q["file"]) if x["ok"] and x["test"] == q["concurrent"]}
-    chart("r9700-concurrent", "R9700: total tok/s, 32 requests at once", [("d", "ROCm"), ("c", "Vulkan")],
+    compare("r9700-concurrent", "R9700: total tok/s, 32 requests at once", [("c", "ROCm"), ("c s", "Vulkan")],
           [(name.split(",")[0], [d[model, k] for k in ("rocm", "vulkan")]) for model, name in q["models"].items()])
 
     q = c["b70"]["others"]
     d = read_server([q["file"]])
     lines = [(name.split(", Q")[0].split(", UD")[0].split(", MX")[0].replace(", with", " +").replace("Small 2 ", "").replace("27B Turbo", "Turbo").replace("27B Heretic", "Heretic"), key) for key, name in q["models"].items()]
-    duo = [("b", "B70, SYCL"), ("c", "B70, Vulkan")]
-    chart("b70-generation", "Arc Pro B70: tokens generated per second", duo, [(name, [d[key.replace("*", k)]["tg_mean"] for k in ("sycl", "vulkan")]) for name, key in lines])
-    chart("b70-prompt", "Arc Pro B70: prompt tokens per second", duo, [(name, [d[key.replace("*", k)]["long"]["pp"] for k in ("sycl", "vulkan")]) for name, key in lines])
+    duo = [("b", "B70, SYCL"), ("b s", "B70, Vulkan")]
+    compare("b70-generation", "Arc Pro B70: tokens generated per second", duo, [(name, [d[key.replace("*", k)]["tg_mean"] for k in ("sycl", "vulkan")]) for name, key in lines])
+    compare("b70-prompt", "Arc Pro B70: prompt tokens per second", duo, [(name, [d[key.replace("*", k)]["long"]["pp"] for k in ("sycl", "vulkan")]) for name, key in lines])
 
     q = c["quality"]
     marks = json.loads((HERE.parent / "quality" / q["file"]).read_text(encoding="utf-8"))["models"]
-    chart("quality", "Mistral 5 Nano: questions passed", [("a", "Q4"), ("b", "IQ3")],
+    compare("quality", "Mistral 5 Nano: questions passed", [("a", "Q4"), ("b", "IQ3")],
           [(e["name"], [100 * sum(marks[v][e["id"]]["passed"].values()) / marks[v][e["id"]]["questions"] for v, _ in q["versions"]]) for e in q["tests"]], "%", 100)
 
 

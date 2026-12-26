@@ -1,28 +1,47 @@
 # Local LLM benchmark: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti
 
 How fast open language models run with llama.cpp, card by card, **all in the same machine**: a Ryzen 9 9950X3D with 64 GB of DDR5.
-Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B are measured separately, with a context of
-131,072 tokens. One part also checks what Mistral loses in quality when going from Q4 to IQ3.
+Seventeen models go through a common protocol with `llama-bench`. `llama-server` then gives real answers, without and with MTP (speculative
+decoding), on up to fifteen models per card, including Qwen4 35B-A3B, standard and uncensored, and Mistral 5 Nano 95B-A7B. One part also checks
+what Mistral loses in quality when going from Q4 to IQ3.
 
-**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, then see every chart, every table
-and the commands.
+**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, `llama-server` or `llama-bench`, then see
+every chart, every table and the commands.
 
-## Each card with its best setting
+## Each card with its best setting, without and with MTP
 
 <p>
-<img width="49%" src="charts/best.svg" alt="Tokens generated per second with the best setting of each card: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven configurations">
-<img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, five models">
+<img width="49%" src="charts/best.svg" alt="Tokens generated per second with the best setting of each card, without and with MTP: RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti, seven models">
+<img width="49%" src="charts/best-prompt.svg" alt="Prompt tokens per second with the same settings, prompt of about 11,000 tokens, without and with MTP: the same cards and models">
 </p>
 
-- **The RTX 4090 leads everywhere**: 15 to 24% ahead of the two 5060 Ti on the first four models, 34 to 42% ahead of the best of the other
-  cards on the last three. Qwen4 and Mistral exceed its 24 GB: it uses the expert cache for them.
+- **The RTX 4090 leads everywhere**: 15 to 24% ahead of the two 5060 Ti where they run with `--split-mode tensor` (Qwen3.8 27B, Qwen3.6 27B,
+  uncensored Qwen4, gpt-oss), 34 to 42% ahead of the R9700, second on standard Qwen4 and Mistral. Qwen4 and Mistral exceed its 24 GB: it uses
+  the expert cache for them.
+- **R9700 or B70? With MTP, it depends on the model**: the two are within 5% on the dense 27B models, but the R9700 generates 33% faster on
+  both versions of Qwen4.
 - **Two 16 GB RTX 5060 Ti beat the 32 GB cards** on the four models compared with `--split-mode tensor`: 15 to 40% ahead of the better of
   the two.
-- **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s. With the default settings, the pair is behind the B70 on this model.
-- **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.
-- **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
+- **MTP slows long prompts down**: 5 to 31% on Qwen4, 2 to 21% on Mistral, 5% at most on the 27B models.
 
-Details: [RTX 4090](reports/rtx-4090.md) and [RTX 5060 Ti](reports/rtx-5060-ti.md).
+Details: [every card and every backend, without and with MTP](reports/mtp.md).
+
+## Qwen4: every card and every backend
+
+<p>
+<img width="49%" src="charts/qwen4-generation.svg" alt="Qwen4 35B-A3B: tokens generated per second without and with MTP, RTX 4090 and two RTX 5060 Ti with CUDA, R9700 with Vulkan and ROCm, B70 with SYCL and Vulkan">
+<img width="49%" src="charts/qwen4-prompt.svg" alt="Qwen4 35B-A3B: prompt tokens per second without and with MTP, prompt of about 11,000 tokens, the same cards and backends">
+<img width="49%" src="charts/qwen4-uncensored-generation.svg" alt="Uncensored Qwen4 35B-A3B: tokens generated per second without and with MTP, the same cards and backends">
+<img width="49%" src="charts/qwen4-uncensored-prompt.svg" alt="Uncensored Qwen4 35B-A3B: prompt tokens per second without and with MTP, prompt of about 11,000 tokens, the same cards and backends">
+</p>
+
+- **With MTP, the R9700 generates 33% faster than the B70**: 127 tok/s against 96 on the standard version, 129 against 97 on the uncensored one.
+- **On the R9700, Vulkan to generate, ROCm to read**: with MTP, Vulkan generates 12 to 19% faster, ROCm processes long prompts 15 to 27% faster.
+- **On the B70, SYCL with MTP**: it processes long prompts 2.2 to 2.6 times faster than Vulkan, and generates 11 to 16% faster.
+- **Only the RTX 4090 needs the expert cache**: Qwen4 fits on the 32 GB cards and on the pair, but slightly exceeds its 24 GB.
+- **On the two 5060 Ti**, standard Qwen4 was only measured in `layer` mode. The uncensored version runs in `tensor` mode, with a context of 65,536
+  tokens with MTP, against 131,072 everywhere else.
+- On the NVIDIA cards, `llama-server` was only measured with CUDA.
 
 ## Common protocol: the default settings
 
@@ -59,6 +78,16 @@ Details: [common protocol](reports/protocol.md).
 - **A limit of 315 W instead of 450 W does not change generation.** Prompt processing loses 8 to 12%.
 
 Details: [RTX 4090](reports/rtx-4090.md).
+
+## Two RTX 5060 Ti: which settings?
+
+<img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, five models">
+
+- **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s. With the default settings, the pair is behind the B70 on this model.
+- **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.
+- **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
+
+Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 
 ## Radeon AI PRO R9700: which settings?
 

@@ -35,6 +35,8 @@ Two RTX 5060 Ti, then an RTX 4090, went through the same protocol afterwards: [5
 
 ## Limits
 
+- `llama-bench` does not use MTP, and Qwen4 and Mistral 5 Nano are not in this protocol: [every card and every backend, without and with
+  MTP](mtp.md).
 - The figures come from the first pass of each card. On the B70, 35 tests repeated with SYCL give a median difference of 0.09%, 1.3% at most.
   On the R9700, four more passes stay within 4.5% of the first one in generation and 18% in prompt processing, without changing the
   conclusions ([details](radeon-r9700.md)).
