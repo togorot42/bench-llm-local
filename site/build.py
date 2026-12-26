@@ -182,6 +182,38 @@ def read_protocol(card):
     return res
 
 
+def explorer(q):
+    """Data of the explorer: the common protocol card by card, and the speed for each context length."""
+    tests = {"pp512": "pp512", "pp4096": "pp4096", "tg128": "tg", "tg128@16k": "tg16k"}
+    models, results, contexts, cards = {}, {}, {}, []
+    versions = set()
+    for c in q["cards"]:
+        found = {backend: m for (backend, control), m in read_protocol(c["id"]).items() if not control}
+        cards.append({**c, "backends": sorted(found, key=lambda m: m == "vulkan")})
+        for backend, m in found.items():
+            for name, t in m.items():
+                if "tg128" not in t:
+                    continue
+                versions.add(t["tg128"]["llama_cpp"])
+                model, _, quant = name.rpartition(" ")
+                models[name] = [model, quant, t["tg128"]["size"] / 1e9]
+                results.setdefault(name, {}).setdefault(c["id"], {})[backend] = {
+                    key: [round(t[x]["mean"], 2), round(t[x]["stdev"], 2), round(t[x]["watts"])] for x, key in tests.items() if x in t}
+        extra = Path(c["id"]) / "extended" / "extended.jsonl"
+        for d in read_lines(extra) if (RESULTS / extra).exists() else ():
+            if d["ok"] and d["pass"] == 1 and d["stage"] == "context":
+                test, _, place = d["test"].partition("@")
+                curve = contexts.setdefault(d["model"], {}).setdefault(c["id"], {}).setdefault(d["backend"], {"tg": [], "pp": []})
+                curve[test[:2]].append([int(place), round(d["mean"], 1)])
+    shared = {n: m for n, m in results.items() if len(m) > 1}  # a model measured on a single card cannot be compared
+    order = sorted(shared, key=lambda n: models[n][2])
+    if len(versions) != 1:
+        raise ValueError(f"several llama.cpp versions: {versions}")
+    data = {"version": versions.pop(), "start": q["start"], "cards": cards, "models": {n: models[n] for n in order},
+            "results": {n: shared[n] for n in order}, "contexts": contexts}
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def protocol(q):
     """Every card in the same machine: charts with the selected backends, then one table per card."""
     results = {c["id"]: read_protocol(c["id"]) for c in q["cards"]}
@@ -501,16 +533,18 @@ def main():
 
     c = json.loads((HERE / "campaign.json").read_text(encoding="utf-8"))
     content = bodies(c)
-    if set(content) != set(c["sections"]):
-        raise ValueError(f"sections without a text or a content: {set(content) ^ set(c['sections'])}")
+    placed = [i for _, ids in c["groups"] for i in ids]
+    if not sorted(placed) == sorted(content) == sorted(c["sections"]):
+        raise ValueError(f"sections without a group, a text or a content: {set(placed) ^ set(content) | set(content) ^ set(c['sections'])}")
 
     def section(anchor):
         title, intro = c["sections"][anchor]
         return f'<section id="{anchor}"><h2>{e(title)}</h2><p class="intro">{e(intro)}</p><div class="box">{content[anchor]}</div></section>'
 
+    body = "".join(f'<div class="group" data-name="{e(name)}">' + "".join(section(i) for i in ids) + "</div>" for name, ids in c["groups"])
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, val in {"TITLE": e(c["title"]), "LEAD": e(c["lead"]), "DATE": e(c["date"]), "HARDWARE": e(c["machine"]),
-                     "BODY": "".join(section(i) for i in c["sections"]), "CREDITS": c["credits_html"]}.items():
+                     "DETAILS": e(c["explorer"]["details"]), "BODY": body, "CREDITS": c["credits_html"], "EXPLORER": explorer(c["explorer"])}.items():
         page = page.replace("{{" + key + "}}", val)
     Path(args.output).write_text(page, encoding="utf-8")
     print(f"{args.output}: {len(page.encode()) // 1024} KiB, {len(content)} sections")

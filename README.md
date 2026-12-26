@@ -4,7 +4,8 @@ How fast open language models run with llama.cpp, card by card, **all in the sam
 Seventeen models go through a common protocol. Qwen4 35B-A3B and Mistral 5 Nano 95B-A7B are measured separately, with a context of
 131,072 tokens. One part also checks what Mistral loses in quality when going from Q4 to IQ3.
 
-**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: every chart, every table and the commands.
+**[Open the full page](https://togorot42.github.io/bench-llm-local/site/)**: pick a card or a model, then see every chart, every table
+and the commands.
 
 ## Each card with its best setting
 
@@ -192,7 +193,7 @@ python3 site/build.py && python3 site/charts.py          # rebuilds the page and
 
 The scripts expect the models in `/home/llm/models` and llama.cpp in `/home/llm/llama.cpp`: change the paths in the lists first if yours
 differ. `bench-spec.sh` stops llama-swap if it is running, as well as the containers named in `CONTAINERS`, then restarts them. The commands
-of the quality test are at the end of the page.
+of the quality test are in the Method tab of the page.
 
 ## The common protocol
 

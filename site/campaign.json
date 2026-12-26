@@ -1,9 +1,116 @@
 {
  "title": "Local LLMs on RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti",
- "lead": "First a common protocol: seventeen models, the cards one after the other in the same machine, including a pair of 16 GB RTX 5060 Ti. Then the settings that matter on each card: MTP, expert cache, power, long context. Finally, what Mistral loses when going from Q4 to IQ3.",
+ "lead": "Seventeen models, five card configurations, the same machine and the same llama.cpp version. Pick a card to see all its models, or a model to compare the cards.",
  "date": "December 24 and 25, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: RTX 4090 24 GB, Arc Pro B70 32 GB, Radeon AI PRO R9700 32 GB and two RTX 5060 Ti 16 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
+ "explorer": {
+  "details": "The best settings of each card, speculative decoding, power, concurrent requests, quality and method.",
+  "start": "Qwen3.8 27B Q4_K_M",
+  "cards": [
+   {
+    "id": "geforce-rtx-4090",
+    "name": "RTX 4090",
+    "vram": "24 GB",
+    "class": "4090",
+    "fans": 3
+   },
+   {
+    "id": "arc-b70",
+    "name": "Arc Pro B70",
+    "vram": "32 GB",
+    "class": "b70",
+    "fans": 1
+   },
+   {
+    "id": "radeon-ai-pro-r9700",
+    "name": "Radeon AI PRO R9700",
+    "vram": "32 GB",
+    "class": "r9700",
+    "fans": 1
+   },
+   {
+    "id": "2-x-geforce-rtx-5060-ti",
+    "name": "Two RTX 5060 Ti",
+    "vram": "2 × 16 GB",
+    "class": "5060",
+    "fans": 2,
+    "pair": true
+   },
+   {
+    "id": "geforce-rtx-5060-ti",
+    "name": "RTX 5060 Ti",
+    "vram": "16 GB",
+    "class": "5060",
+    "fans": 2
+   }
+  ]
+ },
+ "groups": [
+  [
+   "Comparison",
+   [
+    "best",
+    "protocol",
+    "server"
+   ]
+  ],
+  [
+   "RTX 4090",
+   [
+    "rtx4090-mtp",
+    "rtx4090-ram",
+    "rtx4090-concurrent",
+    "rtx4090-power",
+    "rtx4090-context"
+   ]
+  ],
+  [
+   "RTX 5060 Ti",
+   [
+    "rtx5060ti-split",
+    "rtx5060ti-server",
+    "rtx5060ti-concurrent"
+   ]
+  ],
+  [
+   "Radeon R9700",
+   [
+    "r9700-mtp",
+    "r9700-spin",
+    "r9700-power",
+    "r9700-endurance",
+    "r9700-context",
+    "r9700-concurrent",
+    "r9700-quantizations",
+    "r9700-settings"
+   ]
+  ],
+  [
+   "Arc Pro B70",
+   [
+    "b70-mtp",
+    "b70-power",
+    "b70-context",
+    "b70-concurrent",
+    "b70-others"
+   ]
+  ],
+  [
+   "Quality",
+   [
+    "quality"
+   ]
+  ],
+  [
+   "Method",
+   [
+    "hardware",
+    "models",
+    "reproduce"
+   ]
+  ]
+ ],
  "sections": {
   "best": [
    "Each card with its best setting",
@@ -11,11 +118,11 @@
   ],
   "protocol": [
    "Common protocol: four card models in the same machine",
-   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. The RTX 4090 generates 1.5 to 1.6 times faster than the R9700, processes a 4,096-token prompt 2.3 to 3.1 times faster and produces the most tokens per joule. All seventeen models fit in its 24 GB. Between the two 32 GB cards, each with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens in context; in prompt processing, it leads on the 20 to 35B MoE models, the B70 on almost all the dense ones. Here the two RTX 5060 Ti share the layers of the model (layer, the default) and generate no faster than a single one; a section below shows what they do with a better split. As for backends: on the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models; on the B70, SYCL beats Vulkan almost everywhere; on the 4090, both generate at about the same speed, but CUDA processes prompts 3 to 24% faster than Vulkan. From one pass to the next, generation varies by 4.5% at most, prompt processing by 18%. Power comes from the sensor of each card."
+   "Same machine, same files, same llama.cpp version (b13704), three measurements per test. The RTX 4090 generates 1.5 to 1.6 times faster than the R9700, processes a 4,096-token prompt 2.3 to 3.1 times faster and produces the most tokens per joule. All seventeen models fit in its 24 GB. Between the two 32 GB cards, each with its best backend, the R9700 generates 4 to 31% faster than the B70, and 13 to 56% faster with 16,384 tokens in context; in prompt processing, it leads on the 20 to 35B MoE models, the B70 on almost all the dense ones. Here the two RTX 5060 Ti share the layers of the model (layer, the default) and generate no faster than a single one; the RTX 5060 Ti tab shows what they do with a better split. As for backends: on the R9700, Vulkan generates 20 to 43% faster than ROCm on those same MoE models; on the B70, SYCL beats Vulkan almost everywhere; on the 4090, both generate at about the same speed, but CUDA processes prompts 3 to 24% faster than Vulkan. From one pass to the next, generation varies by 4.5% at most, prompt processing by 18%. Power comes from the sensor of each card."
   ],
   "server": [
    "llama-server: B70 against R9700",
-   "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. For this model, the backends built with GCC (ROCm and Vulkan) use the thread setting described below; SYCL does not need it."
+   "The real server, with a context of 65,536 tokens, 131,072 for Qwen4 and Mistral. When the model fits on the card, the R9700 generates 3 to 45% faster than the B70, each with its best backend; with MTP, they are level. Mistral 5 Nano overflows into RAM: level in IQ3, a 13% lead for the R9700 in Q4, with the expert cache. For this model, the backends built with GCC (ROCm and Vulkan) use the thread setting described in the Radeon R9700 tab; SYCL does not need it."
   ],
   "rtx4090-mtp": [
    "RTX 4090: speculative decoding (MTP)",
@@ -123,7 +230,7 @@
    {
     "id": "4090",
     "name": "RTX 4090 24 GB",
-    "class": "s-ref",
+    "class": "s-4090",
     "files": [
      "geforce-rtx-4090/extended/server-others/spec-20261225-2031.jsonl",
      "geforce-rtx-4090/extended/server-moe/spec-20261225-2053.jsonl",
@@ -137,7 +244,7 @@
    {
     "id": "b70",
     "name": "Arc Pro B70 32 GB",
-    "class": "s-1",
+    "class": "s-b70",
     "files": [
      "arc-b70/extended/server-others/spec-20261224-2055.jsonl",
      "arc-b70/extended/server-moe/spec-20261224-2009.jsonl",
@@ -149,7 +256,7 @@
    {
     "id": "r9700",
     "name": "Radeon AI PRO R9700 32 GB",
-    "class": "s-3",
+    "class": "s-r9700",
     "files": [
      "radeon-ai-pro-r9700/extended/server-others/spec-20261225-0035.jsonl",
      "radeon-ai-pro-r9700/extended/server-moe/spec-20261225-0124.jsonl",
@@ -160,7 +267,7 @@
    {
     "id": "5060",
     "name": "Two RTX 5060 Ti 16 GB",
-    "class": "s-4",
+    "class": "s-5060",
     "files": [
      "2-x-geforce-rtx-5060-ti/extended/server-moe/spec-20261225-1801.jsonl",
      "2-x-geforce-rtx-5060-ti/extended/server-spin/spec-20261225-1830.jsonl",
@@ -231,27 +338,27 @@
    {
     "card": "geforce-rtx-4090",
     "backend": "cuda",
-    "class": "s-ref"
+    "class": "s-4090"
    },
    {
     "card": "arc-b70",
     "backend": "sycl",
-    "class": "s-1"
+    "class": "s-b70"
    },
    {
     "card": "radeon-ai-pro-r9700",
     "backend": "rocm",
-    "class": "s-3"
+    "class": "s-r9700"
    },
    {
     "card": "radeon-ai-pro-r9700",
     "backend": "vulkan",
-    "class": "s-2"
+    "class": "s-r9700 striped"
    },
    {
     "card": "2-x-geforce-rtx-5060-ti",
     "backend": "cuda",
-    "class": "s-4"
+    "class": "s-5060"
    }
   ]
  },
@@ -282,17 +389,17 @@
    {
     "card": "b70",
     "backend": "sycl",
-    "class": "s-1"
+    "class": "s-b70"
    },
    {
     "card": "r9700",
     "backend": "rocm",
-    "class": "s-3"
+    "class": "s-r9700"
    },
    {
     "card": "r9700",
     "backend": "vulkan",
-    "class": "s-2"
+    "class": "s-r9700 striped"
    }
   ],
   "models": {
