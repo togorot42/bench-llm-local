@@ -1,0 +1,14 @@
+0.04.903.664 I load_tensors: offloaded 65/65 layers to GPU
+0.04.903.668 I load_tensors:   CPU_Mapped model buffer size =   682.03 MiB
+0.04.903.668 I load_tensors:        CUDA0 model buffer size = 17812.29 MiB
+0.05.817.470 I llama_context: n_ctx                 = 32768
+0.05.818.080 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+0.05.820.509 I llama_kv_cache:      CUDA0 KV buffer size =  2048.00 MiB
+0.05.820.512 I llama_kv_cache: size = 2048.00 MiB ( 32768 cells,  16 layers,  1/1 seqs), K (f16): 1024.00 MiB, V (f16): 1024.00 MiB
+0.05.820.739 I llama_memory_recurrent:      CUDA0 RS buffer size =   149.62 MiB
+0.05.820.743 I llama_memory_recurrent: size =  149.62 MiB (     1 cells,  64 layers,  1 seqs  0 rs_seq), R (f32):    5.62 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB
+0.05.841.283 I sched_reserve:      CUDA0 compute buffer size =   166.02 MiB
+0.05.841.285 I sched_reserve:  CUDA_Host compute buffer size =    82.02 MiB
+0.05.924.116 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.05.924.125 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.05.926.602 I srv  server_on_li: listening on http://localhost:18125

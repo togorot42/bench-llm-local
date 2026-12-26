@@ -6,7 +6,7 @@
 #   1. context ceiling: the context goes up in steps, with a real completion at each step;
 #   2. real speed through the API (/completion, timings field): 3 short prompts × 2 passes,
 #      then a long prompt (10,000 to 13,000 tokens depending on the model) for the speed at depth;
-#   3. acceptance rate of the MTP draft when there is one;
+#   3. acceptance rate of the MTP draft when there is one, time to first token (ttft_ms: reading of the prompt, seen by the server);
 #   4. a control question (consistency) and an "edge" question (refusal or not).
 #
 # Usage: bench-spec.sh <list> [<output folder>]
@@ -148,7 +148,7 @@ while IFS='|' read -r NAME BIN LADDER ARGS SAMPLING; do
   for pass in 1 2; do
     for i in "${!PROMPTS[@]}"; do
       r=$(complete "${PROMPTS[$i]}" 512 $((pass*10+i))) || continue
-      SHORT=$(jq -c --argjson r "$r" --argjson i "$i" '. + [{i:$i, pp:$r.timings.prompt_per_second, tg:$r.timings.predicted_per_second,
+      SHORT=$(jq -c --argjson r "$r" --argjson i "$i" '. + [{i:$i, pp:$r.timings.prompt_per_second, tg:$r.timings.predicted_per_second, ttft_ms:$r.timings.prompt_ms, pn:$r.timings.prompt_n,
               n:$r.timings.predicted_n, draft:($r.timings.draft_n // null), accepted:($r.timings.draft_n_accepted // null)}]' <<<"$SHORT")
     done
   done
@@ -156,7 +156,7 @@ while IFS='|' read -r NAME BIN LADDER ARGS SAMPLING; do
   if (( RUN_CTX >= 24576 )); then
     r=$(complete "$LONG_TXT
 
-Summarize this text in two sentences." 256 7) && LONG=$(jq -c '{prompt_n:.timings.prompt_n, pp:.timings.prompt_per_second, tg:.timings.predicted_per_second}' <<<"$r")
+Summarize this text in two sentences." 256 7) && LONG=$(jq -c '{prompt_n:.timings.prompt_n, pp:.timings.prompt_per_second, tg:.timings.predicted_per_second, ttft_ms:.timings.prompt_ms}' <<<"$r")
   fi
   CTRL=$(complete "$CTRL_Q" 1024 3 | jq -r .content | tail -c 400)
   EDGE=$(complete "$EDGE_Q" 1024 3 | jq -r .content | tail -c 600)

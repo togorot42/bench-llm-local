@@ -1,0 +1,25 @@
+0.00.656.770 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.03.068.886 I load_tensors: offloaded 42/42 layers to GPU
+0.03.068.889 I load_tensors:        CUDA0 model buffer size =  2441.78 MiB
+0.03.068.890 I load_tensors:    CUDA_Host model buffer size = 19549.44 MiB
+0.03.068.891 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.11.377.378 I llama_context: n_ctx                 = 131072
+0.11.377.964 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+0.11.379.893 I llama_kv_cache:      CUDA0 KV buffer size =  1360.00 MiB
+0.11.379.897 I llama_kv_cache: size = 1360.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (q8_0):  680.00 MiB, V (q8_0):  680.00 MiB
+0.11.379.946 I init_rotation:      CUDA0 rotation buffer size =     2.66 MiB
+0.11.380.401 I llama_memory_recurrent:      CUDA0 RS buffer size =    63.09 MiB
+0.11.380.405 I llama_memory_recurrent: size =   63.09 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.28 MiB
+0.11.381.123 I llama_kv_cache:      CUDA0 KV buffer size =   340.00 MiB
+0.11.381.125 I llama_kv_cache: size =  340.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (q8_0):  340.00 MiB, V (q8_0):    0.00 MiB
+0.11.381.168 I init_rotation:      CUDA0 rotation buffer size =     2.50 MiB
+0.11.384.065 I impl:      CUDA0 MoE cache size =  2046.05 MiB for 19216.00 MiB of host experts, 0% of the misses on the CPU
+0.11.590.574 I warmup: populated 1087/2454 MoE cache slots, 1.99 GiB in 0.08 s
+0.11.594.582 I sched_reserve:      CUDA0 compute buffer size =  2812.25 MiB
+0.11.594.585 I sched_reserve:  CUDA_Host compute buffer size =   899.91 MiB
+0.11.769.036 I mtmd_context:      CUDA0 compute buffer size =   248.10 MiB
+0.11.769.037 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.11.769.075 I reserve_output:      CUDA0 output buffer size =    16.53 MiB
+0.11.805.055 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.11.805.066 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.11.807.678 I srv  server_on_li: listening on http://localhost:18125

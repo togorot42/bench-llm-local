@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-from build import BACKENDS, fastest, read_contexts, read_lines, read_protocol, read_requests, read_server, read_settings
+from build import BACKENDS, fastest, read_contexts, read_lines, read_protocol, read_requests, read_server, read_settings, read_tests, summary, with_reference
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"Qwen4 35B-A3B uncensored, Q4_K_M": "Qwen4 uncensored", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
@@ -141,7 +141,40 @@ def main():
     q = c["rtx4090"]["mtp"]
     d = generation(q["files"])
     compare("rtx4090-mtp", "RTX 4090: tok/s with and without MTP", [("d", "without MTP"), ("d m", "with MTP")],
-          [(name.split(",")[0].replace("27B Turbo", "Turbo"), [d[without], d[using]]) for name, _, without, using, charted in q["pairs"] if charted])
+          [(name.split(",")[0].replace("27B Turbo", "Turbo").replace("27B Heretic", "Heretic"), [d[without], d[using]]) for name, _, without, using, charted in q["pairs"] if charted])
+
+    # server-tests.py: contexts really filled, requests at once, KV cache types, size of the expert cache, batch size
+    q = c["rtx4090"]["tests"]
+    runs = [(k, x["start"], {t: summary(p) for t, p in x["tests"].items()}) for k, x in with_reference(read_tests(q["file"])).items()]
+
+    def by_mtp(stage, value, label):
+        rows = {}
+        for _, start, tests in runs:
+            for t, d in tests.items() if start["stage"] == stage else ():
+                rows.setdefault(label(t), {})[start["mtp"]] = value(d)
+        return [(name, [("d", "without MTP", pair.get(False)), ("d m", "with MTP", pair.get(True))]) for name, pair in rows.items()]
+
+    duo = [("d", "without MTP"), ("d m", "with MTP")]
+    for name, title, stage, value, digits in (("qwen4-context", "tok/s by prompt length", "context", "each", 0), ("qwen4-ttft", "seconds to first token", "context", "first", 1),
+                                              ("qwen4-requests", "total tok/s, 1 to 8 requests", "concurrent", "total", 0), ("qwen4-requests-each", "tok/s for each request", "concurrent", "each", 0)):
+        chart(name, f"RTX 4090, Qwen4: {title}", duo, by_mtp(stage, lambda d, value=value: d[value], lambda t: t.replace(" filled", " tokens").replace(" at once", " request" if t.startswith("1 ") else " requests")), digits=digits)
+    kinds = {"f16": ("a", "F16"), "q8_0": ("b", "Q8_0"), "q4_0": ("d", "Q4_0")}
+    sizes, power = {}, {}
+    for _, start, tests in runs:
+        if start["stage"] == "kv":
+            name = f"{start['model'].split(' 35B')[0].split(' Q4')[0]}, {start['ctx'] // 1024}K"
+            sizes.setdefault(name, []).append((*kinds[start["kv"]], start["kv_mib"] / 1024 if tests else "not enough memory"))
+            power.setdefault(name, []).append((*kinds[start["kv"]], next(iter(tests.values()))["card_w"] if tests else "not enough memory"))
+    chart("kv-cache", "RTX 4090: size of the KV cache, in GiB", list(kinds.values()), list(sizes.items()), digits=1)
+    chart("kv-cache-power", "RTX 4090: card power while generating, in W", list(kinds.values()), list(power.items()))
+    found = {(k.removeprefix("qwen4-experts-").removesuffix("-mtp"), start["mtp"]): tests for k, start, tests in runs if start["stage"] == "experts"}
+    chart("expert-cache", "RTX 4090, Qwen4: tok/s by expert cache", duo,
+          [(name, [(css, text, (found[key, mtp]["512 read"]["each"] if "16K filled" in found[key, mtp] else "out of memory at 16K") if (key, mtp) in found
+                    else "picked by --moe-cache-fit" if key == "12288-mib" else "not measured") for mtp, (css, text) in enumerate(duo)]) for key, name in q["short"].items()])
+    chart("expert-cache-memory", "RTX 4090, Qwen4: GiB taken, without MTP", [("d", "card"), ("a", "RAM")],
+          [(name, [("d", "card", found[key, False]["512 read"]["card_gib"]), ("a", "RAM", found[key, False]["512 read"]["ram_gib"])]) for key, name in q["short"].items()], digits=1)
+    chart("ubatch", "RTX 4090, Qwen4: prompt tok/s by batch", [("a", "4K tokens"), ("b", "16K tokens"), ("d", "32K tokens")],
+          [("ubatch " + next(iter(tests)).rsplit(" ", 1)[1], [(css, t.split(" ")[0], d["prompt"]) for css, (t, d) in zip("abd", tests.items(), strict=True)]) for _, start, tests in runs if start["stage"] == "batch" and tests])
 
     q = c["rtx5060ti"]
     d = generation(q["server"])

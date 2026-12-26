@@ -1,4 +1,4 @@
-# Without and with MTP: every card, every backend, December 24 and 25, 2026
+# Without and with MTP: every card, every backend, December 24 to 26, 2026
 
 `llama-server` (llama.cpp b13665), the same machine and the same files for every card. MTP: `--spec-type draft-mtp --spec-draft-n-max 3`. In
 each cell, the speed without MTP, then with it, for the setting that generates fastest with that backend.
@@ -52,6 +52,9 @@ Context of 65,536 tokens for the 27B models and 131,072 for the others, except u
   Vulkan, but processes long prompts 15 to 27% faster with ROCm. On the B70, SYCL leads on both.
 - **MTP slows long prompts down**, by 5 to 31% on Qwen4 and 2 to 21% on Mistral with the fastest setting of each card, by 5% at most on
   Qwen3.8 and Qwen3.6 27B. With SYCL, the B70 even gains 5 to 7% on these two models.
+- **With several requests at once, MTP can cost speed**: on Qwen4 with the RTX 4090, it helps one or two users, then costs 17% of the total with four
+  requests and 53% with eight. [Detail](server-tests.md#from-1-to-8-requests-at-once).
+- **Qwen3.8 27B Heretic**, only measured with MTP on the NVIDIA cards: 52.7 → 116.1 tok/s on the RTX 4090, 45.1 → 101.9 on the two RTX 5060 Ti.
 
 ## Limits
 

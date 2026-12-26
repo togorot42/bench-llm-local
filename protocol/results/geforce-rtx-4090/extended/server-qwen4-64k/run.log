@@ -1,0 +1,10 @@
+[bench-spec 18:15:33] === qwen4-uncensored-cuda-moecache-mtp-64k
+[bench-spec 18:15:42] qwen4-uncensored-cuda-moecache-mtp-64k: ctx 65536 OK (23281 MiB)
+[bench-spec 18:15:54] qwen4-uncensored-cuda-moecache-mtp-64k: VRAM 23191 MiB, RAM available 38693 MiB
+[bench-spec 18:16:27] qwen4-uncensored-cuda-moecache-mtp-64k: mean tg 184 tok/s
+[bench-spec 18:16:27] === qwen4-uncensored-cuda-moecache-mtp-64k-ub2048
+[bench-spec 18:16:34] qwen4-uncensored-cuda-moecache-mtp-64k-ub2048: ctx 65536 OK (23233 MiB)
+[bench-spec 18:16:44] qwen4-uncensored-cuda-moecache-mtp-64k-ub2048: VRAM 23145 MiB, RAM available 38991 MiB
+[bench-spec 18:17:16] qwen4-uncensored-cuda-moecache-mtp-64k-ub2048: mean tg 190 tok/s
+[bench-spec 18:17:16] results: /home/llm/bench/extended-geforce-rtx-4090/server-qwen4-64k/spec-20261226-1815.jsonl
+END

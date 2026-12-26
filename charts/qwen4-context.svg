@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" aria-labelledby="t d">
+<title id="t">RTX 4090, Qwen4: tok/s by prompt length</title><desc id="d">1K tokens: without MTP 131, with MTP 174; 16K tokens: without MTP 129, with MTP 179; 32K tokens: without MTP 128, with MTP 178; 64K tokens: without MTP 126, with MTP 168; 96K tokens: without MTP 124, with MTP 160; 120K tokens: without MTP 123, with MTP 160</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="299" rx="8"/>
+<text class="t" x="16" y="26">RTX 4090, Qwen4: tok/s by prompt length</text>
+<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">without MTP</text>
+<path class="d m" d="M125 38h10v10h-10z"/><text class="l" x="140" y="47">with MTP</text>
+<text class="n" x="140" y="83" text-anchor="end">1K tokens</text>
+<path class="d" d="M150 66h147.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-147.8z"/><text class="v" x="306.8" y="76">131</text>
+<path class="d m" d="M150 80h196.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-196.3z"/><text class="v" x="355.3" y="90">174</text>
+<text class="n" x="140" y="121" text-anchor="end">16K tokens</text>
+<path class="d" d="M150 104h145.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-145.3z"/><text class="v" x="304.3" y="114">129</text>
+<path class="d m" d="M150 118h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="128">179</text>
+<text class="n" x="140" y="159" text-anchor="end">32K tokens</text>
+<path class="d" d="M150 142h143.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-143.9z"/><text class="v" x="302.9" y="152">128</text>
+<path class="d m" d="M150 156h201.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-201.0z"/><text class="v" x="360.0" y="166">178</text>
+<text class="n" x="140" y="197" text-anchor="end">64K tokens</text>
+<path class="d" d="M150 180h141.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-141.6z"/><text class="v" x="300.6" y="190">126</text>
+<path class="d m" d="M150 194h190.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-190.1z"/><text class="v" x="349.1" y="204">168</text>
+<text class="n" x="140" y="235" text-anchor="end">96K tokens</text>
+<path class="d" d="M150 218h139.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-139.7z"/><text class="v" x="298.7" y="228">124</text>
+<path class="d m" d="M150 232h180.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-180.6z"/><text class="v" x="339.6" y="242">160</text>
+<text class="n" x="140" y="273" text-anchor="end">120K tokens</text>
+<path class="d" d="M150 256h138.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-138.1z"/><text class="v" x="297.1" y="266">123</text>
+<path class="d m" d="M150 270h180.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-180.5z"/><text class="v" x="339.5" y="280">160</text>
+</svg>

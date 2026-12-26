@@ -1,7 +1,7 @@
 {
  "title": "Local LLMs on RTX 4090, Arc Pro B70, Radeon AI PRO R9700 and two RTX 5060 Ti",
- "lead": "More than twenty models, five card configurations, the same machine and the same llama.cpp version for every card. Pick a card to see all its models, or a model to compare the cards: speed without and with MTP, context already filled up to 64K tokens, 1 to 32 requests at once, energy and memory.",
- "date": "December 24 and 25, 2026",
+ "lead": "More than twenty models, five card configurations, the same machine and the same llama.cpp version for every card. Pick a card to see all its models, or a model to compare the cards: speed without and with MTP, context already filled, up to 120K tokens, 1 to 32 requests at once, energy and memory.",
+ "date": "December 24 to 26, 2026",
  "machine": "Ryzen 9 9950X3D, 64 GB of DDR5: RTX 4090 24 GB, Arc Pro B70 32 GB, Radeon AI PRO R9700 32 GB and two RTX 5060 Ti 16 GB",
  "credits_html": "The quality tests follow the method of <a href=\"https://github.com/yrougy/llm-quant-bench\">llm-quant-bench</a> by Yves Rougy. Scripts, data and charts under the <a href=\"https://github.com/togorot42/bench-llm-local/blob/main/LICENSE\">MIT + NO CLAUDE License (MITNC-1.0)</a>.",
  "cards": [
@@ -18,7 +18,8 @@
     "server-mtp-others/spec-20261225-2043.jsonl",
     "server-mtp/spec-20261225-2125.jsonl",
     "server-qwen4/spec-20261225-2149.jsonl",
-    "server-qwen4-rerun/spec-20261225-2156.jsonl"
+    "server-qwen4-rerun/spec-20261225-2156.jsonl",
+    "server-heretic-mtp/spec-20261226-1748.jsonl"
    ],
    "overflow": [
     "qwen4",
@@ -30,7 +31,8 @@
      "cuda",
      "geforce-rtx-4090/extended/concurrent-qwen38.jsonl"
     ]
-   ]
+   ],
+   "tests": "server-tests/results.jsonl"
   },
   {
    "id": "arc-b70",
@@ -143,7 +145,12 @@
     "rtx4090-ram",
     "rtx4090-concurrent",
     "rtx4090-power",
-    "rtx4090-context"
+    "rtx4090-context",
+    "rtx4090-long",
+    "rtx4090-users",
+    "rtx4090-kv",
+    "rtx4090-experts",
+    "rtx4090-batch"
    ]
   ],
   [
@@ -220,6 +227,26 @@
   "rtx4090-power": [
    "RTX 4090: lowering the power limit",
    "From 450 to 315 W, generation does not change and prompt processing loses 8 to 12%. This saves little energy in generation, where the card already draws 260 to 360 W without a lower limit. At 270 W, generation loses 2% at most, but prompt processing 16 to 24%."
+  ],
+  "rtx4090-long": [
+   "RTX 4090: Qwen4 with up to 120K tokens in context",
+   "llama-server with the expert cache (--moe-cache-fit) and 131,072 tokens reserved. The prompt really has this many tokens, and 512 are written after it. From 1K to 120K tokens, generation loses only 6% without MTP and 8% with it, and MTP always brings 29 to 39%. Reading is what takes time: about 6,000 tokens per second, a quarter fewer with MTP. With 120K tokens, the first one comes after 20 seconds, 28 with MTP. Mean of three passes; the first one reads more slowly, since Qwen4 then fetches its embeddings from the file."
+  ],
+  "rtx4090-users": [
+   "RTX 4090: Qwen4 with 1 to 8 requests at once",
+   "The same eight requests (512 tokens read, 512 written) sent in groups of 1, 2, 4 and 8, three passes. Without MTP, eight users get 63 tok/s each and 437 in total, 3.6 times more than a single one, with three times more tokens per joule. MTP brings 21% to a single user and 7% to two, then costs 17% with four and 53% with eight: turn it off on a shared server."
+  ],
+  "rtx4090-kv": [
+   "RTX 4090: KV cache in F16, Q8_0 and Q4_0",
+   "The context is full, with 32K or 64K tokens. The type of the KV cache changes the speed of generation by 1% at most. On Qwen3.8 27B with 64K tokens, Q8_0 saves 1.7 GiB on the card and Q4_0 2.7, but the card draws 16 to 18% more power: keep F16 as long as it fits. The KV cache of Qwen4 is small, and the expert cache takes the memory it frees, without any gain in speed. One pass, without MTP. The effect of Q4_0 on the quality of the answers was not measured."
+  ],
+  "rtx4090-experts": [
+   "RTX 4090: size of the expert cache for Qwen4",
+   "Qwen4 does not fit in 24 GB: its experts stay in RAM and the card keeps a copy of the most used ones. --moe-cache-fit fills the card with them and remains the best choice: 135 tok/s, 175 with MTP. If the card has to be shared, a cache of 8 GiB keeps 91% of the speed and frees 6 GiB. MTP needs a large cache: it brings nothing with 2 GiB. A margin of 256 MiB instead of 1,024 is no faster without MTP, and with it the card runs out of memory on a prompt of 16K tokens. With --load-mode mmap, the speed is the same and llama-server takes 2 GiB of RAM instead of 22: the experts stay in the file cache, which Linux can take back. With MTP, --moe-cache-fit picks 12 GiB: this size was not measured separately."
+  ],
+  "rtx4090-batch": [
+   "RTX 4090: batch size for Qwen4",
+   "With the batch of 8,192 that --moe-cache-fit picks, a prompt of 32K tokens is read 4.1 times faster than with the default of 512, and 12% faster than with 4,096: the first token comes after 5 seconds instead of 20. For prompts of 4K tokens, 4,096 is enough. Generation and card memory do not change: the expert cache takes what the batch leaves. One pass."
   ],
   "rtx4090-context": [
    "RTX 4090: long context",
@@ -490,6 +517,27 @@
   }
  },
  "rtx4090": {
+  "tests": {
+   "file": "geforce-rtx-4090/server-tests/results.jsonl",
+   "settings": {
+    "2048-mib": "Cache of 2 GiB",
+    "4096-mib": "Cache of 4 GiB",
+    "8192-mib": "Cache of 8 GiB",
+    "12288-mib": "Cache of 12 GiB",
+    "fit": "--moe-cache-fit",
+    "fit-margin-256": "--moe-cache-fit, --fit-target 256",
+    "fit-mmap": "--moe-cache-fit, --load-mode mmap"
+   },
+   "short": {
+    "2048-mib": "2 GiB",
+    "4096-mib": "4 GiB",
+    "8192-mib": "8 GiB",
+    "12288-mib": "12 GiB",
+    "fit": "--moe-cache-fit",
+    "fit-margin-256": "margin of 256 MiB",
+    "fit-mmap": "experts not pinned"
+   }
+  },
   "mtp": {
    "files": [
     "geforce-rtx-4090/extended/server-others/spec-20261225-2031.jsonl",
@@ -498,7 +546,8 @@
     "geforce-rtx-4090/extended/server-mtp-others/spec-20261225-2043.jsonl",
     "geforce-rtx-4090/extended/server-mtp/spec-20261225-2125.jsonl",
     "geforce-rtx-4090/extended/server-qwen4/spec-20261225-2149.jsonl",
-    "geforce-rtx-4090/extended/server-qwen4-rerun/spec-20261225-2156.jsonl"
+    "geforce-rtx-4090/extended/server-qwen4-rerun/spec-20261225-2156.jsonl",
+    "geforce-rtx-4090/extended/server-heretic-mtp/spec-20261226-1748.jsonl"
    ],
    "pairs": [
     [
@@ -520,6 +569,13 @@
      "CUDA",
      "qwen38-turbo-cuda-std",
      "qwen38-turbo-cuda-mtp",
+     true
+    ],
+    [
+     "Qwen3.8 27B Heretic",
+     "CUDA",
+     "qwen3.8-heretic-cuda-std",
+     "qwen3.8-heretic-cuda-mtp",
      true
     ],
     [
@@ -1363,7 +1419,7 @@
   ],
   [
    "llama-server",
-   "Context of 131,072 tokens for Qwen4 and Mistral, 65,536 at most for the others; KV cache in q8_0, flash attention, one request at a time. The questions are in French"
+   "Context of 131,072 tokens for Qwen4 and Mistral, 65,536 at most for the others; KV cache in q8_0, flash attention, one request at a time. The questions are in French, except for Qwen4 under load on the RTX 4090: documentation of llama.cpp, in English"
   ],
   [
    "Quality",
@@ -1401,7 +1457,9 @@
    "lines": [
     "sudo protocol/extended.py --hours 8.5",
     "sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe         # Qwen4 and Mistral 5 Nano",
-    "sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models"
+    "sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models",
+    "# Qwen4 under load: long contexts, requests at once, KV cache, expert cache and batch; NVIDIA cards",
+    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-tests"
    ]
   },
   {

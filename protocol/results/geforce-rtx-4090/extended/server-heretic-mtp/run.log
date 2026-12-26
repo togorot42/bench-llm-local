@@ -1,0 +1,6 @@
+[bench-spec 17:48:53] === qwen3.8-heretic-cuda-mtp
+[bench-spec 17:48:59] qwen3.8-heretic-cuda-mtp: ctx 65536 OK (20309 MiB)
+[bench-spec 17:49:04] qwen3.8-heretic-cuda-mtp: VRAM 20281 MiB, RAM available 58936 MiB
+[bench-spec 17:49:49] qwen3.8-heretic-cuda-mtp: mean tg 116 tok/s
+[bench-spec 17:49:49] results: /home/llm/bench/extended-geforce-rtx-4090/server-heretic-mtp/spec-20261226-1748.jsonl
+END

@@ -77,7 +77,8 @@ The context is really filled before each measurement, not just reserved.
 - **64K tokens can be too much for 24 GB**: Qwen3.6 35B and Qwen3.8 27B no longer fit on the RTX 4090, with a cache that is not quantized.
 - **Reading slows down even more**: with 64K tokens, prompt processing loses 40 to 59% on the RTX 4090, 37 to 68% on the R9700 with Vulkan and
   56 to 88% on the B70 with SYCL.
-- **Not measured**: 128K tokens, on any card, and more than 16K on the RTX 5060 Ti.
+- **Not measured**: more than 64K tokens, except for [Qwen4 on the RTX 4090](#qwen4-on-the-rtx-4090-120k-tokens-then-8-users), and more than 16K on
+  the RTX 5060 Ti.
 
 Details: [five models, from 0 to 64K tokens](reports/resources.md#long-context).
 
@@ -122,7 +123,8 @@ Details: [every model and every backend](reports/resources.md#energy).
 - **Qwen4 takes 24 to 28 GiB without MTP and 26 to 30 with it**, on the 32 GB cards and on the pair.
 - **MTP takes 0.6 to 1.5 GiB more** on Qwen3.8 and Qwen3.6 27B.
 - **The expert cache costs a lot of RAM on the NVIDIA cards**: 21 to 24 GiB on Qwen4, 39 to 52 GiB on Mistral. Everywhere else, `llama-server`
-  takes 5 GiB at most, but the part of the model read through its file (mmap) is not counted.
+  takes 5 GiB at most, but the part of the model read through its file (mmap) is not counted. On Qwen4, `--load-mode mmap` brings the expert
+  cache down to 2 GiB of RAM.
 
 Details: [every model and every backend](reports/resources.md#memory).
 
@@ -130,7 +132,7 @@ Details: [every model and every backend](reports/resources.md#memory).
 
 <p>
 <img width="49%" src="charts/rtx4090-ram.svg" alt="RTX 4090, Qwen4 and Mistral 5 Nano: tokens generated per second by default, with threads kept awake, with the expert cache, with and without MTP">
-<img width="49%" src="charts/rtx4090-mtp.svg" alt="RTX 4090: tokens generated per second with and without MTP, three 27B models, then Qwen4 with the expert cache">
+<img width="49%" src="charts/rtx4090-mtp.svg" alt="RTX 4090: tokens generated per second with and without MTP, four 27B models, then Qwen4 with the expert cache">
 </p>
 
 - **Qwen4: expert cache and MTP together** (`--moe-cache-fit`). The uncensored version reaches 184 tok/s, against 145 to 149 with only one of
@@ -143,6 +145,41 @@ Details: [every model and every backend](reports/resources.md#memory).
 
 Details: [RTX 4090](reports/rtx-4090.md).
 
+## Qwen4 on the RTX 4090: 120K tokens, then 8 users
+
+<p>
+<img width="49%" src="charts/qwen4-context.svg" alt="Qwen4 on the RTX 4090: tokens generated per second after prompts of 1K, 16K, 32K, 64K, 96K and 120K tokens, without and with MTP">
+<img width="49%" src="charts/qwen4-ttft.svg" alt="Qwen4 on the RTX 4090: seconds before the first token after the same prompts, without and with MTP">
+<img width="49%" src="charts/qwen4-requests.svg" alt="Qwen4 on the RTX 4090: tokens per second in total with 1, 2, 4 and 8 requests at once, without and with MTP">
+<img width="49%" src="charts/qwen4-requests-each.svg" alt="Qwen4 on the RTX 4090: tokens per second for each request with 1, 2, 4 and 8 requests at once, without and with MTP">
+</p>
+
+`llama-server` with the expert cache. The prompts are really this long, and each answer has 512 tokens.
+
+- **A long context barely slows generation down**: from 1K to 120K tokens, it loses 6% without MTP and 8% with it.
+- **Reading is what takes time**: with 120K tokens, the first token comes after 20 seconds, 28 with MTP.
+- **MTP is for one or two users**: it costs 17% of the total speed with four requests at once, 53% with eight.
+- **Eight users get 63 tok/s each without MTP**, 437 in total, with three times more tokens per joule than a single one.
+
+## RTX 4090: expert cache, batch and KV cache
+
+<p>
+<img width="49%" src="charts/expert-cache.svg" alt="Qwen4 on the RTX 4090: tokens generated per second with an expert cache of 2, 4, 8 and 12 GiB, then with --moe-cache-fit, without and with MTP">
+<img width="49%" src="charts/expert-cache-memory.svg" alt="Qwen4 on the RTX 4090: card memory and RAM taken with the same settings, without MTP">
+<img width="49%" src="charts/kv-cache.svg" alt="RTX 4090: size of the KV cache in F16, Q8_0 and Q4_0, Qwen3.8 27B and Qwen4 with contexts of 32K and 64K tokens">
+<img width="49%" src="charts/kv-cache-power.svg" alt="RTX 4090: power of the card while generating, in watts, with the same types of KV cache, models and contexts">
+<img width="49%" src="charts/ubatch.svg" alt="Qwen4 on the RTX 4090: prompt tokens per second with a batch of 512, 1,024, 2,048, 4,096 and 8,192, prompts of 4K, 16K and 32K tokens">
+</p>
+
+- **Let `--moe-cache-fit` fill the card**: 135 tok/s, 175 with MTP. If the card has to be shared, a cache of 8 GiB keeps 91% of the speed and
+  frees 6 GiB.
+- **Short of RAM? Add `--load-mode mmap`**: the same speed, with 2 GiB of RAM taken instead of 22 (measured without MTP).
+- **Keep the batch of 8,192 that `--moe-cache-fit` picks**: it reads a prompt of 32K tokens 4 times faster than the default of 512.
+- **KV cache: F16 as long as it fits.** Q8_0 and Q4_0 are not faster. On Qwen3.8 27B with 64K tokens, they save 1.7 and 2.7 GiB, but the card draws
+  16 to 18% more power.
+
+Details: [Qwen4 under load](reports/server-tests.md).
+
 ## Two RTX 5060 Ti: which settings?
 
 <img width="49%" src="charts/rtx5060ti.svg" alt="Two RTX 5060 Ti: tokens generated per second in layer and tensor modes, with and without MTP, five models">
@@ -150,6 +187,9 @@ Details: [RTX 4090](reports/rtx-4090.md).
 - **`tensor` and MTP add up**: Qwen3.8 27B goes from 21.5 to 88.3 tok/s. With the default settings, the pair is behind the B70 on this model.
 - **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.
 - **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
+- **Against the RTX 4090 in the same conditions** (MTP, 65,536 tokens of context, same batch): the 4090 is 28% faster on uncensored Qwen4, 190 tok/s
+  against 149, and 14% on Qwen3.8 27B Heretic, 116 against 102. For Qwen4, it needs 22 GiB of RAM, the pair 3:
+  [detail](reports/server-tests.md#against-the-two-rtx-5060-ti).
 
 Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 
@@ -206,12 +246,13 @@ Details: [quality](reports/quality.md).
 | `protocol/results/` | Common protocol, card by card: every measurement (`card-*.jsonl`), the environment and one sensor reading per second |
 | `protocol/results/*/extended/` | Long measurements: power, context, concurrent requests, split between two cards, quantizations, one hour of endurance |
 | `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, one sensor reading per second, the exact commands (`list.txt`), the startup logs and the versions |
+| `protocol/results/geforce-rtx-4090/server-tests/` | Qwen4 under load on the RTX 4090: one line per request (`results.jsonl`), two sensor readings per second, the startup logs |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
 | `models.json` | Hugging Face repository, revision, size and SHA-256 checksum of every model |
 
-Account, machine and service names have been replaced. The questions put to `llama-server` were asked in French; the scripts contain their English
-translation. The text of the answers is not included.
+Account, machine and service names have been replaced. The questions put to `llama-server` were asked in French, except in the tests of Qwen4 under
+load; the scripts contain their English translation. The text of the answers is not included.
 
 ## Hardware
 
@@ -281,6 +322,7 @@ protocol/build.sh b13704                                 # CUDA, ROCm, Vulkan an
 sudo protocol/measure.sh                                 # common protocol, on the card found
 sudo protocol/extended.py --hours 8.5                    # long measurements
 sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe   # llama-server, Qwen4 and Mistral
+sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-tests   # Qwen4 under load
 python3 site/build.py && python3 site/charts.py          # rebuilds the page and the charts
 ```
 

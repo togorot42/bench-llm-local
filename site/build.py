@@ -120,6 +120,63 @@ def read_requests(card, partial):
     return res
 
 
+def read_tests(file):
+    """Results of server-tests.py: {configuration: {"start": start of the server, "tests": {test: its passes}}}."""
+    found = {}
+    for d in read_lines(file):
+        c = found.setdefault(d["config"], {"start": d, "tests": {}})
+        if d["kind"] != "load" and d["ok"]:
+            c["tests"].setdefault(d["test"], []).append(d)
+    return found
+
+
+def with_reference(runs):
+    """Adds the setting that --moe-cache-fit picks to the stages "experts" and "batch": other stages had already measured it, nothing ran twice.
+
+    Expert cache: the requests sent one at a time (eight slots) and the prompt of 16K. Batch of 8,192: the prompts of 16K and 32K, without the first
+    pass, slower since the text is then read for the first time.
+    """
+    for end in ("", "-mtp"):
+        context, alone = runs[f"qwen4-moecache{end}-context"], runs[f"qwen4-moecache{end}-concurrent"]["tests"]["1 at once"]
+        runs[f"qwen4-experts-fit{end}"] = {"start": {**context["start"], "stage": "experts"}, "tests": {
+            "512 read": [{**d, **d["requests"][0], "kind": "request"} for d in alone], "16K filled": context["tests"]["16K filled"]}}
+    for size in ("16K", "32K"):
+        runs["qwen4-ubatch-8192"]["tests"][f"{size} read, ubatch 8192"] = runs["qwen4-moecache-context"]["tests"][f"{size} filled"][1:]
+    return runs
+
+
+def summary(passes):
+    """All the passes of a test of server-tests.py: speeds, first token, tokens accepted, memory, power, tokens per joule.
+
+    Power and tokens per joule: while the answer is written for a single request; from the first request sent to the last token for several
+    requests at once, since their total speed also counts the reading of the prompts.
+    """
+    together = passes[0]["kind"] == "group"
+    answers = [r for d in passes for r in (d["requests"] if together else [d])]
+    written, drafted, accepted = (sum(r[k] or 0 for r in answers) for k in ("written_n", "drafted_n", "accepted_n"))
+    seconds, card, processor = (sum(d["whole" if together else "writing"][k] for d in passes) for k in ("seconds", "card_j", "cpu_j"))
+    speeds, waits = [r["written_tps"] for r in answers], [r["ttft_s"] for r in answers]
+    prompt = (sum(r["prompt_n"] for r in answers) / sum(max(r["ttft_s"] for r in d["requests"]) for d in passes) if together
+              else statistics.mean(r["prompt_tps"] for r in answers))
+    return {"each": statistics.mean(speeds), "lowest": min(speeds), "highest": max(speeds), "total": written / seconds, "prompt": prompt, "first": statistics.mean(waits), "last_first": max(waits),
+            "accepted": accepted / drafted if drafted else None, "card_w": card / seconds, "cpu_w": processor / seconds, "joule": written / (card + processor),
+            "card_gib": max(d["card_memory_mib"] for d in passes) / 1024, "ram_gib": max(d["ram_mib"] for d in passes) / 1024}
+
+
+def served(card):
+    """Contexts really filled and requests at once through llama-server, for the explorer: {"contexts" or "requests": {model: {backend, MTP or not: points}}}."""
+    res = {"contexts": {}, "requests": {}}
+    for c in read_tests(f"{card['id']}/{card['tests']}").values() if "tests" in card else ():
+        stage, model, backend = c["start"]["stage"], c["start"]["model"], "cuda-mtp" if c["start"]["mtp"] else "cuda"
+        tests = {(d[0].get("filled") or d[0].get("clients")): summary(d) for d in c["tests"].values()}
+        if stage == "context":
+            res["contexts"].setdefault(model, {})[backend] = {new: [[x, round(d[old], 6)] for x, d in sorted(tests.items())]
+                                                              for new, old in (("tg", "each"), ("pp", "prompt"), ("first", "first"), ("joule", "joule"))}
+        elif stage == "concurrent":
+            res["requests"].setdefault(model, {})[backend] = [[x, *(round(d[k], 6) for k in ("total", "each", "first", "joule"))] for x, d in sorted(tests.items())]
+    return res
+
+
 def fastest(settings):
     """The setting that generates fastest, with or without MTP: ((backend, setting), {MTP: measurement})."""
     return max(settings.items(), key=lambda x: max(d["tg_mean"] for d in x[1].values()))
@@ -278,10 +335,13 @@ def explorer(q, all_cards):
     """Data of the explorer, card by card: llama-server with and without MTP, the common protocol, long contexts, concurrent requests."""
     tests = {"pp512": "pp512", "pp4096": "pp4096", "tg128": "tg", "tg128@16k": "tg16k"}
     models, results, contexts, requests, cards = {}, {}, {}, {}, []
-    versions = set()
+    versions, through_server = set(), {"contexts": {}, "requests": {}}
     for c in all_cards:
         found = {backend: m for (backend, control), m in read_protocol(c["id"]).items() if not control}
-        cards.append({k: v for k, v in c.items() if k not in ("server", "overflow", "requests")})
+        cards.append({k: v for k, v in c.items() if k not in ("server", "overflow", "requests", "tests")})
+        for kind, m in served(c).items():
+            for name, points in m.items():
+                through_server[kind].setdefault(name, {})[c["id"]] = points
         for backend, m in found.items():
             for name, t in m.items():
                 if "tg128" not in t:
@@ -321,7 +381,7 @@ def explorer(q, all_cards):
     order = sorted(shared.keys() | real.keys(), key=lambda n: models[n][2])
     data = {"versions": {**q["versions"], "bench": versions.pop()}, "start": q["start"], "settings": SETTINGS, "cards": cards, "models": {n: models[n] for n in order},
             "server": {n: real[n] for n in order if n in real}, "bench": {n: shared[n] for n in order if n in shared},
-            "contexts": {n: contexts[n] for n in order if n in contexts}, "requests": {n: requests[n] for n in order if n in requests}}
+            "contexts": {n: contexts[n] for n in order if n in contexts}, "requests": {n: requests[n] for n in order if n in requests}, "served": through_server}
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
@@ -407,6 +467,92 @@ def servers(q, all_cards):
                               *cells(pair, lambda d: num(d["long"]["pp"]))])
     return out + fold("Every backend and every setting, in tok/s", table(
         ["Model", "Card, backend", "Setting", "Generation", "Generation with MTP", "MTP gain", "Prompt", "Prompt with MTP"], lines, 3))
+
+
+def loaded(q):
+    """server-tests.py on one card: contexts really filled, requests at once, KV cache types, size of the expert cache, batch size."""
+    runs, out = with_reference(read_tests(q["file"])), {}
+    duo = [("without", "Without MTP", "s-ref"), ("with", "With MTP", "s-1")]
+    memory = ["Card memory (GiB)", "RAM (GiB)", "Card (W)", "Processor (W)", "Tokens per joule"]
+
+    def stage(name):
+        return [(k, c["start"], {t: summary(p) for t, p in c["tests"].items()}) for k, c in runs.items() if c["start"]["stage"] == name and c["tests"]]
+
+    def used(d):
+        return [num(d["card_gib"], 1), num(d["ram_gib"], 1), num(d["card_w"]), num(d["cpu_w"]), num(d["joule"], 2)]
+
+    def accepted(d):
+        return "\u2014" if d["accepted"] is None else f"{num(d['accepted'] * 100)}%"
+
+    def about(d):
+        return [[f"{num(d['first'], 2)} s", "time to first token"], [f"{num(d['prompt'])} tok/s", "prompt processing"], [f"{num(d['joule'], 2)} tok/J", "card and processor"],
+                *([[accepted(d), "tokens accepted"]] if d["accepted"] is not None else [])]
+
+    def pairs(name, value, label):
+        """The same test without and with MTP: [(label, {series: (value, details)})]."""
+        found = {}
+        for _, start, tests in stage(name):
+            for t, d in tests.items():
+                found.setdefault(t, {})["with" if start["mtp"] else "without"] = (value(d), about(d))
+        return [(label(t), {k: v[k] for k, _, _ in duo if k in v}) for t, v in found.items()]
+
+    lines = sorted(([t.split(" ")[0], "with" if s["mtp"] else "without", f"{num(d['each'], 1)}", num(d["prompt"]), num(d["first"], 1), *used(d), accepted(d)]
+                    for _, s, tests in stage("context") for t, d in tests.items()), key=lambda li: int(li[0][:-1]))
+    out["long"] = (heading("Tokens generated per second, by number of tokens in the prompt") + bars(pairs("context", lambda d: d["each"], lambda t: t.replace(" filled", " tokens")), duo, "tok/s")
+                   + heading("Seconds before the first token, when the whole prompt has to be read", True) + bars(pairs("context", lambda d: d["first"], lambda t: t.replace(" filled", " tokens")), duo, "s", 1)
+                   + fold("Every measurement", table(["Prompt", "MTP", "Generation (tok/s)", "Prompt (tok/s)", "TTFT (s)", *memory, "Tokens accepted"], lines, 2)))
+
+    def clients(t):
+        return t.split(" ")[0] + (" request" if t.startswith("1 ") else " requests")
+
+    lines = sorted(([clients(t), "with" if s["mtp"] else "without", num(d["total"]), num(d["each"], 1), num(d["prompt"]), num(d["first"], 2), num(d["last_first"], 2), *used(d), accepted(d)]
+                    for _, s, tests in stage("concurrent") for t, d in tests.items()), key=lambda li: int(li[0].split(" ")[0]))
+    out["users"] = (heading("Tokens generated per second in total, reading of the prompts included") + bars(pairs("concurrent", lambda d: d["total"], clients), duo, "tok/s")
+                    + heading("Tokens generated per second for each request", True) + bars(pairs("concurrent", lambda d: d["each"], clients), duo, "tok/s", 1)
+                    + fold("Every measurement", table(["Requests", "MTP", "Total (tok/s)", "Each (tok/s)", "Prompts (tok/s)", "TTFT, mean (s)", "TTFT, longest (s)", *memory, "Tokens accepted"], lines, 2)))
+
+    kinds, sizes, speeds, power, largest, lines = [("f16", "F16", "s-ref"), ("q8_0", "Q8_0", "s-1"), ("q4_0", "Q4_0", "s-3")], {}, {}, {}, {}, []
+    for _, start, tests in stage("kv"):
+        d, name, kind = next(iter(tests.values())), f"{start['model'].split(' UD')[0].split(' Q4')[0]}, {start['ctx'] // 1024}K tokens", start["kv"]
+        sizes.setdefault(name, {})[kind] = (start["kv_mib"] / 1024, about(d))
+        speeds.setdefault(name, {})[kind] = (d["each"], about(d))
+        power.setdefault(name, {})[kind] = (d["card_w"], about(d))
+        saved = largest.setdefault(name, d["card_gib"]) - d["card_gib"]  # F16 comes first
+        lines.append([name, kind.upper(), num(start["kv_mib"] / 1024, 2), "\u2014" if kind == "f16" else num(max(saved, 0), 1), num(start["expert_cache_mib"] / 1024, 1) if start["expert_cache_mib"] else "\u2014",
+                      num(d["each"], 1), num(d["prompt"]), num(d["first"], 1), *used(d)])
+    out["kv"] = (heading("Size of the KV cache on the card, in GiB") + bars(list(sizes.items()), kinds, "GiB", 2)
+                 + heading("Tokens generated per second, context full", True) + bars(list(speeds.items()), kinds, "tok/s", 1)
+                 + heading("Card power while generating, in W", True) + bars(list(power.items()), kinds, "W")
+                 + fold("Every measurement", table(["Model, context", "KV cache", "Size (GiB)", "Saved on the card (GiB)", "Expert cache (GiB)", "Generation (tok/s)", "Prompt (tok/s)", "TTFT (s)", *memory], lines, 2)))
+
+    groups, places, lines = {}, {}, []
+    rows = {(k.removeprefix("qwen4-experts-").removesuffix("-mtp"), start["mtp"]): (start, tests) for k, start, tests in stage("experts")}
+    for mtp in (False, True):
+        for key, name in q["settings"].items():
+            if (key, mtp) not in rows:
+                continue
+            start, tests = rows[key, mtp]
+            d, deep = tests["512 read"], tests.get("16K filled")
+            if deep:  # a setting that runs out of memory on a long prompt has no bar
+                groups.setdefault(name, {})["with" if mtp else "without"] = (d["each"], [[f"{num(start['expert_cache_mib'] / 1024, 1)} GiB", "expert cache"], *about(d)])
+            if not mtp:
+                places[name] = {k: (d[f"{k}_gib"], [[f"{num(d['each'])} tok/s", "generation"]]) for k in ("card", "ram")}
+            lines.append([name, "with" if mtp else "without", num(start["expert_cache_mib"] / 1024, 1), num(d["each"], 1), num(d["prompt"]), num(d["first"], 2),
+                          num(deep["each"], 1) if deep else "out of memory", *used(d), accepted(d)])
+    out["experts"] = (heading("Tokens generated per second, mean of the answers to 512 tokens") + bars(list(groups.items()), duo, "tok/s")
+                      + heading("Memory taken without MTP, in GiB", True) + bars(list(places.items()), [("card", "Card", "s-1"), ("ram", "RAM", "s-ref")], "GiB", 1)
+                      + fold("Every measurement", table(["Setting", "MTP", "Expert cache (GiB)", "Generation (tok/s)", "Prompt of 512 (tok/s)", "TTFT (s)", "Generation after 16K (tok/s)", *memory, "Tokens accepted"], lines, 2)))
+
+    groups, lines, places = [], [], ("4K", "16K", "32K")
+    for _, start, tests in stage("batch"):
+        n = next(iter(tests)).rsplit(" ", 1)[1]
+        d = {x: tests[f"{x} read, ubatch {n}"] for x in places}
+        groups.append((f"Batch of {num(int(n))}", {x: (d[x]["prompt"], about(d[x])) for x in places}))
+        lines.append([num(int(n)), num(start["expert_cache_mib"] / 1024, 1), num(start["compute_mib"] / 1024, 1), *(num(d[x]["prompt"]) for x in places), *(num(d[x]["first"], 1) for x in places), num(d["16K"]["each"], 1), *used(d["32K"])])
+    out["batch"] = (heading("Prompt tokens per second, by length of the prompt") + bars(groups, [(x, f"{x} tokens", f"s-{i}") for i, x in enumerate(places, 1)], "tok/s")
+                    + fold("Every measurement", table(["--ubatch-size", "Expert cache (GiB)", "Compute buffers (GiB)", *(f"Prompt of {x} (tok/s)" for x in places), *(f"TTFT, {x} (s)" for x in places),
+                                                       "Generation (tok/s)", *memory], lines)))
+    return out
 
 
 def spin(q):
@@ -628,6 +774,7 @@ def bodies(c):
         "rtx4090-mtp": mtp(c["rtx4090"]["mtp"]),
         "rtx4090-ram": overflow(c["rtx4090"]["ram"]),
         **{f"rtx4090-{k}": v for k, v in extended(c["rtx4090"]["extended"]).items()},
+        **{f"rtx4090-{k}": v for k, v in loaded(c["rtx4090"]["tests"]).items()},
         **{f"rtx5060ti-{k}": v for k, v in two_cards(c["rtx5060ti"]).items()},
         "r9700-mtp": mtp(c["r9700"]["mtp"]),
         "r9700-spin": spin(c["r9700"]["spin"]),

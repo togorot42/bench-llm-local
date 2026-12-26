@@ -1,0 +1,43 @@
+0.00.957.715 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.03.360.929 I load_tensors: offloaded 42/42 layers to GPU
+0.03.360.932 I load_tensors:        CUDA0 model buffer size =  2480.16 MiB
+0.03.360.933 I load_tensors:    CUDA_Host model buffer size = 20077.44 MiB
+0.03.360.933 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.04.709.822 I llama_context: n_ctx                 = 131072
+0.04.710.305 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+0.04.712.183 I llama_kv_cache:      CUDA0 KV buffer size =  1360.00 MiB
+0.04.712.185 I llama_kv_cache: size = 1360.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (q8_0):  680.00 MiB, V (q8_0):  680.00 MiB
+0.04.712.240 I init_rotation:      CUDA0 rotation buffer size =     2.66 MiB
+0.04.712.711 I llama_memory_recurrent:      CUDA0 RS buffer size =    69.81 MiB
+0.04.712.715 I llama_memory_recurrent: size =   69.81 MiB (     1 cells,  40 layers,  1 seqs  3 rs_seq replay), R (f32):    6.56 MiB, S (f32):   62.84 MiB, P (f32):    0.41 MiB
+0.04.713.503 I llama_kv_cache:      CUDA0 KV buffer size =   340.00 MiB
+0.04.713.504 I llama_kv_cache: size =  340.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (q8_0):  340.00 MiB, V (q8_0):    0.00 MiB
+0.04.713.548 I init_rotation:      CUDA0 rotation buffer size =     2.50 MiB
+0.04.723.373 I impl:      CUDA0 MoE cache size =  8189.09 MiB for 19744.00 MiB of host experts, 0% of the misses on the CPU
+0.05.167.776 I warmup: populated 4349/5672 MoE cache slots, 7.99 GiB in 0.32 s
+0.05.172.145 I sched_reserve:      CUDA0 compute buffer size =  2732.25 MiB
+0.05.172.147 I sched_reserve:  CUDA_Host compute buffer size =   899.91 MiB
+0.05.414.328 I load_tensors: offloaded 42/42 layers to GPU
+0.05.414.332 I load_tensors:        CUDA0 model buffer size =  1388.09 MiB
+0.05.414.333 I load_tensors:    CUDA_Host model buffer size =   515.31 MiB
+0.05.500.574 I llama_context: n_ctx                 = 131072
+0.05.500.639 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+0.05.501.270 I llama_kv_cache:      CUDA0 KV buffer size =   256.00 MiB
+0.05.501.273 I llama_kv_cache: size =  256.00 MiB (131072 cells,   1 layers,  1/1 seqs), K (f16):  128.00 MiB, V (f16):  128.00 MiB
+0.05.501.281 I llama_memory_recurrent: size =    0.00 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+0.05.501.612 I llama_kv_cache:      CUDA0 KV buffer size =    64.00 MiB
+0.05.501.614 I llama_kv_cache: size =   64.00 MiB (131072 cells,   1 layers,  1/1 seqs), K (f16):   64.00 MiB, V (f16):    0.00 MiB
+0.05.501.622 I sched_shared_parent: the MoE cache uses the parent compute buffers, not sharing them
+0.05.615.193 I sched_reserve:      CUDA0 compute buffer size =  2377.41 MiB
+0.05.615.197 I sched_reserve:  CUDA_Host compute buffer size =   835.31 MiB
+0.05.710.930 I mtmd_context:      CUDA0 compute buffer size =   248.10 MiB
+0.05.710.931 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.05.710.973 I reserve_output:      CUDA0 output buffer size =    16.53 MiB
+0.05.710.998 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.05.711.135 I h_nextn_dev_alloc:      CUDA0 h_nextn buffer size =   256.03 MiB
+0.05.712.281 I sched_reserve:      CUDA0 compute buffer size =  2377.41 MiB
+0.05.712.282 I sched_reserve:  CUDA_Host compute buffer size =   835.31 MiB
+0.05.719.727 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.05.722.308 I srv  server_on_li: listening on http://localhost:18125
+0.06.069.305 I sched_reserve:      CUDA0 compute buffer size =  2732.25 MiB
+0.06.069.309 I sched_reserve:  CUDA_Host compute buffer size =   899.97 MiB

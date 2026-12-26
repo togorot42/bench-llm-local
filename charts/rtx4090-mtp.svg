@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" aria-labelledby="t d">
-<title id="t">RTX 4090: tok/s with and without MTP</title><desc id="d">Qwen3.8 27B: without MTP 46, with MTP 102; Qwen3.6 27B: without MTP 49, with MTP 114; Qwen3.8 Turbo: without MTP 49, with MTP 93; Qwen4 uncensored: without MTP 147, with MTP 184; Qwen4: without MTP 133, with MTP 172</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" aria-labelledby="t d">
+<title id="t">RTX 4090: tok/s with and without MTP</title><desc id="d">Qwen3.8 27B: without MTP 46, with MTP 102; Qwen3.6 27B: without MTP 49, with MTP 114; Qwen3.8 Turbo: without MTP 49, with MTP 93; Qwen3.8 Heretic: without MTP 53, with MTP 116; Qwen4 uncensored: without MTP 147, with MTP 184; Qwen4: without MTP 133, with MTP 172</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
 .f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
 @media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
 </style>
-<rect class="f" x=".5" y=".5" width="419" height="261" rx="8"/>
+<rect class="f" x=".5" y=".5" width="419" height="299" rx="8"/>
 <text class="t" x="16" y="26">RTX 4090: tok/s with and without MTP</text>
 <path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">without MTP</text>
 <path class="d m" d="M125 38h10v10h-10z"/><text class="l" x="140" y="47">with MTP</text>
@@ -18,10 +18,13 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{
 <text class="n" x="140" y="159" text-anchor="end">Qwen3.8 Turbo</text>
 <path class="d" d="M150 142h51.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-51.2z"/><text class="v" x="210.2" y="152">49</text>
 <path class="d m" d="M150 156h100.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-100.4z"/><text class="v" x="259.4" y="166">93</text>
-<text class="n" x="140" y="197" text-anchor="end">Qwen4 uncensored</text>
-<path class="d" d="M150 180h160.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-160.3z"/><text class="v" x="319.3" y="190">147</text>
-<path class="d m" d="M150 194h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="204">184</text>
-<text class="n" x="140" y="235" text-anchor="end">Qwen4</text>
-<path class="d" d="M150 218h145.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-145.1z"/><text class="v" x="304.1" y="228">133</text>
-<path class="d m" d="M150 232h188.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-188.4z"/><text class="v" x="347.4" y="242">172</text>
+<text class="n" x="140" y="197" text-anchor="end">Qwen3.8 Heretic</text>
+<path class="d" d="M150 180h55.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-55.6z"/><text class="v" x="214.6" y="190">53</text>
+<path class="d m" d="M150 194h126.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-126.3z"/><text class="v" x="285.3" y="204">116</text>
+<text class="n" x="140" y="235" text-anchor="end">Qwen4 uncensored</text>
+<path class="d" d="M150 218h160.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-160.3z"/><text class="v" x="319.3" y="228">147</text>
+<path class="d m" d="M150 232h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="242">184</text>
+<text class="n" x="140" y="273" text-anchor="end">Qwen4</text>
+<path class="d" d="M150 256h145.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-145.1z"/><text class="v" x="304.1" y="266">133</text>
+<path class="d m" d="M150 270h188.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-188.4z"/><text class="v" x="347.4" y="280">172</text>
 </svg>

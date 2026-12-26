@@ -56,7 +56,8 @@ Tokens generated per second, mean of six answers. Context of 65,536 tokens, 131,
   question. The measurement uses 65,536.
 - In `tensor` mode, llama.cpp cannot fit the model to the free memory (`--fit`): you have to choose the context yourself.
 - For reference, the RTX 4090 generates 102.3 tok/s on Qwen3.8 27B with MTP and 184.2 on uncensored Qwen4, in the same machine:
-  [results](rtx-4090.md).
+  [results](rtx-4090.md). With the same context and the same batch as the pair: [190.5 on uncensored Qwen4 and 116.1 on
+  Heretic](server-tests.md#against-the-two-rtx-5060-ti).
 
 ### Mistral 5 Nano, which overflows into RAM
 
@@ -101,7 +102,8 @@ works, Qwen3.8 27B in Q3 with MTP 65.5 and 65.3. Prompt processing does not slow
 
 - A single pass, whereas the R9700 had four more. Three measurements in each test.
 - Long context, beyond 16,384 tokens, was not measured.
-- `tensor` was only tried on the models of the first two tables. Heretic was not measured with MTP on the other cards.
+- `tensor` was only tried on the models of the first two tables. Among the other cards, Heretic was only
+  measured with MTP on the RTX 4090.
 - When first installed, one of the two cards dropped off the PCIe bus three times. Since the two cards were swapped, there has been no error:
   probably a bad contact. The single-card measurements made before the swap used the other card, which stayed stable. Those of the pair were
   all made after it.

@@ -1,0 +1,397 @@
+[server-tests 17:49:49] program | server | 1798303789 | 1798305889
+[server-tests 17:49:49] stage | 1 | 3 | filled contexts
+[server-tests 17:49:49] start | qwen4-moecache-context | cuda | loading, 131,072 tokens
+[server-tests 17:50:04] start | qwen4-moecache-context | cuda | 1K filled, pass 1
+[server-tests 17:50:09] result | qwen4-moecache-context | cuda | 1K filled | 130.8 | 214
+[server-tests 17:50:09] start | qwen4-moecache-context | cuda | 16K filled, pass 1
+[server-tests 17:50:16] result | qwen4-moecache-context | cuda | 16K filled | 129.0 | 213
+[server-tests 17:50:16] start | qwen4-moecache-context | cuda | 32K filled, pass 1
+[server-tests 17:50:26] result | qwen4-moecache-context | cuda | 32K filled | 128.0 | 212
+[server-tests 17:50:26] start | qwen4-moecache-context | cuda | 64K filled, pass 1
+[server-tests 17:50:43] result | qwen4-moecache-context | cuda | 64K filled | 126.2 | 211
+[server-tests 17:50:43] start | qwen4-moecache-context | cuda | 96K filled, pass 1
+[server-tests 17:51:06] result | qwen4-moecache-context | cuda | 96K filled | 124.5 | 210
+[server-tests 17:51:06] start | qwen4-moecache-context | cuda | 120K filled, pass 1
+[server-tests 17:51:32] result | qwen4-moecache-context | cuda | 120K filled | 123.4 | 215
+[server-tests 17:51:32] start | qwen4-moecache-context | cuda | 1K filled, pass 2
+[server-tests 17:51:36] result | qwen4-moecache-context | cuda | 1K filled | 131.6 | 207
+[server-tests 17:51:36] start | qwen4-moecache-context | cuda | 16K filled, pass 2
+[server-tests 17:51:42] result | qwen4-moecache-context | cuda | 16K filled | 130.0 | 211
+[server-tests 17:51:42] start | qwen4-moecache-context | cuda | 32K filled, pass 2
+[server-tests 17:51:51] result | qwen4-moecache-context | cuda | 32K filled | 128.1 | 214
+[server-tests 17:51:51] start | qwen4-moecache-context | cuda | 64K filled, pass 2
+[server-tests 17:52:05] result | qwen4-moecache-context | cuda | 64K filled | 126.0 | 212
+[server-tests 17:52:05] start | qwen4-moecache-context | cuda | 96K filled, pass 2
+[server-tests 17:52:25] result | qwen4-moecache-context | cuda | 96K filled | 124.8 | 212
+[server-tests 17:52:25] start | qwen4-moecache-context | cuda | 120K filled, pass 2
+[server-tests 17:52:49] result | qwen4-moecache-context | cuda | 120K filled | 122.9 | 220
+[server-tests 17:52:49] start | qwen4-moecache-context | cuda | 1K filled, pass 3
+[server-tests 17:52:53] result | qwen4-moecache-context | cuda | 1K filled | 132.1 | 210
+[server-tests 17:52:53] start | qwen4-moecache-context | cuda | 16K filled, pass 3
+[server-tests 17:53:00] result | qwen4-moecache-context | cuda | 16K filled | 129.0 | 215
+[server-tests 17:53:00] start | qwen4-moecache-context | cuda | 32K filled, pass 3
+[server-tests 17:53:08] result | qwen4-moecache-context | cuda | 32K filled | 128.3 | 216
+[server-tests 17:53:08] start | qwen4-moecache-context | cuda | 64K filled, pass 3
+[server-tests 17:53:23] result | qwen4-moecache-context | cuda | 64K filled | 126.0 | 218
+[server-tests 17:53:23] start | qwen4-moecache-context | cuda | 96K filled, pass 3
+[server-tests 17:53:42] result | qwen4-moecache-context | cuda | 96K filled | 124.0 | 214
+[server-tests 17:53:42] start | qwen4-moecache-context | cuda | 120K filled, pass 3
+[server-tests 17:54:06] result | qwen4-moecache-context | cuda | 120K filled | 122.8 | 213
+[server-tests 17:54:07] start | qwen4-moecache-mtp-context | cuda | loading, 131,072 tokens
+[server-tests 17:54:25] start | qwen4-moecache-mtp-context | cuda | 1K filled, pass 1
+[server-tests 17:54:29] result | qwen4-moecache-mtp-context | cuda | 1K filled | 170.9 | 240
+[server-tests 17:54:29] start | qwen4-moecache-mtp-context | cuda | 16K filled, pass 1
+[server-tests 17:54:35] result | qwen4-moecache-mtp-context | cuda | 16K filled | 175.3 | 239
+[server-tests 17:54:35] start | qwen4-moecache-mtp-context | cuda | 32K filled, pass 1
+[server-tests 17:54:45] result | qwen4-moecache-mtp-context | cuda | 32K filled | 173.7 | 242
+[server-tests 17:54:45] start | qwen4-moecache-mtp-context | cuda | 64K filled, pass 1
+[server-tests 17:55:03] result | qwen4-moecache-mtp-context | cuda | 64K filled | 173.7 | 247
+[server-tests 17:55:03] start | qwen4-moecache-mtp-context | cuda | 96K filled, pass 1
+[server-tests 17:55:31] result | qwen4-moecache-mtp-context | cuda | 96K filled | 155.8 | 243
+[server-tests 17:55:31] start | qwen4-moecache-mtp-context | cuda | 120K filled, pass 1
+[server-tests 17:56:04] result | qwen4-moecache-mtp-context | cuda | 120K filled | 158.6 | 248
+[server-tests 17:56:04] start | qwen4-moecache-mtp-context | cuda | 1K filled, pass 2
+[server-tests 17:56:08] result | qwen4-moecache-mtp-context | cuda | 1K filled | 170.5 | 245
+[server-tests 17:56:08] start | qwen4-moecache-mtp-context | cuda | 16K filled, pass 2
+[server-tests 17:56:14] result | qwen4-moecache-mtp-context | cuda | 16K filled | 179.3 | 240
+[server-tests 17:56:14] start | qwen4-moecache-mtp-context | cuda | 32K filled, pass 2
+[server-tests 17:56:24] result | qwen4-moecache-mtp-context | cuda | 32K filled | 180.8 | 243
+[server-tests 17:56:24] start | qwen4-moecache-mtp-context | cuda | 64K filled, pass 2
+[server-tests 17:56:41] result | qwen4-moecache-mtp-context | cuda | 64K filled | 162.7 | 241
+[server-tests 17:56:41] start | qwen4-moecache-mtp-context | cuda | 96K filled, pass 2
+[server-tests 17:57:06] result | qwen4-moecache-mtp-context | cuda | 96K filled | 165.7 | 245
+[server-tests 17:57:06] start | qwen4-moecache-mtp-context | cuda | 120K filled, pass 2
+[server-tests 17:57:36] result | qwen4-moecache-mtp-context | cuda | 120K filled | 159.1 | 245
+[server-tests 17:57:36] start | qwen4-moecache-mtp-context | cuda | 1K filled, pass 3
+[server-tests 17:57:40] result | qwen4-moecache-mtp-context | cuda | 1K filled | 180.1 | 251
+[server-tests 17:57:40] start | qwen4-moecache-mtp-context | cuda | 16K filled, pass 3
+[server-tests 17:57:46] result | qwen4-moecache-mtp-context | cuda | 16K filled | 181.7 | 242
+[server-tests 17:57:46] start | qwen4-moecache-mtp-context | cuda | 32K filled, pass 3
+[server-tests 17:57:56] result | qwen4-moecache-mtp-context | cuda | 32K filled | 179.4 | 243
+[server-tests 17:57:56] start | qwen4-moecache-mtp-context | cuda | 64K filled, pass 3
+[server-tests 17:58:13] result | qwen4-moecache-mtp-context | cuda | 64K filled | 168.8 | 248
+[server-tests 17:58:13] start | qwen4-moecache-mtp-context | cuda | 96K filled, pass 3
+[server-tests 17:58:38] result | qwen4-moecache-mtp-context | cuda | 96K filled | 158.8 | 242
+[server-tests 17:58:38] start | qwen4-moecache-mtp-context | cuda | 120K filled, pass 3
+[server-tests 17:59:09] result | qwen4-moecache-mtp-context | cuda | 120K filled | 162.4 | 246
+[server-tests 17:59:10] stage | 2 | 3 | simultaneous requests
+[server-tests 17:59:10] start | qwen4-moecache-concurrent | cuda | loading, 131,072 tokens
+[server-tests 17:59:26] start | qwen4-moecache-concurrent | cuda | 1 at once, pass 1
+[server-tests 18:00:00] result | qwen4-moecache-concurrent | cuda | 1 at once | 121.2 | 204
+[server-tests 18:00:00] start | qwen4-moecache-concurrent | cuda | 2 at once, pass 1
+[server-tests 18:00:21] result | qwen4-moecache-concurrent | cuda | 2 at once | 188.3 | 207
+[server-tests 18:00:21] start | qwen4-moecache-concurrent | cuda | 4 at once, pass 1
+[server-tests 18:00:35] result | qwen4-moecache-concurrent | cuda | 4 at once | 302.7 | 232
+[server-tests 18:00:35] start | qwen4-moecache-concurrent | cuda | 8 at once, pass 1
+[server-tests 18:00:44] result | qwen4-moecache-concurrent | cuda | 8 at once | 428.6 | 232
+[server-tests 18:00:44] start | qwen4-moecache-concurrent | cuda | 1 at once, pass 2
+[server-tests 18:01:18] result | qwen4-moecache-concurrent | cuda | 1 at once | 122.7 | 206
+[server-tests 18:01:18] start | qwen4-moecache-concurrent | cuda | 2 at once, pass 2
+[server-tests 18:01:40] result | qwen4-moecache-concurrent | cuda | 2 at once | 188.4 | 208
+[server-tests 18:01:40] start | qwen4-moecache-concurrent | cuda | 4 at once, pass 2
+[server-tests 18:01:53] result | qwen4-moecache-concurrent | cuda | 4 at once | 296.7 | 230
+[server-tests 18:01:53] start | qwen4-moecache-concurrent | cuda | 8 at once, pass 2
+[server-tests 18:02:03] result | qwen4-moecache-concurrent | cuda | 8 at once | 442.4 | 235
+[server-tests 18:02:03] start | qwen4-moecache-concurrent | cuda | 1 at once, pass 3
+[server-tests 18:02:36] result | qwen4-moecache-concurrent | cuda | 1 at once | 122.6 | 207
+[server-tests 18:02:36] start | qwen4-moecache-concurrent | cuda | 2 at once, pass 3
+[server-tests 18:02:58] result | qwen4-moecache-concurrent | cuda | 2 at once | 190.0 | 210
+[server-tests 18:02:58] start | qwen4-moecache-concurrent | cuda | 4 at once, pass 3
+[server-tests 18:03:11] result | qwen4-moecache-concurrent | cuda | 4 at once | 302.4 | 232
+[server-tests 18:03:11] start | qwen4-moecache-concurrent | cuda | 8 at once, pass 3
+[server-tests 18:03:21] result | qwen4-moecache-concurrent | cuda | 8 at once | 440.7 | 235
+[server-tests 18:03:22] start | qwen4-moecache-mtp-concurrent | cuda | loading, 131,072 tokens
+[server-tests 18:03:40] start | qwen4-moecache-mtp-concurrent | cuda | 1 at once, pass 1
+[server-tests 18:04:07] result | qwen4-moecache-mtp-concurrent | cuda | 1 at once | 148.3 | 221
+[server-tests 18:04:07] start | qwen4-moecache-mtp-concurrent | cuda | 2 at once, pass 1
+[server-tests 18:04:27] result | qwen4-moecache-mtp-concurrent | cuda | 2 at once | 204.4 | 208
+[server-tests 18:04:27] start | qwen4-moecache-mtp-concurrent | cuda | 4 at once, pass 1
+[server-tests 18:04:43] result | qwen4-moecache-mtp-concurrent | cuda | 4 at once | 258.8 | 190
+[server-tests 18:04:43] start | qwen4-moecache-mtp-concurrent | cuda | 8 at once, pass 1
+[server-tests 18:05:03] result | qwen4-moecache-mtp-concurrent | cuda | 8 at once | 202.7 | 146
+[server-tests 18:05:03] start | qwen4-moecache-mtp-concurrent | cuda | 1 at once, pass 2
+[server-tests 18:05:31] result | qwen4-moecache-mtp-concurrent | cuda | 1 at once | 146.7 | 223
+[server-tests 18:05:31] start | qwen4-moecache-mtp-concurrent | cuda | 2 at once, pass 2
+[server-tests 18:05:52] result | qwen4-moecache-mtp-concurrent | cuda | 2 at once | 197.2 | 211
+[server-tests 18:05:52] start | qwen4-moecache-mtp-concurrent | cuda | 4 at once, pass 2
+[server-tests 18:06:09] result | qwen4-moecache-mtp-concurrent | cuda | 4 at once | 245.7 | 192
+[server-tests 18:06:09] start | qwen4-moecache-mtp-concurrent | cuda | 8 at once, pass 2
+[server-tests 18:06:29] result | qwen4-moecache-mtp-concurrent | cuda | 8 at once | 207.8 | 148
+[server-tests 18:06:29] start | qwen4-moecache-mtp-concurrent | cuda | 1 at once, pass 3
+[server-tests 18:06:56] result | qwen4-moecache-mtp-concurrent | cuda | 1 at once | 147.7 | 225
+[server-tests 18:06:56] start | qwen4-moecache-mtp-concurrent | cuda | 2 at once, pass 3
+[server-tests 18:07:16] result | qwen4-moecache-mtp-concurrent | cuda | 2 at once | 203.6 | 213
+[server-tests 18:07:16] start | qwen4-moecache-mtp-concurrent | cuda | 4 at once, pass 3
+[server-tests 18:07:33] result | qwen4-moecache-mtp-concurrent | cuda | 4 at once | 245.1 | 190
+[server-tests 18:07:33] start | qwen4-moecache-mtp-concurrent | cuda | 8 at once, pass 3
+[server-tests 18:07:53] result | qwen4-moecache-mtp-concurrent | cuda | 8 at once | 209.4 | 148
+[server-tests 18:07:54] stage | 3 | 3 | KV cache types
+[server-tests 18:07:54] start | qwen3.8-27b-kv-f16-32k | cuda | loading, 32,768 tokens
+[server-tests 18:08:04] start | qwen3.8-27b-kv-f16-32k | cuda | 32K reserved, f16, pass 1
+[server-tests 18:08:26] result | qwen3.8-27b-kv-f16-32k | cuda | 32K reserved, f16 | 41.6 | 320
+[server-tests 18:08:26] start | qwen3.8-27b-kv-f16-32k | cuda | 32K reserved, f16, pass 2
+[server-tests 18:09:32] program | server | 1798304972 | 1798305332
+[server-tests 18:09:32] stage | 1 | 1 | KV cache types
+[server-tests 18:09:32] start | qwen3.8-27b-kv-q8_0-32k | cuda | loading, 32,768 tokens
+[server-tests 18:09:38] start | qwen3.8-27b-kv-q8_0-32k | cuda | 32K reserved, q8_0, pass 1
+[server-tests 18:10:00] result | qwen3.8-27b-kv-q8_0-32k | cuda | 32K reserved, q8_0 | 41.8 | 355
+[server-tests 18:10:01] start | qwen3.8-27b-kv-q4_0-32k | cuda | loading, 32,768 tokens
+[server-tests 18:10:07] start | qwen3.8-27b-kv-q4_0-32k | cuda | 32K reserved, q4_0, pass 1
+[server-tests 18:10:29] result | qwen3.8-27b-kv-q4_0-32k | cuda | 32K reserved, q4_0 | 41.6 | 351
+[server-tests 18:10:30] start | qwen3.8-27b-kv-f16-64k | cuda | loading, 65,536 tokens
+[server-tests 18:10:35] start | qwen3.8-27b-kv-f16-64k | cuda | 64K reserved, f16, pass 1
+[server-tests 18:11:13] result | qwen3.8-27b-kv-f16-64k | cuda | 64K reserved, f16 | 38.0 | 321
+[server-tests 18:11:13] start | qwen3.8-27b-kv-q8_0-64k | cuda | loading, 65,536 tokens
+[server-tests 18:11:19] start | qwen3.8-27b-kv-q8_0-64k | cuda | 64K reserved, q8_0, pass 1
+[server-tests 18:11:56] result | qwen3.8-27b-kv-q8_0-64k | cuda | 64K reserved, q8_0 | 38.5 | 379
+[server-tests 18:11:57] start | qwen3.8-27b-kv-q4_0-64k | cuda | loading, 65,536 tokens
+[server-tests 18:12:03] start | qwen3.8-27b-kv-q4_0-64k | cuda | 64K reserved, q4_0, pass 1
+[server-tests 18:12:40] result | qwen3.8-27b-kv-q4_0-64k | cuda | 64K reserved, q4_0 | 38.3 | 371
+[server-tests 18:12:40] start | qwen4-moecache-kv-f16-32k | cuda | loading, 32,768 tokens
+[server-tests 18:12:56] start | qwen4-moecache-kv-f16-32k | cuda | 32K reserved, f16, pass 1
+[server-tests 18:13:07] result | qwen4-moecache-kv-f16-32k | cuda | 32K reserved, f16 | 128.8 | 214
+[server-tests 18:13:08] start | qwen4-moecache-kv-q8_0-32k | cuda | loading, 32,768 tokens
+[server-tests 18:13:24] start | qwen4-moecache-kv-q8_0-32k | cuda | 32K reserved, q8_0, pass 1
+[server-tests 18:13:35] result | qwen4-moecache-kv-q8_0-32k | cuda | 32K reserved, q8_0 | 128.1 | 212
+[server-tests 18:13:36] start | qwen4-moecache-kv-q4_0-32k | cuda | loading, 32,768 tokens
+[server-tests 18:13:52] start | qwen4-moecache-kv-q4_0-32k | cuda | 32K reserved, q4_0, pass 1
+[server-tests 18:14:03] result | qwen4-moecache-kv-q4_0-32k | cuda | 32K reserved, q4_0 | 127.8 | 211
+[server-tests 18:14:04] start | qwen4-moecache-kv-f16-64k | cuda | loading, 65,536 tokens
+[server-tests 18:14:17] start | qwen4-moecache-kv-f16-64k | cuda | 64K reserved, f16, pass 1
+[server-tests 18:14:33] result | qwen4-moecache-kv-f16-64k | cuda | 64K reserved, f16 | 125.9 | 213
+[server-tests 18:14:34] start | qwen4-moecache-kv-q8_0-64k | cuda | loading, 65,536 tokens
+[server-tests 18:14:44] start | qwen4-moecache-kv-q8_0-64k | cuda | 64K reserved, q8_0, pass 1
+[server-tests 18:14:58] result | qwen4-moecache-kv-q8_0-64k | cuda | 64K reserved, q8_0 | 125.8 | 215
+[server-tests 18:14:59] start | qwen4-moecache-kv-q4_0-64k | cuda | loading, 65,536 tokens
+[server-tests 18:15:09] start | qwen4-moecache-kv-q4_0-64k | cuda | 64K reserved, q4_0, pass 1
+[server-tests 18:15:22] result | qwen4-moecache-kv-q4_0-64k | cuda | 64K reserved, q4_0 | 125.2 | 214
+[server-tests 18:15:23] finished after 6 min
+[server-tests 18:17:28] program | server | 1798305449 | 1798306229
+[server-tests 18:17:28] stage | 1 | 2 | expert cache
+[server-tests 18:17:28] start | qwen4-experts-2048-mib | cuda | loading, 131,072 tokens
+[server-tests 18:17:45] start | qwen4-experts-2048-mib | cuda | 512 read, pass 1
+[server-tests 18:17:52] result | qwen4-experts-2048-mib | cuda | 512 read | 84.5 | 167
+[server-tests 18:17:52] start | qwen4-experts-2048-mib | cuda | 512 read, pass 2
+[server-tests 18:17:59] result | qwen4-experts-2048-mib | cuda | 512 read | 82.8 | 165
+[server-tests 18:17:59] start | qwen4-experts-2048-mib | cuda | 512 read, pass 3
+[server-tests 18:18:06] result | qwen4-experts-2048-mib | cuda | 512 read | 78.3 | 162
+[server-tests 18:18:06] start | qwen4-experts-2048-mib | cuda | 512 read, pass 4
+[server-tests 18:18:13] result | qwen4-experts-2048-mib | cuda | 512 read | 85.4 | 164
+[server-tests 18:18:13] start | qwen4-experts-2048-mib | cuda | 512 read, pass 5
+[server-tests 18:18:20] result | qwen4-experts-2048-mib | cuda | 512 read | 84.0 | 165
+[server-tests 18:18:20] start | qwen4-experts-2048-mib | cuda | 512 read, pass 6
+[server-tests 18:18:26] result | qwen4-experts-2048-mib | cuda | 512 read | 84.9 | 166
+[server-tests 18:18:26] start | qwen4-experts-2048-mib | cuda | 512 read, pass 7
+[server-tests 18:18:33] result | qwen4-experts-2048-mib | cuda | 512 read | 80.3 | 160
+[server-tests 18:18:33] start | qwen4-experts-2048-mib | cuda | 512 read, pass 8
+[server-tests 18:18:40] result | qwen4-experts-2048-mib | cuda | 512 read | 81.8 | 165
+[server-tests 18:18:40] start | qwen4-experts-2048-mib | cuda | 16K filled, pass 1
+[server-tests 18:18:51] result | qwen4-experts-2048-mib | cuda | 16K filled | 82.2 | 168
+[server-tests 18:18:52] start | qwen4-experts-4096-mib | cuda | loading, 131,072 tokens
+[server-tests 18:19:08] start | qwen4-experts-4096-mib | cuda | 512 read, pass 1
+[server-tests 18:19:14] result | qwen4-experts-4096-mib | cuda | 512 read | 102.3 | 181
+[server-tests 18:19:14] start | qwen4-experts-4096-mib | cuda | 512 read, pass 2
+[server-tests 18:19:20] result | qwen4-experts-4096-mib | cuda | 512 read | 101.4 | 179
+[server-tests 18:19:20] start | qwen4-experts-4096-mib | cuda | 512 read, pass 3
+[server-tests 18:19:26] result | qwen4-experts-4096-mib | cuda | 512 read | 96.1 | 175
+[server-tests 18:19:26] start | qwen4-experts-4096-mib | cuda | 512 read, pass 4
+[server-tests 18:19:32] result | qwen4-experts-4096-mib | cuda | 512 read | 104.6 | 184
+[server-tests 18:19:32] start | qwen4-experts-4096-mib | cuda | 512 read, pass 5
+[server-tests 18:19:37] result | qwen4-experts-4096-mib | cuda | 512 read | 102.6 | 180
+[server-tests 18:19:37] start | qwen4-experts-4096-mib | cuda | 512 read, pass 6
+[server-tests 18:19:43] result | qwen4-experts-4096-mib | cuda | 512 read | 103.0 | 183
+[server-tests 18:19:43] start | qwen4-experts-4096-mib | cuda | 512 read, pass 7
+[server-tests 18:19:49] result | qwen4-experts-4096-mib | cuda | 512 read | 99.2 | 180
+[server-tests 18:19:49] start | qwen4-experts-4096-mib | cuda | 512 read, pass 8
+[server-tests 18:19:55] result | qwen4-experts-4096-mib | cuda | 512 read | 101.5 | 180
+[server-tests 18:19:55] start | qwen4-experts-4096-mib | cuda | 16K filled, pass 1
+[server-tests 18:20:04] result | qwen4-experts-4096-mib | cuda | 16K filled | 100.7 | 184
+[server-tests 18:20:05] start | qwen4-experts-8192-mib | cuda | loading, 131,072 tokens
+[server-tests 18:20:22] start | qwen4-experts-8192-mib | cuda | 512 read, pass 1
+[server-tests 18:20:26] result | qwen4-experts-8192-mib | cuda | 512 read | 122.1 | 198
+[server-tests 18:20:26] start | qwen4-experts-8192-mib | cuda | 512 read, pass 2
+[server-tests 18:20:31] result | qwen4-experts-8192-mib | cuda | 512 read | 122.5 | 199
+[server-tests 18:20:31] start | qwen4-experts-8192-mib | cuda | 512 read, pass 3
+[server-tests 18:20:36] result | qwen4-experts-8192-mib | cuda | 512 read | 120.1 | 199
+[server-tests 18:20:36] start | qwen4-experts-8192-mib | cuda | 512 read, pass 4
+[server-tests 18:20:41] result | qwen4-experts-8192-mib | cuda | 512 read | 123.4 | 197
+[server-tests 18:20:41] start | qwen4-experts-8192-mib | cuda | 512 read, pass 5
+[server-tests 18:20:46] result | qwen4-experts-8192-mib | cuda | 512 read | 123.0 | 202
+[server-tests 18:20:46] start | qwen4-experts-8192-mib | cuda | 512 read, pass 6
+[server-tests 18:20:50] result | qwen4-experts-8192-mib | cuda | 512 read | 122.1 | 200
+[server-tests 18:20:50] start | qwen4-experts-8192-mib | cuda | 512 read, pass 7
+[server-tests 18:20:55] result | qwen4-experts-8192-mib | cuda | 512 read | 122.2 | 196
+[server-tests 18:20:55] start | qwen4-experts-8192-mib | cuda | 512 read, pass 8
+[server-tests 18:21:00] result | qwen4-experts-8192-mib | cuda | 512 read | 123.1 | 201
+[server-tests 18:21:00] start | qwen4-experts-8192-mib | cuda | 16K filled, pass 1
+[server-tests 18:21:08] result | qwen4-experts-8192-mib | cuda | 16K filled | 120.3 | 199
+[server-tests 18:21:09] start | qwen4-experts-12288-mib | cuda | loading, 131,072 tokens
+[server-tests 18:21:26] start | qwen4-experts-12288-mib | cuda | 512 read, pass 1
+[server-tests 18:21:30] result | qwen4-experts-12288-mib | cuda | 512 read | 129.3 | 207
+[server-tests 18:21:30] start | qwen4-experts-12288-mib | cuda | 512 read, pass 2
+[server-tests 18:21:34] result | qwen4-experts-12288-mib | cuda | 512 read | 130.4 | 206
+[server-tests 18:21:34] start | qwen4-experts-12288-mib | cuda | 512 read, pass 3
+[server-tests 18:21:39] result | qwen4-experts-12288-mib | cuda | 512 read | 129.9 | 204
+[server-tests 18:21:39] start | qwen4-experts-12288-mib | cuda | 512 read, pass 4
+[server-tests 18:21:43] result | qwen4-experts-12288-mib | cuda | 512 read | 130.2 | 208
+[server-tests 18:21:43] start | qwen4-experts-12288-mib | cuda | 512 read, pass 5
+[server-tests 18:21:48] result | qwen4-experts-12288-mib | cuda | 512 read | 130.8 | 206
+[server-tests 18:21:48] start | qwen4-experts-12288-mib | cuda | 512 read, pass 6
+[server-tests 18:21:52] result | qwen4-experts-12288-mib | cuda | 512 read | 129.8 | 203
+[server-tests 18:21:52] start | qwen4-experts-12288-mib | cuda | 512 read, pass 7
+[server-tests 18:21:57] result | qwen4-experts-12288-mib | cuda | 512 read | 130.7 | 211
+[server-tests 18:21:57] start | qwen4-experts-12288-mib | cuda | 512 read, pass 8
+[server-tests 18:22:01] result | qwen4-experts-12288-mib | cuda | 512 read | 130.5 | 211
+[server-tests 18:22:01] start | qwen4-experts-12288-mib | cuda | 16K filled, pass 1
+[server-tests 18:22:09] result | qwen4-experts-12288-mib | cuda | 16K filled | 127.2 | 207
+[server-tests 18:22:10] start | qwen4-experts-fit-margin-256 | cuda | loading, 131,072 tokens
+[server-tests 18:22:27] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 1
+[server-tests 18:22:31] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 131.3 | 206
+[server-tests 18:22:31] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 2
+[server-tests 18:22:35] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 133.0 | 212
+[server-tests 18:22:35] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 3
+[server-tests 18:22:39] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 133.0 | 212
+[server-tests 18:22:39] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 4
+[server-tests 18:22:44] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 133.2 | 207
+[server-tests 18:22:44] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 5
+[server-tests 18:22:48] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 133.4 | 208
+[server-tests 18:22:48] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 6
+[server-tests 18:22:52] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 132.8 | 207
+[server-tests 18:22:52] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 7
+[server-tests 18:22:56] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 134.0 | 214
+[server-tests 18:22:56] start | qwen4-experts-fit-margin-256 | cuda | 512 read, pass 8
+[server-tests 18:23:01] result | qwen4-experts-fit-margin-256 | cuda | 512 read | 133.1 | 213
+[server-tests 18:23:01] start | qwen4-experts-fit-margin-256 | cuda | 16K filled, pass 1
+[server-tests 18:23:08] result | qwen4-experts-fit-margin-256 | cuda | 16K filled | 129.2 | 214
+[server-tests 18:23:09] start | qwen4-experts-fit-mmap | cuda | loading, 131,072 tokens
+[server-tests 18:23:20] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 1
+[server-tests 18:23:24] result | qwen4-experts-fit-mmap | cuda | 512 read | 132.0 | 208
+[server-tests 18:23:24] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 2
+[server-tests 18:23:28] result | qwen4-experts-fit-mmap | cuda | 512 read | 133.2 | 206
+[server-tests 18:23:28] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 3
+[server-tests 18:23:32] result | qwen4-experts-fit-mmap | cuda | 512 read | 132.9 | 210
+[server-tests 18:23:32] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 4
+[server-tests 18:23:37] result | qwen4-experts-fit-mmap | cuda | 512 read | 133.8 | 209
+[server-tests 18:23:37] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 5
+[server-tests 18:23:41] result | qwen4-experts-fit-mmap | cuda | 512 read | 133.9 | 211
+[server-tests 18:23:41] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 6
+[server-tests 18:23:45] result | qwen4-experts-fit-mmap | cuda | 512 read | 132.4 | 205
+[server-tests 18:23:45] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 7
+[server-tests 18:23:49] result | qwen4-experts-fit-mmap | cuda | 512 read | 133.7 | 208
+[server-tests 18:23:49] start | qwen4-experts-fit-mmap | cuda | 512 read, pass 8
+[server-tests 18:23:54] result | qwen4-experts-fit-mmap | cuda | 512 read | 133.4 | 206
+[server-tests 18:23:54] start | qwen4-experts-fit-mmap | cuda | 16K filled, pass 1
+[server-tests 18:24:00] result | qwen4-experts-fit-mmap | cuda | 16K filled | 129.2 | 210
+[server-tests 18:24:00] start | qwen4-experts-4096-mib-mtp | cuda | loading, 131,072 tokens
+[server-tests 18:24:12] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 1
+[server-tests 18:24:17] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 112.1 | 192
+[server-tests 18:24:17] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 2
+[server-tests 18:24:23] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 104.7 | 182
+[server-tests 18:24:23] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 3
+[server-tests 18:24:28] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 109.6 | 172
+[server-tests 18:24:28] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 4
+[server-tests 18:24:34] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 109.7 | 195
+[server-tests 18:24:34] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 5
+[server-tests 18:24:39] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 106.1 | 186
+[server-tests 18:24:39] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 6
+[server-tests 18:24:45] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 114.4 | 193
+[server-tests 18:24:45] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 7
+[server-tests 18:24:50] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 111.5 | 176
+[server-tests 18:24:50] start | qwen4-experts-4096-mib-mtp | cuda | 512 read, pass 8
+[server-tests 18:24:55] result | qwen4-experts-4096-mib-mtp | cuda | 512 read | 108.2 | 187
+[server-tests 18:24:55] start | qwen4-experts-4096-mib-mtp | cuda | 16K filled, pass 1
+[server-tests 18:25:04] result | qwen4-experts-4096-mib-mtp | cuda | 16K filled | 110.9 | 186
+[server-tests 18:25:05] start | qwen4-experts-8192-mib-mtp | cuda | loading, 131,072 tokens
+[server-tests 18:25:16] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 1
+[server-tests 18:25:20] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 154.5 | 229
+[server-tests 18:25:20] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 2
+[server-tests 18:25:23] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 151.1 | 224
+[server-tests 18:25:23] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 3
+[server-tests 18:25:27] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 165.1 | 216
+[server-tests 18:25:27] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 4
+[server-tests 18:25:31] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 151.5 | 233
+[server-tests 18:25:31] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 5
+[server-tests 18:25:35] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 152.3 | 222
+[server-tests 18:25:35] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 6
+[server-tests 18:25:39] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 157.5 | 232
+[server-tests 18:25:39] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 7
+[server-tests 18:25:43] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 170.8 | 221
+[server-tests 18:25:43] start | qwen4-experts-8192-mib-mtp | cuda | 512 read, pass 8
+[server-tests 18:25:47] result | qwen4-experts-8192-mib-mtp | cuda | 512 read | 156.8 | 223
+[server-tests 18:25:47] start | qwen4-experts-8192-mib-mtp | cuda | 16K filled, pass 1
+[server-tests 18:25:53] result | qwen4-experts-8192-mib-mtp | cuda | 16K filled | 157.4 | 227
+[server-tests 18:25:55] start | qwen4-experts-fit-margin-256-mtp | cuda | loading, 131,072 tokens
+[server-tests 18:26:06] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 1
+[server-tests 18:26:09] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 173.6 | 248
+[server-tests 18:26:09] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 2
+[server-tests 18:26:13] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 173.1 | 241
+[server-tests 18:26:13] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 3
+[server-tests 18:26:16] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 199.8 | 242
+[server-tests 18:26:16] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 4
+[server-tests 18:26:19] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 168.3 | 245
+[server-tests 18:26:19] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 5
+[server-tests 18:26:23] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 173.7 | 244
+[server-tests 18:26:23] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 6
+[server-tests 18:26:26] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 176.0 | 244
+[server-tests 18:26:26] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 7
+[server-tests 18:26:29] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 202.8 | 240
+[server-tests 18:26:29] start | qwen4-experts-fit-margin-256-mtp | cuda | 512 read, pass 8
+[server-tests 18:26:32] result | qwen4-experts-fit-margin-256-mtp | cuda | 512 read | 179.9 | 249
+[server-tests 18:26:32] start | qwen4-experts-fit-margin-256-mtp | cuda | 16K filled, pass 1
+[server-tests 18:26:34] result | qwen4-experts-fit-margin-256-mtp | cuda | 16K filled | failed: CUDA error: out of memory
+[server-tests 18:26:35] stage | 2 | 2 | batch size
+[server-tests 18:26:35] start | qwen4-ubatch-512 | cuda | loading, 131,072 tokens
+[server-tests 18:26:44] start | qwen4-ubatch-512 | cuda | 4K read, ubatch 512, pass 1
+[server-tests 18:26:47] result | qwen4-ubatch-512 | cuda | 4K read, ubatch 512 | 128.2 | 200
+[server-tests 18:26:47] start | qwen4-ubatch-512 | cuda | 16K read, ubatch 512, pass 1
+[server-tests 18:26:57] result | qwen4-ubatch-512 | cuda | 16K read, ubatch 512 | 128.8 | 211
+[server-tests 18:26:57] start | qwen4-ubatch-512 | cuda | 32K read, ubatch 512, pass 1
+[server-tests 18:27:18] result | qwen4-ubatch-512 | cuda | 32K read, ubatch 512 | 130.6 | 214
+[server-tests 18:27:19] start | qwen4-ubatch-1024 | cuda | loading, 131,072 tokens
+[server-tests 18:27:29] start | qwen4-ubatch-1024 | cuda | 4K read, ubatch 1024, pass 1
+[server-tests 18:27:31] result | qwen4-ubatch-1024 | cuda | 4K read, ubatch 1024 | 127.8 | 208
+[server-tests 18:27:31] start | qwen4-ubatch-1024 | cuda | 16K read, ubatch 1024, pass 1
+[server-tests 18:27:37] result | qwen4-ubatch-1024 | cuda | 16K read, ubatch 1024 | 130.8 | 199
+[server-tests 18:27:37] start | qwen4-ubatch-1024 | cuda | 32K read, ubatch 1024, pass 1
+[server-tests 18:27:49] result | qwen4-ubatch-1024 | cuda | 32K read, ubatch 1024 | 129.9 | 215
+[server-tests 18:27:50] start | qwen4-ubatch-2048 | cuda | loading, 131,072 tokens
+[server-tests 18:27:59] start | qwen4-ubatch-2048 | cuda | 4K read, ubatch 2048, pass 1
+[server-tests 18:28:01] result | qwen4-ubatch-2048 | cuda | 4K read, ubatch 2048 | 127.9 | 185
+[server-tests 18:28:01] start | qwen4-ubatch-2048 | cuda | 16K read, ubatch 2048, pass 1
+[server-tests 18:28:06] result | qwen4-ubatch-2048 | cuda | 16K read, ubatch 2048 | 128.9 | 211
+[server-tests 18:28:06] start | qwen4-ubatch-2048 | cuda | 32K read, ubatch 2048, pass 1
+[server-tests 18:28:14] result | qwen4-ubatch-2048 | cuda | 32K read, ubatch 2048 | 128.5 | 192
+[server-tests 18:28:15] start | qwen4-ubatch-4096 | cuda | loading, 131,072 tokens
+[server-tests 18:28:24] start | qwen4-ubatch-4096 | cuda | 4K read, ubatch 4096, pass 1
+[server-tests 18:28:26] result | qwen4-ubatch-4096 | cuda | 4K read, ubatch 4096 | 127.4 | 214
+[server-tests 18:28:26] start | qwen4-ubatch-4096 | cuda | 16K read, ubatch 4096, pass 1
+[server-tests 18:28:30] result | qwen4-ubatch-4096 | cuda | 16K read, ubatch 4096 | 128.4 | 215
+[server-tests 18:28:30] start | qwen4-ubatch-4096 | cuda | 32K read, ubatch 4096, pass 1
+[server-tests 18:28:36] result | qwen4-ubatch-4096 | cuda | 32K read, ubatch 4096 | 127.5 | 209
+[server-tests 18:28:37] start | qwen4-ubatch-8192 | cuda | loading, 131,072 tokens
+[server-tests 18:28:47] start | qwen4-ubatch-8192 | cuda | 4K read, ubatch 8192, pass 1
+[server-tests 18:28:49] result | qwen4-ubatch-8192 | cuda | 4K read, ubatch 8192 | 126.4 | 207
+[server-tests 18:28:50] finished after 11 min
+[server-tests 18:52:49] program | server | 1798307570 | 1798307690
+[server-tests 18:52:49] stage | 1 | 1 | expert cache
+[server-tests 18:52:49] start | qwen4-experts-2048-mib-mtp | cuda | loading, 131,072 tokens
+[server-tests 18:53:00] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 1
+[server-tests 18:53:07] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 81.1 | 165
+[server-tests 18:53:07] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 2
+[server-tests 18:53:14] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 75.7 | 160
+[server-tests 18:53:14] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 3
+[server-tests 18:53:22] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 79.8 | 154
+[server-tests 18:53:22] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 4
+[server-tests 18:53:29] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 78.2 | 168
+[server-tests 18:53:29] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 5
+[server-tests 18:53:36] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 76.8 | 161
+[server-tests 18:53:36] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 6
+[server-tests 18:53:43] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 83.2 | 166
+[server-tests 18:53:43] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 7
+[server-tests 18:53:51] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 80.2 | 154
+[server-tests 18:53:51] start | qwen4-experts-2048-mib-mtp | cuda | 512 read, pass 8
+[server-tests 18:53:58] result | qwen4-experts-2048-mib-mtp | cuda | 512 read | 78.3 | 161
+[server-tests 18:53:58] start | qwen4-experts-2048-mib-mtp | cuda | 16K filled, pass 1
+[server-tests 18:54:08] result | qwen4-experts-2048-mib-mtp | cuda | 16K filled | 81.0 | 161
+[server-tests 18:54:09] finished after 1 min
+END

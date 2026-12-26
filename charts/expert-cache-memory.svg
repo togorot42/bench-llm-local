@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="338" viewBox="0 0 420 338" role="img" aria-labelledby="t d">
+<title id="t">RTX 4090, Qwen4: GiB taken, without MTP</title><desc id="d">2 GiB: card 10.6, RAM 21.4; 4 GiB: card 12.6, RAM 21.3; 8 GiB: card 16.6, RAM 21.3; 12 GiB: card 20.6, RAM 21.2; --moe-cache-fit: card 22.6, RAM 21.8; margin of 256 MiB: card 23.3, RAM 21.3; experts not pinned: card 22.5, RAM 2.0</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="337" rx="8"/>
+<text class="t" x="16" y="26">RTX 4090, Qwen4: GiB taken, without MTP</text>
+<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">card</text>
+<path class="a" d="M77 38h10v10h-10z"/><text class="l" x="92" y="47">RAM</text>
+<text class="n" x="140" y="83" text-anchor="end">2 GiB</text>
+<path class="d" d="M150 66h90.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-90.0z"/><text class="v" x="249.0" y="76">10.6</text>
+<path class="a" d="M150 80h185.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-185.1z"/><text class="v" x="344.1" y="90">21.4</text>
+<text class="n" x="140" y="121" text-anchor="end">4 GiB</text>
+<path class="d" d="M150 104h107.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-107.6z"/><text class="v" x="266.6" y="114">12.6</text>
+<path class="a" d="M150 118h184.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-184.4z"/><text class="v" x="343.4" y="128">21.3</text>
+<text class="n" x="140" y="159" text-anchor="end">8 GiB</text>
+<path class="d" d="M150 142h142.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-142.9z"/><text class="v" x="301.9" y="152">16.6</text>
+<path class="a" d="M150 156h184.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-184.5z"/><text class="v" x="343.5" y="166">21.3</text>
+<text class="n" x="140" y="197" text-anchor="end">12 GiB</text>
+<path class="d" d="M150 180h178.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-178.0z"/><text class="v" x="337.0" y="190">20.6</text>
+<path class="a" d="M150 194h184.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-184.0z"/><text class="v" x="343.0" y="204">21.2</text>
+<text class="n" x="140" y="235" text-anchor="end">--moe-cache-fit</text>
+<path class="d" d="M150 218h195.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-195.6z"/><text class="v" x="354.6" y="228">22.6</text>
+<path class="a" d="M150 232h188.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-188.9z"/><text class="v" x="347.9" y="242">21.8</text>
+<text class="n" x="140" y="273" text-anchor="end">margin of 256 MiB</text>
+<path class="d" d="M150 256h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="266">23.3</text>
+<path class="a" d="M150 270h184.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-184.6z"/><text class="v" x="343.6" y="280">21.3</text>
+<text class="n" x="140" y="311" text-anchor="end">experts not pinned</text>
+<path class="d" d="M150 294h195.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-195.2z"/><text class="v" x="354.2" y="304">22.5</text>
+<path class="a" d="M150 308h14.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-14.6z"/><text class="v" x="173.6" y="318">2.0</text>
+</svg>

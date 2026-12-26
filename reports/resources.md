@@ -1,4 +1,4 @@
-# Long context, concurrent requests, energy and memory: every card, December 24 and 25, 2026
+# Long context, concurrent requests, energy and memory: every card, December 24 to 26, 2026
 
 The same machine and the same files for every card. The [interactive page](https://togorot42.github.io/bench-llm-local/site/) shows the same
 measurements, card by card or model by model.
@@ -72,6 +72,7 @@ Prompt tokens per second, for 2,048 more tokens:
 - The RTX 4090 runs out of memory at 64K on Qwen3.6 35B-A3B and Qwen3.8 27B: `llama-bench` ran without quantizing the cache. With a q8_0 cache,
   Qwen3.8 27B runs with 65,536 tokens in `llama-server`.
 - The other models and the two RTX 5060 Ti stop at 16K: see the [common protocol](protocol.md).
+- Qwen4 on the RTX 4090, up to 120K tokens through `llama-server`: [Qwen4 under load](server-tests.md#long-context-up-to-120k-tokens).
 
 ## From 1 to 32 requests at once
 
@@ -115,6 +116,7 @@ Tokens generated per second in total. Each request reads 512 tokens and writes 1
 - On the R9700, ROCm takes the lead between 8 and 16 requests; with 32, it produces 18 to 47% more tokens than Vulkan.
 - On the B70 with Vulkan, throughput drops between 8 and 16 requests, then rises again at 32. The cause is not known.
 - The two RTX 5060 Ti share the layers (`layer`). [One copy of the model per card](rtx-5060-ti.md) gives more with many requests.
+- Qwen4 on the RTX 4090, from 1 to 8 requests, without and with MTP: [Qwen4 under load](server-tests.md#from-1-to-8-requests-at-once).
 
 ## Energy
 
@@ -127,7 +129,7 @@ when both were measured. Tokens generated per joule, card and processor together
 | Qwen3.5 9B Q4_K_M | 0.39 | 0.31 | 0.26 | 0.27 | 0.27 | 0.26 |
 | gpt-oss 20B MXFP4 | 0.70 | 0.67 | 0.48 | 0.40 | 0.44 | 0.42 |
 | Devstral Small 2 24B UD-Q4_K_XL | 0.14 | 0.11 | 0.11 | 0.11 | 0.10 | 0.10 |
-| Qwen3.8 27B Heretic Q4_K_M | 0.13 | 0.12 → 0.32 | 0.10 | 0.09 | 0.09 | 0.09 |
+| Qwen3.8 27B Heretic Q4_K_M | 0.13 → 0.32 | 0.12 → 0.32 | 0.10 | 0.09 | 0.09 | 0.09 |
 | Gemma 4 26B-A4B UD-Q4_K_M | 0.53 | 0.44 | 0.32 | 0.26 | 0.36 | 0.35 |
 | Qwen3.6 27B UD-Q4_K_XL | 0.12 → 0.30 | — → 0.31 | 0.09 → 0.22 | 0.09 → 0.20 | 0.08 → 0.24 | 0.08 → 0.16 |
 | Qwen3.5 27B Q4_K_M | — | — | 0.09 | 0.09 | 0.08 | 0.08 |
@@ -147,7 +149,7 @@ Power of the card, in watts:
 | Qwen3.5 9B Q4_K_M | 336 | 188 | 297 | 297 | 287 | 245 |
 | gpt-oss 20B MXFP4 | 317 | 252 | 300 | 295 | 242 | 199 |
 | Devstral Small 2 24B UD-Q4_K_XL | 354 | 189 | 300 | 300 | 298 | 262 |
-| Qwen3.8 27B Heretic Q4_K_M | 356 | 306 → 260 | 300 | 299 | 286 | 267 |
+| Qwen3.8 27B Heretic Q4_K_M | 356 → 309 | 306 → 260 | 300 | 299 | 286 | 267 |
 | Gemma 4 26B-A4B UD-Q4_K_M | 262 | 159 | 298 | 295 | 212 | 183 |
 | Qwen3.6 27B UD-Q4_K_XL | 351 → 318 | — → 257 | 299 → 292 | 297 → 298 | 289 → 232 | 261 → 277 |
 | Qwen3.5 27B Q4_K_M | — | — | 300 | 298 | 295 | 265 |
@@ -167,7 +169,7 @@ Power of the processor, in watts:
 | Qwen3.5 9B Q4_K_M | 54 | 57 | 52 | 56 | 54 | 38 |
 | gpt-oss 20B MXFP4 | 54 | 57 | 55 | 56 | 56 | 37 |
 | Devstral Small 2 24B UD-Q4_K_XL | 54 | 56 | 44 | 55 | 52 | 36 |
-| Qwen3.8 27B Heretic Q4_K_M | 54 | 56 → 57 | 44 | 55 | 54 | 36 |
+| Qwen3.8 27B Heretic Q4_K_M | 54 → 53 | 56 → 57 | 44 | 55 | 54 | 36 |
 | Gemma 4 26B-A4B UD-Q4_K_M | 54 | 56 | 56 | 56 | 53 | 38 |
 | Qwen3.6 27B UD-Q4_K_XL | 54 → 55 | — → 57 | 44 → 41 | 55 → 44 | 53 → 57 | 36 → 46 |
 | Qwen3.5 27B Q4_K_M | — | — | 44 | 55 | 53 | 36 |
@@ -199,7 +201,7 @@ Card memory, highest reading, in GiB:
 | Qwen3.5 9B Q4_K_M | 6.7 | 7.4 | 6.2 | 6.6 | 6.6 | 6.2 |
 | gpt-oss 20B MXFP4 | 12.2 | 12.7 | 11.8 | 12.2 | 12.0 | 11.7 |
 | Devstral Small 2 24B UD-Q4_K_XL | 19.3 | 20.0 | 19.0 | 19.2 | 19.7 | 18.9 |
-| Qwen3.8 27B Heretic Q4_K_M | 18.8 | 19.2 → 20.6 | 18.3 | 18.7 | 18.8 | 18.3 |
+| Qwen3.8 27B Heretic Q4_K_M | 18.8 → 19.9 | 19.2 → 20.6 | 18.3 | 18.7 | 18.8 | 18.3 |
 | Gemma 4 26B-A4B UD-Q4_K_M | 17.5 | 18.3 | 16.9 | 17.4 | 17.2 | 17.0 |
 | Qwen3.6 27B UD-Q4_K_XL | 20.1 → 20.7 | — → 21.6 | 19.6 → 20.2 | 20.1 → 20.7 | 20.1 → 20.9 | 19.5 → 20.1 |
 | Qwen3.5 27B Q4_K_M | — | — | 18.3 | 18.8 | 18.7 | 18.3 |
@@ -219,7 +221,7 @@ RAM taken by `llama-server`, in GiB:
 | Qwen3.5 9B Q4_K_M | 1.3 | 1.7 | 1.1 | 1.3 | 1.3 | 1.3 |
 | gpt-oss 20B MXFP4 | 0.9 | 1.1 | 0.5 | 0.7 | 0.7 | 0.6 |
 | Devstral Small 2 24B UD-Q4_K_XL | 1.8 | 1.1 | 0.6 | 0.7 | 0.8 | 0.8 |
-| Qwen3.8 27B Heretic Q4_K_M | 2.8 | 3.2 → 3.8 | 2.8 | 2.8 | 2.9 | 2.9 |
+| Qwen3.8 27B Heretic Q4_K_M | 2.8 → 3.3 | 3.2 → 3.8 | 2.8 | 2.8 | 2.9 | 2.9 |
 | Gemma 4 26B-A4B UD-Q4_K_M | 1.5 | 1.8 | 1.2 | 1.2 | 1.9 | 1.2 |
 | Qwen3.6 27B UD-Q4_K_XL | 3.0 → 3.2 | — → 4.0 | 2.7 → 3.2 | 2.8 → 3.2 | 3.0 → 3.3 | 2.8 → 3.2 |
 | Qwen3.5 27B Q4_K_M | — | — | 2.8 | 2.8 | 2.8 | 3.6 |
