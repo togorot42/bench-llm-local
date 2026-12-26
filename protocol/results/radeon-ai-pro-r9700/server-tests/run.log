@@ -1,0 +1,120 @@
+[server-tests 19:58:32] program | server | 1798311512 | 1798312292
+[server-tests 19:58:32] stage | 1 | 2 | filled contexts
+[server-tests 19:58:32] start | qwen4-rocm-context | rocm | loading, 131,072 tokens
+[server-tests 19:58:48] start | qwen4-rocm-context | rocm | 1K filled, pass 1
+[server-tests 19:58:57] result | qwen4-rocm-context | rocm | 1K filled | 67.3 | 230
+[server-tests 19:58:57] start | qwen4-rocm-context | rocm | 16K filled, pass 1
+[server-tests 19:59:09] result | qwen4-rocm-context | rocm | 16K filled | 62.9 | 242
+[server-tests 19:59:09] start | qwen4-rocm-context | rocm | 32K filled, pass 1
+[server-tests 19:59:27] result | qwen4-rocm-context | rocm | 32K filled | 59.6 | 258
+[server-tests 19:59:27] start | qwen4-rocm-context | rocm | 64K filled, pass 1
+[server-tests 19:59:54] result | qwen4-rocm-context | rocm | 64K filled | 54.0 | 286
+[server-tests 19:59:54] start | qwen4-rocm-context | rocm | 96K filled, pass 1
+[server-tests 20:00:32] result | qwen4-rocm-context | rocm | 96K filled | 48.9 | 298
+[server-tests 20:00:32] start | qwen4-rocm-context | rocm | 120K filled, pass 1
+[server-tests 20:01:19] result | qwen4-rocm-context | rocm | 120K filled | 44.9 | 299
+[server-tests 20:01:20] start | qwen4-rocm-mtp-context | rocm | loading, 131,072 tokens
+[server-tests 20:01:30] start | qwen4-rocm-mtp-context | rocm | 1K filled, pass 1
+[server-tests 20:01:35] result | qwen4-rocm-mtp-context | rocm | 1K filled | 111.7 | 283
+[server-tests 20:01:35] start | qwen4-rocm-mtp-context | rocm | 16K filled, pass 1
+[server-tests 20:01:44] result | qwen4-rocm-mtp-context | rocm | 16K filled | 106.6 | 281
+[server-tests 20:01:44] start | qwen4-rocm-mtp-context | rocm | 32K filled, pass 1
+[server-tests 20:01:58] result | qwen4-rocm-mtp-context | rocm | 32K filled | 104.4 | 285
+[server-tests 20:01:58] start | qwen4-rocm-mtp-context | rocm | 64K filled, pass 1
+[server-tests 20:02:21] result | qwen4-rocm-mtp-context | rocm | 64K filled | 107.0 | 284
+[server-tests 20:02:21] start | qwen4-rocm-mtp-context | rocm | 96K filled, pass 1
+[server-tests 20:02:57] result | qwen4-rocm-mtp-context | rocm | 96K filled | 100.8 | 284
+[server-tests 20:02:57] start | qwen4-rocm-mtp-context | rocm | 120K filled, pass 1
+[server-tests 20:03:41] result | qwen4-rocm-mtp-context | rocm | 120K filled | 99.0 | 283
+[server-tests 20:03:42] stage | 2 | 2 | simultaneous requests
+[server-tests 20:03:42] start | qwen4-rocm-concurrent-slots-apart | rocm | loading, 131,072 tokens
+[server-tests 20:03:49] start | qwen4-rocm-concurrent-slots-apart | rocm | 1 at once, pass 1
+[server-tests 20:04:51] result | qwen4-rocm-concurrent-slots-apart | rocm | 1 at once | 66.2 | 241
+[server-tests 20:04:51] start | qwen4-rocm-concurrent-slots-apart | rocm | 2 at once, pass 1
+[server-tests 20:05:42] result | qwen4-rocm-concurrent-slots-apart | rocm | 2 at once | 80.8 | 239
+[server-tests 20:05:42] start | qwen4-rocm-concurrent-slots-apart | rocm | 4 at once, pass 1
+[server-tests 20:06:19] result | qwen4-rocm-concurrent-slots-apart | rocm | 4 at once | 110.8 | 247
+[server-tests 20:06:19] start | qwen4-rocm-concurrent-slots-apart | rocm | 8 at once, pass 1
+[server-tests 20:06:35] result | qwen4-rocm-concurrent-slots-apart | rocm | 8 at once | 255.4 | 294
+[server-tests 20:06:36] start | qwen4-rocm-mtp-concurrent-slots-apart | rocm | loading, 131,072 tokens
+[server-tests 20:06:43] start | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 1 at once, pass 1
+[server-tests 20:07:21] result | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 1 at once | 106.8 | 294
+[server-tests 20:07:21] start | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 2 at once, pass 1
+[server-tests 20:07:57] result | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 2 at once | 116.1 | 291
+[server-tests 20:07:57] start | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 4 at once, pass 1
+[server-tests 20:08:24] result | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 4 at once | 147.2 | 274
+[server-tests 20:08:24] start | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 8 at once, pass 1
+[server-tests 20:08:40] result | qwen4-rocm-mtp-concurrent-slots-apart | rocm | 8 at once | 259.2 | 278
+[server-tests 20:08:41] finished after 10 min
+[server-tests 20:08:41] program | server | 1798312122 | 1798312902
+[server-tests 20:08:41] stage | 1 | 2 | filled contexts
+[server-tests 20:08:41] start | qwen4-vulkan-context | vulkan | loading, 131,072 tokens
+[server-tests 20:08:53] start | qwen4-vulkan-context | vulkan | 1K filled, pass 1
+[server-tests 20:08:58] result | qwen4-vulkan-context | vulkan | 1K filled | 103.4 | 268
+[server-tests 20:08:58] start | qwen4-vulkan-context | vulkan | 16K filled, pass 1
+[server-tests 20:09:07] result | qwen4-vulkan-context | vulkan | 16K filled | 100.3 | 268
+[server-tests 20:09:07] start | qwen4-vulkan-context | vulkan | 32K filled, pass 1
+[server-tests 20:09:22] result | qwen4-vulkan-context | vulkan | 32K filled | 98.3 | 269
+[server-tests 20:09:22] start | qwen4-vulkan-context | vulkan | 64K filled, pass 1
+[server-tests 20:09:46] result | qwen4-vulkan-context | vulkan | 64K filled | 95.9 | 270
+[server-tests 20:09:46] start | qwen4-vulkan-context | vulkan | 96K filled, pass 1
+[server-tests 20:10:22] result | qwen4-vulkan-context | vulkan | 96K filled | 95.1 | 274
+[server-tests 20:10:22] start | qwen4-vulkan-context | vulkan | 120K filled, pass 1
+[server-tests 20:11:06] result | qwen4-vulkan-context | vulkan | 120K filled | 94.1 | 274
+[server-tests 20:11:06] start | qwen4-vulkan-mtp-context | vulkan | loading, 131,072 tokens
+[server-tests 20:11:19] start | qwen4-vulkan-mtp-context | vulkan | 1K filled, pass 1
+[server-tests 20:11:24] result | qwen4-vulkan-mtp-context | vulkan | 1K filled | 128.2 | 283
+[server-tests 20:11:24] start | qwen4-vulkan-mtp-context | vulkan | 16K filled, pass 1
+[server-tests 20:11:33] result | qwen4-vulkan-mtp-context | vulkan | 16K filled | 124.9 | 290
+[server-tests 20:11:33] start | qwen4-vulkan-mtp-context | vulkan | 32K filled, pass 1
+[server-tests 20:11:47] result | qwen4-vulkan-mtp-context | vulkan | 32K filled | 138.1 | 289
+[server-tests 20:11:47] start | qwen4-vulkan-mtp-context | vulkan | 64K filled, pass 1
+[server-tests 20:12:14] result | qwen4-vulkan-mtp-context | vulkan | 64K filled | 128.0 | 290
+[server-tests 20:12:14] start | qwen4-vulkan-mtp-context | vulkan | 96K filled, pass 1
+[server-tests 20:12:53] result | qwen4-vulkan-mtp-context | vulkan | 96K filled | 118.7 | 290
+[server-tests 20:12:53] start | qwen4-vulkan-mtp-context | vulkan | 120K filled, pass 1
+[server-tests 20:13:42] result | qwen4-vulkan-mtp-context | vulkan | 120K filled | 123.5 | 291
+[server-tests 20:13:43] stage | 2 | 2 | simultaneous requests
+[server-tests 20:13:44] program | server | 1798312424 | 1798312664
+[server-tests 20:13:44] stage | 1 | 1 | simultaneous requests
+[server-tests 20:13:44] start | qwen4-rocm-concurrent | rocm | loading, 131,072 tokens
+[server-tests 20:13:51] start | qwen4-rocm-concurrent | rocm | 1 at once, pass 1
+[server-tests 20:14:53] result | qwen4-rocm-concurrent | rocm | 1 at once | 66.8 | 245
+[server-tests 20:14:53] start | qwen4-rocm-concurrent | rocm | 2 at once, pass 1
+[server-tests 20:15:27] result | qwen4-rocm-concurrent | rocm | 2 at once | 120.0 | 245
+[server-tests 20:15:27] start | qwen4-rocm-concurrent | rocm | 4 at once, pass 1
+[server-tests 20:15:47] result | qwen4-rocm-concurrent | rocm | 4 at once | 202.1 | 292
+[server-tests 20:15:47] start | qwen4-rocm-concurrent | rocm | 8 at once, pass 1
+[server-tests 20:16:03] result | qwen4-rocm-concurrent | rocm | 8 at once | 255.4 | 294
+[server-tests 20:16:04] start | qwen4-rocm-mtp-concurrent | rocm | loading, 131,072 tokens
+[server-tests 20:16:11] start | qwen4-rocm-mtp-concurrent | rocm | 1 at once, pass 1
+[server-tests 20:16:50] result | qwen4-rocm-mtp-concurrent | rocm | 1 at once | 105.9 | 294
+[server-tests 20:16:50] start | qwen4-rocm-mtp-concurrent | rocm | 2 at once, pass 1
+[server-tests 20:17:18] result | qwen4-rocm-mtp-concurrent | rocm | 2 at once | 144.7 | 294
+[server-tests 20:17:18] start | qwen4-rocm-mtp-concurrent | rocm | 4 at once, pass 1
+[server-tests 20:17:38] result | qwen4-rocm-mtp-concurrent | rocm | 4 at once | 209.6 | 289
+[server-tests 20:17:38] start | qwen4-rocm-mtp-concurrent | rocm | 8 at once, pass 1
+[server-tests 20:17:53] result | qwen4-rocm-mtp-concurrent | rocm | 8 at once | 273.8 | 277
+[server-tests 20:17:53] finished after 4 min
+[server-tests 20:17:54] program | server | 1798312674 | 1798312914
+[server-tests 20:17:54] stage | 1 | 1 | simultaneous requests
+[server-tests 20:17:54] start | qwen4-vulkan-concurrent | vulkan | loading, 131,072 tokens
+[server-tests 20:18:03] start | qwen4-vulkan-concurrent | vulkan | 1 at once, pass 1
+[server-tests 20:18:44] result | qwen4-vulkan-concurrent | vulkan | 1 at once | 100.2 | 280
+[server-tests 20:18:44] start | qwen4-vulkan-concurrent | vulkan | 2 at once, pass 1
+[server-tests 20:19:11] result | qwen4-vulkan-concurrent | vulkan | 2 at once | 150.0 | 271
+[server-tests 20:19:11] start | qwen4-vulkan-concurrent | vulkan | 4 at once, pass 1
+[server-tests 20:19:29] result | qwen4-vulkan-concurrent | vulkan | 4 at once | 223.4 | 276
+[server-tests 20:19:29] start | qwen4-vulkan-concurrent | vulkan | 8 at once, pass 1
+[server-tests 20:19:44] result | qwen4-vulkan-concurrent | vulkan | 8 at once | 281.9 | 272
+[server-tests 20:19:45] start | qwen4-vulkan-mtp-concurrent | vulkan | loading, 131,072 tokens
+[server-tests 20:19:55] start | qwen4-vulkan-mtp-concurrent | vulkan | 1 at once, pass 1
+[server-tests 20:20:28] result | qwen4-vulkan-mtp-concurrent | vulkan | 1 at once | 123.4 | 288
+[server-tests 20:20:28] start | qwen4-vulkan-mtp-concurrent | vulkan | 2 at once, pass 1
+[server-tests 20:20:53] result | qwen4-vulkan-mtp-concurrent | vulkan | 2 at once | 166.0 | 279
+[server-tests 20:20:53] start | qwen4-vulkan-mtp-concurrent | vulkan | 4 at once, pass 1
+[server-tests 20:21:11] result | qwen4-vulkan-mtp-concurrent | vulkan | 4 at once | 232.0 | 263
+[server-tests 20:21:11] start | qwen4-vulkan-mtp-concurrent | vulkan | 8 at once, pass 1
+[server-tests 20:21:26] result | qwen4-vulkan-mtp-concurrent | vulkan | 8 at once | 270.1 | 237
+[server-tests 20:21:27] finished after 4 min
+END

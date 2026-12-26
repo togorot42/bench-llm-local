@@ -119,7 +119,7 @@ function followHash(){const s=location.hash.length>1&&document.getElementById(lo
 openGroup(groups[0]);addEventListener('hashchange',followHash);
 
 // explorer
-const D=JSON.parse($('#explorer-data').textContent),NAMES={'cuda-mtp':'CUDA with MTP',cuda:'CUDA',rocm:'ROCm',sycl:'SYCL',vulkan:'Vulkan'},has=Object.hasOwn;
+const D=JSON.parse($('#explorer-data').textContent),NAMES={'cuda-mtp':'CUDA with MTP','rocm-mtp':'ROCm with MTP','vulkan-mtp':'Vulkan with MTP',cuda:'CUDA',rocm:'ROCm',sycl:'SYCL',vulkan:'Vulkan'},has=Object.hasOwn;
 const SHOW={speed:'Speed',context:'Long context',requests:'Concurrent requests',energy:'Energy',memory:'Memory'};
 // what each view is drawn from: {tool: {model: {card: measurements}}}
 const SOURCES={speed:{server:D.server,bench:D.bench},energy:{server:D.server,bench:D.bench},memory:{server:D.server},context:{bench:D.contexts,server:D.served.contexts},requests:{bench:D.requests,server:D.served.requests}};
@@ -140,7 +140,7 @@ el('div',{class:'track',tabindex:0,'data-tip':JSON.stringify(b.tip)},el('span',{
 // chart of curves. axis: {at: value → position from 0 to 1, ticks, tick, label, title}
 const svg=(name,attrs,...children)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);e.append(...children);return e};
 const filled=most=>({at:x=>x/most,ticks:[0,1,2,3,4].map(i=>i*most/4),tick:n=>n?n/1024+'K':'0',label:'tokens already in context',title:n=>n?nb(n)+' tokens in context':'empty context'}),FILLED={bench:filled(65536),server:filled(131072)};
-const TOGETHER={at:n=>Math.log2(n)/5,ticks:[1,2,4,8,16,32],tick:n=>n,label:'requests at once',title:requests};
+const together=most=>({at:n=>Math.log2(n)/Math.log2(most),ticks:[1,2,4,8,16,32].filter(n=>n<=most),tick:n=>n,label:'requests at once',title:requests}),TOGETHER={bench:together(32),server:together(8)};
 function curves({title,note,format=speed},series,axis){const L=560,H=262,g=50,h=10,W=L-g-20,B=H-h-44,high=Math.max(...series.flatMap(s=>s.points.map(p=>p[1]))),p10=10**Math.floor(Math.log10(high/4)),step=[1,2,2.5,5,10].find(x=>x*p10>=high/4)*p10,n=Math.ceil(high/step),top=step*n;
 const X=x=>g+axis.at(x)*W,Y=y=>h+B-y/top*B,s=svg('svg',{viewBox:`0 0 ${L} ${H}`,class:'curve',role:'img','aria-label':title});
 for(let i=0;i<=n;i++)s.append(svg('path',{d:`M${g} ${Y(step*i)}H${g+W}`,stroke:'var(--grid)'}),svg('text',{x:g-8,y:Y(step*i)+4,'text-anchor':'end'},nb(step*i,step%1?(step*10%1?2:1):0)));
@@ -196,7 +196,7 @@ all.map(([name,backend,m])=>[name,NAMES[backend],...['tg','tg16k','pp4096'].flat
 const PLACES={context:{bench:[[0,16384,32768,65536],[0,8192,32768,65536]],server:Array(4).fill([1024,16384,32768,65536,98304,122880])},requests:{bench:Array(2).fill([1,2,4,8,16,32]),server:Array(4).fill([1,2,4,8])}};
 const POINTS={context:{bench:[m=>m.tg,m=>m.pp],server:[m=>m.tg,m=>m.pp,m=>m.first,m=>m.joule]},requests:{bench:[m=>m,m=>m.map(([n,v])=>[n,v/n])],server:[1,2,3,4].map(i=>m=>m.map(p=>[p[0],p[i]]))}};
 const PARTS=['a','b','c','d'];
-function pointsRow(who,css,backend,m,tool,text){const stripes=backend==='vulkan'?' striped':backend.endsWith('-mtp')?' mtp':'',context=state.show==='context',where=context?FILLED[tool].title:requests,row={};
+function pointsRow(who,css,backend,m,tool,text){const stripes=backend.startsWith('vulkan')?' striped':'',context=state.show==='context',where=context?FILLED[tool].title:requests,row={};
 POINTS[state.show][tool].forEach((value,i)=>{const t=text[PARTS[i]];row[PARTS[i]]=PLACES[state.show][tool][i].flatMap((x,j)=>{const v=value(m)?.find(p=>p[0]===x)?.[1];
 return v?[{v,css:`${css} q${context?j:5-j}${stripes}`,tip:{title:list(who,NAMES[backend]),lines:[[(t.format||speed)(v)+' '+t.unit,t.what],[where(x),'']]}}]:[]})});
 return{...row,rank:highest(row.a)}}
@@ -221,12 +221,12 @@ memory:{a:{title:'Card memory',note:'GiB used, highest reading during the answer
 foot:'The part of the model that stays in RAM is read through its file (mmap): the system can take this memory back, so it is not counted here, but the model needs it to stay fast. With the expert cache on the NVIDIA cards, the experts are copied to RAM and counted.'},
 context:server?{a:{title:'Generation as the context fills up',note:'tokens per second, 512 tokens written',what:'generated',legend:depth(0),...toks},b:{title:'Prompt processing (prefill)',note:'tokens per second, prompt read from its first token',what:'prompt processing',legend:depth(1),...toks},
 c:{title:'Time to first token (TTFT)',note:'seconds between the request and the first word',unit:'s',what:'before the first token',legend:depth(2),format:x=>nb(x,1)},d:{note:'tokens generated for each joule used by the card and the processor',legend:depth(3),...joules},
-foot:'llama-server with 131,072 tokens reserved and Q8_0 context cache. The prompt has exactly this number of tokens (documentation of llama.cpp) and nothing is reused from the previous one: in a conversation, only the new tokens are read. Mean of three passes.'}
+foot:'llama-server with 131,072 tokens reserved and Q8_0 context cache. The prompt has exactly this number of tokens (documentation of llama.cpp) and nothing is reused from the previous one: in a conversation, only the new tokens are read. Mean of three passes on the RTX 4090; one pass on the R9700, once the embeddings of these prompts are in RAM.'}
 :{a:{title:'Generation as the context fills up',note:'tokens per second',what:'generated',legend:depth(0),...toks},b:{title:'Prompt processing as the context fills up',note:'tokens per second, 2,048 more tokens',what:'prompt processing',legend:depth(1),...toks},
 foot:'Tokens per second, generated (gen.) or read (prompt), with these tokens really in the context before the measurement (llama-bench -d). A dash: not measured, or not enough card memory. Five models go up to 65,536 tokens, the others stop at 16,384. Qwen4 was filled up to 122,880 tokens with llama-server.'},
 requests:server?{a:{title:'All requests together',note:'tokens generated per second in total, reading of the prompts included',what:'in total',legend:count,...toks},b:{title:'For each request',note:'tokens generated per second, once its first token is there',what:'for each request',legend:count,...toks},
 c:{title:'Time to first token (TTFT)',note:'seconds, mean of the requests',unit:'s',what:'before the first token',legend:count,format:x=>nb(x,2)},d:{note:'tokens generated for each joule used by the card and the processor',legend:count,...joules},
-foot:'llama-server with eight slots of 16,384 tokens. Each request reads 512 tokens and writes 512; the same eight requests are sent one by one, then by two, four and eight, three times.'}
+foot:'llama-server with eight slots of 16,384 tokens. Each request reads 512 tokens and writes 512; the same eight requests are sent one by one, then by two, four and eight: three times on the RTX 4090, once on the R9700.'}
 :{a:{title:'All requests together',note:'tokens generated per second in total',what:'in total',legend:count,...toks},b:{title:'For each request',note:'tokens generated per second, total divided by the number of requests',what:'for each request',legend:count,...toks},
 foot:'Tokens generated per second in total (llama-batched-bench). Each request reads 512 tokens and writes 128. RTX 4090, Qwen3.8 27B: not enough card memory for 32 requests. Qwen4 was measured with llama-server, from 1 to 8 requests.'}}[state.show]}
 
@@ -268,8 +268,8 @@ if(!rows.length){$('#charts').replaceChildren(el('div',{class:'panel empty'},el(
 rows.sort((a,b)=>highest(b.a)-highest(a.a));
 if(server&&!rows.some(r=>r.a.length>1)){text.a.legend=null;text.b.legend=state.show==='energy'?[['more','processor']]:null}
 // one model, several points: curves; otherwise bars
-const curve=!byCard&&points&&rows.some(r=>r.a.length>2),lines=value=>rows.map(r=>{const c=D.cards.find(c=>c.name===r.name);return{name:`${r.name}, ${NAMES[r.backend]}`,css:c.class,dash:r.backend==='vulkan'?'6 5':r.backend.endsWith('-mtp')?'2 4':c.class==='5060'&&!c.pair?'2 4':'none',points:value(data[state.model][c.id][r.backend])}}).filter(l=>l.points.length);
-const axis=state.show==='context'?FILLED[tool]:TOGETHER,shown=PARTS.filter(p=>text[p]&&rows.some(r=>r[p].length));
+const curve=!byCard&&points&&rows.some(r=>r.a.length>2),lines=value=>rows.map(r=>{const c=D.cards.find(c=>c.name===r.name);return{name:`${r.name}, ${NAMES[r.backend]}`,css:c.class,dash:r.backend==='vulkan'?'6 5':r.backend==='vulkan-mtp'?'8 3 2 3':r.backend.endsWith('-mtp')||c.class==='5060'&&!c.pair?'2 4':'none',points:value(data[state.model][c.id][r.backend])}}).filter(l=>l.points.length);
+const axis=(state.show==='context'?FILLED:TOGETHER)[tool],shown=PARTS.filter(p=>text[p]&&rows.some(r=>r[p].length));
 $('#charts').replaceChildren(...shown.map((p,i)=>curve?curves(text[p],lines(POINTS[state.show][tool][i]),axis):bars({...text[p],part:p},points&&i?rows.filter(r=>r[p].length):rows)));
 $('#values').replaceChildren((server?serverTable:points?pointsTable:benchTable)(byCard?'Model':'Card',entries,tool));$('#note').textContent=text.foot+(state.show==='memory'?'':' The best of each column is in green.')}
 $$('.modes button').forEach(b=>b.onclick=()=>choose({view:b.dataset.view}));

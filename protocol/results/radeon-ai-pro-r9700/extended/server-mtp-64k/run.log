@@ -1,0 +1,18 @@
+[bench-spec 19:53:33] === qwen3.8-heretic-rocm-mtp
+[bench-spec 19:53:36] qwen3.8-heretic-rocm-mtp: ctx 65536 OK (20237 MiB)
+[bench-spec 19:53:41] qwen3.8-heretic-rocm-mtp: VRAM 20190 MiB, RAM available 59037 MiB
+[bench-spec 19:55:01] qwen3.8-heretic-rocm-mtp: mean tg 65 tok/s
+[bench-spec 19:55:01] === qwen3.8-heretic-vulkan-mtp
+[bench-spec 19:55:07] qwen3.8-heretic-vulkan-mtp: ctx 65536 OK (19725 MiB)
+[bench-spec 19:55:15] qwen3.8-heretic-vulkan-mtp: VRAM 19699 MiB, RAM available 59181 MiB
+[bench-spec 19:56:29] qwen3.8-heretic-vulkan-mtp: mean tg 73 tok/s
+[bench-spec 19:56:29] === qwen4-uncensored-rocm-fit-mtp-64k
+[bench-spec 19:56:33] qwen4-uncensored-rocm-fit-mtp-64k: ctx 65536 OK (25750 MiB)
+[bench-spec 19:56:39] qwen4-uncensored-rocm-fit-mtp-64k: VRAM 25532 MiB, RAM available 58945 MiB
+[bench-spec 19:57:24] qwen4-uncensored-rocm-fit-mtp-64k: mean tg 116 tok/s
+[bench-spec 19:57:24] === qwen4-uncensored-vulkan-fit-mtp-64k
+[bench-spec 19:57:30] qwen4-uncensored-vulkan-fit-mtp-64k: ctx 65536 OK (24938 MiB)
+[bench-spec 19:57:38] qwen4-uncensored-vulkan-fit-mtp-64k: VRAM 24909 MiB, RAM available 59013 MiB
+[bench-spec 19:58:20] qwen4-uncensored-vulkan-fit-mtp-64k: mean tg 133 tok/s
+[bench-spec 19:58:20] results: /home/llm/bench/extended-radeon-ai-pro-r9700/server-mtp-64k/spec-20261226-1953.jsonl
+END

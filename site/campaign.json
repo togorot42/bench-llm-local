@@ -62,11 +62,13 @@
     "server-others/spec-20261225-0035.jsonl",
     "server-moe/spec-20261225-0124.jsonl",
     "server-spin/spec-20261225-0548.jsonl",
-    "server-mtp/spec-20261225-1224.jsonl"
+    "server-mtp/spec-20261225-1224.jsonl",
+    "server-mtp-64k/spec-20261226-1953.jsonl"
    ],
    "overflow": [
     "nano"
-   ]
+   ],
+   "tests": "server-tests/results.jsonl"
   },
   {
    "id": "2-x-geforce-rtx-5060-ti",
@@ -171,7 +173,9 @@
     "r9700-power",
     "r9700-endurance",
     "r9700-context",
+    "r9700-long",
     "r9700-concurrent",
+    "r9700-users",
     "r9700-quantizations",
     "r9700-settings",
     "r9700-vulkan"
@@ -291,9 +295,17 @@
    "R9700: long context",
    "With 65,536 tokens in context, generation loses 17 to 36%. Vulkan keeps a 26 to 29% lead on the three MoE models."
   ],
+  "r9700-long": [
+   "R9700: Qwen4 with up to 120K tokens in context",
+   "llama-server with 131,072 tokens reserved and a batch of 2,048; the whole model is on the card. The prompt really has this many tokens, and 512 are written after it. For generation, Vulkan and MTP are the best choice: 119 to 138 tok/s, whatever the length. Without MTP, Vulkan loses 9% from 1K to 120K tokens, and ROCm a third: MTP brings 24 to 40% with the former, 66 to 120% with the latter. ROCm reads faster from 32K tokens: 5 to 9% without MTP, 14 to 19% with it. With 120K tokens, the first one comes after 35 to 45 seconds. From 16K tokens, the RTX 4090 generates 29 to 43% faster and reads 1.5 to 1.9 times faster. One pass, once the embeddings of the text are in RAM."
+  ],
   "r9700-concurrent": [
    "R9700: concurrent requests",
    "Vulkan leads for a single user on the MoE models, ROCm from 8 to 16 requests upwards. At 32, ROCm produces 18 to 47% more tokens on every model. Each request reads 512 tokens and writes 128."
+  ],
+  "r9700-users": [
+   "R9700: Qwen4 with 1 to 8 requests at once",
+   "The same eight requests (512 tokens read, 512 written) sent in groups of 1, 2, 4 and 8, one pass. With Vulkan and without MTP, eight users get 40 tok/s each and 282 in total, 2.8 times more than a single one. MTP brings 23% to a single user with Vulkan and 59% with ROCm, 11 and 21% to two, and changes the total by −4 to +7% with four or eight: unlike on the RTX 4090, it can stay on. Each card with its best setting, the RTX 4090 produces 20% more tokens with one request and 55% more with eight. The requests of a group are in slots that follow one another. Otherwise llama.cpp computes them separately: in a first series with ROCm, two requests in slots 0 and 2 ran at half the speed."
   ],
   "r9700-quantizations": [
    "R9700: speed by quantization",
@@ -890,7 +902,8 @@
     "radeon-ai-pro-r9700/extended/server-others/spec-20261225-0035.jsonl",
     "radeon-ai-pro-r9700/extended/server-moe/spec-20261225-0124.jsonl",
     "radeon-ai-pro-r9700/extended/server-spin/spec-20261225-0548.jsonl",
-    "radeon-ai-pro-r9700/extended/server-mtp/spec-20261225-1224.jsonl"
+    "radeon-ai-pro-r9700/extended/server-mtp/spec-20261225-1224.jsonl",
+    "radeon-ai-pro-r9700/extended/server-mtp-64k/spec-20261226-1953.jsonl"
    ],
    "pairs": [
     [
@@ -933,6 +946,20 @@
      "ROCm",
      "qwen3.6-27b-rocm-std",
      "qwen3.6-27b-rocm-mtp",
+     false
+    ],
+    [
+     "Qwen3.8 27B Heretic",
+     "Vulkan",
+     "qwen3.8-heretic-vulkan-std",
+     "qwen3.8-heretic-vulkan-mtp",
+     false
+    ],
+    [
+     "Qwen3.8 27B Heretic",
+     "ROCm",
+     "qwen3.8-heretic-rocm-std",
+     "qwen3.8-heretic-rocm-mtp",
      false
     ],
     [
@@ -1082,7 +1109,9 @@
    ],
    "hot_point": "the memory; critical threshold at 108 °C. The chip stays below 90 °C",
    "name": "R9700"
-  }
+  },
+  "tests": "radeon-ai-pro-r9700/server-tests/results.jsonl",
+  "load_backend": "vulkan"
  },
  "b70": {
   "mtp": {
@@ -1375,7 +1404,7 @@
    ],
    [
     "Memory",
-    "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s, then to 6,000 for the RTX 4090"
+    "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s, then to 6,000 for the RTX 4090 and the last tests of the R9700"
    ],
    [
     "Model drive",
@@ -1394,11 +1423,11 @@
  "setup": [
   [
    "Processor",
-   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance, except for llama-server on December 24 on the B70 and with MTP on the R9700: powersave"
+   "Ryzen 9 9950X3D, 16 threads on CPUs 0 to 15 for Qwen4 and Mistral. Governor on performance, except for llama-server on December 24 on the B70 and with MTP on the R9700 on December 25: powersave"
   ],
   [
    "Memory",
-   "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 at 5,600 MT/s, 6,000 for the RTX 4090"
+   "2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 at 5,600 MT/s, 6,000 on December 26 and for the RTX 4090"
   ],
   [
    "System",
@@ -1446,7 +1475,7 @@
   ],
   [
    "llama-server",
-   "Context of 131,072 tokens for Qwen4 and Mistral, 65,536 at most for the others; KV cache in q8_0, flash attention, one request at a time. The questions are in French, except for Qwen4 under load on the RTX 4090: documentation of llama.cpp, in English"
+   "Context of 131,072 tokens for Qwen4 and Mistral, 65,536 at most for the others; KV cache in q8_0, flash attention, one request at a time. The questions are in French, except for Qwen4 under load on the RTX 4090 and the R9700: documentation of llama.cpp, in English"
   ],
   [
    "Quality",
@@ -1485,8 +1514,10 @@
     "sudo protocol/extended.py --hours 8.5",
     "sudo CTX_MEASURE=131072 ./bench-spec.sh lists/server-moe.txt results-moe         # Qwen4 and Mistral 5 Nano",
     "sudo CTX_MEASURE=65536 ./bench-spec.sh lists/server-others.txt results-others    # the other models",
-    "# Qwen4 under load: long contexts, requests at once, KV cache, expert cache and batch; NVIDIA cards",
-    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-tests"
+    "# Qwen4 under load: long contexts, requests at once, KV cache, expert cache and batch",
+    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-tests",
+    "# on the R9700, which holds the whole model: once with ROCm0, once with Vulkan0",
+    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-r9700 --device ROCm0 --fits --stages context,concurrent"
    ]
   },
   {

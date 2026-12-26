@@ -1,4 +1,4 @@
-# Radeon AI PRO R9700: nine hours of measurements, December 25, 2026
+# Radeon AI PRO R9700, December 25 and 26, 2026
 
 Same machine and same files as the [common protocol](protocol.md), llama.cpp b13704, except `llama-server`, in b13665 as for the B70.
 Program: `protocol/extended.py`.
@@ -13,6 +13,7 @@ Program: `protocol/extended.py`.
 - **Quantization.** On Qwen3.6 35B, a MoE, going from Q4 (22 GB) to IQ2 (11 GB) only brings about 20% more speed.
 - **A batch of 2,048 for MoE models**: they read prompts 16 to 30% faster than with the default of 512. Keep the KV cache in F16, never slower than
   Q8_0.
+- **Qwen4 with a long context or a few users: Vulkan and MTP.** 123 tok/s with 120K tokens in context. See [below](#qwen4-under-load).
 - **Vulkan needs coopmat**, its matrix extension: without it, prompt processing is 1.5 to 2.2 times slower.
 - **One hour without a pause**: 28.7 tok/s from start to finish on Qwen3.8 27B, at 299 W. The memory reaches 98 °C, the chip 90 °C.
 
@@ -51,6 +52,7 @@ answers:
 | Qwen3.8 27B | 28.7 → 62.0 | 28.4 → 57.1 | 57% |
 | Qwen3.8 27B Turbo | 30.4 → 59.1 | 30.3 → 54.4 | 71 to 73% |
 | Qwen3.6 27B | 31.3 → 73.5 | 30.8 → 67.5 | 73 to 74% |
+| Qwen3.8 27B Heretic | 32.9 → 73.3 | 32.5 → 65.8 | 64 to 66% |
 | Qwen4 | 103.0 → 127.1 | 64.5 → 106.6 | 46% |
 | Qwen4 uncensored | 106.9 → 129.1 | 73.2 → 115.7 | 45 to 47% |
 | Mistral 5 Nano IQ3, expert cache | — | 56.8 → 62.5 | 38% |
@@ -62,13 +64,34 @@ answers:
 - **Compared with the Arc Pro B70, also with MTP and its best backend**: 33% faster on both versions of Qwen4 (127 and 129 tok/s against 96 and
   97), within 5% on the 27B models ([every card and every backend](mtp.md)).
 - **On Mistral 5 Nano, only with the expert cache**: +10% in IQ3, +21% in Q4.
-- **Processing a long prompt gets slower**: 2 to 4% on the 27B models, 4 to 16% on Qwen4, 17 to 26% on Mistral with ROCm.
+- **Processing a long prompt gets slower**: 1 to 4% on the 27B models, 4 to 16% on Qwen4, 17 to 26% on Mistral with ROCm.
 - **The gain depends on the text**: on Qwen4 with Vulkan, 24 to 33% on code or a calculation, 6 to 14% on an explanation in French.
 - The processor threads are kept awake in all the measurements with MTP. Without MTP, Qwen4 and the 27B models use the default setting: they
   fit entirely on the card and do not depend on it. For Qwen3.6 27B, the file with the MTP layer is not the one measured without MTP, with
   the same quantization.
-- The processor governor was `performance` for the measurements without MTP and `powersave` for those with it. Three configurations repeated
-  with `performance` give the same speeds within 1%.
+- The processor governor was `performance` for the measurements without MTP and `powersave` for those with it, except Heretic, measured on December
+  26 with `performance`. Three configurations repeated with `performance` give the same speeds within 1%.
+
+## Qwen4 under load
+
+`llama-server` with 131,072 tokens reserved and a batch of 2,048, prompts that are really this long, then several requests at once. One pass, December 26.
+
+| | Vulkan | Vulkan, MTP | ROCm | ROCm, MTP |
+|---|---:|---:|---:|---:|
+| Generation with 1K tokens in context (tok/s) | 103.4 | 128.2 | 67.3 | 111.7 |
+| Generation with 120K tokens (tok/s) | 94.1 | 123.5 | 44.9 | 99.0 |
+| Prompt of 120K tokens (tok/s) | 3,193 | 2,724 | 3,468 | 3,153 |
+| First token with 120K tokens (s) | 38.5 | 45.1 | 35.4 | 39.0 |
+| 1 request, total (tok/s) | 100 | 123 | 67 | 106 |
+| 2 requests | 150 | 166 | 120 | 145 |
+| 4 requests | 223 | 232 | 202 | 210 |
+| 8 requests | 282 | 270 | 255 | 274 |
+
+- **Vulkan with MTP** is the best choice up to four requests at once. With eight, MTP costs 4% with Vulkan.
+- **ROCm without MTP loses a third of its speed** between 1K and 120K tokens, Vulkan 9%.
+- Every length, energy, memory and the comparison with the RTX 4090: [Qwen4 under load](server-tests.md).
+- Uncensored Qwen4 and Heretic with MTP and 65,536 tokens reserved, against the RTX 4090 and the two RTX 5060 Ti: [three configurations in the same
+  conditions](server-tests.md#three-configurations-in-the-same-conditions).
 
 ## Batch size and KV cache
 
@@ -116,7 +139,9 @@ pass, in the worst case:
 - Mistral Q4 with the expert cache does not start with Vulkan (the context cannot be created), as on the B70.
 - At 6:17 a.m., the display of the AMD driver froze and the memory clock no longer rose normally. No published measurement dates from that
   period; the machine was restarted before going on.
+- RAM ran at 5,600 MT/s on December 25 and at 6,000 on December 26. The models measured on December 26 fit on the card.
 - Power comes from the sensors of the card and of the processor, not from a measurement at the wall.
 
 Raw measurements: `protocol/results/radeon-ai-pro-r9700/extended/`. The `server-offload` folder holds the settings tried to find the cause,
-`server-spin` the measurements repeated with the threads kept awake, `server-mtp` the measurements with MTP.
+`server-spin` the measurements repeated with the threads kept awake, `server-mtp` and `server-mtp-64k` the measurements with MTP. Qwen4 under load:
+`protocol/results/radeon-ai-pro-r9700/server-tests/`.

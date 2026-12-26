@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-from build import BACKENDS, fastest, read_contexts, read_lines, read_protocol, read_requests, read_server, read_settings, read_tests, summary, with_reference
+from build import BACKENDS, fastest, read_contexts, read_lines, read_protocol, read_requests, read_server, read_settings, read_tests, stages, summary, with_reference
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"Qwen4 35B-A3B uncensored, Q4_K_M": "Qwen4 uncensored", "Qwen4 35B-A3B, UD-Q4_K_M": "Qwen4",
@@ -143,21 +143,26 @@ def main():
     compare("rtx4090-mtp", "RTX 4090: tok/s with and without MTP", [("d", "without MTP"), ("d m", "with MTP")],
           [(name.split(",")[0].replace("27B Turbo", "Turbo").replace("27B Heretic", "Heretic"), [d[without], d[using]]) for name, _, without, using, charted in q["pairs"] if charted])
 
-    # server-tests.py: contexts really filled, requests at once, KV cache types, size of the expert cache, batch size
+    # server-tests.py: contexts really filled and requests at once, each card with one backend; then, on the RTX 4090, KV cache types, size of the expert cache, batch size
     q = c["rtx4090"]["tests"]
-    runs = [(k, x["start"], {t: summary(p) for t, p in x["tests"].items()}) for k, x in with_reference(read_tests(q["file"])).items()]
+    tests = with_reference(read_tests(q["file"]))
+    loads = [("d", "RTX 4090", "cuda", stages(tests)), ("c", "R9700", c["r9700"]["load_backend"], stages(read_tests(c["r9700"]["tests"])))]
 
-    def by_mtp(stage, value, label):
+    def under_load(stage, value, label):
         rows = {}
-        for _, start, tests in runs:
-            for t, d in tests.items() if start["stage"] == stage else ():
-                rows.setdefault(label(t), {})[start["mtp"]] = value(d)
-        return [(name, [("d", "without MTP", pair.get(False)), ("d m", "with MTP", pair.get(True))]) for name, pair in rows.items()]
+        for css, card, backend, found in loads:
+            for mtp, end, text in ((False, "", "without MTP"), (True, " m", "with MTP")):
+                for _, start, measured in found[stage]:
+                    for t, d in measured.items() if (start["backend"], start["mtp"]) == (backend, mtp) else ():
+                        rows.setdefault(label(t), []).append((css + end, f"{card} {text}", d[value]))
+        return list(rows.items())
 
-    duo = [("d", "without MTP"), ("d m", "with MTP")]
+    cards_shown = [*((css, f"{card} {BACKENDS[backend]}") for css, card, backend, _ in loads), ("a m", "lighter: with MTP")]
     for name, title, stage, value, digits in (("qwen4-context", "tok/s by prompt length", "context", "each", 0), ("qwen4-ttft", "seconds to first token", "context", "first", 1),
                                               ("qwen4-requests", "total tok/s, 1 to 8 requests", "concurrent", "total", 0), ("qwen4-requests-each", "tok/s for each request", "concurrent", "each", 0)):
-        chart(name, f"RTX 4090, Qwen4: {title}", duo, by_mtp(stage, lambda d, value=value: d[value], lambda t: t.replace(" filled", " tokens").replace(" at once", " request" if t.startswith("1 ") else " requests")), digits=digits)
+        chart(name, f"Qwen4: {title}", cards_shown, under_load(stage, value, lambda t: t.replace(" filled", " tokens").replace(" at once", " request" if t.startswith("1 ") else " requests")), step=12, digits=digits)
+    runs = [(k, x["start"], {t: summary(p) for t, p in x["tests"].items()}) for k, x in tests.items()]
+    duo = [("d", "without MTP"), ("d m", "with MTP")]
     kinds = {"f16": ("a", "F16"), "q8_0": ("b", "Q8_0"), "q4_0": ("d", "Q4_0")}
     sizes, power = {}, {}
     for _, start, tests in runs:

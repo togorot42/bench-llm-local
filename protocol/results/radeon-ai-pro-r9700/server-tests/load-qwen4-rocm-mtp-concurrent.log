@@ -1,0 +1,48 @@
+0.00.206.129 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.981.728 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.01.141.381 I load_tensors: offloaded 42/42 layers to GPU
+0.01.141.384 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.01.141.384 I load_tensors:        ROCm0 model buffer size = 22224.16 MiB
+0.01.141.385 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.02.196.611 I llama_context: n_ctx                 = 131072
+0.02.198.088 I llama_context:  ROCm_Host  output buffer size =     7.58 MiB
+0.02.201.942 I llama_kv_cache:      ROCm0 KV buffer size =  1360.00 MiB
+0.02.201.946 I llama_kv_cache: size = 1360.00 MiB ( 16384 cells,  10 layers,  8/8 seqs), K (q8_0):  680.00 MiB, V (q8_0):  680.00 MiB
+0.02.202.026 I init_rotation:      ROCm0 rotation buffer size =     2.66 MiB
+0.02.203.908 I llama_memory_recurrent:      ROCm0 RS buffer size =   558.48 MiB
+0.02.203.912 I llama_memory_recurrent: size =  558.48 MiB (     8 cells,  40 layers,  8 seqs  3 rs_seq replay), R (f32):   52.50 MiB, S (f32):  502.73 MiB, P (f32):    3.25 MiB
+0.02.205.212 I llama_kv_cache:      ROCm0 KV buffer size =   340.00 MiB
+0.02.205.213 I llama_kv_cache: size =  340.00 MiB ( 16384 cells,  10 layers,  8/8 seqs), K (q8_0):  340.00 MiB, V (q8_0):    0.00 MiB
+0.02.205.274 I init_rotation:      ROCm0 rotation buffer size =     2.50 MiB
+0.02.243.749 I sched_reserve:      ROCm0 compute buffer size =   989.35 MiB
+0.02.243.753 I sched_reserve:  ROCm_Host compute buffer size =   226.38 MiB
+0.02.470.035 I load_tensors: offloaded 42/42 layers to GPU
+0.02.470.038 I load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+0.02.470.038 I load_tensors:        ROCm0 model buffer size =  1388.09 MiB
+0.02.539.791 I llama_context: n_ctx                 = 131072
+0.02.543.170 I llama_context:  ROCm_Host  output buffer size =     7.58 MiB
+0.02.543.907 I llama_kv_cache:      ROCm0 KV buffer size =   256.00 MiB
+0.02.543.909 I llama_kv_cache: size =  256.00 MiB ( 16384 cells,   1 layers,  8/8 seqs), K (f16):  128.00 MiB, V (f16):  128.00 MiB
+0.02.543.917 I llama_memory_recurrent: size =    0.00 MiB (     8 cells,  40 layers,  8 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+0.02.544.368 I llama_kv_cache:      ROCm0 KV buffer size =    64.00 MiB
+0.02.544.369 I llama_kv_cache: size =   64.00 MiB ( 16384 cells,   1 layers,  8/8 seqs), K (f16):   64.00 MiB, V (f16):    0.00 MiB
+0.02.546.015 I sched_reserve:      ROCm0 compute buffer size =   989.35 MiB
+0.02.546.016 I sched_reserve:  ROCm_Host compute buffer size =   226.38 MiB
+0.02.623.623 I mtmd_context:      ROCm0 compute buffer size =   248.10 MiB
+0.02.623.624 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.02.623.740 I reserve_output:      ROCm0 output buffer size =    16.53 MiB
+0.02.623.764 I srv    load_model: initializing, n_slots = 8, n_ctx_slot = 16384, kv_unified = 'false'
+0.02.623.984 I h_nextn_dev_alloc:      ROCm0 h_nextn buffer size =    64.25 MiB
+0.02.625.422 I sched_reserve:      ROCm0 compute buffer size =   989.35 MiB
+0.02.625.423 I sched_reserve:  ROCm_Host compute buffer size =   226.38 MiB
+0.02.638.257 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+0.02.638.268 I slot   load_model: id  1 | task -1 | new slot, n_ctx = 16384
+0.02.638.268 I slot   load_model: id  2 | task -1 | new slot, n_ctx = 16384
+0.02.638.269 I slot   load_model: id  3 | task -1 | new slot, n_ctx = 16384
+0.02.638.269 I slot   load_model: id  4 | task -1 | new slot, n_ctx = 16384
+0.02.638.269 I slot   load_model: id  5 | task -1 | new slot, n_ctx = 16384
+0.02.638.270 I slot   load_model: id  6 | task -1 | new slot, n_ctx = 16384
+0.02.638.270 I slot   load_model: id  7 | task -1 | new slot, n_ctx = 16384
+0.02.640.793 I srv  server_on_li: listening on http://localhost:18125
+0.02.740.111 I sched_reserve:      ROCm0 compute buffer size =   989.37 MiB
+0.02.740.116 I sched_reserve:  ROCm_Host compute buffer size =   226.40 MiB

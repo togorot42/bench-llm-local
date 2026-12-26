@@ -1,0 +1,48 @@
+0.00.207.467 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.999.940 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.01.153.812 I load_tensors: offloaded 42/42 layers to GPU
+0.01.153.815 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.01.153.816 I load_tensors:      Vulkan0 model buffer size = 22224.13 MiB
+0.01.153.816 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.03.377.630 I llama_context: n_ctx                 = 131072
+0.03.378.306 I llama_context: Vulkan_Host  output buffer size =     7.58 MiB
+0.03.386.783 I llama_kv_cache:    Vulkan0 KV buffer size =  1360.00 MiB
+0.03.386.787 I llama_kv_cache: size = 1360.00 MiB ( 16384 cells,  10 layers,  8/8 seqs), K (q8_0):  680.00 MiB, V (q8_0):  680.00 MiB
+0.03.387.606 I init_rotation:    Vulkan0 rotation buffer size =     2.66 MiB
+0.03.389.467 I llama_memory_recurrent:    Vulkan0 RS buffer size =   558.48 MiB
+0.03.389.471 I llama_memory_recurrent: size =  558.48 MiB (     8 cells,  40 layers,  8 seqs  3 rs_seq replay), R (f32):   52.50 MiB, S (f32):  502.73 MiB, P (f32):    3.25 MiB
+0.03.390.486 I llama_kv_cache:    Vulkan0 KV buffer size =   340.00 MiB
+0.03.390.489 I llama_kv_cache: size =  340.00 MiB ( 16384 cells,  10 layers,  8/8 seqs), K (q8_0):  340.00 MiB, V (q8_0):    0.00 MiB
+0.03.390.647 I init_rotation:    Vulkan0 rotation buffer size =     2.50 MiB
+0.03.427.679 I sched_reserve:    Vulkan0 compute buffer size =   621.35 MiB
+0.03.427.681 I sched_reserve: Vulkan_Host compute buffer size =   226.41 MiB
+0.04.551.551 I load_tensors: offloaded 42/42 layers to GPU
+0.04.551.554 I load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+0.04.551.554 I load_tensors:      Vulkan0 model buffer size =  1388.08 MiB
+0.04.694.065 I llama_context: n_ctx                 = 131072
+0.04.694.742 I llama_context: Vulkan_Host  output buffer size =     7.58 MiB
+0.04.696.321 I llama_kv_cache:    Vulkan0 KV buffer size =   256.00 MiB
+0.04.696.330 I llama_kv_cache: size =  256.00 MiB ( 16384 cells,   1 layers,  8/8 seqs), K (f16):  128.00 MiB, V (f16):  128.00 MiB
+0.04.696.341 I llama_memory_recurrent: size =    0.00 MiB (     8 cells,  40 layers,  8 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+0.04.696.886 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+0.04.696.888 I llama_kv_cache: size =   64.00 MiB ( 16384 cells,   1 layers,  8/8 seqs), K (f16):   64.00 MiB, V (f16):    0.00 MiB
+0.04.698.496 I sched_reserve:    Vulkan0 compute buffer size =   659.79 MiB
+0.04.698.498 I sched_reserve: Vulkan_Host compute buffer size =   226.41 MiB
+0.04.829.722 I mtmd_context:    Vulkan0 compute buffer size =   275.48 MiB
+0.04.829.722 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.04.829.746 I reserve_output:    Vulkan0 output buffer size =    16.53 MiB
+0.04.829.771 I srv    load_model: initializing, n_slots = 8, n_ctx_slot = 16384, kv_unified = 'false'
+0.04.830.006 I h_nextn_dev_alloc:    Vulkan0 h_nextn buffer size =    64.25 MiB
+0.04.832.609 I sched_reserve:    Vulkan0 compute buffer size =   659.79 MiB
+0.04.832.610 I sched_reserve: Vulkan_Host compute buffer size =   226.41 MiB
+0.04.905.867 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+0.04.905.878 I slot   load_model: id  1 | task -1 | new slot, n_ctx = 16384
+0.04.905.878 I slot   load_model: id  2 | task -1 | new slot, n_ctx = 16384
+0.04.905.878 I slot   load_model: id  3 | task -1 | new slot, n_ctx = 16384
+0.04.905.879 I slot   load_model: id  4 | task -1 | new slot, n_ctx = 16384
+0.04.905.879 I slot   load_model: id  5 | task -1 | new slot, n_ctx = 16384
+0.04.905.879 I slot   load_model: id  6 | task -1 | new slot, n_ctx = 16384
+0.04.905.879 I slot   load_model: id  7 | task -1 | new slot, n_ctx = 16384
+0.04.908.501 I srv  server_on_li: listening on http://localhost:18125
+0.05.020.212 I sched_reserve:    Vulkan0 compute buffer size =   659.79 MiB
+0.05.020.214 I sched_reserve: Vulkan_Host compute buffer size =   226.42 MiB

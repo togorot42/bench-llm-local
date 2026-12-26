@@ -57,7 +57,7 @@ Tokens generated per second, mean of six answers. Context of 65,536 tokens, 131,
 - In `tensor` mode, llama.cpp cannot fit the model to the free memory (`--fit`): you have to choose the context yourself.
 - For reference, the RTX 4090 generates 102.3 tok/s on Qwen3.8 27B with MTP and 184.2 on uncensored Qwen4, in the same machine:
   [results](rtx-4090.md). With the same context and the same batch as the pair: [190.5 on uncensored Qwen4 and 116.1 on
-  Heretic](server-tests.md#against-the-two-rtx-5060-ti).
+  Heretic](server-tests.md#three-configurations-in-the-same-conditions).
 
 ### Mistral 5 Nano, which overflows into RAM
 

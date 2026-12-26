@@ -1,24 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="224" viewBox="0 0 420 224" role="img" aria-labelledby="t d">
-<title id="t">RTX 4090, Qwen4: total tok/s, 1 to 8 requests</title><desc id="d">1 request: without MTP 122, with MTP 148; 2 requests: without MTP 189, with MTP 202; 4 requests: without MTP 301, with MTP 250; 8 requests: without MTP 437, with MTP 207</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="304" viewBox="0 0 420 304" role="img" aria-labelledby="t d">
+<title id="t">Qwen4: total tok/s, 1 to 8 requests</title><desc id="d">1 request: RTX 4090 without MTP 122, RTX 4090 with MTP 148, R9700 without MTP 100, R9700 with MTP 123; 2 requests: RTX 4090 without MTP 189, RTX 4090 with MTP 202, R9700 without MTP 150, R9700 with MTP 166; 4 requests: RTX 4090 without MTP 301, RTX 4090 with MTP 250, R9700 without MTP 223, R9700 with MTP 232; 8 requests: RTX 4090 without MTP 437, RTX 4090 with MTP 207, R9700 without MTP 282, R9700 with MTP 270</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
 .f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
 @media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
 </style>
-<rect class="f" x=".5" y=".5" width="419" height="223" rx="8"/>
-<text class="t" x="16" y="26">RTX 4090, Qwen4: total tok/s, 1 to 8 requests</text>
-<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">without MTP</text>
-<path class="d m" d="M125 38h10v10h-10z"/><text class="l" x="140" y="47">with MTP</text>
-<text class="n" x="140" y="83" text-anchor="end">1 request</text>
-<path class="d" d="M150 66h54.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-54.3z"/><text class="v" x="213.3" y="76">122</text>
-<path class="d m" d="M150 80h66.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-66.2z"/><text class="v" x="225.2" y="90">148</text>
-<text class="n" x="140" y="121" text-anchor="end">2 requests</text>
-<path class="d" d="M150 104h85.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-85.6z"/><text class="v" x="244.6" y="114">189</text>
-<path class="d m" d="M150 118h91.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-91.6z"/><text class="v" x="250.6" y="128">202</text>
-<text class="n" x="140" y="159" text-anchor="end">4 requests</text>
-<path class="d" d="M150 142h137.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-137.9z"/><text class="v" x="296.9" y="152">301</text>
-<path class="d m" d="M150 156h114.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-114.1z"/><text class="v" x="273.1" y="166">250</text>
-<text class="n" x="140" y="197" text-anchor="end">8 requests</text>
-<path class="d" d="M150 180h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="190">437</text>
-<path class="d m" d="M150 194h93.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-93.9z"/><text class="v" x="252.9" y="204">207</text>
+<rect class="f" x=".5" y=".5" width="419" height="303" rx="8"/>
+<text class="t" x="16" y="26">Qwen4: total tok/s, 1 to 8 requests</text>
+<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">RTX 4090 CUDA</text>
+<path class="c" d="M138 38h10v10h-10z"/><text class="l" x="153" y="47">R9700 Vulkan</text>
+<path class="a m" d="M254 38h10v10h-10z"/><text class="l" x="269" y="47">lighter: with MTP</text>
+<text class="n" x="140" y="93" text-anchor="end">1 request</text>
+<path class="d" d="M150 66h54.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-54.3z"/><text class="v" x="213.3" y="75">122</text>
+<path class="d m" d="M150 78h66.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-66.2z"/><text class="v" x="225.2" y="87">148</text>
+<path class="c" d="M150 90h44.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-44.0z"/><text class="v" x="203.0" y="99">100</text>
+<path class="c m" d="M150 102h54.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-54.9z"/><text class="v" x="213.9" y="111">123</text>
+<text class="n" x="140" y="151" text-anchor="end">2 requests</text>
+<path class="d" d="M150 124h85.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-85.6z"/><text class="v" x="244.6" y="133">189</text>
+<path class="d m" d="M150 136h91.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-91.6z"/><text class="v" x="250.6" y="145">202</text>
+<path class="c" d="M150 148h67.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-67.3z"/><text class="v" x="226.3" y="157">150</text>
+<path class="c m" d="M150 160h74.8a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-74.8z"/><text class="v" x="233.8" y="169">166</text>
+<text class="n" x="140" y="209" text-anchor="end">4 requests</text>
+<path class="d" d="M150 182h137.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-137.9z"/><text class="v" x="296.9" y="191">301</text>
+<path class="d m" d="M150 194h114.1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-114.1z"/><text class="v" x="273.1" y="203">250</text>
+<path class="c" d="M150 206h101.7a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-101.7z"/><text class="v" x="260.7" y="215">223</text>
+<path class="c m" d="M150 218h105.8a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-105.8z"/><text class="v" x="264.8" y="227">232</text>
+<text class="n" x="140" y="267" text-anchor="end">8 requests</text>
+<path class="d" d="M150 240h202.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="249">437</text>
+<path class="d m" d="M150 252h93.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-93.9z"/><text class="v" x="252.9" y="261">207</text>
+<path class="c" d="M150 264h129.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-129.2z"/><text class="v" x="288.2" y="273">282</text>
+<path class="c m" d="M150 276h123.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-123.6z"/><text class="v" x="282.6" y="285">270</text>
 </svg>

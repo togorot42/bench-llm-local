@@ -53,15 +53,18 @@ Context of 65,536 tokens for the 27B models and 131,072 for the others, except u
 - **MTP slows long prompts down**, by 5 to 31% on Qwen4 and 2 to 21% on Mistral with the fastest setting of each card, by 5% at most on
   Qwen3.8 and Qwen3.6 27B. With SYCL, the B70 even gains 5 to 7% on these two models.
 - **With several requests at once, MTP can cost speed**: on Qwen4 with the RTX 4090, it helps one or two users, then costs 17% of the total with four
-  requests and 53% with eight. [Detail](server-tests.md#from-1-to-8-requests-at-once).
-- **Qwen3.8 27B Heretic**, only measured with MTP on the NVIDIA cards: 52.7 → 116.1 tok/s on the RTX 4090, 45.1 → 101.9 on the two RTX 5060 Ti.
+  requests and 53% with eight. On the R9700, it brings 4% with four, then costs 4% with eight with Vulkan and brings 7% with ROCm.
+  [Detail](server-tests.md#from-1-to-8-requests-at-once).
+- **Qwen3.8 27B Heretic**, not measured with MTP on the B70: 52.7 → 116.1 tok/s on the RTX 4090, 45.1 → 101.9 on the two RTX 5060 Ti, 32.9 → 73.3 on
+  the R9700 with Vulkan and 32.5 → 65.8 with ROCm. [Same conditions for the three](server-tests.md#three-configurations-in-the-same-conditions).
 
 ## Limits
 
 - On the NVIDIA cards, `llama-server` was only measured with CUDA. The [common protocol](protocol.md) also measures Vulkan on them, without MTP.
 - On the two RTX 5060 Ti, standard Qwen4, Mistral and Turbo were not measured in `tensor` mode, nor Qwen3.6 27B in this mode without MTP.
 - On the R9700 with Vulkan, Mistral Q4 was not measured with MTP.
-- RAM ran at 6,000 MT/s for the RTX 4090 and at 5,600 for the others: possibly a small advantage on Qwen4 and Mistral.
+- RAM ran at 6,000 MT/s for the RTX 4090 and at 5,600 for the others: possibly a small advantage on Qwen4 and Mistral. The R9700 with Heretic and MTP
+  also ran at 6,000, but this model fits on the card.
 - For Qwen3.6 27B, the file with the MTP layer is not the one measured without MTP, with the same quantization.
 - Every setting tried, card by card: [RTX 4090](rtx-4090.md), [RTX 5060 Ti](rtx-5060-ti.md), [R9700](radeon-r9700.md), [B70](arc-pro-b70.md).
 

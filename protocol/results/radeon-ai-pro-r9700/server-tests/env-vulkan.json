@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-26T20:17:54+0100",
+ "kernel": "7.3.8+deb13-amd64",
+ "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+ "memory": [
+  "32 GB",
+  "CMK64GX5M2B6600C32",
+  "6000 MT/s",
+  "32 GB",
+  "CMK64GX5M2B6600C32",
+  "6000 MT/s"
+ ],
+ "card": {
+  "pci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 48 [Radeon AI PRO R9700] [1002:7551] (rev c0)",
+  "vbios": "113-R9700AT-F40",
+  "limit_w": 300.0,
+  "memory_mib": 32624,
+  "pcie": "32.0 GT/s PCIe x16",
+  "drivers": [
+   "amdrocm-core10.2-gfx1201 10.2.0-2",
+   "firmware-amd-graphics 20261019-1~bpo13+1",
+   "mesa-vulkan-drivers 26.1.6-1~bpo13+1"
+  ]
+ },
+ "device": "Vulkan0",
+ "llama_cpp": {
+  "build": 13665,
+  "commit": "868803eb5"
+ },
+ "governor": "performance",
+ "text_characters": 1054061,
+ "written": 512,
+ "sampling": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20
+ }
+}

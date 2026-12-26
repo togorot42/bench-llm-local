@@ -77,7 +77,7 @@ The context is really filled before each measurement, not just reserved.
 - **64K tokens can be too much for 24 GB**: Qwen3.6 35B and Qwen3.8 27B no longer fit on the RTX 4090, with a cache that is not quantized.
 - **Reading slows down even more**: with 64K tokens, prompt processing loses 40 to 59% on the RTX 4090, 37 to 68% on the R9700 with Vulkan and
   56 to 88% on the B70 with SYCL.
-- **Not measured**: more than 64K tokens, except for [Qwen4 on the RTX 4090](#qwen4-on-the-rtx-4090-120k-tokens-then-8-users), and more than 16K on
+- **Not measured**: more than 64K tokens, except for [Qwen4 on the RTX 4090 and the R9700](#qwen4-with-120k-tokens-then-8-users), and more than 16K on
   the RTX 5060 Ti.
 
 Details: [five models, from 0 to 64K tokens](reports/resources.md#long-context).
@@ -145,21 +145,24 @@ Details: [every model and every backend](reports/resources.md#memory).
 
 Details: [RTX 4090](reports/rtx-4090.md).
 
-## Qwen4 on the RTX 4090: 120K tokens, then 8 users
+## Qwen4 with 120K tokens, then 8 users
 
 <p>
-<img width="49%" src="charts/qwen4-context.svg" alt="Qwen4 on the RTX 4090: tokens generated per second after prompts of 1K, 16K, 32K, 64K, 96K and 120K tokens, without and with MTP">
-<img width="49%" src="charts/qwen4-ttft.svg" alt="Qwen4 on the RTX 4090: seconds before the first token after the same prompts, without and with MTP">
-<img width="49%" src="charts/qwen4-requests.svg" alt="Qwen4 on the RTX 4090: tokens per second in total with 1, 2, 4 and 8 requests at once, without and with MTP">
-<img width="49%" src="charts/qwen4-requests-each.svg" alt="Qwen4 on the RTX 4090: tokens per second for each request with 1, 2, 4 and 8 requests at once, without and with MTP">
+<img width="49%" src="charts/qwen4-context.svg" alt="Qwen4 on the RTX 4090 and the R9700: tokens generated per second after prompts of 1K, 16K, 32K, 64K, 96K and 120K tokens, without and with MTP">
+<img width="49%" src="charts/qwen4-ttft.svg" alt="Qwen4 on the RTX 4090 and the R9700: seconds before the first token after the same prompts, without and with MTP">
+<img width="49%" src="charts/qwen4-requests.svg" alt="Qwen4 on the RTX 4090 and the R9700: tokens per second in total with 1, 2, 4 and 8 requests at once, without and with MTP">
+<img width="49%" src="charts/qwen4-requests-each.svg" alt="Qwen4 on the RTX 4090 and the R9700: tokens per second for each request with 1, 2, 4 and 8 requests at once, without and with MTP">
 </p>
 
-`llama-server` with the expert cache. The prompts are really this long, and each answer has 512 tokens.
+`llama-server`: the RTX 4090 with the expert cache, the R9700 with Vulkan, which generates faster than ROCm here. The prompts are really this long, and
+each answer has 512 tokens.
 
-- **A long context barely slows generation down**: from 1K to 120K tokens, it loses 6% without MTP and 8% with it.
-- **Reading is what takes time**: with 120K tokens, the first token comes after 20 seconds, 28 with MTP.
-- **MTP is for one or two users**: it costs 17% of the total speed with four requests at once, 53% with eight.
-- **Eight users get 63 tok/s each without MTP**, 437 in total, with three times more tokens per joule than a single one.
+- **A long context barely slows generation down**: from 1K to 120K tokens, the RTX 4090 loses 6% without MTP and 8% with it, the R9700 9 and 4%. With
+  ROCm and no MTP, the R9700 loses a third.
+- **Reading is what takes time**: with 120K tokens, the first token comes after 20 seconds on the RTX 4090 and 38.5 on the R9700, 28 and 45 with MTP.
+- **On the RTX 4090, MTP is for one or two users**: it costs 17% of the total speed with four requests at once, 53% with eight. On the R9700, it
+  brings 23% to a single user and 11% to two, then hardly matters.
+- **Eight users without MTP** get 63 tok/s each on the RTX 4090 and 40 on the R9700: 437 and 282 in total.
 
 ## RTX 4090: expert cache, batch and KV cache
 
@@ -191,8 +194,8 @@ Details: [Qwen4 under load](reports/server-tests.md), [five other models](report
 - **A single 5060 Ti is enough for Qwen3.8 27B in Q3**: 61 tok/s with MTP and a context of 32,768 tokens.
 - **For many requests, one copy of the model per card**: 44% more throughput on gpt-oss 20B with 32 requests.
 - **Against the RTX 4090 in the same conditions** (MTP, 65,536 tokens of context, same batch): the 4090 is 28% faster on uncensored Qwen4, 190 tok/s
-  against 149, and 14% on Qwen3.8 27B Heretic, 116 against 102. For Qwen4, it needs 22 GiB of RAM, the pair 3:
-  [detail](reports/server-tests.md#against-the-two-rtx-5060-ti).
+  against 149, and 14% on Qwen3.8 27B Heretic, 116 against 102. For Qwen4, it needs 22 GiB of RAM, the pair 3. The R9700 reaches 134 and 73:
+  [detail](reports/server-tests.md#three-configurations-in-the-same-conditions).
 
 Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 
@@ -209,10 +212,12 @@ Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
   55 tok/s with ROCm. Any llama.cpp built with GCC can be affected, whatever the card.
 - **Turn MTP on for the 27B models and Qwen4**: 1.8 to 2.3 times faster on the former, +21 to +65% on Qwen4. On Mistral 5 Nano, it only helps
   with the expert cache.
+- **Qwen4 with a long context or a few users: Vulkan and MTP.** 123 tok/s with 120K tokens in context, 232 in total with four requests at once.
+  [Detail](reports/server-tests.md).
 - **Lower the power limit to 210 W**: generation loses 1 to 5%, prompt processing 10 to 14%, and each joule produces 20 to 41% more tokens.
 - **Set `--ubatch-size` to 2,048 for MoE models**: they read a prompt of 4K tokens 16 to 30% faster than with 512. The dense ones hardly change.
 - **Keep the KV cache in F16**: with 4K tokens in context, Q8_0 makes generation 0 to 7% slower.
-- **Vulkan for a single user, ROCm for many**: ROCm takes the lead between 8 and 16 concurrent requests.
+- **Vulkan for a single user, ROCm for many**: on five other models, ROCm takes the lead between 8 and 16 concurrent requests.
 - **One hour without a pause does not slow it down**: 28.7 tok/s from start to finish.
 
 Details: [Radeon AI PRO R9700](reports/radeon-r9700.md).
@@ -252,7 +257,7 @@ Details: [quality](reports/quality.md).
 | `protocol/results/` | Common protocol, card by card: every measurement (`card-*.jsonl`), the environment and one sensor reading per second |
 | `protocol/results/*/extended/` | Long measurements: power, context, concurrent requests, split between two cards, quantizations, one hour of endurance |
 | `protocol/results/*/extended/server-*/` | `llama-server`: one line per configuration with every answer, one sensor reading per second, the exact commands (`list.txt`), the startup logs and the versions |
-| `protocol/results/geforce-rtx-4090/server-tests/` | Qwen4 under load on the RTX 4090: one line per request (`results.jsonl`), two sensor readings per second, the startup logs |
+| `protocol/results/*/server-tests/` | Qwen4 under load on the RTX 4090 and the R9700: one line per request (`results.jsonl`), two sensor readings per second, the startup logs |
 | `quality/results-2026-12-24.json` | Quality: result of every question |
 | `reports/` | Summary, conclusions and limits, card by card |
 | `models.json` | Hugging Face repository, revision, size and SHA-256 checksum of every model |
@@ -281,7 +286,7 @@ load; the scripts contain their English translation. The text of the answers is 
 |---|---|
 | Processor | Ryzen 9 9950X3D, 16 cores, 128 MB of L3 cache |
 | Motherboard | ASUS ProArt X870E-CREATOR WIFI, BIOS 2604 |
-| Memory | 2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s, then to 6,000 for the RTX 4090 |
+| Memory | 2 × 32 GB Corsair CMK64GX5M2B6600C32, DDR5 set to 5,600 MT/s, then to 6,000 for the RTX 4090 and the last tests of the R9700 |
 | Model drive | Lexar THOR ULTRA, 1 TB, in a PCIe 4.0 x4 slot |
 | Power supply | 1,200 W |
 | System | Debian 13, kernel 7.3.8 |
@@ -364,7 +369,7 @@ the others. Results are published as measured, with the raw data, and loans and 
   less than 5% in generation between two cards therefore proves nothing.
 - Power comes from the sensor of each card, not from a measurement at the wall.
 - RAM ran at 6,000 MT/s for the 4090 and at 5,600 for the other cards: possibly a small advantage on Qwen4 and Mistral, part of which stays
-  in RAM.
+  in RAM. The tests of December 26 on the R9700 also ran at 6,000, with models that fit on the card.
 - These figures hold for these versions of llama.cpp and of the drivers. Support for the Arc cards changes quickly.
 
 ## Credits

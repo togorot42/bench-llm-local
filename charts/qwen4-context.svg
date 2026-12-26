@@ -1,30 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" aria-labelledby="t d">
-<title id="t">RTX 4090, Qwen4: tok/s by prompt length</title><desc id="d">1K tokens: without MTP 131, with MTP 174; 16K tokens: without MTP 129, with MTP 179; 32K tokens: without MTP 128, with MTP 178; 64K tokens: without MTP 126, with MTP 168; 96K tokens: without MTP 124, with MTP 160; 120K tokens: without MTP 123, with MTP 160</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" role="img" aria-labelledby="t d">
+<title id="t">Qwen4: tok/s by prompt length</title><desc id="d">1K tokens: RTX 4090 without MTP 131, RTX 4090 with MTP 174, R9700 without MTP 103, R9700 with MTP 128; 16K tokens: RTX 4090 without MTP 129, RTX 4090 with MTP 179, R9700 without MTP 100, R9700 with MTP 125; 32K tokens: RTX 4090 without MTP 128, RTX 4090 with MTP 178, R9700 without MTP 98, R9700 with MTP 138; 64K tokens: RTX 4090 without MTP 126, RTX 4090 with MTP 168, R9700 without MTP 96, R9700 with MTP 128; 96K tokens: RTX 4090 without MTP 124, RTX 4090 with MTP 160, R9700 without MTP 95, R9700 with MTP 119; 120K tokens: RTX 4090 without MTP 123, RTX 4090 with MTP 160, R9700 without MTP 94, R9700 with MTP 123</desc>
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
 .f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
 @media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
 </style>
-<rect class="f" x=".5" y=".5" width="419" height="299" rx="8"/>
-<text class="t" x="16" y="26">RTX 4090, Qwen4: tok/s by prompt length</text>
-<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">without MTP</text>
-<path class="d m" d="M125 38h10v10h-10z"/><text class="l" x="140" y="47">with MTP</text>
-<text class="n" x="140" y="83" text-anchor="end">1K tokens</text>
-<path class="d" d="M150 66h147.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-147.8z"/><text class="v" x="306.8" y="76">131</text>
-<path class="d m" d="M150 80h196.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-196.3z"/><text class="v" x="355.3" y="90">174</text>
-<text class="n" x="140" y="121" text-anchor="end">16K tokens</text>
-<path class="d" d="M150 104h145.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-145.3z"/><text class="v" x="304.3" y="114">129</text>
-<path class="d m" d="M150 118h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="128">179</text>
-<text class="n" x="140" y="159" text-anchor="end">32K tokens</text>
-<path class="d" d="M150 142h143.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-143.9z"/><text class="v" x="302.9" y="152">128</text>
-<path class="d m" d="M150 156h201.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-201.0z"/><text class="v" x="360.0" y="166">178</text>
-<text class="n" x="140" y="197" text-anchor="end">64K tokens</text>
-<path class="d" d="M150 180h141.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-141.6z"/><text class="v" x="300.6" y="190">126</text>
-<path class="d m" d="M150 194h190.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-190.1z"/><text class="v" x="349.1" y="204">168</text>
-<text class="n" x="140" y="235" text-anchor="end">96K tokens</text>
-<path class="d" d="M150 218h139.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-139.7z"/><text class="v" x="298.7" y="228">124</text>
-<path class="d m" d="M150 232h180.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-180.6z"/><text class="v" x="339.6" y="242">160</text>
-<text class="n" x="140" y="273" text-anchor="end">120K tokens</text>
-<path class="d" d="M150 256h138.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-138.1z"/><text class="v" x="297.1" y="266">123</text>
-<path class="d m" d="M150 270h180.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-180.5z"/><text class="v" x="339.5" y="280">160</text>
+<rect class="f" x=".5" y=".5" width="419" height="419" rx="8"/>
+<text class="t" x="16" y="26">Qwen4: tok/s by prompt length</text>
+<path class="d" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">RTX 4090 CUDA</text>
+<path class="c" d="M138 38h10v10h-10z"/><text class="l" x="153" y="47">R9700 Vulkan</text>
+<path class="a m" d="M254 38h10v10h-10z"/><text class="l" x="269" y="47">lighter: with MTP</text>
+<text class="n" x="140" y="93" text-anchor="end">1K tokens</text>
+<path class="d" d="M150 66h147.8a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-147.8z"/><text class="v" x="306.8" y="75">131</text>
+<path class="d m" d="M150 78h196.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-196.3z"/><text class="v" x="355.3" y="87">174</text>
+<path class="c" d="M150 90h115.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-115.6z"/><text class="v" x="274.6" y="99">103</text>
+<path class="c m" d="M150 102h144.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-144.0z"/><text class="v" x="303.0" y="111">128</text>
+<text class="n" x="140" y="151" text-anchor="end">16K tokens</text>
+<path class="d" d="M150 124h145.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-145.3z"/><text class="v" x="304.3" y="133">129</text>
+<path class="d m" d="M150 136h202.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="145">179</text>
+<path class="c" d="M150 148h112.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-112.0z"/><text class="v" x="271.0" y="157">100</text>
+<path class="c m" d="M150 160h140.2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-140.2z"/><text class="v" x="299.2" y="169">125</text>
+<text class="n" x="140" y="209" text-anchor="end">32K tokens</text>
+<path class="d" d="M150 182h143.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-143.9z"/><text class="v" x="302.9" y="191">128</text>
+<path class="d m" d="M150 194h201.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-201.0z"/><text class="v" x="360.0" y="203">178</text>
+<path class="c" d="M150 206h109.7a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-109.7z"/><text class="v" x="268.7" y="215">98</text>
+<path class="c m" d="M150 218h155.3a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-155.3z"/><text class="v" x="314.3" y="227">138</text>
+<text class="n" x="140" y="267" text-anchor="end">64K tokens</text>
+<path class="d" d="M150 240h141.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-141.6z"/><text class="v" x="300.6" y="249">126</text>
+<path class="d m" d="M150 252h190.1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-190.1z"/><text class="v" x="349.1" y="261">168</text>
+<path class="c" d="M150 264h107.0a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-107.0z"/><text class="v" x="266.0" y="273">96</text>
+<path class="c m" d="M150 276h143.8a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-143.8z"/><text class="v" x="302.8" y="285">128</text>
+<text class="n" x="140" y="325" text-anchor="end">96K tokens</text>
+<path class="d" d="M150 298h139.7a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-139.7z"/><text class="v" x="298.7" y="307">124</text>
+<path class="d m" d="M150 310h180.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-180.6z"/><text class="v" x="339.6" y="319">160</text>
+<path class="c" d="M150 322h106.1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-106.1z"/><text class="v" x="265.1" y="331">95</text>
+<path class="c m" d="M150 334h133.1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-133.1z"/><text class="v" x="292.1" y="343">119</text>
+<text class="n" x="140" y="383" text-anchor="end">120K tokens</text>
+<path class="d" d="M150 356h138.1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-138.1z"/><text class="v" x="297.1" y="365">123</text>
+<path class="d m" d="M150 368h180.5a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-180.5z"/><text class="v" x="339.5" y="377">160</text>
+<path class="c" d="M150 380h104.9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-104.9z"/><text class="v" x="263.9" y="389">94</text>
+<path class="c m" d="M150 392h138.6a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-138.6z"/><text class="v" x="297.6" y="401">123</text>
 </svg>
