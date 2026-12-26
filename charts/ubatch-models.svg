@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="402" viewBox="0 0 420 402" role="img" aria-labelledby="t d">
+<title id="t">RTX 4090: prompt tok/s by batch, 4K tokens</title><desc id="d">gpt-oss 20B: ubatch 512 14,565, 1,024 17,274, 2,048 17,384, 4,096 15,175; Gemma 4 26B-A4B: ubatch 512 12,019, 1,024 14,111, 2,048 14,307, 4,096 12,158; Qwen3.6 35B-A3B: ubatch 512 11,948, 1,024 14,970, 2,048 16,965, 4,096 out of memory; Qwen3.5 9B: ubatch 512 11,913, 1,024 12,333, 2,048 12,146, 4,096 11,047; Qwen3.8 27B: ubatch 512 3,572, 1,024 3,747, 2,048 3,739, 4,096 3,544</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<rect class="f" x=".5" y=".5" width="419" height="401" rx="8"/>
+<text class="t" x="16" y="26">RTX 4090: prompt tok/s by batch, 4K tokens</text>
+<path class="a" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">ubatch 512</text>
+<path class="b" d="M118 38h10v10h-10z"/><text class="l" x="133" y="47">1,024</text>
+<path class="c" d="M186 38h10v10h-10z"/><text class="l" x="201" y="47">2,048</text>
+<path class="d" d="M254 38h10v10h-10z"/><text class="l" x="269" y="47">4,096</text>
+<text class="n" x="140" y="97" text-anchor="end">gpt-oss 20B</text>
+<path class="a" d="M150 66h168.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-168.8z"/><text class="v" x="327.8" y="76">14,565</text>
+<path class="b" d="M150 80h200.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-200.7z"/><text class="v" x="359.7" y="90">17,274</text>
+<path class="c" d="M150 94h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="104">17,384</text>
+<path class="d" d="M150 108h176.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-176.0z"/><text class="v" x="335.0" y="118">15,175</text>
+<text class="n" x="140" y="163" text-anchor="end">Gemma 4 26B-A4B</text>
+<path class="a" d="M150 132h138.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-138.7z"/><text class="v" x="297.7" y="142">12,019</text>
+<path class="b" d="M150 146h163.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-163.4z"/><text class="v" x="322.4" y="156">14,111</text>
+<path class="c" d="M150 160h165.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-165.7z"/><text class="v" x="324.7" y="170">14,307</text>
+<path class="d" d="M150 174h140.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-140.4z"/><text class="v" x="299.4" y="184">12,158</text>
+<text class="n" x="140" y="229" text-anchor="end">Qwen3.6 35B-A3B</text>
+<path class="a" d="M150 198h137.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-137.9z"/><text class="v" x="296.9" y="208">11,948</text>
+<path class="b" d="M150 212h173.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-173.5z"/><text class="v" x="332.5" y="222">14,970</text>
+<path class="c" d="M150 226h197.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-197.1z"/><text class="v" x="356.1" y="236">16,965</text>
+<path class="d" d="M150 240h1.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-1.0z"/><text class="l" x="160.0" y="250">out of memory</text>
+<text class="n" x="140" y="295" text-anchor="end">Qwen3.5 9B</text>
+<path class="a" d="M150 264h137.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-137.5z"/><text class="v" x="296.5" y="274">11,913</text>
+<path class="b" d="M150 278h142.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-142.4z"/><text class="v" x="301.4" y="288">12,333</text>
+<path class="c" d="M150 292h140.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-140.2z"/><text class="v" x="299.2" y="302">12,146</text>
+<path class="d" d="M150 306h127.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-127.3z"/><text class="v" x="286.3" y="316">11,047</text>
+<text class="n" x="140" y="361" text-anchor="end">Qwen3.8 27B</text>
+<path class="a" d="M150 330h39.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-39.1z"/><text class="v" x="198.1" y="340">3,572</text>
+<path class="b" d="M150 344h41.2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-41.2z"/><text class="v" x="200.2" y="354">3,747</text>
+<path class="c" d="M150 358h41.1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-41.1z"/><text class="v" x="200.1" y="368">3,739</text>
+<path class="d" d="M150 372h38.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-38.8z"/><text class="v" x="197.8" y="382">3,544</text>
+</svg>

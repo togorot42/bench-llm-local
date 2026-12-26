@@ -125,6 +125,7 @@ The context is filled up to 1,024 tokens from its end, then 512 tokens are writt
 - **Qwen4**: its KV cache is small, and `--moe-cache-fit` gives the memory it frees to the expert cache, without any gain in speed. The reading
   speeds at 64K do not depend on the type either: F16 came first and had to fetch the embeddings from the file.
 - The effect of Q4_0 on the quality of the answers was not measured.
+- F16 against Q8_0 on five models, with 4K tokens in context: [RTX 4090](rtx-4090.md#batch-size-and-kv-cache).
 
 ## Size of the expert cache
 
@@ -176,6 +177,7 @@ the prompt of 16K.
 - **The larger the batch, the faster the reading**: the experts that a batch needs are copied to the card once per batch. On 16K and 32K
   tokens, 8,192 is 11 and 12% faster than 4,096.
 - For prompts of 4K tokens, 4,096 is enough.
+- For models that fit on the card, 2,048 is the best choice: [five models](rtx-4090.md#batch-size-and-kv-cache).
 - Generation and card memory do not change: the expert cache takes what the batch leaves.
 
 The prompts of 16K and 32K of the last row are the second and third passes of the long contexts: like the other rows, they read a text whose

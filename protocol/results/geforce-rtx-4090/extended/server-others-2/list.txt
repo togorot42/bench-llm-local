@@ -1,0 +1,2 @@
+qwen3.5-27b-cuda-std | /home/llm/llama.cpp/build/bin/llama-server | 65536 | -ngl 99 --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --model /home/llm/models/qwen3.5-27b-fresh.gguf --device CUDA0
+qwen2.5-coder-32b-cuda-std | /home/llm/llama.cpp/build/bin/llama-server | 24576 | -ngl 99 --flash-attn on --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --ubatch-size 256 --model /home/llm/models/qwen2.5-coder-32b-instruct.gguf --device CUDA0

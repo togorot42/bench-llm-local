@@ -169,16 +169,19 @@ Details: [RTX 4090](reports/rtx-4090.md).
 <img width="49%" src="charts/kv-cache.svg" alt="RTX 4090: size of the KV cache in F16, Q8_0 and Q4_0, Qwen3.8 27B and Qwen4 with contexts of 32K and 64K tokens">
 <img width="49%" src="charts/kv-cache-power.svg" alt="RTX 4090: power of the card while generating, in watts, with the same types of KV cache, models and contexts">
 <img width="49%" src="charts/ubatch.svg" alt="Qwen4 on the RTX 4090: prompt tokens per second with a batch of 512, 1,024, 2,048, 4,096 and 8,192, prompts of 4K, 16K and 32K tokens">
+<img width="49%" src="charts/ubatch-models.svg" alt="RTX 4090: prompt tokens per second with a batch of 512, 1,024, 2,048 and 4,096, prompt of 4K tokens, five models that fit on the card">
 </p>
 
 - **Let `--moe-cache-fit` fill the card**: 135 tok/s, 175 with MTP. If the card has to be shared, a cache of 8 GiB keeps 91% of the speed and
   frees 6 GiB.
 - **Short of RAM? Add `--load-mode mmap`**: the same speed, with 2 GiB of RAM taken instead of 22 (measured without MTP).
-- **Keep the batch of 8,192 that `--moe-cache-fit` picks**: it reads a prompt of 32K tokens 4 times faster than the default of 512.
-- **KV cache: F16 as long as it fits.** Q8_0 and Q4_0 are not faster. On Qwen3.8 27B with 64K tokens, they save 1.7 and 2.7 GiB, but the card draws
+- **On Qwen4, keep the batch of 8,192 that `--moe-cache-fit` picks**: it reads a prompt of 32K tokens 4 times faster than the default of 512.
+- **When the model fits on the card, set `--ubatch-size` to 2,048**: MoE models read a prompt of 4K tokens 19 to 42% faster than with 512, dense
+  ones 2 to 5%. With 4,096, reading is 5 to 15% slower than with 2,048, and Qwen3.6 35B runs out of memory.
+- **KV cache: F16 as long as it fits.** Q8_0 and Q4_0 are never faster. On Qwen3.8 27B with 64K tokens, they save 1.7 and 2.7 GiB, but the card draws
   16 to 18% more power.
 
-Details: [Qwen4 under load](reports/server-tests.md).
+Details: [Qwen4 under load](reports/server-tests.md), [five other models](reports/rtx-4090.md#batch-size-and-kv-cache).
 
 ## Two RTX 5060 Ti: which settings?
 

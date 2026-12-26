@@ -651,6 +651,18 @@ def two_cards(q):
     return out
 
 
+def settings_lines(file, backends, batches, models, card=""):
+    """Stage "settings" of extended.py: speed on a prompt of 4,096 tokens by batch size, then generation with 4,096 tokens in context by type of KV cache."""
+    found = {(x["model"], x["backend"], x["test"]): x for x in read_lines(file) if x["stage"] == "settings"}
+
+    def cell(model, k, test, dec=0):
+        x = found.get((model, k, test))
+        return "\u2014" if x is None else num(x["mean"], dec) if x["ok"] else "out of memory"
+
+    return [[name, card + BACKENDS[k], *(cell(model, k, f"pp4096, ub {u}") for u in batches), *(cell(model, k, f"tg128@4096, cache {c}", 1) for c in ("f16", "q8_0"))]
+            for model, name in models.items() for k in backends]
+
+
 def extended(q):
     """The long measurements of a single card: power, context, concurrent requests, quantizations, settings."""
     d = [x for x in read_lines(q["file"]) if x["ok"]]
@@ -723,6 +735,21 @@ def extended(q):
                                                          for model, name in models.items() for k, _, _ in series if ("concurrent", model, k, test) in m]
               + [[name, backend, *(num(v) for v in p), *["—"] * (len(clients) - len(p))] for name, backend, p in partial], 2))
 
+    # batch size and type of the KV cache
+    batches = [f"Batch of {num(u)}" for u in q.get("batches", ())]
+    if "compared" in q:
+        def by(tests, dec):
+            return [(name, {t: (x["mean"], [[f"{num(x['stdev'], dec)} tok/s", "standard deviation, three measurements"], [f"{num(x['watts'])} W", "card power"]])
+                            for t, test in tests.items() if (x := m.get(("settings", model, chosen, test)))}) for model, name in models.items()]
+
+        lines = [li for model, name in models.items() for card, file, backends in ((q["name"], q["file"], q["backends"]), q["compared"])
+                 for li in settings_lines(file, backends, q["batches"], {model: name}, f"{card}, ")]
+        out["settings"] = (heading("Prompt tokens per second by batch size (<code>--ubatch-size</code>), prompt of 4,096 tokens")
+                           + bars(by({u: f"pp4096, ub {u}" for u in q["batches"]}, 0), [(u, t, f"s-{i}") for i, (u, t) in enumerate(zip(q["batches"], batches, strict=True), 1)], "tok/s")
+                           + heading("Tokens generated per second by type of KV cache, 4,096 tokens in context", True)
+                           + bars(by({c: f"tg128@4096, cache {c}" for c in ("f16", "q8_0")}, 1), [("f16", "F16", "s-ref"), ("q8_0", "Q8_0", "s-1")], "tok/s", 1)
+                           + fold(f"Every measurement, next to the {q['compared'][0]}", table(["Model", "Card, backend", *batches, "Cache F16", "Cache Q8_0"], lines, 2)))
+
     if "quantizations" not in q:  # card measured without these two stages
         return out
 
@@ -745,9 +772,7 @@ def extended(q):
                                [[model, num(int(t[2:])), *(num(m[("vulkan", model, "vulkan", f"{t}, {a}")]["mean"]) for a in accel)]
                                 for model in dict.fromkeys(x["model"] for x in d if x["stage"] == "vulkan") for t in ("pp512", "pp4096")], 2)
                        + heading("Batch size (<code>--ubatch-size</code>): prompt tokens per second, prompt of 4,096 tokens. Context cache: tokens generated per second", True)
-                       + table(["Model", "Backend", *(f"Batch of {num(u)}" for u in q["batches"]), "Cache f16", "Cache q8_0"],
-                               [[name, BACKENDS[k], *(num(m[("settings", model, k, f"pp4096, ub {u}")]["mean"]) for u in q["batches"]),
-                                 *(num(m[("settings", model, k, f"tg128@4096, cache {c}")]["mean"], 1) for c in ("f16", "q8_0"))] for model, name in models.items() for k, _, _ in series], 2))
+                       + table(["Model", "Backend", *batches, "Cache F16", "Cache Q8_0"], settings_lines(q["file"], q["backends"], q["batches"], models), 2))
     return out
 
 
