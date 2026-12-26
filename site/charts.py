@@ -203,6 +203,16 @@ def main():
           [(f"{name.split(',')[0].replace('Mistral 5 Nano', 'Mistral')}, {backend}",
             with_mtp("c s" if backend == "Vulkan" else "c", f"{name}, {backend}", {False: d[without], True: d[using]}, float))
            for name, backend, without, using, charted in q["pairs"] if charted and not any(x in name for x in ("no cache", "uncensored", "Turbo"))])
+    found = stages(with_reference(read_tests(c["r9700"]["tests"])))
+    speeds, reading = {}, {}
+    for _, start, tests in found["kv"]:
+        name = f"{start['model'].split(' 35B')[0].split(' 27B')[0]}, {start['ctx'] // 1024}K, {BACKENDS[start['backend']]}"
+        speeds.setdefault(name, []).append((*kinds[start["kv"]], next(iter(tests.values()))["each"]))
+    chart("r9700-kv-cache", "R9700: tok/s by KV cache, context full", list(kinds.values()), sorted(speeds.items(), key=lambda x: (x[0].split(", ")[0] != "Qwen4", x[0].split(", ")[1])))
+    for _, start, tests in found["batch"]:
+        n = next(iter(tests)).rsplit(" ", 1)[1]
+        reading.setdefault(f"ubatch {n}", {})[start["backend"]] = tests[f"32K read, ubatch {n}"]["prompt"]
+    compare("r9700-ubatch-qwen4", "R9700, Qwen4: prompt tok/s, 32K tokens", [("c", "ROCm"), ("c s", "Vulkan")], [(name, [v[k] for k in ("rocm", "vulkan")]) for name, v in reading.items()])
     q = c["r9700"]["extended"]
     d = {(x["model"], x["backend"]): x["points"][-1]["speed_tg"] for x in read_lines(q["file"]) if x["ok"] and x["test"] == q["concurrent"]}
     compare("r9700-concurrent", "R9700: total tok/s, 32 requests at once", [("c", "ROCm"), ("c s", "Vulkan")],

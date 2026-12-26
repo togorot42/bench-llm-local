@@ -139,7 +139,7 @@ when both were measured. Tokens generated per joule, card and processor together
 | Qwen4 35B-A3B UD-Q4_K_M | 0.49 → 0.59 | 0.47 → 0.40 | 0.30 → 0.39 | 0.22 → 0.31 | — → 0.37 | — → 0.34 |
 | Qwen4 35B-A3B uncensored Q4_K_M | 0.56 → 0.65 | 0.46 → 0.54 | 0.35 → 0.45 | 0.23 → 0.35 | — → 0.38 | — → 0.36 |
 | Mistral 5 Nano 95B-A7B UD-IQ3_XXS | 0.33 → 0.30 | 0.28 → 0.29 | 0.22 → 0.18 | 0.18 → 0.18 | — → 0.14 | 0.14 → 0.13 |
-| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 0.30 → 0.26 | 0.27 → 0.25 | 0.16 | 0.16 → 0.18 | — → 0.13 | 0.12 → 0.13 |
+| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 0.30 → 0.26 | 0.27 → 0.25 | 0.16 → 0.17 | 0.16 → 0.18 | — → 0.13 | 0.12 → 0.13 |
 
 Power of the card, in watts:
 
@@ -159,7 +159,7 @@ Power of the card, in watts:
 | Qwen4 35B-A3B UD-Q4_K_M | 214 → 234 | 146 → 155 | 286 → 275 | 238 → 295 | — → 205 | — → 191 |
 | Qwen4 35B-A3B uncensored Q4_K_M | 205 → 227 | 205 → 218 | 252 → 239 | 264 → 285 | — → 202 | — → 191 |
 | Mistral 5 Nano 95B-A7B UD-IQ3_XXS | 216 → 196 | 152 → 142 | 103 → 105 | 258 → 286 | — → 183 | 152 → 143 |
-| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 213 → 214 | 143 → 149 | 94 | 247 → 278 | — → 163 | 111 → 123 |
+| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 213 → 214 | 143 → 149 | 94 → 92 | 247 → 278 | — → 163 | 111 → 123 |
 
 Power of the processor, in watts:
 
@@ -179,7 +179,7 @@ Power of the processor, in watts:
 | Qwen4 35B-A3B UD-Q4_K_M | 56 → 56 | 56 → 114 | 57 → 47 | 58 → 49 | — → 56 | — → 51 |
 | Qwen4 35B-A3B uncensored Q4_K_M | 55 → 55 | 56 → 57 | 56 → 45 | 59 → 49 | — → 56 | — → 51 |
 | Mistral 5 Nano 95B-A7B UD-IQ3_XXS | 57 → 57 | 63 → 60 | 131 → 138 | 62 → 54 | — → 179 | 130 → 141 |
-| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 59 → 66 | 62 → 63 | 132 | 63 → 55 | — → 178 | 128 → 138 |
+| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 59 → 66 | 62 → 63 | 132 → 138 | 63 → 55 | — → 178 | 128 → 138 |
 
 - The processor counts because it does part of the work when a model overflows into RAM: on Mistral 5 Nano, it draws 128 to 179 W with the B70 and
   with the R9700 in Vulkan, against 54 to 66 W with the expert cache on the other cards.
@@ -211,7 +211,7 @@ Card memory, highest reading, in GiB:
 | Qwen4 35B-A3B UD-Q4_K_M | 22.6 → 22.9 | 27.6 → 29.4 | 25.0 → 27.3 | 26.0 → 28.4 | 25.7 → 28.1 | 24.9 → 28.7 |
 | Qwen4 35B-A3B uncensored Q4_K_M | 22.9 → 23.2 | 27.2 → 28.7 | 24.0 → 25.8 | 25.1 → 27.0 | 24.7 → 26.5 | 23.8 → 27.0 |
 | Mistral 5 Nano 95B-A7B UD-IQ3_XXS | 23.3 → 22.9 | 29.2 → 25.9 | 30.2 → 30.7 | 31.5 → 31.7 | 30.9 → 31.0 | 27.2 → 27.4 |
-| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 23.3 → 22.9 | 29.1 → 25.6 | 31.1 | 31.5 → 31.7 | 30.5 → 31.3 | 28.0 → 27.9 |
+| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 23.3 → 22.9 | 29.1 → 25.6 | 31.1 → 31.0 | 31.5 → 31.7 | 30.5 → 31.3 | 28.0 → 27.9 |
 
 RAM taken by `llama-server`, in GiB:
 
@@ -231,7 +231,7 @@ RAM taken by `llama-server`, in GiB:
 | Qwen4 35B-A3B UD-Q4_K_M | 22.1 → 23.7 | 2.6 → 3.4 | 1.5 → 2.0 | 2.0 → 2.2 | — → 2.4 | — → 2.0 |
 | Qwen4 35B-A3B uncensored Q4_K_M | 21.5 → 22.5 | 2.4 → 3.1 | 1.7 → 2.0 | 1.9 → 2.1 | — → 2.4 | — → 2.1 |
 | Mistral 5 Nano 95B-A7B UD-IQ3_XXS | 40.0 → 41.4 | 39.1 → 41.0 | 2.5 → 2.5 | 4.2 → 4.8 | — → 2.8 | 2.0 → 2.6 |
-| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 50.3 → 51.6 | 49.4 → 51.3 | 1.9 | 4.1 → 4.7 | — → 2.8 | 2.0 → 2.5 |
+| Mistral 5 Nano 95B-A7B UD-Q4_K_XL | 50.3 → 51.6 | 49.4 → 51.3 | 1.9 → 2.5 | 4.1 → 4.7 | — → 2.8 | 2.0 → 2.5 |
 
 - The expert cache (`--moe-cache-fit`) copies the experts to RAM on the NVIDIA cards: 21 to 24 GiB for Qwen4, 39 to 52 GiB for Mistral.
 - The RAM taken is the drop in available memory between an empty card and the answers. The part of the model read through its file (mmap) is not

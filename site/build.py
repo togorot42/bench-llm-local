@@ -131,17 +131,20 @@ def read_tests(file):
 
 
 def with_reference(runs):
-    """Adds the setting that --moe-cache-fit picks to the stages "experts" and "batch": other stages had already measured it, nothing ran twice.
+    """Adds to the stages "experts" and "batch" what other stages had already measured: nothing ran twice.
 
-    Expert cache: the requests sent one at a time (eight slots) and the prompt of 16K. Batch of 8,192: the prompts of 16K and 32K, without the first
-    pass, slower since the text is then read for the first time.
+    Expert cache, the size that --moe-cache-fit picks: the requests sent one at a time (eight slots) and the prompt of 16K. Batch, the size of the
+    long contexts (8,192 with the expert cache, 2,048 on a card that holds the model): the prompts of 16K and 32K; with the expert cache, without the
+    first pass, slower since the text is then read for the first time.
     """
-    for end in ("", "-mtp"):
+    for name, usual, context, first in (("qwen4", 8192, "qwen4-moecache", 1), *((f"qwen4-{k}", 2048, f"qwen4-{k}", 0) for k in ("rocm", "vulkan"))):
+        if f"{name}-ubatch-{usual}" in runs:
+            for size in ("16K", "32K"):
+                runs[f"{name}-ubatch-{usual}"]["tests"][f"{size} read, ubatch {usual}"] = runs[f"{context}-context"]["tests"][f"{size} filled"][first:]
+    for end in ("", "-mtp") if "qwen4-moecache-context" in runs else ():
         context, alone = runs[f"qwen4-moecache{end}-context"], runs[f"qwen4-moecache{end}-concurrent"]["tests"]["1 at once"]
         runs[f"qwen4-experts-fit{end}"] = {"start": {**context["start"], "stage": "experts"}, "tests": {
             "512 read": [{**d, **d["requests"][0], "kind": "request"} for d in alone], "16K filled": context["tests"]["16K filled"]}}
-    for size in ("16K", "32K"):
-        runs["qwen4-ubatch-8192"]["tests"][f"{size} read, ubatch 8192"] = runs["qwen4-moecache-context"]["tests"][f"{size} filled"][1:]
     return runs
 
 
@@ -494,8 +497,45 @@ def about(d):
             *([[accepted(d), "tokens accepted"]] if d["accepted"] is not None else [])]
 
 
+def kv_types(found, several):
+    """The KV cache in F16, Q8_0 and Q4_0 with a full context: size, speed, and power (one backend) or reading (several backends, named on every line)."""
+    kinds, sizes, speeds, others, largest, lines = [("f16", "F16", "s-ref"), ("q8_0", "Q8_0", "s-1"), ("q4_0", "Q4_0", "s-3")], {}, {}, {}, {}, []
+    expert_cache = any(start["expert_cache_mib"] for _, start, _ in found)
+    for _, start, tests in found:
+        d, name, kind = next(iter(tests.values())), f"{start['model'].split(' UD')[0].split(' Q4')[0]}, {start['ctx'] // 1024}K tokens", start["kv"]
+        sizes.setdefault(name, {})[kind] = (start["kv_mib"] / 1024, about(d))
+        setting = f"{name}, {BACKENDS[start['backend']]}" if several else name
+        speeds.setdefault(setting, {})[kind] = (d["each"], about(d))
+        others.setdefault(setting, {})[kind] = (d["prompt" if several else "card_w"], about(d))
+        saved = largest.setdefault(setting, d["card_gib"]) - d["card_gib"]  # F16 comes first
+        lines.append([name, *([BACKENDS[start["backend"]]] if several else []), kind.upper(), num(start["kv_mib"] / 1024, 2), "\u2014" if kind == "f16" else num(max(saved, 0), 1),
+                      *([num(start["expert_cache_mib"] / 1024, 1) if start["expert_cache_mib"] else "\u2014"] if expert_cache else []),
+                      num(d["each"], 1), num(d["prompt"]), num(d["first"], 1), *used(d)])
+    return (heading("Size of the KV cache on the card, in GiB") + bars(list(sizes.items()), kinds, "GiB", 2)
+            + heading("Tokens generated per second, context full", True) + bars(list(speeds.items()), kinds, "tok/s", 1)
+            + heading("Prompt tokens per second" if several else "Card power while generating, in W", True) + bars(list(others.items()), kinds, "tok/s" if several else "W")
+            + fold("Every measurement", table(["Model, context", *(["Backend"] if several else []), "KV cache", "Size (GiB)", "Saved on the card (GiB)", *(["Expert cache (GiB)"] if expert_cache else []),
+                                               "Generation (tok/s)", "Prompt (tok/s)", "TTFT (s)", *MEMORY], lines, 3 if several else 2)))
+
+
+def batch_sizes(found, several):
+    """Reading of three prompts by --ubatch-size: one chart per backend."""
+    charts, lines, places = {}, [], ("4K", "16K", "32K")
+    expert_cache = any(start["expert_cache_mib"] for _, start, _ in found)
+    for _, start, tests in found:
+        n, backend = next(iter(tests)).rsplit(" ", 1)[1], BACKENDS[start["backend"]]
+        d = {x: tests[f"{x} read, ubatch {n}"] for x in places}
+        charts.setdefault(backend, []).append((f"Batch of {num(int(n))}", {x: (d[x]["prompt"], about(d[x])) for x in places}))
+        lines.append([*([backend] if several else []), num(int(n)), *([num(start["expert_cache_mib"] / 1024, 1)] if expert_cache else []), num(start["compute_mib"] / 1024, 1),
+                      *(num(d[x]["prompt"]) for x in places), *(num(d[x]["first"], 1) for x in places), num(d["16K"]["each"], 1), *used(d["32K"])])
+    return ("".join(heading("Prompt tokens per second, by length of the prompt" + (f", {backend}" if several else ""), i > 0) + bars(groups, [(x, f"{x} tokens", f"s-{j}") for j, x in enumerate(places, 1)], "tok/s")
+                    for i, (backend, groups) in enumerate(charts.items()))
+            + fold("Every measurement", table([*(["Backend"] if several else []), "--ubatch-size", *(["Expert cache (GiB)"] if expert_cache else []), "Compute buffers (GiB)", *(f"Prompt of {x} (tok/s)" for x in places),
+                                               *(f"TTFT, {x} (s)" for x in places), "Generation (tok/s)", *MEMORY], lines, 2 if several else 1)))
+
+
 def under_load(runs, backends):
-    """server-tests.py on one card: contexts really filled, then requests at once, without and with MTP. backends: {backend: colour}."""
+    """server-tests.py on one card: contexts really filled and requests at once, without and with MTP, KV cache types, batch size. backends: {backend: colour}."""
     found, several = stages(runs), len(backends) > 1
     series = ([(f"{k}{end}", BACKENDS[k] + text, css + end.replace("-", " ")) for k, css in backends.items() for end, text in (("", ""), ("-mtp", " with MTP"))] if several
               else [(f"{k}{end}", text, css) for k in backends for end, text, css in (("", "Without MTP", "s-ref"), ("-mtp", "With MTP", "s-1"))])
@@ -534,27 +574,15 @@ def under_load(runs, backends):
         + fold("Every measurement", table(["Prompt", *settings, "Generation (tok/s)", "Prompt (tok/s)", "TTFT (s)", *MEMORY, "Tokens accepted"], long, 1 + len(settings))),
         "users": heading("Tokens generated per second in total, reading of the prompts included") + bars(groups("concurrent", "total", clients), series, "tok/s")
         + heading("Tokens generated per second for each request", True) + bars(groups("concurrent", "each", clients), series, "tok/s", 1)
-        + fold("Every measurement", table(["Requests", *settings, "Total (tok/s)", "Each (tok/s)", "Prompts (tok/s)", "TTFT, mean (s)", "TTFT, longest (s)", *MEMORY, "Tokens accepted"], users, 1 + len(settings)))}
+        + fold("Every measurement", table(["Requests", *settings, "Total (tok/s)", "Each (tok/s)", "Prompts (tok/s)", "TTFT, mean (s)", "TTFT, longest (s)", *MEMORY, "Tokens accepted"], users, 1 + len(settings))),
+        "kv": kv_types(found["kv"], several),
+        "batch": batch_sizes(found["batch"], several)}
 
 
 def loaded(q):
-    """server-tests.py on the RTX 4090: contexts really filled, requests at once, KV cache types, size of the expert cache, batch size."""
+    """server-tests.py on the RTX 4090: the same tests, then the size of the expert cache."""
     runs = with_reference(read_tests(q["file"]))
     out, found = under_load(runs, {"cuda": "s-ref"}), stages(runs)
-
-    kinds, sizes, speeds, power, largest, lines = [("f16", "F16", "s-ref"), ("q8_0", "Q8_0", "s-1"), ("q4_0", "Q4_0", "s-3")], {}, {}, {}, {}, []
-    for _, start, tests in found["kv"]:
-        d, name, kind = next(iter(tests.values())), f"{start['model'].split(' UD')[0].split(' Q4')[0]}, {start['ctx'] // 1024}K tokens", start["kv"]
-        sizes.setdefault(name, {})[kind] = (start["kv_mib"] / 1024, about(d))
-        speeds.setdefault(name, {})[kind] = (d["each"], about(d))
-        power.setdefault(name, {})[kind] = (d["card_w"], about(d))
-        saved = largest.setdefault(name, d["card_gib"]) - d["card_gib"]  # F16 comes first
-        lines.append([name, kind.upper(), num(start["kv_mib"] / 1024, 2), "\u2014" if kind == "f16" else num(max(saved, 0), 1), num(start["expert_cache_mib"] / 1024, 1) if start["expert_cache_mib"] else "\u2014",
-                      num(d["each"], 1), num(d["prompt"]), num(d["first"], 1), *used(d)])
-    out["kv"] = (heading("Size of the KV cache on the card, in GiB") + bars(list(sizes.items()), kinds, "GiB", 2)
-                 + heading("Tokens generated per second, context full", True) + bars(list(speeds.items()), kinds, "tok/s", 1)
-                 + heading("Card power while generating, in W", True) + bars(list(power.items()), kinds, "W")
-                 + fold("Every measurement", table(["Model, context", "KV cache", "Size (GiB)", "Saved on the card (GiB)", "Expert cache (GiB)", "Generation (tok/s)", "Prompt (tok/s)", "TTFT (s)", *MEMORY], lines, 2)))
 
     groups, places, lines = {}, {}, []
     rows = {(k.removeprefix("qwen4-experts-").removesuffix("-mtp"), start["mtp"]): (start, tests) for k, start, tests in found["experts"]}
@@ -573,16 +601,6 @@ def loaded(q):
     out["experts"] = (heading("Tokens generated per second, mean of the answers to 512 tokens") + bars(list(groups.items()), [("without", "Without MTP", "s-ref"), ("with", "With MTP", "s-1")], "tok/s")
                       + heading("Memory taken without MTP, in GiB", True) + bars(list(places.items()), [("card", "Card", "s-1"), ("ram", "RAM", "s-ref")], "GiB", 1)
                       + fold("Every measurement", table(["Setting", "MTP", "Expert cache (GiB)", "Generation (tok/s)", "Prompt of 512 (tok/s)", "TTFT (s)", "Generation after 16K (tok/s)", *MEMORY, "Tokens accepted"], lines, 2)))
-
-    groups, lines, places = [], [], ("4K", "16K", "32K")
-    for _, start, tests in found["batch"]:
-        n = next(iter(tests)).rsplit(" ", 1)[1]
-        d = {x: tests[f"{x} read, ubatch {n}"] for x in places}
-        groups.append((f"Batch of {num(int(n))}", {x: (d[x]["prompt"], about(d[x])) for x in places}))
-        lines.append([num(int(n)), num(start["expert_cache_mib"] / 1024, 1), num(start["compute_mib"] / 1024, 1), *(num(d[x]["prompt"]) for x in places), *(num(d[x]["first"], 1) for x in places), num(d["16K"]["each"], 1), *used(d["32K"])])
-    out["batch"] = (heading("Prompt tokens per second, by length of the prompt") + bars(groups, [(x, f"{x} tokens", f"s-{i}") for i, x in enumerate(places, 1)], "tok/s")
-                    + fold("Every measurement", table(["--ubatch-size", "Expert cache (GiB)", "Compute buffers (GiB)", *(f"Prompt of {x} (tok/s)" for x in places), *(f"TTFT, {x} (s)" for x in places),
-                                                       "Generation (tok/s)", *MEMORY], lines)))
     return out
 
 
@@ -838,7 +856,7 @@ def bodies(c):
         "r9700-mtp": mtp(c["r9700"]["mtp"]),
         "r9700-spin": spin(c["r9700"]["spin"]),
         **{f"r9700-{k}": v for k, v in extended(c["r9700"]["extended"]).items()},
-        **{f"r9700-{k}": v for k, v in under_load(read_tests(c["r9700"]["tests"]), c["r9700"]["extended"]["backends"]).items()},
+        **{f"r9700-{k}": v for k, v in under_load(with_reference(read_tests(c["r9700"]["tests"])), c["r9700"]["extended"]["backends"]).items()},
         "b70-mtp": mtp(c["b70"]["mtp"]),
         **{f"b70-{k}": v for k, v in extended(c["b70"]["extended"]).items()},
         "b70-others": two_backends(c["b70"]["others"]),

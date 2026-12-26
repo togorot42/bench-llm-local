@@ -1,0 +1,24 @@
+0.00.205.564 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.690.775 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.00.848.287 I load_tensors: offloaded 42/42 layers to GPU
+0.00.848.290 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.00.848.291 I load_tensors:      Vulkan0 model buffer size = 21657.75 MiB
+0.00.848.291 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.02.999.759 I llama_context: n_ctx                 = 131072
+0.03.000.054 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+0.03.011.620 I llama_kv_cache:    Vulkan0 KV buffer size =  1360.00 MiB
+0.03.011.623 I llama_kv_cache: size = 1360.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (q8_0):  680.00 MiB, V (q8_0):  680.00 MiB
+0.03.011.800 I init_rotation:    Vulkan0 rotation buffer size =     2.66 MiB
+0.03.012.363 I llama_memory_recurrent:    Vulkan0 RS buffer size =    63.09 MiB
+0.03.012.368 I llama_memory_recurrent: size =   63.09 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.28 MiB
+0.03.013.485 I llama_kv_cache:    Vulkan0 KV buffer size =   340.00 MiB
+0.03.013.487 I llama_kv_cache: size =  340.00 MiB (131072 cells,  10 layers,  1/1 seqs), K (q8_0):  340.00 MiB, V (q8_0):    0.00 MiB
+0.03.013.645 I init_rotation:    Vulkan0 rotation buffer size =     2.50 MiB
+0.03.047.472 I sched_reserve:    Vulkan0 compute buffer size =   212.67 MiB
+0.03.047.474 I sched_reserve: Vulkan_Host compute buffer size =    58.02 MiB
+0.04.276.610 I mtmd_context:    Vulkan0 compute buffer size =   275.48 MiB
+0.04.276.611 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.04.276.633 I reserve_output:    Vulkan0 output buffer size =    16.53 MiB
+0.04.301.514 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+0.04.301.525 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.04.304.157 I srv  server_on_li: listening on http://localhost:18125

@@ -158,7 +158,7 @@ Details: [RTX 4090](reports/rtx-4090.md).
 each answer has 512 tokens.
 
 - **A long context barely slows generation down**: from 1K to 120K tokens, the RTX 4090 loses 6% without MTP and 8% with it, the R9700 9 and 4%. With
-  ROCm and no MTP, the R9700 loses a third.
+  ROCm and no MTP, the R9700 loses a third. Up to 64K tokens, [a KV cache in F16 instead of Q8_0 avoids most of it](reports/server-tests.md#r9700-kv-cache).
 - **Reading is what takes time**: with 120K tokens, the first token comes after 20 seconds on the RTX 4090 and 38.5 on the R9700, 28 and 45 with MTP.
 - **On the RTX 4090, MTP is for one or two users**: it costs 17% of the total speed with four requests at once, 53% with eight. On the R9700, it
   brings 23% to a single user and 11% to two, then hardly matters.
@@ -206,6 +206,8 @@ Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 <img width="49%" src="charts/r9700-concurrent.svg" alt="R9700: tokens generated per second in total with 32 concurrent requests, ROCm and Vulkan, five models">
 <img width="49%" src="charts/r9700-mtp.svg" alt="R9700: tokens generated per second with and without MTP, Qwen3.8 27B, Qwen3.6 27B, Qwen4 and Mistral 5 Nano">
 <img width="49%" src="charts/r9700-ubatch.svg" alt="R9700 with ROCm: prompt tokens per second with a batch of 512, 1,024, 2,048 and 4,096, prompt of 4K tokens, five models">
+<img width="49%" src="charts/r9700-ubatch-qwen4.svg" alt="Qwen4 on the R9700: prompt tokens per second with a batch of 512, 1,024, 2,048, 4,096 and 8,192, prompt of 32K tokens, ROCm and Vulkan">
+<img width="49%" src="charts/r9700-kv-cache.svg" alt="R9700: tokens generated per second with a KV cache in F16, Q8_0 and Q4_0, Qwen4 and Qwen3.8 27B with 32K and 64K tokens in context, ROCm and Vulkan">
 </p>
 
 - **Does the model overflow into RAM? Keep the processor threads awake**: `GOMP_SPINCOUNT=3000000` takes Mistral 5 Nano IQ3 from 12 to
@@ -215,8 +217,10 @@ Details: [RTX 5060 Ti](reports/rtx-5060-ti.md).
 - **Qwen4 with a long context or a few users: Vulkan and MTP.** 123 tok/s with 120K tokens in context, 232 in total with four requests at once.
   [Detail](reports/server-tests.md).
 - **Lower the power limit to 210 W**: generation loses 1 to 5%, prompt processing 10 to 14%, and each joule produces 20 to 41% more tokens.
-- **Set `--ubatch-size` to 2,048 for MoE models**: they read a prompt of 4K tokens 16 to 30% faster than with 512. The dense ones hardly change.
-- **Keep the KV cache in F16**: with 4K tokens in context, Q8_0 makes generation 0 to 7% slower.
+- **Set `--ubatch-size` to 2,048 for MoE models**: they read a prompt of 4K tokens 16 to 30% faster than with 512. The dense ones hardly change. For Qwen4
+  with Vulkan, 4,096 brings another 4 to 9%.
+- **Keep the KV cache in F16**: with 4K tokens in context, Q8_0 makes generation 0 to 7% slower. On Qwen4 with ROCm, F16 generates 17% faster than Q8_0
+  with 64K tokens; with Vulkan, the type does not matter.
 - **Vulkan for a single user, ROCm for many**: on five other models, ROCm takes the lead between 8 and 16 concurrent requests.
 - **One hour without a pause does not slow it down**: 28.7 tok/s from start to finish.
 
@@ -369,7 +373,7 @@ the others. Results are published as measured, with the raw data, and loans and 
   less than 5% in generation between two cards therefore proves nothing.
 - Power comes from the sensor of each card, not from a measurement at the wall.
 - RAM ran at 6,000 MT/s for the 4090 and at 5,600 for the other cards: possibly a small advantage on Qwen4 and Mistral, part of which stays
-  in RAM. The tests of December 26 on the R9700 also ran at 6,000, with models that fit on the card.
+  in RAM. The tests of December 26 on the R9700 also ran at 6,000, with models that fit on the card, except Mistral Q4 with Vulkan and MTP.
 - These figures hold for these versions of llama.cpp and of the drivers. Support for the Arc cards changes quickly.
 
 ## Credits

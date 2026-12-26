@@ -3,7 +3,7 @@
 
 sudo ./server-tests.py --bin /path/llama.cpp/build/bin/llama-server --models-dir /path/models --output results \\
      [--device CUDA0] [--stages context,concurrent,kv,experts,batch] [--passes 1]
-sudo ./server-tests.py ... --device ROCm0 --fits --stages context,concurrent      # a card that holds the whole model
+sudo ./server-tests.py ... --device ROCm0 --fits --stages context,concurrent,kv,batch      # a card that holds the whole model
 
 Every request goes through HTTP (/completion, streamed, prompt never reused) and is recorded with:
   - tokens read and written, and the speed of both (timings of the server);
@@ -18,12 +18,13 @@ Stages:
   kv          Qwen3.8 27B and Qwen4 35B-A3B, KV cache in F16, Q8_0 and Q4_0, contexts of 32K and 64K, full to 1,024 tokens from the end
   experts     Qwen4 35B-A3B, expert cache: sizes set by hand, --moe-cache-fit with a smaller margin or with experts that are not pinned in RAM; without
               and with MTP. The size picked by --moe-cache-fit alone is the one of the stages above
-  batch       Qwen4 35B-A3B, --ubatch-size from 512 to 4096, prompts of 4K, 16K and 32K tokens; --moe-cache-fit alone picks 8192: only 4K is missing above
+  batch       Qwen4 35B-A3B, --ubatch-size from 512 to 8192, prompts of 4K, 16K and 32K tokens; for the size used in the context stage (8192, picked by
+              --moe-cache-fit, or 2048 with --fits), only 4K is missing above
 The prompts are the documentation of llama.cpp at the version measured (docs/ then tools/, files sorted by path), cut to
-the exact number of tokens, followed by a question. Before the first measurement, one request that is not recorded contains every
-token of these prompts once: Qwen4 fetches its embeddings from the file, and would otherwise read the first prompts more slowly.
-NVIDIA and AMD cards; the last three stages are for NVIDIA cards only. With --fits, for a card that holds the whole model, the
-first two stages use a batch of 2,048 instead of the expert cache. The processor is in performance mode during the measurement.
+the exact number of tokens, followed by a question. Before the first measurement (except in the experts stage), one request that is not
+recorded contains every token of these prompts once: Qwen4 fetches its embeddings from the file, and would otherwise read the first
+prompts more slowly. NVIDIA and AMD cards; the experts stage is for NVIDIA cards only. With --fits, for a card that holds the whole
+model, Qwen4 runs with a batch of 2,048 instead of the expert cache. The processor is in performance mode during the measurement.
 Nothing is measured twice: a configuration that is already in the results is skipped. Results: results.jsonl (one
 line per start of the server, per request or per group of requests), sensors.csv (two readings per second), load-*.log
 (start-up log of each configuration), env-<backend>.json.
@@ -384,9 +385,13 @@ class Bench:
 
     # stages
 
+    def qwen4(self):
+        """Qwen4 on this card: (start of the configuration name, server options)."""
+        return (f"qwen4-{self.backend}", FITS) if self.a.fits else ("qwen4-moecache", CACHE)
+
     def variants(self, stage):
         """Qwen4 without, then with MTP: (configuration, server options)."""
-        name, extra = (f"qwen4-{self.backend}", FITS) if self.a.fits else ("qwen4-moecache", CACHE)
+        name, extra = self.qwen4()
         return (f"{name}-{stage}", extra), (f"{name}-mtp-{stage}", extra + QWEN4_MTP)
 
     def context(self):
@@ -408,10 +413,13 @@ class Bench:
             self.stop()
 
     def kv(self):
-        for name, model, arguments in (("qwen3.8-27b", "Qwen3.8 27B Q4_K_M", QWEN38), ("qwen4-moecache", "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + CACHE)):
+        qwen4, extra = self.qwen4()
+        qwen38 = f"qwen3.8-27b-{self.backend}" if self.a.fits else "qwen3.8-27b"
+        for name, model, arguments in ((qwen38, "Qwen3.8 27B Q4_K_M", QWEN38), (qwen4, "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + extra)):
             for ctx in (32768, 65536):
                 for kind in ("f16", "q8_0", "q4_0"):
                     if self.start("kv", f"{name}-kv-{kind}-{ctx // 1024}k", model, arguments, ctx, kind):
+                        self.fetch(self.prompt(ctx - 1024, LONG_QUESTION))
                         for run in range(1, self.a.passes + 1):
                             if self.single(f"{ctx // 1024}K reserved, {kind}", ctx - 1024, LONG_QUESTION, run, filled=ctx - 1024) is None:
                                 break
@@ -428,10 +436,13 @@ class Bench:
                 self.stop()
 
     def batch(self):
+        name, extra, usual = (f"qwen4-{self.backend}", "", 2048) if self.a.fits else ("qwen4", CACHE, 8192)
         for n in (512, 1024, 2048, 4096, 8192):
-            if self.start("batch", f"qwen4-ubatch-{n}", "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + CACHE + f" -ub {n} -b {max(n, 2048)}", 131072, "q8_0"):
+            sizes = (4096,) if n == usual else (4096, 16384, 32768)
+            if self.start("batch", f"{name}-ubatch-{n}", "Qwen4 35B-A3B UD-Q4_K_M", QWEN4 + extra + f" -ub {n} -b {max(n, 2048)}", 131072, "q8_0"):
+                self.fetch(self.prompt(sizes[-1], LONG_QUESTION))
                 for run in range(1, self.a.passes + 1):
-                    for size in (4096, 16384, 32768) if n < 8192 else (4096,):
+                    for size in sizes:
                         self.single(f"{size // 1024}K read, ubatch {n}", size, LONG_QUESTION, run, written=128, filled=size, ubatch=n)
             self.stop()
 

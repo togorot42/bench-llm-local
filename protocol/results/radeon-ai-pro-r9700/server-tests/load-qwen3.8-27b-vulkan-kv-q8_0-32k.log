@@ -1,0 +1,16 @@
+0.00.204.109 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.795.553 I load_tensors: offloaded 65/65 layers to GPU
+0.00.795.556 I load_tensors:   CPU_Mapped model buffer size =   682.03 MiB
+0.00.795.557 I load_tensors:      Vulkan0 model buffer size = 17812.29 MiB
+0.02.781.163 I llama_context: n_ctx                 = 32768
+0.02.781.395 I llama_context: Vulkan_Host  output buffer size =     0.95 MiB
+0.02.790.287 I llama_kv_cache:    Vulkan0 KV buffer size =  1088.00 MiB
+0.02.790.290 I llama_kv_cache: size = 1088.00 MiB ( 32768 cells,  16 layers,  1/1 seqs), K (q8_0):  544.00 MiB, V (q8_0):  544.00 MiB
+0.02.790.453 I init_rotation:    Vulkan0 rotation buffer size =     4.25 MiB
+0.02.791.438 I llama_memory_recurrent:    Vulkan0 RS buffer size =   149.62 MiB
+0.02.791.442 I llama_memory_recurrent: size =  149.62 MiB (     1 cells,  64 layers,  1 seqs  0 rs_seq), R (f32):    5.62 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB
+0.02.810.927 I sched_reserve:    Vulkan0 compute buffer size =   166.02 MiB
+0.02.810.929 I sched_reserve: Vulkan_Host compute buffer size =    82.04 MiB
+0.03.469.792 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.03.469.808 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.03.472.289 I srv  server_on_li: listening on http://localhost:18125

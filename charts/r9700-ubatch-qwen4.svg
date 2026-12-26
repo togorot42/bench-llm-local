@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" aria-labelledby="t d">
+<title id="t">R9700, Qwen4: prompt tok/s, 32K tokens</title><desc id="d">ubatch 512: ROCm 3,237, Vulkan 2,997; ubatch 1024: ROCm 3,823, Vulkan 3,506; ubatch 2048: ROCm 3,748, Vulkan 3,561; ubatch 4096: ROCm 3,794, Vulkan 3,746; ubatch 8192: ROCm 3,652, Vulkan 3,774</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#1a1a19} .t{font-size:15px;font-weight:600} .l,.n{font-size:12px;fill:#5f5e5a} .v{font-size:12px}
+.f{fill:#fff;stroke:#e1e0db} .h{fill:#fff;fill-opacity:.6} .s{fill:url(#stripes)} .a{fill:#a6a6a6} .a.m{fill:#d4d4d4} .b{fill:#2a78d6} .b.m{fill:#99beeb} .c{fill:#f47230} .c.m{fill:#fabb9c} .d{fill:#00b894} .d.m{fill:#85ddcc} .e{fill:#6a4ce2} .e.m{fill:#b7a9f1}
+@media(prefers-color-scheme:dark){text{fill:#f0efea} .l,.n{fill:#b3b2ab} .f{fill:#1a1a19;stroke:#3a3a37} .h{fill:#1a1a19} .a{fill:#8b8b88} .a.m{fill:#c7c7c6} .b{fill:#3987e5} .b.m{fill:#a0c5f3} .c{fill:#e76624} .c.m{fill:#f3b696} .d{fill:#00a888} .d.m{fill:#85d5c6} .e{fill:#9887ef} .e.m{fill:#cec5f7}}
+</style>
+<defs><pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="h" width="2.5" height="6"/></pattern></defs>
+<rect class="f" x=".5" y=".5" width="419" height="261" rx="8"/>
+<text class="t" x="16" y="26">R9700, Qwen4: prompt tok/s, 32K tokens</text>
+<path class="c" d="M16 38h10v10h-10z"/><text class="l" x="31" y="47">ROCm</text>
+<path class="c" d="M77 38h10v10h-10z"/><path class="s" d="M77 38h10v10h-10z"/><text class="l" x="92" y="47">Vulkan</text>
+<text class="n" x="140" y="83" text-anchor="end">ubatch 512</text>
+<path class="c" d="M150 66h170.6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-170.6z"/><text class="v" x="329.6" y="76">3,237</text>
+<path class="c" d="M150 80h157.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-157.7z"/><path class="s" d="M150 80h157.7a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-157.7z"/><text class="v" x="316.7" y="90">2,997</text>
+<text class="n" x="140" y="121" text-anchor="end">ubatch 1024</text>
+<path class="c" d="M150 104h202.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-202.0z"/><text class="v" x="361.0" y="114">3,823</text>
+<path class="c" d="M150 118h185.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-185.0z"/><path class="s" d="M150 118h185.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-185.0z"/><text class="v" x="344.0" y="128">3,506</text>
+<text class="n" x="140" y="159" text-anchor="end">ubatch 2048</text>
+<path class="c" d="M150 142h198.0a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-198.0z"/><text class="v" x="357.0" y="152">3,748</text>
+<path class="c" d="M150 156h187.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-187.9z"/><path class="s" d="M150 156h187.9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-187.9z"/><text class="v" x="346.9" y="166">3,561</text>
+<text class="n" x="140" y="197" text-anchor="end">ubatch 4096</text>
+<path class="c" d="M150 180h200.4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-200.4z"/><text class="v" x="359.4" y="190">3,794</text>
+<path class="c" d="M150 194h197.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-197.8z"/><path class="s" d="M150 194h197.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-197.8z"/><text class="v" x="356.8" y="204">3,746</text>
+<text class="n" x="140" y="235" text-anchor="end">ubatch 8192</text>
+<path class="c" d="M150 218h192.8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-192.8z"/><text class="v" x="351.8" y="228">3,652</text>
+<path class="c" d="M150 232h199.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-199.3z"/><path class="s" d="M150 232h199.3a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-199.3z"/><text class="v" x="358.3" y="242">3,774</text>
+</svg>

@@ -117,4 +117,146 @@
 [server-tests 20:21:11] start | qwen4-vulkan-mtp-concurrent | vulkan | 8 at once, pass 1
 [server-tests 20:21:26] result | qwen4-vulkan-mtp-concurrent | vulkan | 8 at once | 270.1 | 237
 [server-tests 20:21:27] finished after 4 min
+[server-tests 20:33:16] program | server | 1798313597 | 1798314737
+[server-tests 20:33:16] stage | 1 | 2 | KV cache types
+[server-tests 20:33:16] start | qwen3.8-27b-rocm-kv-f16-32k | rocm | loading, 32,768 tokens
+[server-tests 20:33:30] start | qwen3.8-27b-rocm-kv-f16-32k | rocm | 32K reserved, f16, pass 1
+[server-tests 20:34:16] result | qwen3.8-27b-rocm-kv-f16-32k | rocm | 32K reserved, f16 | 25.8 | 300
+[server-tests 20:34:17] start | qwen3.8-27b-rocm-kv-q8_0-32k | rocm | loading, 32,768 tokens
+[server-tests 20:34:26] start | qwen3.8-27b-rocm-kv-q8_0-32k | rocm | 32K reserved, q8_0, pass 1
+[server-tests 20:35:13] result | qwen3.8-27b-rocm-kv-q8_0-32k | rocm | 32K reserved, q8_0 | 26.4 | 300
+[server-tests 20:35:13] start | qwen3.8-27b-rocm-kv-q4_0-32k | rocm | loading, 32,768 tokens
+[server-tests 20:35:23] start | qwen3.8-27b-rocm-kv-q4_0-32k | rocm | 32K reserved, q4_0, pass 1
+[server-tests 20:36:09] result | qwen3.8-27b-rocm-kv-q4_0-32k | rocm | 32K reserved, q4_0 | 26.4 | 300
+[server-tests 20:36:10] start | qwen3.8-27b-rocm-kv-f16-64k | rocm | loading, 65,536 tokens
+[server-tests 20:36:21] start | qwen3.8-27b-rocm-kv-f16-64k | rocm | 64K reserved, f16, pass 1
+[server-tests 20:37:45] result | qwen3.8-27b-rocm-kv-f16-64k | rocm | 64K reserved, f16 | 23.1 | 300
+[server-tests 20:37:46] start | qwen3.8-27b-rocm-kv-q8_0-64k | rocm | loading, 65,536 tokens
+[server-tests 20:37:57] start | qwen3.8-27b-rocm-kv-q8_0-64k | rocm | 64K reserved, q8_0, pass 1
+[server-tests 20:39:22] result | qwen3.8-27b-rocm-kv-q8_0-64k | rocm | 64K reserved, q8_0 | 23.9 | 300
+[server-tests 20:39:23] start | qwen3.8-27b-rocm-kv-q4_0-64k | rocm | loading, 65,536 tokens
+[server-tests 20:39:33] start | qwen3.8-27b-rocm-kv-q4_0-64k | rocm | 64K reserved, q4_0, pass 1
+[server-tests 20:40:58] result | qwen3.8-27b-rocm-kv-q4_0-64k | rocm | 64K reserved, q4_0 | 24.2 | 300
+[server-tests 20:40:59] start | qwen4-rocm-kv-f16-32k | rocm | loading, 32,768 tokens
+[server-tests 20:41:07] start | qwen4-rocm-kv-f16-32k | rocm | 32K reserved, f16, pass 1
+[server-tests 20:41:23] result | qwen4-rocm-kv-f16-32k | rocm | 32K reserved, f16 | 65.0 | 234
+[server-tests 20:41:23] start | qwen4-rocm-kv-q8_0-32k | rocm | loading, 32,768 tokens
+[server-tests 20:41:31] start | qwen4-rocm-kv-q8_0-32k | rocm | 32K reserved, q8_0, pass 1
+[server-tests 20:41:48] result | qwen4-rocm-kv-q8_0-32k | rocm | 32K reserved, q8_0 | 60.2 | 259
+[server-tests 20:41:48] start | qwen4-rocm-kv-q4_0-32k | rocm | loading, 32,768 tokens
+[server-tests 20:41:56] start | qwen4-rocm-kv-q4_0-32k | rocm | 32K reserved, q4_0, pass 1
+[server-tests 20:42:12] result | qwen4-rocm-kv-q4_0-32k | rocm | 32K reserved, q4_0 | 60.6 | 258
+[server-tests 20:42:13] start | qwen4-rocm-kv-f16-64k | rocm | loading, 65,536 tokens
+[server-tests 20:42:21] start | qwen4-rocm-kv-f16-64k | rocm | 64K reserved, f16, pass 1
+[server-tests 20:42:46] result | qwen4-rocm-kv-f16-64k | rocm | 64K reserved, f16 | 63.3 | 234
+[server-tests 20:42:47] start | qwen4-rocm-kv-q8_0-64k | rocm | loading, 65,536 tokens
+[server-tests 20:42:55] start | qwen4-rocm-kv-q8_0-64k | rocm | 64K reserved, q8_0, pass 1
+[server-tests 20:43:22] result | qwen4-rocm-kv-q8_0-64k | rocm | 64K reserved, q8_0 | 54.0 | 284
+[server-tests 20:43:22] start | qwen4-rocm-kv-q4_0-64k | rocm | loading, 65,536 tokens
+[server-tests 20:43:30] start | qwen4-rocm-kv-q4_0-64k | rocm | 64K reserved, q4_0, pass 1
+[server-tests 20:43:57] result | qwen4-rocm-kv-q4_0-64k | rocm | 64K reserved, q4_0 | 55.1 | 283
+[server-tests 20:43:57] stage | 2 | 2 | batch size
+[server-tests 20:43:57] start | qwen4-rocm-ubatch-512 | rocm | loading, 131,072 tokens
+[server-tests 20:44:05] start | qwen4-rocm-ubatch-512 | rocm | 4K read, ubatch 512, pass 1
+[server-tests 20:44:08] result | qwen4-rocm-ubatch-512 | rocm | 4K read, ubatch 512 | 64.8 | 220
+[server-tests 20:44:08] start | qwen4-rocm-ubatch-512 | rocm | 16K read, ubatch 512, pass 1
+[server-tests 20:44:15] result | qwen4-rocm-ubatch-512 | rocm | 16K read, ubatch 512 | 62.8 | 230
+[server-tests 20:44:15] start | qwen4-rocm-ubatch-512 | rocm | 32K read, ubatch 512, pass 1
+[server-tests 20:44:28] result | qwen4-rocm-ubatch-512 | rocm | 32K read, ubatch 512 | 59.7 | 246
+[server-tests 20:44:28] start | qwen4-rocm-ubatch-1024 | rocm | loading, 131,072 tokens
+[server-tests 20:44:36] start | qwen4-rocm-ubatch-1024 | rocm | 4K read, ubatch 1024, pass 1
+[server-tests 20:44:39] result | qwen4-rocm-ubatch-1024 | rocm | 4K read, ubatch 1024 | 65.0 | 219
+[server-tests 20:44:39] start | qwen4-rocm-ubatch-1024 | rocm | 16K read, ubatch 1024, pass 1
+[server-tests 20:44:45] result | qwen4-rocm-ubatch-1024 | rocm | 16K read, ubatch 1024 | 62.4 | 228
+[server-tests 20:44:45] start | qwen4-rocm-ubatch-1024 | rocm | 32K read, ubatch 1024, pass 1
+[server-tests 20:44:56] result | qwen4-rocm-ubatch-1024 | rocm | 32K read, ubatch 1024 | 59.5 | 245
+[server-tests 20:44:56] start | qwen4-rocm-ubatch-2048 | rocm | loading, 131,072 tokens
+[server-tests 20:45:04] start | qwen4-rocm-ubatch-2048 | rocm | 4K read, ubatch 2048, pass 1
+[server-tests 20:45:07] result | qwen4-rocm-ubatch-2048 | rocm | 4K read, ubatch 2048 | 65.2 | 222
+[server-tests 20:45:07] start | qwen4-rocm-ubatch-4096 | rocm | loading, 131,072 tokens
+[server-tests 20:45:15] start | qwen4-rocm-ubatch-4096 | rocm | 4K read, ubatch 4096, pass 1
+[server-tests 20:45:18] result | qwen4-rocm-ubatch-4096 | rocm | 4K read, ubatch 4096 | 65.1 | 218
+[server-tests 20:45:18] start | qwen4-rocm-ubatch-4096 | rocm | 16K read, ubatch 4096, pass 1
+[server-tests 20:45:25] result | qwen4-rocm-ubatch-4096 | rocm | 16K read, ubatch 4096 | 62.5 | 227
+[server-tests 20:45:25] start | qwen4-rocm-ubatch-4096 | rocm | 32K read, ubatch 4096, pass 1
+[server-tests 20:45:35] result | qwen4-rocm-ubatch-4096 | rocm | 32K read, ubatch 4096 | 59.6 | 244
+[server-tests 20:45:36] start | qwen4-rocm-ubatch-8192 | rocm | loading, 131,072 tokens
+[server-tests 20:45:44] start | qwen4-rocm-ubatch-8192 | rocm | 4K read, ubatch 8192, pass 1
+[server-tests 20:45:47] result | qwen4-rocm-ubatch-8192 | rocm | 4K read, ubatch 8192 | 65.6 | 221
+[server-tests 20:45:47] start | qwen4-rocm-ubatch-8192 | rocm | 16K read, ubatch 8192, pass 1
+[server-tests 20:45:54] result | qwen4-rocm-ubatch-8192 | rocm | 16K read, ubatch 8192 | 62.7 | 229
+[server-tests 20:45:54] start | qwen4-rocm-ubatch-8192 | rocm | 32K read, ubatch 8192, pass 1
+[server-tests 20:46:05] result | qwen4-rocm-ubatch-8192 | rocm | 32K read, ubatch 8192 | 59.8 | 244
+[server-tests 20:46:06] finished after 13 min
+[server-tests 20:46:06] program | server | 1798314366 | 1798315506
+[server-tests 20:46:06] stage | 1 | 2 | KV cache types
+[server-tests 20:46:06] start | qwen3.8-27b-vulkan-kv-f16-32k | vulkan | loading, 32,768 tokens
+[server-tests 20:46:18] start | qwen3.8-27b-vulkan-kv-f16-32k | vulkan | 32K reserved, f16, pass 1
+[server-tests 20:47:07] result | qwen3.8-27b-vulkan-kv-f16-32k | vulkan | 32K reserved, f16 | 26.5 | 299
+[server-tests 20:47:08] start | qwen3.8-27b-vulkan-kv-q8_0-32k | vulkan | loading, 32,768 tokens
+[server-tests 20:47:20] start | qwen3.8-27b-vulkan-kv-q8_0-32k | vulkan | 32K reserved, q8_0, pass 1
+[server-tests 20:48:10] result | qwen3.8-27b-vulkan-kv-q8_0-32k | vulkan | 32K reserved, q8_0 | 26.5 | 300
+[server-tests 20:48:11] start | qwen3.8-27b-vulkan-kv-q4_0-32k | vulkan | loading, 32,768 tokens
+[server-tests 20:48:24] start | qwen3.8-27b-vulkan-kv-q4_0-32k | vulkan | 32K reserved, q4_0, pass 1
+[server-tests 20:49:14] result | qwen3.8-27b-vulkan-kv-q4_0-32k | vulkan | 32K reserved, q4_0 | 26.9 | 300
+[server-tests 20:49:15] start | qwen3.8-27b-vulkan-kv-f16-64k | vulkan | loading, 65,536 tokens
+[server-tests 20:49:29] start | qwen3.8-27b-vulkan-kv-f16-64k | vulkan | 64K reserved, f16, pass 1
+[server-tests 20:50:58] result | qwen3.8-27b-vulkan-kv-f16-64k | vulkan | 64K reserved, f16 | 24.3 | 300
+[server-tests 20:50:58] start | qwen3.8-27b-vulkan-kv-q8_0-64k | vulkan | loading, 65,536 tokens
+[server-tests 20:51:12] start | qwen3.8-27b-vulkan-kv-q8_0-64k | vulkan | 64K reserved, q8_0, pass 1
+[server-tests 20:52:44] result | qwen3.8-27b-vulkan-kv-q8_0-64k | vulkan | 64K reserved, q8_0 | 24.5 | 300
+[server-tests 20:52:45] start | qwen3.8-27b-vulkan-kv-q4_0-64k | vulkan | loading, 65,536 tokens
+[server-tests 20:52:59] start | qwen3.8-27b-vulkan-kv-q4_0-64k | vulkan | 64K reserved, q4_0, pass 1
+[server-tests 20:54:30] result | qwen3.8-27b-vulkan-kv-q4_0-64k | vulkan | 64K reserved, q4_0 | 25.1 | 300
+[server-tests 20:54:31] start | qwen4-vulkan-kv-f16-32k | vulkan | loading, 32,768 tokens
+[server-tests 20:54:41] start | qwen4-vulkan-kv-f16-32k | vulkan | 32K reserved, f16, pass 1
+[server-tests 20:54:55] result | qwen4-vulkan-kv-f16-32k | vulkan | 32K reserved, f16 | 102.0 | 272
+[server-tests 20:54:56] start | qwen4-vulkan-kv-q8_0-32k | vulkan | loading, 32,768 tokens
+[server-tests 20:55:06] start | qwen4-vulkan-kv-q8_0-32k | vulkan | 32K reserved, q8_0, pass 1
+[server-tests 20:55:20] result | qwen4-vulkan-kv-q8_0-32k | vulkan | 32K reserved, q8_0 | 101.3 | 269
+[server-tests 20:55:21] start | qwen4-vulkan-kv-q4_0-32k | vulkan | loading, 32,768 tokens
+[server-tests 20:55:31] start | qwen4-vulkan-kv-q4_0-32k | vulkan | 32K reserved, q4_0, pass 1
+[server-tests 20:55:45] result | qwen4-vulkan-kv-q4_0-32k | vulkan | 32K reserved, q4_0 | 101.1 | 268
+[server-tests 20:55:46] start | qwen4-vulkan-kv-f16-64k | vulkan | loading, 65,536 tokens
+[server-tests 20:55:56] start | qwen4-vulkan-kv-f16-64k | vulkan | 64K reserved, f16, pass 1
+[server-tests 20:56:20] result | qwen4-vulkan-kv-f16-64k | vulkan | 64K reserved, f16 | 98.9 | 269
+[server-tests 20:56:21] start | qwen4-vulkan-kv-q8_0-64k | vulkan | loading, 65,536 tokens
+[server-tests 20:56:32] start | qwen4-vulkan-kv-q8_0-64k | vulkan | 64K reserved, q8_0, pass 1
+[server-tests 20:56:56] result | qwen4-vulkan-kv-q8_0-64k | vulkan | 64K reserved, q8_0 | 98.1 | 270
+[server-tests 20:56:56] start | qwen4-vulkan-kv-q4_0-64k | vulkan | loading, 65,536 tokens
+[server-tests 20:57:07] start | qwen4-vulkan-kv-q4_0-64k | vulkan | 64K reserved, q4_0, pass 1
+[server-tests 20:57:31] result | qwen4-vulkan-kv-q4_0-64k | vulkan | 64K reserved, q4_0 | 98.6 | 270
+[server-tests 20:57:32] stage | 2 | 2 | batch size
+[server-tests 20:57:32] start | qwen4-vulkan-ubatch-512 | vulkan | loading, 131,072 tokens
+[server-tests 20:57:42] start | qwen4-vulkan-ubatch-512 | vulkan | 4K read, ubatch 512, pass 1
+[server-tests 20:57:45] result | qwen4-vulkan-ubatch-512 | vulkan | 4K read, ubatch 512 | 101.4 | 236
+[server-tests 20:57:45] start | qwen4-vulkan-ubatch-512 | vulkan | 16K read, ubatch 512, pass 1
+[server-tests 20:57:51] result | qwen4-vulkan-ubatch-512 | vulkan | 16K read, ubatch 512 | 100.0 | 238
+[server-tests 20:57:51] start | qwen4-vulkan-ubatch-512 | vulkan | 32K read, ubatch 512, pass 1
+[server-tests 20:58:04] result | qwen4-vulkan-ubatch-512 | vulkan | 32K read, ubatch 512 | 97.9 | 238
+[server-tests 20:58:04] start | qwen4-vulkan-ubatch-1024 | vulkan | loading, 131,072 tokens
+[server-tests 20:58:15] start | qwen4-vulkan-ubatch-1024 | vulkan | 4K read, ubatch 1024, pass 1
+[server-tests 20:58:17] result | qwen4-vulkan-ubatch-1024 | vulkan | 4K read, ubatch 1024 | 101.5 | 235
+[server-tests 20:58:17] start | qwen4-vulkan-ubatch-1024 | vulkan | 16K read, ubatch 1024, pass 1
+[server-tests 20:58:23] result | qwen4-vulkan-ubatch-1024 | vulkan | 16K read, ubatch 1024 | 99.5 | 235
+[server-tests 20:58:23] start | qwen4-vulkan-ubatch-1024 | vulkan | 32K read, ubatch 1024, pass 1
+[server-tests 20:58:34] result | qwen4-vulkan-ubatch-1024 | vulkan | 32K read, ubatch 1024 | 97.3 | 238
+[server-tests 20:58:34] start | qwen4-vulkan-ubatch-2048 | vulkan | loading, 131,072 tokens
+[server-tests 20:58:44] start | qwen4-vulkan-ubatch-2048 | vulkan | 4K read, ubatch 2048, pass 1
+[server-tests 20:58:46] result | qwen4-vulkan-ubatch-2048 | vulkan | 4K read, ubatch 2048 | 101.7 | 236
+[server-tests 20:58:47] start | qwen4-vulkan-ubatch-4096 | vulkan | loading, 131,072 tokens
+[server-tests 20:58:57] start | qwen4-vulkan-ubatch-4096 | vulkan | 4K read, ubatch 4096, pass 1
+[server-tests 20:58:59] result | qwen4-vulkan-ubatch-4096 | vulkan | 4K read, ubatch 4096 | 101.8 | 232
+[server-tests 20:58:59] start | qwen4-vulkan-ubatch-4096 | vulkan | 16K read, ubatch 4096, pass 1
+[server-tests 20:59:05] result | qwen4-vulkan-ubatch-4096 | vulkan | 16K read, ubatch 4096 | 99.2 | 233
+[server-tests 20:59:05] start | qwen4-vulkan-ubatch-4096 | vulkan | 32K read, ubatch 4096, pass 1
+[server-tests 20:59:15] result | qwen4-vulkan-ubatch-4096 | vulkan | 32K read, ubatch 4096 | 97.9 | 237
+[server-tests 20:59:15] start | qwen4-vulkan-ubatch-8192 | vulkan | loading, 131,072 tokens
+[server-tests 20:59:25] start | qwen4-vulkan-ubatch-8192 | vulkan | 4K read, ubatch 8192, pass 1
+[server-tests 20:59:28] result | qwen4-vulkan-ubatch-8192 | vulkan | 4K read, ubatch 8192 | 102.5 | 236
+[server-tests 20:59:28] start | qwen4-vulkan-ubatch-8192 | vulkan | 16K read, ubatch 8192, pass 1
+[server-tests 20:59:33] result | qwen4-vulkan-ubatch-8192 | vulkan | 16K read, ubatch 8192 | 99.7 | 235
+[server-tests 20:59:33] start | qwen4-vulkan-ubatch-8192 | vulkan | 32K read, ubatch 8192, pass 1
+[server-tests 20:59:43] result | qwen4-vulkan-ubatch-8192 | vulkan | 32K read, ubatch 8192 | 97.7 | 238
+[server-tests 20:59:44] finished after 14 min
 END

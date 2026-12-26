@@ -63,7 +63,8 @@
     "server-moe/spec-20261225-0124.jsonl",
     "server-spin/spec-20261225-0548.jsonl",
     "server-mtp/spec-20261225-1224.jsonl",
-    "server-mtp-64k/spec-20261226-1953.jsonl"
+    "server-mtp-64k/spec-20261226-1953.jsonl",
+    "server-mtp-nano-q4/spec-20261226-2059.jsonl"
    ],
    "overflow": [
     "nano"
@@ -176,6 +177,8 @@
     "r9700-long",
     "r9700-concurrent",
     "r9700-users",
+    "r9700-kv",
+    "r9700-batch",
     "r9700-quantizations",
     "r9700-settings",
     "r9700-vulkan"
@@ -277,7 +280,7 @@
   ],
   "r9700-mtp": [
    "R9700: speculative decoding (MTP)",
-   "MTP proposes up to three tokens ahead, which the model accepts or rejects. On the dense 27B models, the speed is multiplied by 1.8 to 2.3. On Qwen4, a MoE that fits entirely on the card, the gain is 21 to 23% with Vulkan and 58 to 65% with ROCm. Mistral 5 Nano gains 10 to 21% with the expert cache, but nothing or less than nothing without it. In exchange, processing a long prompt loses 2 to 26% in almost every case. The common protocol, measured with llama-bench, does not use MTP."
+   "MTP proposes up to three tokens ahead, which the model accepts or rejects. On the dense 27B models, the speed is multiplied by 1.8 to 2.3. On Qwen4, a MoE that fits entirely on the card, the gain is 21 to 23% with Vulkan and 58 to 65% with ROCm. Mistral 5 Nano gains 10 to 21% with the expert cache. Without it, MTP costs 10 to 12% in IQ3 and brings nothing certain in Q4: 0% with ROCm, 4% with Vulkan but with RAM at 6,000 MT/s instead of 5,600. In exchange, processing a long prompt loses 2 to 26% in almost every case. The common protocol, measured with llama-bench, does not use MTP."
   ],
   "r9700-spin": [
    "R9700: a model larger than the card",
@@ -297,7 +300,7 @@
   ],
   "r9700-long": [
    "R9700: Qwen4 with up to 120K tokens in context",
-   "llama-server with 131,072 tokens reserved and a batch of 2,048; the whole model is on the card. The prompt really has this many tokens, and 512 are written after it. For generation, Vulkan and MTP are the best choice: 119 to 138 tok/s, whatever the length. Without MTP, Vulkan loses 9% from 1K to 120K tokens, and ROCm a third: MTP brings 24 to 40% with the former, 66 to 120% with the latter. ROCm reads faster from 32K tokens: 5 to 9% without MTP, 14 to 19% with it. With 120K tokens, the first one comes after 35 to 45 seconds. From 16K tokens, the RTX 4090 generates 29 to 43% faster and reads 1.5 to 1.9 times faster. One pass, once the embeddings of the text are in RAM."
+   "llama-server with 131,072 tokens reserved and a batch of 2,048; the whole model is on the card. The prompt really has this many tokens, and 512 are written after it. For generation, Vulkan and MTP are the best choice: 119 to 138 tok/s, whatever the length. Without MTP, Vulkan loses 9% from 1K to 120K tokens, and ROCm a third. Up to 64K tokens, the KV cache in Q8_0 is the main reason (see the KV cache section). MTP brings 24 to 40% with the former, 66 to 120% with the latter. ROCm reads faster from 32K tokens: 5 to 9% without MTP, 14 to 19% with it. With 120K tokens, the first one comes after 35 to 45 seconds. From 16K tokens, the RTX 4090 generates 29 to 43% faster and reads 1.5 to 1.9 times faster. One pass, once the embeddings of the text are in RAM."
   ],
   "r9700-concurrent": [
    "R9700: concurrent requests",
@@ -306,6 +309,14 @@
   "r9700-users": [
    "R9700: Qwen4 with 1 to 8 requests at once",
    "The same eight requests (512 tokens read, 512 written) sent in groups of 1, 2, 4 and 8, one pass. With Vulkan and without MTP, eight users get 40 tok/s each and 282 in total, 2.8 times more than a single one. MTP brings 23% to a single user with Vulkan and 59% with ROCm, 11 and 21% to two, and changes the total by −4 to +7% with four or eight: unlike on the RTX 4090, it can stay on. Each card with its best setting, the RTX 4090 produces 20% more tokens with one request and 55% more with eight. The requests of a group are in slots that follow one another. Otherwise llama.cpp computes them separately: in a first series with ROCm, two requests in slots 0 and 2 ran at half the speed."
+  ],
+  "r9700-kv": [
+   "R9700: KV cache in F16, Q8_0 and Q4_0",
+   "The context is full, with 32K or 64K tokens. On Qwen4 with ROCm, keep F16: with 64K tokens, it generates 17% faster than Q8_0 for 0.5 GiB more, and the card draws 234 W instead of 284. The cache in Q8_0 explains most of the slowdown of ROCm up to 64K tokens. With Vulkan, the type changes the speed of Qwen4 by 1% at most, and Vulkan stays 56 to 57% faster than ROCm in F16. On Qwen3.8 27B, a quantized cache generates 0 to 5% faster and reads 2 to 5% slower; with 64K tokens, Q8_0 saves 1.6 GiB and Q4_0 2.6. One pass, without MTP. The effect of Q4_0 on the quality of the answers was not measured."
+  ],
+  "r9700-batch": [
+   "R9700: batch size for Qwen4",
+   "With Vulkan, a batch of 4,096 reads 4 to 9% faster than 2,048, for 0.9 GiB more on the card; 8,192 hardly adds anything. With ROCm, 1,024 is enough. The default of 512 is the slowest: the best batch reads 24 to 34% faster with Vulkan, 14 to 19% with ROCm. Each with its best batch, the two backends read at the same speed, within 4%. There is less at stake than on the RTX 4090, which has to copy the experts to the card for each batch. Generation does not depend on the batch. One pass."
   ],
   "r9700-quantizations": [
    "R9700: speed by quantization",
@@ -903,7 +914,8 @@
     "radeon-ai-pro-r9700/extended/server-moe/spec-20261225-0124.jsonl",
     "radeon-ai-pro-r9700/extended/server-spin/spec-20261225-0548.jsonl",
     "radeon-ai-pro-r9700/extended/server-mtp/spec-20261225-1224.jsonl",
-    "radeon-ai-pro-r9700/extended/server-mtp-64k/spec-20261226-1953.jsonl"
+    "radeon-ai-pro-r9700/extended/server-mtp-64k/spec-20261226-1953.jsonl",
+    "radeon-ai-pro-r9700/extended/server-mtp-nano-q4/spec-20261226-2059.jsonl"
    ],
    "pairs": [
     [
@@ -1024,6 +1036,13 @@
      "nano-q4-rocm-fit-active",
      "nano-q4-rocm-fit-mtp",
      true
+    ],
+    [
+     "Mistral 5 Nano Q4, no cache",
+     "Vulkan",
+     "nano-q4-vulkan-fit-active",
+     "nano-q4-vulkan-fit-mtp",
+     false
     ]
    ]
   },
@@ -1517,7 +1536,7 @@
     "# Qwen4 under load: long contexts, requests at once, KV cache, expert cache and batch",
     "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-tests",
     "# on the R9700, which holds the whole model: once with ROCm0, once with Vulkan0",
-    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-r9700 --device ROCm0 --fits --stages context,concurrent"
+    "sudo protocol/server-tests.py --bin /home/llm/llama.cpp/build/bin/llama-server --models-dir /home/llm/models --output results-r9700 --device ROCm0 --fits --stages context,concurrent,kv,batch"
    ]
   },
   {

@@ -1,0 +1,22 @@
+0.00.205.602 E ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+0.00.696.392 I add: tensor per_layer_token_embd.weight (size = 10986 MiB) lazy read enabled
+0.00.860.780 I load_tensors: offloaded 42/42 layers to GPU
+0.00.860.783 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.00.860.784 I load_tensors:        ROCm0 model buffer size = 21657.78 MiB
+0.00.860.784 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.01.890.987 I llama_context: n_ctx                 = 65536
+0.01.891.774 I llama_context:  ROCm_Host  output buffer size =     0.95 MiB
+0.01.895.583 I llama_kv_cache:      ROCm0 KV buffer size =  1280.00 MiB
+0.01.895.587 I llama_kv_cache: size = 1280.00 MiB ( 65536 cells,  10 layers,  1/1 seqs), K (f16):  640.00 MiB, V (f16):  640.00 MiB
+0.01.895.781 I llama_memory_recurrent:      ROCm0 RS buffer size =    63.09 MiB
+0.01.895.785 I llama_memory_recurrent: size =   63.09 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.28 MiB
+0.01.896.516 I llama_kv_cache:      ROCm0 KV buffer size =   320.00 MiB
+0.01.896.517 I llama_kv_cache: size =  320.00 MiB ( 65536 cells,  10 layers,  1/1 seqs), K (f16):  320.00 MiB, V (f16):    0.00 MiB
+0.01.938.446 I sched_reserve:      ROCm0 compute buffer size =   669.35 MiB
+0.01.938.451 I sched_reserve:  ROCm_Host compute buffer size =   161.45 MiB
+0.02.141.185 I mtmd_context:      ROCm0 compute buffer size =   248.10 MiB
+0.02.141.186 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+0.02.141.526 I reserve_output:      ROCm0 output buffer size =    16.53 MiB
+0.02.166.208 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.02.166.222 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 65536
+0.02.168.839 I srv  server_on_li: listening on http://localhost:18125

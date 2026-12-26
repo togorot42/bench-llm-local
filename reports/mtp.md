@@ -11,7 +11,7 @@ Mean of six answers.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RTX 4090, CUDA | 45.6 → 102.3 | 48.7 → 92.8 | 49.2 → 113.7 | 133.0 → 172.0 | 146.7 → 184.2 | 88.7 → 76.5 | 81.7 → 73.6 |
 | Two RTX 5060 Ti, CUDA | 39.3 → 88.3 | 23.0 → 45.1 | — → 98.6 | 94.1 → 106.9 | 121.1 → 148.8 | 60.0 → 58.3 | 54.6 → 53.8 |
-| R9700, Vulkan | 28.7 → 62.0 | 30.4 → 59.1 | 31.3 → 73.5 | 103.0 → 127.1 | 106.9 → 129.1 | 50.8 → 44.5 | 36.9 → — |
+| R9700, Vulkan | 28.7 → 62.0 | 30.4 → 59.1 | 31.3 → 73.5 | 103.0 → 127.1 | 106.9 → 129.1 | 50.8 → 44.5 | 36.9 → 38.6 |
 | R9700, ROCm | 28.4 → 57.1 | 30.3 → 54.4 | 30.8 → 67.5 | 64.5 → 106.6 | 73.2 → 115.7 | 56.8 → 62.5 | 50.7 → 61.1 |
 | B70, SYCL | 27.4 → 63.1 | 28.7 → 57.3 | 28.7 → 70.1 | 82.7 → 95.7 | 70.3 → 97.3 | 55.9 → 52.4 | 44.7 → 43.6 |
 | B70, Vulkan | 24.3 → 50.6 | 25.2 → 46.1 | 24.9 → 53.2 | 50.3 → 82.2 | 73.9 → 87.4 | 40.0 → 37.5 | 29.2 → 33.7 |
@@ -24,7 +24,7 @@ A prompt of about 11,000 tokens, with the same settings.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RTX 4090, CUDA | 3,354 → 3,211 | 3,270 → 3,141 | 3,286 → 3,162 | 6,344 → 4,348 | 6,559 → 5,668 | 2,535 → 2,310 | 2,188 → 2,101 |
 | Two RTX 5060 Ti, CUDA | 1,607 → 1,524 | 1,821 → 1,415 | — → 1,481 | 4,772 → 3,313 | 3,843 → 3,418 | 1,231 → 1,148 | 1,174 → 1,107 |
-| R9700, Vulkan | 1,093 → 1,054 | 1,063 → 1,026 | 1,056 → 1,020 | 3,566 → 3,013 | 3,512 → 3,053 | 847 → 934 | 893 → — |
+| R9700, Vulkan | 1,093 → 1,054 | 1,063 → 1,026 | 1,056 → 1,020 | 3,566 → 3,013 | 3,512 → 3,053 | 847 → 934 | 893 → 783 |
 | R9700, ROCm | 1,284 → 1,261 | 1,119 → 1,094 | 1,146 → 1,128 | 4,009 → 3,831 | 3,776 → 3,508 | 1,761 → 1,463 | 1,925 → 1,530 |
 | B70, SYCL | 1,049 → 1,125 | 1,151 → 1,140 | 1,080 → 1,129 | 2,786 → 2,653 | 2,830 → 2,687 | 1,001 → 982 | 810 → 746 |
 | B70, Vulkan | 484 → 452 | 613 → 576 | 470 → 442 | 1,376 → 1,191 | 1,157 → 1,030 | 624 → 558 | 519 → 468 |
@@ -62,9 +62,8 @@ Context of 65,536 tokens for the 27B models and 131,072 for the others, except u
 
 - On the NVIDIA cards, `llama-server` was only measured with CUDA. The [common protocol](protocol.md) also measures Vulkan on them, without MTP.
 - On the two RTX 5060 Ti, standard Qwen4, Mistral and Turbo were not measured in `tensor` mode, nor Qwen3.6 27B in this mode without MTP.
-- On the R9700 with Vulkan, Mistral Q4 was not measured with MTP.
-- RAM ran at 6,000 MT/s for the RTX 4090 and at 5,600 for the others: possibly a small advantage on Qwen4 and Mistral. The R9700 with Heretic and MTP
-  also ran at 6,000, but this model fits on the card.
+- RAM ran at 6,000 MT/s for the RTX 4090 and at 5,600 for the others: possibly a small advantage on Qwen4 and Mistral. The R9700 also ran at
+  6,000 with MTP on Heretic, which fits on the card, and on Mistral Q4 with Vulkan, which does not: the gain of 4% shown there proves nothing.
 - For Qwen3.6 27B, the file with the MTP layer is not the one measured without MTP, with the same quantization.
 - Every setting tried, card by card: [RTX 4090](rtx-4090.md), [RTX 5060 Ti](rtx-5060-ti.md), [R9700](radeon-r9700.md), [B70](arc-pro-b70.md).
 

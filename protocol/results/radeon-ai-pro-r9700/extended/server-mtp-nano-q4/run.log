@@ -1,0 +1,6 @@
+[bench-spec 20:59:58] === nano-q4-vulkan-fit-mtp
+[bench-spec 21:00:52] nano-q4-vulkan-fit-mtp: ctx 131072 OK (31476 MiB)
+[bench-spec 21:01:05] nano-q4-vulkan-fit-mtp: VRAM 31464 MiB, RAM available 58395 MiB
+[bench-spec 21:03:07] nano-q4-vulkan-fit-mtp: mean tg 38 tok/s
+[bench-spec 21:03:07] results: /home/llm/bench/extended-radeon-ai-pro-r9700/server-mtp-nano-q4/spec-20261226-2059.jsonl
+END
